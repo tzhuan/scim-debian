@@ -6,7 +6,9 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -24,7 +26,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_event.h,v 1.26.2.1 2007/04/11 15:24:10 suzhe Exp $
+ * $Id: scim_event.h,v 1.17 2004/08/04 14:58:03 suzhe Exp $
  */
 
 #ifndef __SCIM_EVENT_H
@@ -33,7 +35,7 @@
 namespace scim {
 
 /**
- * @addtogroup Accessories
+ * @addtogroup Helper
  * @{
  */
 
@@ -45,32 +47,23 @@ namespace scim {
  *
  * The special SCIM_KEY_ReleaseMask indicates
  * the key release event.
- *
  */
 enum KeyMask
 {
-    SCIM_KEY_NullMask       = 0,            /**< Key press event without modifier key. */
-    SCIM_KEY_ShiftMask      = (1<<0),       /**< The Shift key is pressed down */
-    SCIM_KEY_CapsLockMask   = (1<<1),       /**< The CapsLock key is pressed down */
-    SCIM_KEY_ControlMask    = (1<<2),       /**< The Control key is pressed down */
-    SCIM_KEY_AltMask        = (1<<3),       /**< The Alt  key is pressed down */
-    SCIM_KEY_MetaMask       = (1<<4),       /**< The Meta key is pressed down */
-    SCIM_KEY_SuperMask      = (1<<5),       /**< The Super key is pressed down */
-    SCIM_KEY_HyperMask      = (1<<6),       /**< The Hyper key is pressed down */
-    SCIM_KEY_NumLockMask    = (1<<7),       /**< The NumLock key is pressed down */
-
-    SCIM_KEY_LockMask       = SCIM_KEY_CapsLockMask, /**< For backward API compatibility, do not use it in new code */
-    SCIM_KEY_Mod1Mask       = SCIM_KEY_AltMask,      /**< For backward API compatibility, do not use it in new code */
-    SCIM_KEY_Mod2Mask       = SCIM_KEY_MetaMask,     /**< For backward API compatibility, do not use it in new code */
-    SCIM_KEY_Mod3Mask       = SCIM_KEY_SuperMask,    /**< For backward API compatibility, do not use it in new code */
-    SCIM_KEY_Mod4Mask       = SCIM_KEY_HyperMask,    /**< For backward API compatibility, do not use it in new code */ 
-    SCIM_KEY_Mod5Mask       = SCIM_KEY_NumLockMask,  /**< For backward API compatibility, do not use it in new code */ 
-    SCIM_KEY_ScrollLockMask = 0,                     /**< For backward API compatibility, do not use it in new code */ 
-
-    SCIM_KEY_QuirkKanaRoMask= (1<<14),      /**< Special mask to distinguish two backslash keys on jp106 keyboard */
-
-    SCIM_KEY_ReleaseMask    = (1<<15),      /**< It's a key release event */
-    SCIM_KEY_AllMasks       = 0xC0FF        /**< All valid Masks */
+    SCIM_KEY_NullMask     = 0,        /**< Key press event without modifier key. */
+    SCIM_KEY_ShiftMask   = (1<<0),    /**< The shift key is pressed down */
+    SCIM_KEY_LockMask    = (1<<1),    /**< The lock key is pressed down */
+    SCIM_KEY_CapsLockMask= (1<<1),    /**< The caps lock key is pressed down */
+    SCIM_KEY_ControlMask = (1<<2),    /**< The ctrl key is pressed down */
+    SCIM_KEY_AltMask     = (1<<3),    /**< The alt key is pressed down */
+    SCIM_KEY_Mod1Mask    = (1<<3),    /**< The mod1 key is pressed down */
+    SCIM_KEY_Mod2Mask    = (1<<4),    /**< The mod2 key is pressed down */
+    SCIM_KEY_NumLockMask = (1<<4),    /**< The num lock key is pressed down */
+    SCIM_KEY_Mod3Mask    = (1<<5),    /**< The mod3 key is pressed down */
+    SCIM_KEY_Mod4Mask    = (1<<6),    /**< The mod4 key is pressed down */
+    SCIM_KEY_Mod5Mask    = (1<<7),    /**< The mod5 key is pressed down */
+    SCIM_KEY_ScrollLockMask = (1<<7), /**< The scroll lock key is pressed down */
+    SCIM_KEY_ReleaseMask = (1<<30)    /**< It's a key release event */
 };
 
 /**
@@ -1929,67 +1922,6 @@ enum KeyCode
     SCIM_KEY_EuroSign                           = 0x20ac
 };
 
-/**
- * @brief Enum values of all valid Keyboard Layout type.
- *
- * This types are used by the Keyboard Layout mapping
- * function of KeyEvent class to map a KeyEvent of a
- * certain Keyboard Layout to another.
- *
- * But this function only covers the key range of
- * default US PC keyboard. All additional keys
- * in other layouts will never be mapped.
- *
- * The default layout is standard US PC keyboard.
- *
- * If the layout of a KeyEvent is Unknown, then it'll never
- * be mapped.
- */
-enum KeyboardLayout
-{
-    SCIM_KEYBOARD_Unknown                       = 0,
-    SCIM_KEYBOARD_Default                       = 1,
-    SCIM_KEYBOARD_US                            = 1,
-    SCIM_KEYBOARD_Belgian                       = 2,
-    SCIM_KEYBOARD_Croatian                      = 3,
-    SCIM_KEYBOARD_Czech                         = 4,
-    SCIM_KEYBOARD_Czech_Qwerty                  = 5,
-    SCIM_KEYBOARD_Danish                        = 6,
-    SCIM_KEYBOARD_Dutch                         = 7,
-    SCIM_KEYBOARD_Dvorak                        = 8,
-    SCIM_KEYBOARD_Estonian                      = 9,
-    SCIM_KEYBOARD_Finnish                       = 10,
-    SCIM_KEYBOARD_French                        = 11,
-    SCIM_KEYBOARD_French_Canadian               = 12,
-    SCIM_KEYBOARD_French_Switzerland            = 13,
-    SCIM_KEYBOARD_German                        = 14,
-    SCIM_KEYBOARD_German_Deadkeys               = 15,
-    SCIM_KEYBOARD_German_Swiss                  = 16,
-    SCIM_KEYBOARD_Greek                         = 17,
-    SCIM_KEYBOARD_Hungarian                     = 18,
-    SCIM_KEYBOARD_Italian                       = 19,
-    SCIM_KEYBOARD_Japanese                      = 20,
-    SCIM_KEYBOARD_Norwegian                     = 21,
-    SCIM_KEYBOARD_Polish                        = 22,
-    SCIM_KEYBOARD_Portuguese                    = 23,
-    SCIM_KEYBOARD_Portuguese_Brazil             = 24,
-    SCIM_KEYBOARD_Portuguese_Brazil_US_Accents  = 25, 
-    SCIM_KEYBOARD_Russian                       = 26,
-    SCIM_KEYBOARD_Slovak                        = 27,
-    SCIM_KEYBOARD_Slovak_Qwerty                 = 28,
-    SCIM_KEYBOARD_Slovene                       = 29,
-    SCIM_KEYBOARD_Spanish                       = 30,
-    SCIM_KEYBOARD_Spanish_CP850                 = 31,
-    SCIM_KEYBOARD_Spanish_Latin_America         = 32,
-    SCIM_KEYBOARD_Swedish                       = 33,
-    SCIM_KEYBOARD_Turkish                       = 34,
-    SCIM_KEYBOARD_UK                            = 35,
-    SCIM_KEYBOARD_Icelandic                     = 36,
-    SCIM_KEYBOARD_Lithuanian                    = 37,
-    SCIM_KEYBOARD_Ukrainian                     = 38,
-    SCIM_KEYBOARD_NUM_LAYOUTS                   = 39
-};
-
 struct KeyEvent;
 
 /**
@@ -2033,72 +1965,24 @@ bool scim_key_list_to_string (String &str, const KeyEventList & keylist);
 bool scim_string_to_key_list (KeyEventList &keylist, const String &str);
 
 /**
- * @brief Convert a Keyboard Layout enum value to its String name.
- * @param layout The Keyboard Layout type.
- * @return The name of this layout.
- */
-String scim_keyboard_layout_to_string (KeyboardLayout layout);
-
-/**
- * @brief Convert a String name to the corresponding Keyboard Layout value.
- * @param str The Keyboard Layout name.
- * @return The Keyboard Layout type corresponding to this name, or SCIM_KEYBOARD_Unknown.
- */
-KeyboardLayout scim_string_to_keyboard_layout (const String &str);
-
-/**
- * @brief Get the display name of a Keyboard Layout enum value.
- * @param layout The Keyboard Layout type.
- * @return The localized display name of this layout.
- */
-String scim_keyboard_layout_get_display_name (KeyboardLayout layout);
-
-/**
- * @brief Get default Keyboard Layout setting.
- *
- * This function return the Keyboard Layout setting stored
- * in global config repository as /DefaultKeyboardLayout key.
- *
- * This function is mainly used by FrontEnds and Setup tools.
- * IMEngines should not use it.
- */ 
-KeyboardLayout scim_get_default_keyboard_layout ();
-
-/**
- * @brief Change the default Keyboard Layout setting.
- *
- * The default layout setting will be stored in global config
- * repository as /DefaultKeyboardLayout key.
- *
- * This function is mainly used by FrontEnds and Setup tools.
- * IMEngines should not use it.
- */
-void scim_set_default_keyboard_layout (KeyboardLayout layout);
-
-/**
  * @brief The class to store a keyboard event.
  *
  * A keyboard event contains a key code and a set of key masks.
  * The key masks indicate which modifier keys are pressed down and
  * if it's a key release event.
- *
- * It also contains the Keyboard Layout information. IMEngines can
- * map a KeyEvent to another layout by calling method #map_to_layout().
  */
 struct KeyEvent
 {
-    uint32 code;    /**< key code */
-    uint16 mask;    /**< modifier keys' mask */
-    uint16 layout;  /**< keyboard layout identifier */
+    int code;    /**< key code */
+    int mask;    /**< modifier keys' mask */
 
     /**
      * @brief Default constructor.
      * @param c - the key code.
      * @param m - the key masks.
-     * @param l - the keyboard layout
      */
-    KeyEvent (uint32 c = 0, uint16 m = 0, uint16 l = 0)
-        : code (c), mask (m), layout (l) { }
+    KeyEvent (int c = 0, int m = 0)
+        : code (c), mask (m) { }
 
     /**
      * @brief Constructor, construct a key event from a string.
@@ -2106,7 +1990,7 @@ struct KeyEvent
      * @param str the key string, eg. "Control+space"
      */
     KeyEvent (const String &str)
-        : code (0), mask (0), layout (0) { scim_string_to_key (*this, str); }
+        : code (0), mask (0) { scim_string_to_key (*this, str); }
 
     /**
      * @brief Check if this KeyEvent is empty.
@@ -2144,66 +2028,64 @@ struct KeyEvent
     String get_key_string () const;
 
     /**
-     * @brief Map this KeyEvent to another Keyboard Layout.
-     *
-     * This function only covers the key range of
-     * default US PC keyboard. All additional keys
-     * in other layouts will never be mapped.
-     *
-     * If the current layout is Unknown or the new_layout is
-     * invalid or it's an Unicode embedded KeyEvent,
-     * then it'll not be mapped and the identical KeyEvent
-     * will be returned.
-     *
-     * If you want to check if the mapping is successful, 
-     * just compare the layout of returned KeyEvent and new_layout
-     * to see if they are equal.
-     *
-     * @param new_layout The Keyboard Layout to be mapped to.
-     *
-     * @return The new KeyEvent according to the given layout.
-     */ 
-    KeyEvent map_to_layout (KeyboardLayout new_layout) const;
-
-    /**
-     * @brief Check if the Shift key is pressed down.
+     * @brief Check if the shift key is pressed down.
      */
     bool is_shift_down () const { return (mask & SCIM_KEY_ShiftMask) != 0; }
 
     /**
-     * @brief Check if the CapsLock key is pressed down.
+     * @brief Check if the lock key is pressed down.
      */
-    bool is_caps_lock_down () const { return (mask & SCIM_KEY_CapsLockMask) != 0; }
+    bool is_lock_down () const { return (mask & SCIM_KEY_LockMask) != 0; }
 
     /**
-     * @brief Check if the Ctrl key is pressed down.
+     * @brief Check if the ctrl key is pressed down.
      */
     bool is_control_down () const { return (mask & SCIM_KEY_ControlMask) != 0; }
 
     /**
-     * @brief Check if the Alt key is pressed down.
+     * @brief Check if the alt key is pressed down.
      */
-    bool is_alt_down () const { return (mask & SCIM_KEY_AltMask) != 0; }
+    bool is_alt_down () const { return is_mod1_down (); }
 
     /**
-     * @brief Check if the Meta key is pressed down.
+     * @brief Check if the mod1 key is pressed down.
      */
-    bool is_meta_down () const { return (mask & SCIM_KEY_MetaMask) != 0; }
+    bool is_mod1_down () const { return (mask & SCIM_KEY_Mod1Mask) != 0; }
 
     /**
-     * @brief Check if the Super key is pressed down.
+     * @brief Check if the mod2 key is pressed down.
      */
-    bool is_super_down () const { return (mask & SCIM_KEY_SuperMask) != 0; }
+    bool is_mod2_down () const { return (mask & SCIM_KEY_Mod2Mask) != 0; }
 
     /**
-     * @brief Check if the Hyper key is pressed down.
+     * @brief Check if the mod3 key is pressed down.
      */
-    bool is_hyper_down () const { return (mask & SCIM_KEY_HyperMask) != 0; }
+    bool is_mod3_down () const { return (mask & SCIM_KEY_Mod3Mask) != 0; }
+
+    /**
+     * @brief Check if the mod4 key is pressed down.
+     */
+    bool is_mod4_down () const { return (mask & SCIM_KEY_Mod4Mask) != 0; }
+
+    /**
+     * @brief Check if the mod5 key is pressed down.
+     */
+    bool is_mod5_down () const { return (mask & SCIM_KEY_Mod5Mask) != 0; }
 
     /**
      * @brief Check if the num lock key is pressed down.
      */
     bool is_num_lock_down () const { return (mask & SCIM_KEY_NumLockMask) != 0; }
+
+    /**
+     * @brief Check if the caps lock key is pressed down.
+     */
+    bool is_caps_lock_down () const { return (mask & SCIM_KEY_CapsLockMask) != 0; }
+
+    /**
+     * @brief Check if the scroll lock key is pressed down.
+     */
+    bool is_scroll_lock_down () const { return (mask & SCIM_KEY_ScrollLockMask) != 0; }
 
     /**
      * @brief Check if it's a key press event.
@@ -2225,14 +2107,6 @@ struct KeyEvent
 
     /**
      * @brief Compare two key events.
-     * @return true if they are not equal.
-     */
-    bool operator != (const KeyEvent & key) const {
-        return code != key.code || mask != key.mask;
-    }
-
-    /**
-     * @brief Compare two key events.
      *
      * This operator is mainly for sorting.
      * 
@@ -2241,57 +2115,6 @@ struct KeyEvent
     bool operator < (const KeyEvent & key) const {
         return code < key.code || (code == key.code && mask < key.mask);
     }
-
-
-    /**
-     * @brief Check if the lock key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_lock_down () const { return (mask & SCIM_KEY_LockMask) != 0; }
-
-    /**
-     * @brief Check if the mod1 key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_mod1_down () const { return (mask & SCIM_KEY_Mod1Mask) != 0; }
-
-    /**
-     * @brief Check if the mod2 key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_mod2_down () const { return (mask & SCIM_KEY_Mod2Mask) != 0; }
-
-    /**
-     * @brief Check if the mod3 key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_mod3_down () const { return (mask & SCIM_KEY_Mod3Mask) != 0; }
-
-    /**
-     * @brief Check if the mod4 key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_mod4_down () const { return (mask & SCIM_KEY_Mod4Mask) != 0; }
-
-    /**
-     * @brief Check if the mod5 key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_mod5_down () const { return (mask & SCIM_KEY_Mod5Mask) != 0; }
-
-    /**
-     * @brief Check if the scroll lock key is pressed down.
-     *
-     * For backward API compatibility, do not use it in new code.
-     */
-    bool is_scroll_lock_down () const { return (mask & SCIM_KEY_ScrollLockMask) != 0; }
-
 };
 
 /** @} */

@@ -29,8 +29,7 @@ NOINST_ICONS		= setup.xpm \
 			  pin-up.xpm \
 			  full-punct.xpm \
 			  half-punct.xpm \
-			  trademark.xpm \
-			  menu.xpm
+			  trademark.xpm
 
 INST_ICONS		= pin-up.png \
 			  pin-down.png \
@@ -46,21 +45,12 @@ INST_ICONS		= pin-up.png \
 			  right.png \
 			  trademark.png \
 			  rawcode.png \
-			  keyboard.png \
-			  menu.png
-
-SCTC_FILTER_ICONS	= sctc.png \
-			  sctc-sc-to-tc.png \
-			  sctc-tc-to-sc.png
-
-if SCIM_BUILD_FILTER_SCTC
-INST_SCTC_ICONS		= $(SCTC_FILTER_ICONS)
-endif
+			  table.png \
+			  keyboard.png
 
 EXTRA_DIST		= $(NOINST_ICONS) \
-			  $(INST_ICONS) \
-			  $(SCTC_FILTER_ICONS)
+			  $(INST_ICONS)
 
-icondir			= @SCIM_ICONDIR@
-icon_DATA		= $(INST_ICONS) $(INST_SCTC_ICONS)
+icondir			= $(datadir)/scim/icons
+icon_DATA		= $(INST_ICONS)
 

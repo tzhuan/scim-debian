@@ -25,12 +25,23 @@ SUBDIRS			= manual
 
 .PHONY: html
 
-html:
+
 if HAVE_DOXYGEN
-	(cd $(top_builddir)/docs; rm -fr html/*; $(DOXYGEN) scim.cfg; tar -czf scim-doc-$(SCIM_VERSION).tar.gz html)
+html: 
+	(cd $(srcdir); rm -fr html/*; $(DOXYGEN) scim.cfg)
+
+dist-hook: html
+	cp -Rp $(srcdir)/html $(distdir)
 else
+html:
 	echo "***"
-	echo "*** Warning: Doxygen not found"
 	echo "*** Warning: Documentation not built"
 	echo "***"
+
+dist-hook:
+	echo "***"
+	echo "*** Warning: Documentation not built"
+	echo "*** DISTRIBUTION IS INCOMPLETE"
+	echo "***"
 endif
+

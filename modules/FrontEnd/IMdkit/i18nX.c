@@ -29,8 +29,6 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  
 ******************************************************************/
 
-#include <stddef.h>
-#include <limits.h>
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
 #include "FrameMgr.h"
@@ -42,8 +40,6 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 extern Xi18nClient *_Xi18nFindClient(Xi18n, CARD16);
 extern Xi18nClient *_Xi18nNewClient(Xi18n);
 extern void _Xi18nDeleteClient(Xi18n, CARD16);
-extern unsigned long _Xi18nLookupPropertyOffset(Xi18nOffsetCache *, Atom);
-extern void _Xi18nSetPropertyOffset(Xi18nOffsetCache *, Atom, unsigned long);
 static Bool WaitXConnectMessage(Display*, Window,
                                 XEvent*, XPointer);
 static Bool WaitXIMProtocol(Display*, Window, XEvent*, XPointer);
@@ -139,28 +135,12 @@ static unsigned char *ReadXIMMessage (XIMS ims,
         unsigned long bytes_after_ret;
         unsigned char *prop;
         unsigned long nitems;
-        Xi18nOffsetCache *offset_cache = &client->offset_cache;
-        unsigned long offset;
-        unsigned long end;
-        unsigned long long_begin;
-        unsigned long long_end;
 
-        if (length == 0) {
-            fprintf (stderr, "%s: invalid length 0\n", __func__);
-            return NULL;
-        }
-
-        offset = _Xi18nLookupPropertyOffset (offset_cache, atom);
-        end = offset + length;
-
-        /* The property data is retrieved in 32-bit chunks */
-        long_begin = offset / 4;
-        long_end = (end + 3) / 4;
         return_code = XGetWindowProperty (i18n_core->address.dpy,
                                           x_client->accept_win,
                                           atom,
-                                          long_begin,
-                                          long_end - long_begin,
+                                          0L,
+                                          length,
                                           True,
                                           AnyPropertyType,
                                           &actual_type_ret,
@@ -171,22 +151,20 @@ static unsigned char *ReadXIMMessage (XIMS ims,
         if (return_code != Success || actual_format_ret == 0 || nitems == 0) {
             if (return_code == Success)
                 XFree (prop);
-            fprintf (stderr,
-                    "(XIM-IMdkit) ERROR: XGetWindowProperty failed.\n"
-                    "Protocol data is likely to be inconsistent.\n");
-            _Xi18nSetPropertyOffset (offset_cache, atom, 0);
             return (unsigned char *) NULL;
         }
-        /* Update the offset to read next time as needed */
-        if (bytes_after_ret > 0)
-            _Xi18nSetPropertyOffset (offset_cache, atom, offset + length);
-        else
-            _Xi18nSetPropertyOffset (offset_cache, atom, 0);
+        if (length != nitems)
+            length = nitems;
+	if (actual_format_ret == 16)
+	    length *= 2;
+	else if (actual_format_ret == 32)
+	    length *= 4;
+
         /* if hit, it might be an error */
         if ((p = (unsigned char *) malloc (length)) == NULL)
             return (unsigned char *) NULL;
 
-        memcpy (p, prop + (offset % 4), length);
+        memmove (p, prop, length);
         XFree (prop);
     }
     return (unsigned char *) p;

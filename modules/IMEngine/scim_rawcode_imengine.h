@@ -5,7 +5,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,20 +23,23 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_rawcode_imengine.h,v 1.5.4.3 2006/01/12 07:00:36 suzhe Exp $
+ * $Id: scim_rawcode_imengine.h,v 1.2 2004/06/12 11:05:17 suzhe Exp $
  */
 
-#if !defined (__SCIM_RAWCODE_IMENGINE_H)
-#define __SCIM_RAWCODE_IMENGINE_H
+#if !defined (__SCIM_RAWCODE_SERVER_H)
+#define __SCIM_RAWCODE_SERVER_H
 
 using namespace scim;
 
 class RawCodeFactory : public IMEngineFactoryBase
 {
+    WideString m_name;
+
     friend class RawCodeInstance;
 
 public:
     RawCodeFactory ();
+    RawCodeFactory (const WideString & name, const String & languages);
     virtual ~RawCodeFactory ();
 
     virtual WideString  get_name () const;
@@ -55,18 +58,20 @@ private:
 
 class RawCodeInstance : public IMEngineInstanceBase
 {
-    Pointer <RawCodeFactory>    m_factory;
+    Pointer <RawCodeFactory> m_factory;
 
-    CommonLookupTable           m_lookup_table;
-    std::vector<WideString>     m_lookup_table_labels;
-    WideString                  m_preedit_string;
-    String                      m_working_encoding;
-    bool                        m_unicode;
+    CommonLookupTable m_lookup_table;
+    WideString        m_preedit_string;
 
-    size_t                      m_max_preedit_len;
+    Property          m_status_property;
 
-    IConvert                    m_working_iconv;
-    IConvert                    m_client_iconv;
+    bool              m_unicode;
+    bool              m_forward;
+    bool              m_focused;
+
+    unsigned int      m_max_preedit_len;
+
+    IConvert m_iconv;
 
 public:
     RawCodeInstance (RawCodeFactory *factory,
@@ -86,13 +91,11 @@ public:
     virtual void trigger_property (const String &property);
 
 private:
-    int create_lookup_table ();
+    int create_lookup_table (int start = 0);
     void process_preedit_string ();
 
     void initialize_properties ();
-    void refresh_encoding_property ();
-
-    void set_working_encoding (const String &encoding);
+    void refresh_status_property ();
 
     String get_multibyte_string (const WideString& preedit);
     ucs4_t get_unicode_value (const WideString& preedit);

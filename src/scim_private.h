@@ -5,7 +5,9 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +25,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_private.h,v 1.11 2005/01/10 08:30:54 suzhe Exp $
+ * $Id: scim_private.h,v 1.9 2004/05/01 13:31:31 suzhe Exp $
  */
 
 #ifndef __SCIM_PRIVATE_H
@@ -44,17 +46,6 @@
   #define bindtextdomain(Package,Directory)
   #define textdomain(domain)
   #define bind_textdomain_codeset(domain,codeset)
-#endif
-
-#if __GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 6)
-#define G_GNUC_BEGIN_IGNORE_DEPRECATIONS                \
-  _Pragma ("GCC diagnostic push")                       \
-  _Pragma ("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
-#define G_GNUC_END_IGNORE_DEPRECATIONS                  \
-  _Pragma ("GCC diagnostic pop")
-#else
-#define G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-#define G_GNUC_END_IGNORE_DEPRECATIONS
 #endif
 
 #endif //__SCIM_PRIVATE_H

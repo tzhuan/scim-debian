@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_frontend_module.cpp,v 1.13 2005/01/10 08:30:54 suzhe Exp $
+ * $Id: scim_frontend_module.cpp,v 1.11 2003/11/19 02:13:35 suzhe Exp $
  *
  */
 
@@ -69,10 +69,7 @@ FrontEndModule::load (const String &name,
 
         m_frontend_init (backend, config, argc, argv);
     } catch (...) {
-        /* Don't unload FrontEnd module to avoid possible crash, when the
-         * exception is thrown by the module itself.
-         * m_module.unload ();
-         */
+        m_module.unload ();
         m_frontend_init = 0;
         m_frontend_run = 0;
         return false;

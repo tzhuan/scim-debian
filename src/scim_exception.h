@@ -6,7 +6,9 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -24,7 +26,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_exception.h,v 1.10 2005/01/10 08:30:53 suzhe Exp $
+ * $Id: scim_exception.h,v 1.7 2004/02/06 07:53:15 suzhe Exp $
  */
 
 #ifndef __SCIM_EXCEPTION_H
@@ -32,7 +34,7 @@
 
 namespace scim {
 /**
- * @addtogroup Accessories
+ * @addtogroup Helper
  * @{
  */
 

@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_module.cpp,v 1.26 2005/05/24 12:22:51 suzhe Exp $
+ * $Id: scim_module.cpp,v 1.22 2004/07/20 10:33:53 suzhe Exp $
  *
  */
 
@@ -27,9 +27,7 @@
 #define Uses_STL_ALGORITHM
 #include "scim_private.h"
 #include "scim.h"
-extern "C" {
-  #include <ltdl.h>
-}
+#include "ltdl.h"
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -42,9 +40,6 @@ typedef void (*ModuleExitFunc) (void);
 
 struct Module::ModuleImpl
 {
-#if SCIM_LTDLADVISE
-    lt_dladvise advise;
-#endif
     lt_dlhandle handle;
     ModuleInitFunc init;
     ModuleExitFunc exit;
@@ -122,32 +117,19 @@ scim_get_module_list (std::vector <String>& mod_list, const String& type)
 Module::Module ()
     : m_impl (new ModuleImpl)
 {
-    init ();
+    lt_dlinit ();
 }
 
 Module::Module (const String &name, const String &type)
     : m_impl (new ModuleImpl)
 {
-    init ();
-    load (name, type);
-}
-
-void Module::init ()
-{
     lt_dlinit ();
-#if SCIM_LTDLADVISE
-    lt_dladvise_init (&(m_impl->advise));
-    lt_dladvise_ext (&(m_impl->advise));
-    lt_dladvise_global (&(m_impl->advise));
-#endif
+    load (name, type);
 }
 
 Module::~Module ()
 {
     unload ();
-#if SCIM_LTDLADVISE
-    lt_dladvise_destroy (&(m_impl->advise));
-#endif
     lt_dlexit ();
     delete m_impl;
 }
@@ -176,8 +158,7 @@ Module::load (const String &name, const String &type)
 
     String module_path;
 
-    lt_dlhandle    new_handle = 0;
-
+    lt_dlhandle    new_handle;
     ModuleInitFunc new_init;
     ModuleExitFunc new_exit;
 
@@ -185,21 +166,14 @@ Module::load (const String &name, const String &type)
 
     for (it = paths.begin (); it != paths.end (); ++it) {
         module_path = *it + String (SCIM_PATH_DELIM_STRING) + name;
-#if SCIM_LTDLADVISE
-        new_handle = lt_dlopenadvise (module_path.c_str (), m_impl->advise);
-#else
         new_handle = lt_dlopenext (module_path.c_str ());
-#endif
         if (new_handle)
             break;
     }
 
     if (!new_handle) {
-#if SCIM_LTDLADVISE
-        new_handle = lt_dlopenadvise (name.c_str (), m_impl->advise);
-#else
         new_handle = lt_dlopenext (name.c_str ());
-#endif
+        module_path = String ();
     }
 
     if (!new_handle)
@@ -257,12 +231,10 @@ Module::load (const String &name, const String &type)
     if (unload ()) {
         _scim_modules.push_back (new_init);
 
-        const lt_dlinfo *info = lt_dlgetinfo (new_handle);
-
         m_impl->handle = new_handle;
         m_impl->init   = new_init;
         m_impl->exit   = new_exit;
-        m_impl->path   = String (info->filename);
+        m_impl->path   = module_path;
         m_impl->name   = name;
 
         try {

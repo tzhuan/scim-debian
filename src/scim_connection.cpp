@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  * Copyright (c) 2002 The Inti Development Team.
  *
  *
@@ -24,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_connection.cpp,v 1.7 2005/01/10 08:30:53 suzhe Exp $
+ * $Id: scim_connection.cpp,v 1.5 2004/05/21 15:18:29 suzhe Exp $
  */
 
 #define Uses_SCIM_OBJECT

@@ -8,7 +8,9 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -26,7 +28,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_config_module.h,v 1.15 2005/04/09 15:38:39 suzhe Exp $
+ * $Id: scim_config_module.h,v 1.12 2004/02/06 07:53:15 suzhe Exp $
  */
 
 #ifndef __SCIM_CONFIG_MODULE_H
@@ -56,7 +58,7 @@ typedef void (*ConfigModuleInitFunc) (void);
  * This function name can have a prefix like simple_LTX_,
  * in which "simple" is the module's name.
  */
-typedef ConfigPointer (*ConfigModuleCreateConfigFunc) ();
+typedef ConfigPointer (*ConfigModuleCreateConfigFunc) (const String & app_name);
 
 /**
  * @brief The class to manipulate the config modules.
@@ -112,9 +114,10 @@ public:
      * The type of newly created configuration object
      * must be a derived class of scim::ConfigBase.
      *
+     * @param app_name - the application's name.
      * @return a smart pointer points to the configuration object.
      */
-    ConfigPointer create_config () const;
+    ConfigPointer create_config (const String & app_name) const;
 };
 
 /**

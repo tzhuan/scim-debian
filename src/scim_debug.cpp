@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,21 +19,20 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_debug.cpp,v 1.10 2005/08/05 01:54:24 suzhe Exp $
+ * $Id: scim_debug.cpp,v 1.5 2004/06/09 15:13:40 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_DEBUG
 #include "scim_private.h"
 #include "scim.h"
-#include <cstdio>
 
 namespace scim {
 
 struct _DebugMaskName
 {
     uint32 mask;
-    const char  *name;
+    char  *name;
 };
 
 static _DebugMaskName _debug_mask_names [] =
@@ -52,25 +51,11 @@ static _DebugMaskName _debug_mask_names [] =
     {0, 0}
 };
 
-uint32         DebugOutput::current_verbose = 0;
-uint32         DebugOutput::current_mask = 0;
 uint32         DebugOutput::verbose_level = 0;
 uint32         DebugOutput::output_mask = ~0;
 std::ostream * DebugOutput::output_stream = &std::cerr;
 
 static std::ofstream __debug_output_file;
-
-#if ENABLE_DEBUG
-DebugOutput::DebugOutput (uint32 mask, uint32 verbose)
-{
-    current_mask    = mask;
-    current_verbose = verbose;
-}
-#else
-DebugOutput::DebugOutput (uint32 mask, uint32 verbose)
-{
-}
-#endif
 
 void
 DebugOutput::set_verbose_level (uint32 verbose)
@@ -135,15 +120,6 @@ DebugOutput::set_output (const String &file)
                 DebugOutput::output_stream = &__debug_output_file;
         }
     }
-}
-
-String
-DebugOutput::serial_number ()
-{
-    static unsigned int serial = 0;
-    char buf [40];
-    snprintf (buf, 40, "<%08u>:", serial ++);
-    return String (buf);
 }
 
 } // namespace scim

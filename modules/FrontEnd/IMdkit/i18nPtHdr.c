@@ -51,39 +51,9 @@ static void	DebugLog(char * msg)
 }
 #endif
 
+#define Swap16(n) (((n) << 8 & 0xff00) | ((n) >> 8 & 0xff))
+
 extern Xi18nClient *_Xi18nFindClient (Xi18n, CARD16);
-
-static void DiscardQueue (XIMS ims, CARD16 connect_id)
-{
-    Xi18n i18n_core = ims->protocol;
-    Xi18nClient *client = (Xi18nClient *) _Xi18nFindClient (i18n_core,
-                                                            connect_id);
-
-    if (client != NULL) {
-	client->sync = False;
-	while (client->pending != NULL) {
-	    XIMPending* pending = client->pending;
-
-	    client->pending = pending->next;
-
-	    XFree(pending->p);
-	    XFree(pending);
-	}
-    }
-}
-
-static void DiscardAllQueue(XIMS ims)
-{
-    Xi18n i18n_core = ims->protocol;
-    Xi18nClient* client = i18n_core->address.clients;
-
-    while (client != NULL) {
-	if (client->sync) {
-	    DiscardQueue(ims, client->connect_id);
-	}
-	client = client->next;
-    }
-}
 
 static void GetProtocolVersion (CARD16 client_major,
                                 CARD16 client_minor,
@@ -898,21 +868,6 @@ static void SetICFocusMessageProc (XIMS ims,
     CARD16 connect_id = call_data->any.connect_id;
     CARD16 input_method_ID;
 
-    /* some buggy xim clients do not send XIM_SYNC_REPLY for synchronous
-     * events. In such case, xim server is waiting for XIM_SYNC_REPLY 
-     * forever. So the xim server is blocked to waiting sync reply. 
-     * It prevents further input.
-     * Usually it happens when a client calls XSetICFocus() with another ic 
-     * before passing an event to XFilterEvent(), where the event is needed
-     * by the old focused ic to sync its state.
-     * To avoid such problem, remove the whole clients queue and set them 
-     * as asynchronous.
-     *
-     * See:
-     * http://bugs.freedesktop.org/show_bug.cgi?id=7869
-     */
-    DiscardAllQueue(ims);
-
     setfocus = (IMChangeFocusStruct *) &call_data->changefocus;
 
     fm = FrameMgrInit (set_ic_focus_fr,
@@ -944,17 +899,6 @@ static void UnsetICFocusMessageProc (XIMS ims,
     IMChangeFocusStruct *unsetfocus;
     CARD16 connect_id = call_data->any.connect_id;
     CARD16 input_method_ID;
-    Xi18nClient *client = _Xi18nFindClient (i18n_core, connect_id);
-
-    /* some buggy clients unset focus ic before the ic answer the sync reply,
-     * so the xim server may be blocked to waiting sync reply. To avoid 
-     * this problem, remove the client queue and set it asynchronous
-     * 
-     * See: SetICFocusMessageProc
-     */
-    if (client != NULL && client->sync) {
-	DiscardQueue(ims, client->connect_id);
-    }
 
     unsetfocus = (IMChangeFocusStruct *) &call_data->changefocus;
 
@@ -1111,61 +1055,29 @@ static int WireEventToEvent (Xi18n i18n_core,
                              XEvent *ev,
                              Bool byte_swap)
 {
-    FrameMgr fm;
-    extern XimFrameRec wire_keyevent_fr[];
-    BYTE b;
-    CARD16 c16;
-    CARD32 c32;
-    int ret = False;
-
-    /* create FrameMgr */
-    fm = FrameMgrInit(wire_keyevent_fr, (char *)(&(event->u)), byte_swap);
-
-
-    /* get & set type */
-    FrameMgrGetToken(fm, b);
-    ev->type = (unsigned int)b;
-    /* get detail */
-    FrameMgrGetToken(fm, b);
-    /* get & set serial */
-    FrameMgrGetToken(fm, c16);
-    ev->xany.serial = (unsigned long)c16;
+    if (byte_swap != 0) {
+        event->u.keyButtonPointer.state = Swap16(event->u.keyButtonPointer.state);
+    }    
+    ev->xany.serial = event->u.u.sequenceNumber & ((unsigned long) 0xFFFF);
     ev->xany.serial |= serial << 16;
     ev->xany.send_event = False;
     ev->xany.display = i18n_core->address.dpy;
-
-    /* Remove SendEvent flag from event type to emulate KeyPress/Release */
-    ev->type &= 0x7F;
-
-    switch (ev->type) {
-      case KeyPress:
-      case KeyRelease:
-      {
-          XKeyEvent *kev = (XKeyEvent*)ev;
-
-          /* set keycode (detail) */
-          kev->keycode = (unsigned int)b;
-
-          /* get & set values */
-          FrameMgrGetToken(fm, c32); kev->time = (Time)c32;
-          FrameMgrGetToken(fm, c32); kev->root = (Window)c32;
-          FrameMgrGetToken(fm, c32); kev->window = (Window)c32;
-          FrameMgrGetToken(fm, c32); kev->subwindow = (Window)c32;
-          FrameMgrGetToken(fm, c16); kev->x_root = (int)c16;
-          FrameMgrGetToken(fm, c16); kev->y_root = (int)c16;
-          FrameMgrGetToken(fm, c16); kev->x = (int)c16;
-          FrameMgrGetToken(fm, c16); kev->y = (int)c16;
-          FrameMgrGetToken(fm, c16); kev->state = (unsigned int)c16;
-          FrameMgrGetToken(fm, b);   kev->same_screen = (Bool)b;
-      }
-      ret = True;
-      break;
-      default:
-      break;
+    switch (ev->type = event->u.u.type & 0x7F)
+    {
+    case KeyPress:
+    case KeyRelease:
+        ((XKeyEvent *) ev)->keycode = event->u.u.detail;
+        ((XKeyEvent *) ev)->window = event->u.keyButtonPointer.event;
+        ((XKeyEvent *) ev)->state = event->u.keyButtonPointer.state;
+        ((XKeyEvent *) ev)->time = event->u.keyButtonPointer.time;
+        ((XKeyEvent *) ev)->root = event->u.keyButtonPointer.root;
+        ((XKeyEvent *) ev)->x = event->u.keyButtonPointer.eventX;
+        ((XKeyEvent *) ev)->y = event->u.keyButtonPointer.eventY;
+        ((XKeyEvent *) ev)->x_root = 0;
+        ((XKeyEvent *) ev)->y_root = 0;
+        return True;
     }
-    /* free FrameMgr */
-    FrameMgrFree(fm);
-    return ret;
+    return False;
 }
 
 static void ForwardEventMessageProc (XIMS ims,

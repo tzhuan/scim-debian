@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,11 +23,10 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_private.cpp,v 1.6.4.1 2007/03/11 12:35:10 suzhe Exp $
+ * $Id: scim_private.cpp,v 1.4 2004/07/10 02:31:30 suzhe Exp $
  *
  */
-#define Uses_C_STRING
-#define Uses_C_STRING
+
 #include "scim_private.h"
 #include "scim.h"
 
@@ -50,12 +49,7 @@ public:
     TextdomainInitializer () {
 
 #ifdef HAVE_SETLOCALE
-        char *locale = setlocale (LC_MESSAGES, 0);
-        if (!locale || strcmp (locale, "C") == 0 || strcmp (locale, "POSIX") == 0)
-            setlocale (LC_MESSAGES, "");
-        locale = setlocale (LC_CTYPE, 0);
-        if (!locale || strcmp (locale, "C") == 0 || strcmp (locale, "POSIX") == 0)
-            setlocale (LC_CTYPE, "");
+        setlocale (LC_ALL, "");
 #endif
 
         bindtextdomain (GETTEXT_PACKAGE, SCIM_LOCALEDIR);

@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,12 +23,11 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_socket.cpp,v 1.44 2005/12/01 08:27:36 suzhe Exp $
+ * $Id: scim_socket.cpp,v 1.31.2.1 2004/11/08 01:57:49 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_SOCKET
-#define Uses_SCIM_TRANSACTION
 #define Uses_SCIM_CONFIG_PATH
 #include <sys/types.h>
 #include <sys/socket.h>
@@ -43,8 +42,8 @@
 #include <netinet/in.h>
 #include <netdb.h>
 #include <arpa/inet.h>
+#include <errno.h>
 #include <signal.h>
-#include <sys/time.h>
 
 #include "scim_private.h"
 #include "scim.h"
@@ -325,15 +324,8 @@ public:
         if (m_id < 0) { m_err = EBADF; return -1; }
 
         m_err = 0;
-        int ret;
-        while (1) {
-            ret = ::read (m_id, buf, size);
-            if (ret >= 0)
-                break;
-            if (errno == EINTR)
-                continue;
-            m_err = errno;
-        }
+        int ret = ::read (m_id, buf, size);
+        if (ret < 0) m_err = errno;
         return ret;
     }
 
@@ -349,7 +341,7 @@ public:
         char *cbuf = static_cast<char *> (buf);
  
         while (size > 0) {
-            ret = wait_for_data_internal (&timeout);
+            ret = wait_for_data (timeout);
  
             if (ret < 0) return ret;
             if (ret == 0) return nbytes;
@@ -381,17 +373,13 @@ public:
 
         while (size > 0) {
             ret = ::write (m_id, cbuf, size);
-            if (ret > 0) {
-                size -= (size_t) ret;
-                cbuf += ret;
-                continue;
-            }
-            if (errno == EINTR)
-                continue;
-            break;
+            if (ret <= 0) break;
+            size -= (size_t) ret;
+            cbuf += ret;
         }
  
-        m_err = errno;
+        if (ret == 0) m_err = EPIPE;
+        else if (ret < 0) m_err = errno;
  
         if (orig_handler != SIG_ERR)
             signal (SIGPIPE, orig_handler);
@@ -403,7 +391,27 @@ public:
 
     int wait_for_data (int timeout = -1) {
         if (m_id < 0) { m_err = EBADF; return -1; }
-        return wait_for_data_internal (&timeout);
+ 
+        struct timeval tv;
+        fd_set         fds;
+        int            ret;
+ 
+        FD_ZERO( &fds );
+        FD_SET( m_id, &fds );
+ 
+        m_err = 0;
+
+        if (timeout >= 0) {
+            tv.tv_sec = timeout / 1000;
+            tv.tv_usec = (timeout % 1000) * 1000;
+            ret = ::select (m_id+1, &fds, 0, 0, &tv);
+        } else {
+            ret = ::select (m_id+1, &fds, 0, 0, 0);
+        }
+ 
+        if (ret < 0) m_err = errno;
+ 
+        return ret;
     }
 
     int get_error_number () const {
@@ -470,28 +478,8 @@ public:
  
                         // If it's a socket file, then 
                         // delete it.
-                        if (::stat (data_un->sun_path, &statbuf) == 0 && S_ISSOCK (statbuf.st_mode)) { // TODO need to separate stat and S_ISSOCK here
-                            if (::unlink (data_un->sun_path) == -1) {
-                                std::cerr << _("Creating socket") << " " << data_un->sun_path << ": "
-                                          << _("file exists and we were unable to delete it") << ": " << _("syscall") << " unlink " << _("failed")
-                                          << ": " << strerror(errno)
-                                          << ": " << _("exiting") << ""
-                                          << std::endl;
-                                exit(-1);
-                            }
-                        } else {
-                            std::cerr << _("Creating socket") << " " << data_un->sun_path << ": "
-                                      << _("file exists and is not a socket") << ", " <<  _("exiting") << " ..." << std::endl;
-                            exit(-1);
-                        }
-                    } else {
-                        // NOTE another instance of the server is running: we can't just keep running like this
-                        //      if we attempt to bind anyway there may be more than one servers listening on this socket.
-                        //      In addition on FreeBSD bind will get EADDRINUSE, not clear why Linux doesn;t produce this same error.
-                        std::cerr << _("Creating socket") << " " << data_un->sun_path << ": "
-                                  << _("another instance of the server is already listening on this socket") << ", "  << _("exiting") << " ..."
-                                  << std::endl;
-                        exit(-1);
+                        if (::stat (data_un->sun_path, &statbuf) == 0 && S_ISSOCK (statbuf.st_mode))
+                            ::unlink (data_un->sun_path);
                     }
  
                     tmp_socket.close ();
@@ -505,18 +493,12 @@ public:
 
                 // Set correct permission for the socket file
                 if (m_family == SCIM_SOCKET_LOCAL) {
-                    if (::chmod (data_un->sun_path, S_IRUSR | S_IWUSR) == -1) {
-                        std::cerr << _("Creating socket") << " " << data_un->sun_path << ": "
-                                  << _("unable to change the mode of this file") << ": "  << _("syscall") << " chmod " << _("failed")
-                                  << ", " << _("continuing") << " ..."
-                                  << std::endl;
-                    }
+                    ::chmod (data_un->sun_path, S_IRUSR | S_IWUSR);
                 }
 
                 return true;
             }
 
-            std::cerr << _("Error creating socket") << ": bind " << _("syscall failed") << ": " << strerror(errno) << std::endl;
             m_err = errno;
         }
         return false;
@@ -531,13 +513,10 @@ public:
         m_err = 0;
 
         int ret = ::listen (m_id, queue_length);
-        if (ret == -1) {
-            std::cerr << _("Error creating socket") << ": listen " << _("syscall failed") << ": " << strerror(errno) << std::endl;
-            m_err = errno;
-            return false;
-        }
  
-        return true;
+        if (ret < 0) m_err = errno;
+ 
+        return ret >= 0;
     }
 
     int accept () {
@@ -586,7 +565,6 @@ public:
             m_family = family;
             m_id = ret;
         } else {
-            std::cerr << _("Error creating socket") << ": socket " << _("syscall failed") << ": " << strerror(errno) << std::endl;
             m_err = errno;
         }
  
@@ -606,9 +584,7 @@ public:
             // Unlink the socket file.
             if (m_binded && m_family == SCIM_SOCKET_LOCAL) {
                 const struct sockaddr_un * data = static_cast <const struct sockaddr_un *>(m_address.get_data ());
-                // FIXME: Don't unlink the socket file, because if the process is forked and child process exits
-                // the socket file will be unlinked by child process.
-                //SCIM_DEBUG_SOCKET(3) << "  Unlinking socket file " << data->sun_path << "...\n";
+                SCIM_DEBUG_SOCKET(3) << "  Unlinking socket file " << data->sun_path << "...\n";
                 ::unlink (data->sun_path);
             }
         }
@@ -619,59 +595,6 @@ public:
         m_no_close = false;
         m_family = SCIM_SOCKET_UNKNOWN;
         m_address = SocketAddress ();
-    }
-
-private:
-    int wait_for_data_internal (int *timeout) {
-        fd_set fds;
-        struct timeval tv;
-        struct timeval begin_tv;
-        int ret;
-
-        if (*timeout >= 0) {
-            gettimeofday(&begin_tv, 0);
-            tv.tv_sec = *timeout / 1000;
-            tv.tv_usec = (*timeout % 1000) * 1000;
-        }
-
-        m_err = 0;
-
-        while (1) {
-            FD_ZERO(&fds);
-            FD_SET(m_id, &fds);
-
-            ret = select(m_id + 1, &fds, NULL, NULL, (*timeout >= 0) ? &tv : NULL);
-            if (*timeout > 0) {
-                int elapsed;
-                struct timeval cur_tv;
-                gettimeofday (&cur_tv, 0);
-                elapsed = (cur_tv.tv_sec - begin_tv.tv_sec) * 1000 +
-                          (cur_tv.tv_usec - begin_tv.tv_usec) / 1000;
-                *timeout = *timeout - elapsed;
-                if (*timeout > 0) {
-                    tv.tv_sec = *timeout / 1000;
-                    tv.tv_usec = (*timeout % 1000) * 1000;
-                } else {
-                    tv.tv_sec = 0;
-                    tv.tv_usec = 0;
-                    *timeout = 0;
-                }
-            }
-            if (ret > 0) {
-                return ret;
-            } else if (ret == 0) {
-                if (*timeout == 0)
-                    return ret;
-                else
-                    continue;
-            }
-
-            if (errno == EINTR)
-                continue;
-
-            m_err = errno;
-            return ret;
-        }
     }
 };
 
@@ -781,8 +704,6 @@ struct SocketServer::SocketServerImpl
     int      num_clients;
     int      max_clients;
 
-    std::vector <int> ext_fds;
-
     SocketServerSignalSocket accept_signal;
     SocketServerSignalSocket receive_signal;
     SocketServerSignalSocket exception_signal;
@@ -811,7 +732,7 @@ SocketServer::~SocketServer ()
 }
 
 bool
-SocketServer::valid () const
+SocketServer::valid ()
 {
     return m_impl->created;
 }
@@ -968,9 +889,6 @@ SocketServer::shutdown ()
 
         m_impl->running = false;
 
-        for (int i = 0; i<m_impl->ext_fds.size (); i++)
-            FD_CLR (m_impl->ext_fds [i], &m_impl->active_fds);
-
         for (int i = 0; i<m_impl->max_fd + 1; i++) {
             //Close all client
             if (FD_ISSET (i, &(m_impl->active_fds)) && i != Socket::get_id ()) {
@@ -983,32 +901,27 @@ SocketServer::shutdown ()
         m_impl->created = false;
         m_impl->err = 0;
         m_impl->num_clients = 0;
-        m_impl->ext_fds.clear ();
         FD_ZERO (&(m_impl->active_fds));
 
         Socket::close ();
     }
 }
 
-bool
+void
 SocketServer::close_connection (const Socket &socket)
 {
     int id = socket.get_id ();
     if (m_impl->created && m_impl->running && id > 0 && FD_ISSET (id, &(m_impl->active_fds))) {
 
-        SCIM_DEBUG_SOCKET (2) << " SocketServer: Closing the connection: " << id << "\n";
+        SCIM_DEBUG_SOCKET (2) << " SocketServer: Closing the connection: "
+                              << socket.get_id () << "\n";
 
         m_impl->num_clients --;
 
         FD_CLR (id, &(m_impl->active_fds));
 
-        std::vector <int>::iterator it = std::find (m_impl->ext_fds.begin (), m_impl->ext_fds.end (), id);
-        if (it != m_impl->ext_fds.end ()) m_impl->ext_fds.erase (it);
-
         ::close (id);
-        return true;
     }
-    return false;
 }
 
 int
@@ -1040,38 +953,6 @@ SocketServer::set_max_clients (int max_clients)
 {
     if (max_clients < SCIM_SOCKET_SERVER_MAX_CLIENTS)
         m_impl->max_clients = max_clients;
-}
-
-bool
-SocketServer::insert_external_socket (const Socket &sock)
-{
-    int fd = sock.get_id ();
-
-    if (valid () && sock.valid () && sock.wait_for_data (0) >= 0 &&
-        m_impl->num_clients < m_impl->max_clients &&
-        !FD_ISSET (fd, &m_impl->active_fds)) {
-        m_impl->ext_fds.push_back (fd);
-        FD_SET (fd, &m_impl->active_fds);
-        if (m_impl->max_fd < fd) m_impl->max_fd = fd;
-        m_impl->num_clients ++;
-        return true;
-    }
-    return false;
-}
-
-bool
-SocketServer::remove_external_socket (const Socket &sock)
-{
-    int fd = sock.get_id ();
-
-    if (valid () && FD_ISSET (fd, &m_impl->active_fds)) {
-        FD_CLR (fd, &m_impl->active_fds);
-        std::vector <int>::iterator it = std::find (m_impl->ext_fds.begin (), m_impl->ext_fds.end (), fd);
-        if (it != m_impl->ext_fds.end ()) m_impl->ext_fds.erase (it);
-        m_impl->num_clients --;
-        return true;
-    }
-    return false;
 }
 
 Connection
@@ -1136,9 +1017,8 @@ SocketClient::close ()
     m_connected = false;
 }
 
-#define SCIM_DEFAULT_SOCKET_FRONTEND_ADDRESS        "local:/tmp/scim-socket-frontend"
-#define SCIM_DEFAULT_PANEL_SOCKET_ADDRESS           "local:/tmp/scim-panel-socket"
-#define SCIM_DEFAULT_HELPER_MANAGER_SOCKET_ADDRESS  "local:/tmp/scim-helper-manager-socket"
+#define SCIM_DEFAULT_SOCKET_FRONTEND_ADDRESS    "local:/tmp/scim-socket-frontend"
+#define SCIM_DEFAULT_PANEL_SOCKET_ADDRESS       "local:/tmp/scim-panel-socket"
 
 String scim_get_default_socket_frontend_address ()
 {
@@ -1203,7 +1083,7 @@ String scim_get_default_socket_config_address ()
     return address;
 }
 
-String scim_get_default_panel_socket_address (const String &display)
+String scim_get_default_panel_socket_address ()
 {
     String address (SCIM_DEFAULT_PANEL_SOCKET_ADDRESS);
 
@@ -1217,65 +1097,6 @@ String scim_get_default_panel_socket_address (const String &display)
 
     if (address == "default")
         address = SCIM_DEFAULT_PANEL_SOCKET_ADDRESS;
-
-    SocketAddress sockaddr (address);
-
-    if (!sockaddr.valid ())
-        return String ();
-
-    String::size_type colon_pos = display.rfind (':');
-    String disp_name = display;
-    int    disp_num  = 0;
-
-    // Maybe It's a X11 DISPLAY name
-    if (colon_pos != String::npos) {
-        String::size_type dot_pos = display.find ('.', colon_pos+1);
-        // It has screen number
-        if (dot_pos != String::npos) {
-            disp_name = display.substr (0, dot_pos);
-        }
-        // FIXME: ignore remote X Server name.
-        disp_num = atoi (display.substr (colon_pos + 1, String::npos).c_str());
-    }
-
-    if (sockaddr.get_family () == SCIM_SOCKET_LOCAL) {
-        for (size_t i = 0; i < disp_name.length(); ++i) {
-            if (disp_name[i] == '/') disp_name[i] = '_';
-        }
-        address = address + disp_name;
-    } else if (sockaddr.get_family () == SCIM_SOCKET_INET) {
-        std::vector <String> varlist;
-        scim_split_string_list (varlist, address, ':');
-        if (varlist.size () == 3) {
-            int port = atoi (varlist [2].c_str ()) + disp_num;
-            char buf [10];
-            snprintf (buf, 10, "%d", port);
-            varlist [2] = String (buf);
-            address = scim_combine_string_list (varlist, ':');
-        }
-    }
-
-    sockaddr.set_address (address);
-
-    if (sockaddr.valid ())
-        return address;
-
-    return String ();
-}
-
-String scim_get_default_helper_manager_socket_address ()
-{
-    String address (SCIM_DEFAULT_HELPER_MANAGER_SOCKET_ADDRESS);
-
-    address = scim_global_config_read (SCIM_GLOBAL_CONFIG_DEFAULT_HELPER_MANAGER_SOCKET_ADDRESS, address);
-
-    const char *env = getenv ("SCIM_HELPER_MANAGER_SOCKET_ADDRESS");
-    if (env && strlen (env) > 0) {
-        address = String (env);
-    }
-
-    if (address == "default")
-        address = SCIM_DEFAULT_HELPER_MANAGER_SOCKET_ADDRESS;
 
     return address;
 }
@@ -1296,98 +1117,9 @@ int scim_get_default_socket_timeout ()
     return timeout;
 }
 
-static bool
-scim_socket_check_type (const String &types,
-                        const String &atype)
-{
-    std::vector <String> type_list;
-    scim_split_string_list (type_list, types, ',');
-
-    return std::find (type_list.begin (), type_list.end (), atype) != type_list.end ();
-}
-
-bool
-scim_socket_open_connection   (uint32       &key,
-                               const String &client_type,
-                               const String &server_type,
-                               const Socket &socket,
-                               int           timeout)
-{
-    if (!socket.valid () || !client_type.length () || !server_type.length ())
-        return false;
-
-    Transaction trans;
-
-    trans.put_command (SCIM_TRANS_CMD_REQUEST);
-    trans.put_command (SCIM_TRANS_CMD_OPEN_CONNECTION);
-    trans.put_data (String (SCIM_BINARY_VERSION));
-    trans.put_data (client_type);
-
-    if (trans.write_to_socket (socket)) {
-        int cmd;
-        String server_types;
-        if (trans.read_from_socket (socket, timeout) &&
-            trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_REPLY &&
-            trans.get_data (server_types) && scim_socket_check_type (server_types, server_type) &&
-            trans.get_data (key)) {
-            trans.clear ();
-            trans.put_command (SCIM_TRANS_CMD_REPLY);
-            trans.put_command (SCIM_TRANS_CMD_OK);
-            if (trans.write_to_socket (socket))
-                return true;
-        } else {
-            trans.clear ();
-            trans.put_command (SCIM_TRANS_CMD_REPLY);
-            trans.put_command (SCIM_TRANS_CMD_FAIL);
-            trans.write_to_socket (socket);
-        }
-    }
-
-    return false;
-}
-
-String
-scim_socket_accept_connection (uint32       &key,
-                               const String &server_types,
-                               const String &client_types,
-                               const Socket &socket,
-                               int           timeout)
-{
-    if (!socket.valid () || !client_types.length () || !server_types.length ())
-        return String ("");
-
-    Transaction trans;
-
-    if (trans.read_from_socket (socket, timeout)) {
-        int cmd;
-        String version;
-        String client_type;
-        if (trans.get_command (cmd)  && cmd == SCIM_TRANS_CMD_REQUEST &&
-            trans.get_command (cmd)  && cmd == SCIM_TRANS_CMD_OPEN_CONNECTION &&
-            trans.get_data (version) && version == String (SCIM_BINARY_VERSION) &&
-            trans.get_data (client_type) && 
-            (scim_socket_check_type (client_types, client_type) || client_type == "ConnectionTester")) {
-            key = (uint32) rand ();
-            trans.clear ();
-            trans.put_command (SCIM_TRANS_CMD_REPLY);
-            trans.put_data (server_types);
-            trans.put_data (key);
-
-            if (trans.write_to_socket (socket) &&
-                trans.read_from_socket (socket, timeout) &&
-                trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_REPLY &&
-                trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_OK) {
-
-                // Client is ok, return the client type.
-                return (client_type == "ConnectionTester") ? String ("") : client_type;
-            }
-        }
-    }
-    return String ("");
-}
-
 } // namespace scim
 
 /*
 vi:ts=4:nowrap:ai:expandtab
 */
+

@@ -1,12 +1,8 @@
-Source-derived documentation for developers is provided separately, courtesy
-of doxygen.  Look for scim-doc-$(VERSION).tar.gz on our website for download
-or browse online at http://oss.leggewie.org/scim/
+Currently there is no developer documentation available for scim.
+Please read header files and module/IMEngine/* to learn how to write
+Input Method Engine based on this library.
 
-To compile scim from VCS, be sure to run the bootstrap script in the toplevel
-directory first.  To prepare a new tarball for release, adjust the values of
-the AC_INIT, SCIM_*_VERSION, SCIM_CURRENT and SCIM_REVISION variables in
-configure.ac as necessary.  Then run
-"./bootstrap && ./configure && make dist && make docs".
+if you are so boring about SCIM's config system. Just run scim-setup to start it.
 
 The main program of SCIM is named scim. The usage of scim is:
 
@@ -19,15 +15,16 @@ The main program of SCIM is named scim. The usage of scim is:
     -e, --engines name    Load specified set of input method engines.
     -ne,--no-engines name Do not load those set of engines.
     -d, --daemon          Run scim as a daemon.
-    --no-socket           Do not try to start a SCIM SocketFrontEnd daemon.
+    -v, --verbose         Enable debug info, multiple -v for more.
+    -o, --output file     Output debug information into file.
+    -m, --mask mask       Set debug output mask, the valid values are:
+                          all,main,config,imengine,backend,frontend,module,
+                          utility,iconv,lookuptable,socket.
+                          multiple masks can be separated by comma.
     -h, --help            Show this help message.
 
 By default, scim will use x11 frontend module and simple 
 config module if they are available, unless you specify the module names.
-
-And if --no-socket option is not used, scim will try to start a separated
-daemon with SocketFrontEnd to provide the service, and X11 FrontEnd will
-try to connect to this service daemon.
 
 TIPS of X11 FrontEnd:
 =====================
@@ -38,12 +35,6 @@ TIPS of X11 FrontEnd:
 
 TIPS of Socket FrontEnd, IMEngine and Config module:
 ==================================================
-
-*********** Notice ************
-From 1.0.0, scim will make use of SocketFrontEnd to construct a single user
-client/server input method environment automatically. Unless you use --no-socket
-option when starting scim.
-*******************************
 
 Socket FrontEnd/IMEngine/Config module is useless under X11 environment. It's only
 useful to work with GTK2 SCIM IM Module.
@@ -122,7 +113,7 @@ Socket IMEngine IM Module, then those requests will be proceeded by the real
 IMEngine Modules (1 to n), all reply will be sent back to application via
 the same route.
 
+
 Have fun!
 
 James Su <suzhe@tsinghua.org.cn>
-Rolf Leggewie <foss@rolf.leggewie.biz>

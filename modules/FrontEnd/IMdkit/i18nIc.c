@@ -571,54 +571,6 @@ static int GetICValue (Xi18n i18n_core,
     return n;
 }
 
-static void SwapAttributes (XICAttribute *list,
-			   int number){
-    FrameMgr fm;
-    CARD16 c16;
-    extern XimFrameRec short_fr[];
-    CARD32 c32;
-    extern XimFrameRec long_fr[];
-    XPoint xpoint;
-    extern XimFrameRec xpoint_fr[];
-    XRectangle xrect;
-    extern XimFrameRec xrectangle_fr[];
-    int i;
-
-    for (i = 0; i < number; ++i, ++list) {
-	if (list->value == NULL)
-	    continue;
-	switch (list->type) {
-	case XimType_CARD16:
-	    fm = FrameMgrInit (short_fr, (char *)list->value, 1);
-	    FrameMgrGetToken (fm, c16);
-	    memmove(list->value, &c16, sizeof(CARD16));
-	    FrameMgrFree (fm);
-	    break;
-	case XimType_CARD32:
-	case XimType_Window:
-	    fm = FrameMgrInit (long_fr, (char *)list->value, 1);
-	    FrameMgrGetToken (fm, c32);
-	    memmove(list->value, &c32, sizeof(CARD32));
-	    FrameMgrFree (fm);
-	    break;
-	case XimType_XRectangle:
-	    fm = FrameMgrInit (xrectangle_fr, (char *)list->value, 1);
-	    FrameMgrGetToken (fm, xrect);
-	    memmove(list->value, &xrect, sizeof(XRectangle));
-	    FrameMgrFree (fm);
-	    break;
-	case XimType_XPoint:
-	    fm = FrameMgrInit (xpoint_fr, (char *)list->value, 1);
-	    FrameMgrGetToken (fm, xpoint);
-	    memmove(list->value, &xpoint, sizeof(XPoint));
-	    FrameMgrFree (fm);
-	    break;
-	default:
-	    break;
-	}
-    }
-}
-
 /* called from CreateICMessageProc and SetICValueMessageProc */
 void _Xi18nChangeIC (XIMS ims,
                      IMProtocol *call_data,
@@ -976,8 +928,6 @@ void _Xi18nGetIC (XIMS ims, IMProtocol *call_data, unsigned char *p)
         if (!(i18n_core->address.improto (ims, call_data)))
             return;
         /*endif*/
-	if (_Xi18nNeedSwap (i18n_core, connect_id))
-	  SwapAttributes(getic->ic_attr, getic->ic_attr_num);
     }
     /*endif*/
     iter_count = getic->ic_attr_num;

@@ -9,7 +9,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -27,7 +27,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_global_config.h,v 1.4 2005/01/10 08:30:54 suzhe Exp $
+ * $Id: scim_global_config.h,v 1.2 2004/07/10 02:31:17 suzhe Exp $
  */
 
 #ifndef __SCIM_GLOBAL_CONFIG_H
@@ -35,7 +35,7 @@
 
 namespace scim {
 /**
- * @addtogroup Accessories
+ * @addtogroup Helper
  * @{
  */
 

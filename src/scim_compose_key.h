@@ -6,7 +6,10 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -24,7 +27,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_compose_key.h,v 1.5 2005/08/16 07:26:54 suzhe Exp $
+ * $Id: scim_compose_key.h,v 1.2 2004/08/10 08:04:34 suzhe Exp $
  */
 
 #ifndef __SCIM_COMPOSE_KEY_H
@@ -35,8 +38,6 @@ namespace scim {
  * @addtogroup IMEngine
  * @{
  */
-
-#define SCIM_COMPOSE_KEY_FACTORY_UUID       "c6bebc27-6324-4b77-8ad4-6d41dcaf2e08"
 
 /**
  * @brief A simple IMEngine to deal with the Compose keys.

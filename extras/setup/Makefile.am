@@ -17,49 +17,36 @@
 
 
 MAINTAINERCLEANFILES	= Makefile.in
-CLEANFILES		= *.bak scim-setup.desktop scim-setup
+CLEANFILES		= *.bak scim-setup.desktop
 
-AM_CPPFLAGS	= -I$(top_builddir) \
-			  -I$(top_builddir)/src \
-	    	  -I$(top_srcdir) \
+INCLUDES		= -I$(top_builddir) \
+	    		  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
 			  -I$(top_srcdir)/intl \
-			  -DSCIM_DATADIR=\"@SCIM_DATADIR@\" \
-			  -DSCIM_LOCALEDIR=\"@SCIM_LOCALEDIR@\" \
-			  -DSCIM_SYSCONFDIR=\"@SCIM_SYSCONFDIR@\" \
-			  -DSCIM_LIBEXECDIR=\"@SCIM_LIBEXECDIR@\" \
-			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
-			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\" \
-			  -DSCIM_TEMPDIR=\"@SCIM_TEMPDIR@\"
+			  -DSCIM_LIBDIR=\"$(libdir)\" \
+			  -DSCIM_DATADIR=\"$(datadir)\" \
+			  -DSCIM_LOCALEDIR=\"$(datadir)/locale\" \
+			  -DSCIM_SYSCONFDIR=\"$(sysconfdir)\" \
+			  -DSCIM_MODULE_PATH=\"$(libdir)/scim-1.0/\"
 
-noinst_HEADERS		= scim_setup_module.h \
+noinst_HEADERS		= scim_setup.h \
+		  	  scim_setup_module.h \
 			  scim_setup_ui.h
 
 if SCIM_BUILD_SCIM_SETUP
 CONFIG_SCIM_SETUP = scim-setup
-CONFIG_SCIM_SETUP_HELPER = setup.la
 endif
 
-bin_SCRIPTS		= $(CONFIG_SCIM_SETUP)
+bin_PROGRAMS		= $(CONFIG_SCIM_SETUP)
 
-moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/Helper
+scim_setup_SOURCES	= scim_setup.cpp \
+		     	  scim_setup_module.cpp \
+		     	  scim_setup_ui.cpp
 
-module_LTLIBRARIES	= $(CONFIG_SCIM_SETUP_HELPER)
+scim_setup_CXXFLAGS	= @GTK2_CFLAGS@
+scim_setup_LDADD	= $(top_srcdir)/src/libscim-1.0.la
+scim_setup_LDFLAGS	= @GTK2_LIBS@ @LTLIBINTL@ -lstdc++
 
-setup_la_SOURCES	= scim_setup_ui.cpp \
-			  scim_setup_module.cpp \
-			  scim_setup_helper.cpp
-
-setup_la_CXXFLAGS	= @GTK_CFLAGS@
-
-setup_la_LDFLAGS	= -avoid-version \
-		     	  -rpath $(moduledir) \
-			  -module \
-			  @LIBTOOL_EXPORT_OPTIONS@ \
-			  @GTK_LIBS@ \
-			  @LTLIBINTL@
-
-setup_la_LIBADD		= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 
 if SCIM_BUILD_SCIM_SETUP
 @INTLTOOL_DESKTOP_RULE@
@@ -72,5 +59,5 @@ gnomeccdir       = $(datadir)/control-center-2.0/capplets
 gnomecc_DATA     = $(desktop_in_files:.desktop.in=.desktop)
 endif
 
-EXTRA_DIST = $(desktop_in_files) scim-setup.in
+EXTRA_DIST = $(desktop_in_files)
 

@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,12 +19,11 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_iconv.cpp,v 1.18.2.1 2007/04/14 08:35:54 suzhe Exp $
+ * $Id: scim_iconv.cpp,v 1.15 2003/11/15 09:11:37 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_ICONV
-#define Uses_C_LIMITS
 #include "scim_private.h"
 #include "scim.h"
 
@@ -125,12 +124,6 @@ IConvert::set_encoding (const String& encoding)
     m_impl->m_encoding = encoding;
 
     return true;
-}
-
-String
-IConvert::get_encoding () const
-{
-    return m_impl->m_encoding;
 }
 
 bool

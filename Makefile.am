@@ -24,16 +24,16 @@ AUX_DIST                = $(ac_aux_dir)/config.guess \
 			$(ac_aux_dir)/ltmain.sh \
 			$(ac_aux_dir)/missing
 
-EXTRA_DIST		= config.rpath THANKS \
+EXTRA_DIST		= config.rpath  THANKS \
 			  mkinstalldirs \
 			  bootstrap \
-			  scim.spec \
+	      		  scim.spec \
 			  intltool-extract.in \
 			  intltool-merge.in \
 			  intltool-update.in
 
 AUTOMAKE_OPTIONS 	= gnu
-SUBDIRS 		= src utils modules configs po extras data docs tests
+SUBDIRS 		= m4  intl src utils modules configs docs po extras data tests
 
 MAINTAINERCLEANFILES 	= Makefile.in \
 			  aclocal.m4 \
@@ -41,9 +41,9 @@ MAINTAINERCLEANFILES 	= Makefile.in \
 			  config.h.in \
 			  $(AUX_DIST)
 
-DISTCLEANFILES		= scim.pc scim-gtkutils.pc intltool-extract intltool-merge intltool-update
+DISTCLEANFILES		= scim.pc scim-gtkutils.pc
 
-CLEANFILES		= *.bak *.tar.*
+CLEANFILES		= *.bak intltool-extract intltool-merge intltool-update
 
 ACLOCAL			= aclocal -I $(ac_aux_dir)
 
@@ -53,20 +53,7 @@ if SCIM_BUILD_GTK_UTILS
 GTK_UTILS_PKGCONFIG     = scim-gtkutils.pc
 endif
 
-if SCIM_BUILD_X11_UTILS
-X11_UTILS_PKGCONFIG     = scim-x11utils.pc
-endif
-
 pkgconfig_DATA          = scim.pc \
-			  $(GTK_UTILS_PKGCONFIG) \
-			  $(X11_UTILS_PKGCONFIG)
+			  $(GTK_UTILS_PKGCONFIG)
 
 ACLOCAL_AMFLAGS = -I m4
-
-.PHONY: update-ChangeLog docs
-
-update-ChangeLog:
-	/bin/sh $(top_srcdir)/svn2cl.sh --authors=$(top_srcdir)/developers -f $(top_srcdir)/ChangeLog
-
-docs:
-	(cd $(top_srcdir)/docs ; make html ; cd - ; mv -iv docs/*.tar.* $(top_srcdir)/)
