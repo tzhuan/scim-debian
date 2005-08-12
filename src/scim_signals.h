@@ -14,9 +14,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  * Copyright (c) 2002 The Inti Development Team.
  * Copyright (c) 2000 Red Hat, Inc.
  * Copyright 1999, Karl Einar Nelson
@@ -37,7 +35,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_signals.h,v 1.9 2004/05/21 15:18:29 suzhe Exp $
+ * $Id: scim_signals.h,v 1.12 2005/01/30 13:24:13 suzhe Exp $
  */
 
 #ifndef __SCIM_SIGNALS_H
@@ -95,6 +93,30 @@ public:
     
     OutType& value() { return value_; }
     
+    // Return true to stop emission.
+    bool marshal(const InType & newval)
+    {
+        value_ = newval;
+        return false;
+    }
+};
+
+// Marshal specialization
+template <>
+class DefaultMarshal <bool>
+{
+public:
+    typedef bool OutType;
+    typedef bool InType;
+
+private:
+    OutType value_;
+
+public:
+    DefaultMarshal() :value_(false) {}
+ 
+    OutType& value() { return value_; }
+
     // Return true to stop emission.
     bool marshal(const InType & newval)
     {

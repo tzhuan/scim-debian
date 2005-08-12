@@ -391,7 +391,7 @@ WARN_LOGFILE           =
 # directories like "/usr/src/myproject". Separate the files or directories 
 # with spaces.
 
-INPUT                  = @top_builddir@src
+INPUT                  = @top_srcdir@/src
 
 # If the value of the INPUT tag contains directories, you can use the 
 # FILE_PATTERNS tag to specify one or more wildcard pattern (like *.cpp 
@@ -475,7 +475,7 @@ FILTER_SOURCE_FILES    = NO
 # Note: To get rid of all source code in the generated output, make sure also 
 # VERBATIM_HEADERS is set to NO.
 
-SOURCE_BROWSER         = YES
+SOURCE_BROWSER         = NO
 
 # Setting the INLINE_SOURCES tag to YES will include the body 
 # of functions and classes directly in the documentation.
@@ -504,7 +504,7 @@ REFERENCES_RELATION    = YES
 # will generate a verbatim copy of the header file for each class for 
 # which an include is specified. Set to NO to disable this.
 
-VERBATIM_HEADERS       = YES
+VERBATIM_HEADERS       = NO
 
 #---------------------------------------------------------------------------
 # configuration options related to the alphabetical class index
@@ -899,7 +899,7 @@ SEARCH_INCLUDES        = NO
 # contain include files that are not input files but should be processed by 
 # the preprocessor.
 
-INCLUDE_PATH           = @top_builddir@src
+INCLUDE_PATH           = @top_srcdir@/src
 
 # You can use the INCLUDE_FILE_PATTERNS tag to specify one or more wildcard 
 # patterns (like *.h and *.hpp) to filter out the header-files in the 
@@ -915,29 +915,39 @@ INCLUDE_FILE_PATTERNS  = scim*.h
 # omitted =1 is assumed.
 
 PREDEFINED             = ENABLE_DEBUG \
-                         Uses_SCIM_ERRORS \
-                         Uses_SCIM_ATTRIBUTES \
-                         Uses_SCIM_TYPES \
-                         Uses_SCIM_OBJECT \
-                         Uses_SCIM_SIGNALS \
-                         Uses_SCIM_SLOT \
-                         Uses_SCIM_CONNECTION \
-                         Uses_SCIM_POINTER \
-                         Uses_SCIM_BIND \
-                         Uses_SCIM_UTILITY \
-                         Uses_SCIM_EVENT \
-                         Uses_SCIM_ICONV \
-                         Uses_SCIM_LOOKUP_TABLE \
-                         Uses_SCIM_MODULE \
-                         Uses_SCIM_CONFIG_BASE \
-                         Uses_SCIM_BACKEND \
-                         Uses_SCIM_SERVER \
-                         Uses_SCIM_FRONTEND \
-                         Uses_SCIM_FRONTEND_MODULE \
-                         Uses_SCIM_SERVER_MODULE \
-                         Uses_SCIM_CONFIG_MODULE \
-                         Uses_SCIM_SOCKET \
-                         Uses_SCIM_SOCKET_TRANSACTION
+			 Uses_SCIM_ATTRIBUTE \
+			 Uses_SCIM_BACKEND \
+			 Uses_SCIM_BIND \
+			 Uses_SCIM_COMPOSE_KEY \
+			 Uses_SCIM_CONFIG_BASE \
+			 Uses_SCIM_CONFIG_MODULE \
+			 Uses_SCIM_CONFIG_PATH \
+			 Uses_SCIM_CONNECTION \
+			 Uses_SCIM_DEBUG \
+			 Uses_SCIM_EVENT \
+			 Uses_SCIM_EXCEPTION \
+			 Uses_SCIM_FILTER \
+			 Uses_SCIM_FRONTEND \
+			 Uses_SCIM_FRONTEND_MODULE \
+			 Uses_SCIM_GLOBAL_CONFIG \
+			 Uses_SCIM_HELPER \
+			 Uses_SCIM_HELPER_MODULE \
+			 Uses_SCIM_ICONV \
+			 Uses_SCIM_IMENGINE \
+			 Uses_SCIM_IMENGINE_MODULE \
+			 Uses_SCIM_LOOKUP_TABLE \
+			 Uses_SCIM_MODULE \
+			 Uses_SCIM_OBJECT \
+			 Uses_SCIM_PANEL \
+			 Uses_SCIM_POINTER \
+			 Uses_SCIM_PROPERTY \
+			 Uses_SCIM_SIGNALS \
+			 Uses_SCIM_SLOT \
+			 Uses_SCIM_SOCKET \
+			 Uses_SCIM_TRANSACTION \
+			 Uses_SCIM_TRANS_COMMANDS \
+			 Uses_SCIM_TYPES \
+			 Uses_SCIM_UTILITY
 
 # If the MACRO_EXPANSION and EXPAND_ONLY_PREDEF tags are set to YES then 
 # this tag can be used to specify a list of macro names that should be expanded. 

@@ -1,16 +1,17 @@
 # This file is encoded in UTF-8 encoding.
-/FrontEnd/Keys/NextFactory = Control+Alt+Down,Control+Shift_R,Control+Shift_L
-/FrontEnd/Keys/PreviousFactory = Control+Alt+Up,Shift+Control_R,Shift+Control_L
-/FrontEnd/Keys/ShowFactoryMenu = Control+Alt+l,Control+Alt+m,Control+Alt+s,Control+Alt+Right
-/FrontEnd/Keys/Trigger = Control+space
-/FrontEnd/Keys/ValidKeyMask = Shift+Control+Alt+Lock
+/FrontEnd/OnTheSpot = true
+/FrontEnd/ChangeFactoryGlobally = false
 /FrontEnd/Socket/ConfigReadOnly = false
 /FrontEnd/Socket/MaxClients = 512
 /FrontEnd/X11/BrokenWchar = true
-/FrontEnd/X11/Dynamic = false
-/FrontEnd/X11/OnTheSpot = false
-/FrontEnd/X11/ShowStatusBox = false
+/FrontEnd/X11/Dynamic = true
+/FrontEnd/X11/OnTheSpot = true
 /FrontEnd/X11/ServerName = SCIM
+/Hotkeys/FrontEnd/NextFactory = Control+Alt+Down,Shift+Control+KeyRelease+Shift_L,Shift+Control+KeyRelease+Shift_R
+/Hotkeys/FrontEnd/PreviousFactory = Control+Alt+Up,Shift+Control+KeyRelease+Control_L,Shift+Control+KeyRelease+Control_R
+/Hotkeys/FrontEnd/ShowFactoryMenu = Control+Alt+Right
+/Hotkeys/FrontEnd/Trigger = Control+space
+/Hotkeys/FrontEnd/ValidKeyMask = Shift+Control+Alt+CapsLock+Meta
 /Panel/Gtk/Color/ActiveBackground = light sky blue
 /Panel/Gtk/Color/ActiveText = black
 /Panel/Gtk/Color/NormalBackground = #F7F3F7
@@ -32,10 +33,3 @@
 /Panel/Gtk/ToolBar/ShowSetupIcon = true
 /Panel/Gtk/ToolBar/ShowStickIcon = true
 /IMEngine/RawCode/Languages = default
-/IMEngine/Table/FullWidthLetterKey = Shift+space
-/IMEngine/Table/FullWidthPunctKey = Control+period
-/IMEngine/Table/ModeSwitchKey = Alt+Shift_L,Alt+Shift_R,Shift+Shift_L+KeyRelease,Shift+Shift_R+KeyRelease
-/IMEngine/Table/LongPhraseFirst = false
-/IMEngine/Table/ShowPrompt = false
-/IMEngine/Table/UserTableBinary = true
-/IMEngine/Table/ShowKeyHint = false

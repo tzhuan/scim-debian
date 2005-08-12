@@ -4,7 +4,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -22,7 +22,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_panel_gtk.cpp,v 1.90 2004/07/20 05:31:28 suzhe Exp $
+ * $Id: scim_panel_gtk.cpp,v 1.116 2005/06/27 15:31:49 suzhe Exp $
  */
 
 #include <sys/wait.h>
@@ -33,20 +33,24 @@
 #include <glib.h>
 #include <gdk/gdk.h>
 #include <gtk/gtk.h>
+#include <stdlib.h>
 
 #define Uses_C_STDIO
 #define Uses_C_STDLIB
 #define Uses_SCIM_LOOKUP_TABLE
 #define Uses_SCIM_SOCKET
-#define Uses_SCIM_SOCKET_TRANSACTION
+#define Uses_SCIM_TRANSACTION
+#define Uses_SCIM_TRANS_COMMANDS
 #define Uses_SCIM_CONFIG
 #define Uses_SCIM_CONFIG_MODULE
 #define Uses_SCIM_DEBUG
-#define Uses_SCIM_PANEL
-#define Uses_STL_MAP
+#define Uses_SCIM_HELPER
+#define Uses_SCIM_HELPER_MODULE
+#define Uses_SCIM_PANEL_AGENT
 
 #include "scim_private.h"
 #include "scim.h"
+#include "scim_stl_map.h"
 
 #include "scimstringview.h"
 
@@ -65,6 +69,7 @@ using namespace scim;
 #include "icons/trademark.xpm"
 #include "icons/pin-up.xpm"
 #include "icons/pin-down.xpm"
+#include "icons/menu.xpm"
 
 #define SCIM_CONFIG_PANEL_GTK_FONT                      "/Panel/Gtk/Font"
 #define SCIM_CONFIG_PANEL_GTK_COLOR_NORMAL_BG           "/Panel/Gtk/Color/NormalBackground"
@@ -79,24 +84,19 @@ using namespace scim;
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_FACTORY_ICON "/Panel/Gtk/ToolBar/ShowFactoryIcon"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_FACTORY_NAME "/Panel/Gtk/ToolBar/ShowFactoryName"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_STICK_ICON   "/Panel/Gtk/ToolBar/ShowStickIcon"
-#define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_SETUP_ICON   "/Panel/Gtk/ToolBar/ShowSetupIcon"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_HELP_ICON    "/Panel/Gtk/ToolBar/ShowHelpIcon"
+#define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_MENU_ICON    "/Panel/Gtk/ToolBar/ShowMenuIcon"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_PROPERTY_LABEL "/Panel/Gtk/ToolBar/ShowPropertyLabel"
 #define SCIM_CONFIG_PANEL_GTK_LOOKUP_TABLE_EMBEDDED     "/Panel/Gtk/LookupTableEmbedded"
 #define SCIM_CONFIG_PANEL_GTK_LOOKUP_TABLE_VERTICAL     "/Panel/Gtk/LookupTableVertical"
 #define SCIM_CONFIG_PANEL_GTK_DEFAULT_STICKED           "/Panel/Gtk/DefaultSticked"
 #define SCIM_CONFIG_PANEL_GTK_SHOW_TRAY_ICON            "/Panel/Gtk/ShowTrayIcon"
 
-#ifndef SCIM_SETUP_PROGRAM
-  #define SCIM_SETUP_PROGRAM "scim-setup"
-#endif
-
-#define SCIM_SETUP_PROGRAM_PATH (SCIM_BINDIR "/" SCIM_SETUP_PROGRAM)
-
 #define SCIM_KEYBOARD_ICON_FILE     (SCIM_ICONDIR "/keyboard.png")
 #define SCIM_TRADEMARK_ICON_FILE    (SCIM_ICONDIR "/trademark.png")
 #define SCIM_SETUP_ICON_FILE        (SCIM_ICONDIR "/setup.png")
 #define SCIM_HELP_ICON_FILE         (SCIM_ICONDIR "/help.png")
+#define SCIM_MENU_ICON_FILE         (SCIM_ICONDIR "/menu.png")
 #define SCIM_UP_ICON_FILE           (SCIM_ICONDIR "/up.png")
 #define SCIM_DOWN_ICON_FILE         (SCIM_ICONDIR "/down.png")
 #define SCIM_LEFT_ICON_FILE         (SCIM_ICONDIR "/left.png")
@@ -110,280 +110,247 @@ using namespace scim;
 /////////////////////////////////////////////////////////////////////////////
 // Declaration of internal data types.
 /////////////////////////////////////////////////////////////////////////////
-enum ClientType {
-    UNKNOWN_CLIENT,
-    FRONTEND_CLIENT,
-    GUI_CLIENT
-};
-
-struct ClientInfo {
-    uint32       key;
-    ClientType   type;
-    GtkWidget   *prop_widget;                     
-};
-
-struct ClientPropertyInfo {
+struct PropertyInfo {
     Property   property;
     GtkWidget *widget;
+
+    PropertyInfo () : widget (0) { }
 };
 
-typedef std::map<int, ClientInfo>                      ClientRepository;
-typedef std::vector <ClientPropertyInfo>               PropertyRepository;
-typedef std::map <int, PropertyRepository>             GUIPropertyRepository;
+typedef std::vector <PropertyInfo>               PropertyRepository;
+
+struct HelperPropertyInfo {
+    GtkWidget           *holder;
+    PropertyRepository   repository;
+
+    HelperPropertyInfo () : holder (0) { }
+};
+
+#if SCIM_USE_STL_EXT_HASH_MAP
+typedef __gnu_cxx::hash_map <int, HelperPropertyInfo, __gnu_cxx::hash <int> > HelperPropertyRepository;
+typedef __gnu_cxx::hash_map <String, std::vector <size_t>, scim_hash_string>  MapStringVectorSizeT;
+#elif SCIM_USE_STL_HASH_MAP
+typedef std::hash_map <int, HelperPropertyInfo, std::hash <int> >             HelperPropertyRepository;
+typedef std::hash_map <String, std::vector <size_t>, scim_hash_string>        MapStringVectorSizeT;
+#else
+typedef std::map <int, HelperPropertyInfo>                                    HelperPropertyRepository;
+typedef std::map <String, std::vector <size_t> >                              MapStringVectorSizeT;
+#endif
 
 /////////////////////////////////////////////////////////////////////////////
 // Declaration of internal functions.
 /////////////////////////////////////////////////////////////////////////////
-static void        ui_config_reload_callback           (const ConfigPointer &config);
-static void        ui_load_config                      (void);
-static void        ui_initialize                       (void);
+static void       ui_config_reload_callback            (const ConfigPointer &config);
+static void       ui_load_config                       (void);
+static void       ui_initialize                        (void);
 
-static void        ui_settle_input_window              (bool            relative = false);
-static void        ui_settle_lookup_table_window       (bool            relative = false);
-static void        ui_settle_toolbar_window            (void);
+static void       ui_settle_input_window               (bool            relative = false,
+                                                        bool            force    = false);
+static void       ui_settle_lookup_table_window        (bool            force    = false);
+static void       ui_settle_toolbar_window             (bool            force    = false);
 
-static int         ui_screen_width                     (void);
-static int         ui_screen_height                    (void);
+static int        ui_screen_width                      (void);
+static int        ui_screen_height                     (void);
 
 #if ENABLE_TRAY_ICON
-static gboolean    ui_create_tray_icon_when_idle       (gpointer        data);
+static gboolean   ui_create_tray_icon_when_idle        (gpointer        data);
 #endif
 
 #if GDK_MULTIHEAD_SAFE
-static void        ui_switch_screen                    (GdkScreen      *screen);
+static void       ui_switch_screen                     (GdkScreen      *screen);
 #endif
 
-static GdkPixbuf * ui_scale_pixbuf                     (GdkPixbuf      *pixbuf,
+static GdkPixbuf* ui_scale_pixbuf                      (GdkPixbuf      *pixbuf,
                                                         int             width,
                                                         int             height);
 
-static GtkWidget * ui_create_label                     (const String   &name,
+static GtkWidget* ui_create_label                      (const String   &name,
                                                         const String   &iconfile,
                                                         const char    **xpm,
                                                         bool            show_icon_only = false,
                                                         bool            force_icon = false);
 
-static GtkWidget * ui_create_icon                      (const String   &iconfile,
+static GtkWidget* ui_create_icon                       (const String   &iconfile,
                                                         const char    **xpm = NULL,
                                                         int             width = -1,
                                                         int             height = -1,
                                                         bool            force_create = false);
 
-static GtkWidget * ui_create_trademark_icon            (void);
-static GtkWidget * ui_create_stick_icon                (bool            sticked);
-static GtkWidget * ui_create_help_icon                 (void);
-static GtkWidget * ui_create_up_icon                   (void);
-static GtkWidget * ui_create_down_icon                 (void);
-static GtkWidget * ui_create_left_icon                 (void);
-static GtkWidget * ui_create_right_icon                (void);
-#if HAVE_SCIM_SETUP
-static GtkWidget * ui_create_setup_icon                (void);
-#endif
+static GtkWidget* ui_create_trademark_icon             (void);
+static GtkWidget* ui_create_stick_icon                 (bool            sticked);
+static GtkWidget* ui_create_help_icon                  (void);
+static GtkWidget* ui_create_menu_icon                  (void);
+static GtkWidget* ui_create_up_icon                    (void);
+static GtkWidget* ui_create_down_icon                  (void);
+static GtkWidget* ui_create_left_icon                  (void);
+static GtkWidget* ui_create_right_icon                 (void);
 
 // callback functions
-static void     ui_preedit_area_move_cursor_cb         (ScimStringView *view,
+static void       ui_preedit_area_move_cursor_cb       (ScimStringView *view,
                                                         guint           position);
 
-#if HAVE_SCIM_SETUP
-static void     ui_setup_button_click_cb               (GtkButton      *button,
+static void       ui_help_button_click_cb              (GtkButton      *button,
                                                         gpointer        user_data);
-#endif
-
-static void     ui_help_button_click_cb                (GtkButton      *button,
+static void       ui_menu_button_click_cb              (GtkButton      *button,
                                                         gpointer        user_data);
-static gboolean ui_factory_button_click_cb             (GtkWidget      *button,
+static gboolean   ui_factory_button_click_cb           (GtkWidget      *button,
                                                         GdkEvent       *event,
                                                         gpointer        user_data);
-static void     ui_factory_menu_activate_cb            (GtkMenuItem    *item,
+static void       ui_factory_menu_activate_cb          (GtkMenuItem    *item,
                                                         gpointer        user_data);
-static void     ui_factory_menu_deactivate_cb          (GtkMenuItem    *item,
+static void       ui_factory_menu_deactivate_cb        (GtkMenuItem    *item,
                                                         gpointer        user_data);
 
-static gboolean ui_lookup_table_vertical_click_cb      (GtkWidget      *item,
+static gboolean   ui_lookup_table_vertical_click_cb    (GtkWidget      *item,
                                                         GdkEventButton *event,
                                                         gpointer        user_data);
 
-static void     ui_lookup_table_horizontal_click_cb    (GtkWidget      *item,
+static void       ui_lookup_table_horizontal_click_cb  (GtkWidget      *item,
                                                         guint           position);
 
-static void     ui_lookup_table_up_button_click_cb     (GtkButton      *button,
+static void       ui_lookup_table_up_button_click_cb   (GtkButton      *button,
                                                         gpointer        user_data);
-static void     ui_lookup_table_down_button_click_cb   (GtkButton      *button,
-                                                        gpointer        user_data);
-
-static void     ui_window_stick_button_click_cb        (GtkButton      *button,
+static void       ui_lookup_table_down_button_click_cb (GtkButton      *button,
                                                         gpointer        user_data);
 
-static gboolean ui_input_window_motion_cb              (GtkWidget      *window,
+static void       ui_window_stick_button_click_cb      (GtkButton      *button,
+                                                        gpointer        user_data);
+
+static gboolean   ui_input_window_motion_cb            (GtkWidget      *window,
                                                         GdkEventMotion *event,
                                                         gpointer        user_data);
-static gboolean ui_input_window_click_cb               (GtkWidget      *window,
+static gboolean   ui_input_window_click_cb             (GtkWidget      *window,
                                                         GdkEventButton *event,
                                                         gpointer        user_data);
-static gboolean ui_toolbar_window_crossing_cb          (GtkWidget      *window,
+static gboolean   ui_toolbar_window_crossing_cb        (GtkWidget      *window,
                                                         GdkEventCrossing *event,
                                                         gpointer        user_data);
-static gboolean ui_toolbar_window_motion_cb            (GtkWidget      *window,
+static gboolean   ui_toolbar_window_motion_cb          (GtkWidget      *window,
                                                         GdkEventMotion *event,
                                                         gpointer        user_data);
-static gboolean ui_toolbar_window_click_cb             (GtkWidget      *window,
+static gboolean   ui_toolbar_window_click_cb           (GtkWidget      *window,
                                                         GdkEventButton *event,
                                                         gpointer        user_data);
-static gboolean ui_lookup_table_window_motion_cb       (GtkWidget      *window,
+static gboolean   ui_lookup_table_window_motion_cb     (GtkWidget      *window,
                                                         GdkEventMotion *event,
                                                         gpointer        user_data);
-static gboolean ui_lookup_table_window_click_cb        (GtkWidget      *window,
+static gboolean   ui_lookup_table_window_click_cb      (GtkWidget      *window,
                                                         GdkEventButton *event,
                                                         gpointer        user_data);
 
-static gboolean ui_hide_window_timeout_cb              (gpointer data);
+static gboolean   ui_hide_window_timeout_cb            (gpointer data);
 
 #if ENABLE_DEBUG
-static void     ui_command_menu_exit_activate_cb       (GtkMenuItem    *item,
+static void       ui_command_menu_exit_activate_cb     (GtkMenuItem    *item,
                                                         gpointer        user_data);
 #endif
 
-static void     ui_command_menu_reload_activate_cb     (GtkMenuItem    *item,
+static void       ui_command_menu_reload_activate_cb   (GtkMenuItem    *item,
                                                         gpointer        user_data);
-static void     ui_command_menu_stick_activate_cb      (GtkMenuItem    *item,
+static void       ui_command_menu_stick_activate_cb    (GtkMenuItem    *item,
                                                         gpointer        user_data);
-static void     ui_command_menu_help_activate_cb       (GtkMenuItem    *item,
+static void       ui_command_menu_help_activate_cb     (GtkMenuItem    *item,
                                                         gpointer        user_data);
-#if HAVE_SCIM_SETUP
-static void     ui_command_menu_setup_activate_cb      (GtkMenuItem    *item,
+static void       ui_command_menu_helper_activate_cb   (GtkWidget      *item,
                                                         gpointer        user_data);
-#endif
-
-static void     ui_command_menu_deactivate_cb          (GtkWidget      *item,
+static void       ui_command_menu_deactivate_cb        (GtkWidget      *item,
                                                         gpointer        user_data);
-
 
 #if ENABLE_TRAY_ICON
-static void     ui_tray_icon_destroy_cb                (GtkObject      *object,
+static void       ui_tray_icon_destroy_cb              (GtkObject      *object,
                                                         gpointer        user_data);
 #endif
 
 // Client Property Callback
-static void     ui_property_activate_cb                (GtkWidget      *widget,
+static void       ui_property_activate_cb              (GtkWidget      *widget,
                                                         gpointer        user_data);
 
-static void     ui_property_menu_deactivate_cb         (GtkWidget      *item,
+static void       ui_property_menu_deactivate_cb       (GtkWidget      *item,
                                                         gpointer        user_data);
 
-static bool     ui_can_hide_input_window               (void);
+static bool       ui_can_hide_input_window             (void);
 
-static bool     ui_any_menu_activated                  (void);
+static bool       ui_any_menu_activated                (void);
 
-static void     ui_show_help                           (const String   &help);
+static void       ui_show_help                         (const String   &help);
 
 static PangoAttrList * create_pango_attrlist           (const String    &str,
                                                         const AttributeList &attrs);
 
 // Action function
-static void     action_move_preedit_caret              (uint32 position);
-static void     action_request_help                    (void);
-static void     action_request_factory_menu            (void);
-static void     action_change_factory                  (const String &uuid);
-static void     action_select_lookup_table             (uint32 item);
-static void     action_lookup_table_page_up            (void);
-static void     action_lookup_table_page_down          (void);
-static void     action_toggle_window_stick             (void);
-static void     action_show_command_menu               (void);
-#if HAVE_SCIM_SETUP
-static void     action_launch_setup_tool               (void);
-#endif
-static void     action_trigger_frontend_property       (const String &property);
-static void     action_trigger_gui_property            (int client, const String &property);
-static void     action_reload_config                   (void);
+static void       action_request_help                  (void);
+static void       action_toggle_window_stick           (void);
+static void       action_show_command_menu             (void);
 
-#if ENABLE_DEBUG
-static void     action_exit                            (void);
-#endif
+// PanelAgent related functions
+static bool       initialize_panel_agent               (const String &config, const String &display, bool resident);
+static bool       run_panel_agent                      (void);
+static gpointer   panel_agent_thread_func              (gpointer data);
+static void       start_auto_start_helpers             (void);
+                  
+static void       slot_transaction_start               (void);
+static void       slot_transaction_end                 (void);
+static void       slot_reload_config                   (void);
+static void       slot_turn_on                         (void);
+static void       slot_turn_off                        (void);
+static void       slot_update_screen                   (int screen);
+static void       slot_update_spot_location            (int x, int y);
+static void       slot_update_factory_info             (const PanelFactoryInfo &info);
+static void       slot_show_help                       (const String &help);
+static void       slot_show_factory_menu               (const std::vector <PanelFactoryInfo> &menu);
+                  
+static void       slot_show_preedit_string             (void);
+static void       slot_show_aux_string                 (void);
+static void       slot_show_lookup_table               (void);
+static void       slot_hide_preedit_string             (void);
+static void       slot_hide_aux_string                 (void);
+static void       slot_hide_lookup_table               (void);
+static void       slot_update_preedit_string           (const String &str, const AttributeList &attrs);
+static void       slot_update_preedit_caret            (int caret);
+static void       slot_update_aux_string               (const String &str, const AttributeList &attrs);
+static void       slot_update_lookup_table             (const LookupTable &table);
+static void       slot_register_properties             (const PropertyList &props);
+static void       slot_update_property                 (const Property &prop);
+                  
+static void       slot_register_helper_properties      (int id, const PropertyList &props);
+static void       slot_update_helper_property          (int id, const Property &prop);
+static void       slot_register_helper                 (int id, const HelperInfo &helper);
+static void       slot_remove_helper                   (int id);
+static void       slot_lock                            (void);
+static void       slot_unlock                          (void);
 
-// Socket related functions
-static bool     initialize_socket                      (void);
-static bool     run_socket                             (void);
 
-static gpointer socket_thread_func                     (gpointer data);
-
-static uint32   generate_key                           (void);
-
-static bool     check_client_connection                (const Socket   &client);
-
-static void     socket_accept_callback                 (SocketServer   *server,
-                                                        const Socket   &client);
-static void     socket_receive_callback                (SocketServer   *server,
-                                                        const Socket   &client);
-static void     socket_exception_callback              (SocketServer   *server,
-                                                        const Socket   &client);
-static bool     socket_open_connection                 (SocketServer   *server,
-                                                        const Socket   &client);
-static void     socket_close_connection                (SocketServer   *server,
-                                                        const Socket   &client);
-static const ClientInfo & socket_get_client_info       (const Socket   &client);
-
-static void     socket_turn_on                         (void);
-static void     socket_turn_off                        (void);
-static void     socket_update_display                  (void);
-static void     socket_update_screen                   (void);
-static void     socket_update_spot_location            (void);
-static void     socket_update_factory_info             (void);
-static void     socket_show_help                       (void);
-static void     socket_show_factory_menu               (void);
-
-static void     socket_show_preedit_string             (void);
-static void     socket_show_aux_string                 (void);
-static void     socket_show_lookup_table               (void);
-static void     socket_hide_preedit_string             (void);
-static void     socket_hide_aux_string                 (void);
-static void     socket_hide_lookup_table               (void);
-static void     socket_update_preedit_string           (void);
-static void     socket_update_preedit_caret            (void);
-static void     socket_update_aux_string               (void);
-static void     socket_update_lookup_table             (void);
-
-static void     socket_register_frontend_properties    (void);
-static void     socket_update_frontend_property        (void);
-static void     socket_register_gui_properties         (int client);
-static void     socket_update_gui_property             (int client);
-
-static void     create_properties                      (GtkWidget            *container,
+static void       create_properties                    (GtkWidget            *container,
                                                         PropertyRepository &repository,
                                                         const PropertyList   &properties,
                                                         int                   client,
                                                         int                   level);
 
-static GtkWidget * create_properties_node              (PropertyRepository         &repository,
+static GtkWidget* create_properties_node               (PropertyRepository         &repository,
                                                         PropertyList::const_iterator  begin,
                                                         PropertyList::const_iterator  end,
                                                         int                           client,
                                                         int                           level);
 
-static void     register_frontend_properties           (const PropertyList &properties);
-static void     update_frontend_property               (const Property     &property);
-static void     register_gui_properties                (int                 client,
+static void       register_frontend_properties         (const PropertyList &properties);
+static void       update_frontend_property             (const Property     &property);
+static void       register_helper_properties           (int                 client,
                                                         const PropertyList &properties);
-static void     update_gui_property                    (int                 client,
+static void       update_helper_property               (int                 client,
                                                         const Property     &property);
 
-static void     update_property                        (PropertyRepository &repository,
+static void       update_property                      (PropertyRepository &repository,
                                                         const Property       &property);
 
-static void     restore_properties                     (void);
+static void       restore_properties                   (void);
 
-static gboolean check_exit_timeout_cb                  (gpointer data);
+static gboolean   check_exit_timeout_cb                (gpointer data);
 
-#if HAVE_SCIM_SETUP
-static bool     check_scim_setup                       (void);
-static void     run_scim_setup                         (void);
-static void     sigchld_handler                        (int signum);
-#endif
 
 /////////////////////////////////////////////////////////////////////////////
 // Declaration of internal variables.
 /////////////////////////////////////////////////////////////////////////////
 #if GDK_MULTIHEAD_SAFE
-static GdkDisplay        *_current_display             = 0;
 static GdkScreen         *_current_screen              = 0;
 #endif
 
@@ -401,12 +368,9 @@ static GtkWidget         *_window_stick_button         = 0;
 static GtkWidget         *_factory_button              = 0;
 static GtkWidget         *_factory_menu                = 0;
 static GtkWidget         *_help_button                 = 0;
+static GtkWidget         *_menu_button                 = 0;
 static GtkWidget         *_client_properties_area      = 0;
 static GtkWidget         *_frontend_properties_area    = 0;
-
-#if HAVE_SCIM_SETUP
-static GtkWidget         *_setup_button                = 0;
-#endif
 
 static GtkWidget         *_help_dialog                 = 0;
 static GtkWidget         *_help_scroll                 = 0;
@@ -414,6 +378,7 @@ static GtkWidget         *_help_area                   = 0;
 static GtkWidget         *_command_menu                = 0;
 
 static GtkTooltips       *_tooltips                    = 0;
+
 static PangoFontDescription *_default_font_desc        = 0;
 
 #if ENABLE_TRAY_ICON
@@ -426,6 +391,9 @@ static gboolean           _input_window_draging        = FALSE;
 static gint               _input_window_drag_x         = 0;
 static gint               _input_window_drag_y         = 0;
 
+static gint               _input_window_x              = 0;
+static gint               _input_window_y              = 0;
+
 static gboolean           _toolbar_window_draging      = FALSE;
 static gint               _toolbar_window_drag_x       = 0;
 static gint               _toolbar_window_drag_y       = 0;
@@ -433,9 +401,8 @@ static gint               _toolbar_window_drag_y       = 0;
 static gboolean           _lookup_table_window_draging = FALSE;
 static gint               _lookup_table_window_drag_x  = 0;
 static gint               _lookup_table_window_drag_y  = 0;
-
-static int                _spot_location_x             = 0;
-static int                _spot_location_y             = 0;
+static gint               _lookup_table_window_x       = 0;
+static gint               _lookup_table_window_y       = 0;
 
 static bool               _lookup_table_embedded       = true;
 static bool               _lookup_table_vertical       = false;
@@ -450,8 +417,8 @@ static bool               _toolbar_auto_snap           = true;
 static bool               _toolbar_show_factory_icon   = true;
 static bool               _toolbar_show_factory_name   = false;
 static bool               _toolbar_show_stick_icon     = false;
-static bool               _toolbar_show_setup_icon     = false;
 static bool               _toolbar_show_help_icon      = false;
+static bool               _toolbar_show_menu_icon      = false;
 static bool               _toolbar_show_property_label = false;
 
 static bool               _toolbar_should_hide         = false;
@@ -460,6 +427,9 @@ static bool               _factory_menu_activated      = false;
 static bool               _command_menu_activated      = false;
 static bool               _property_menu_activated     = false;
 
+static int                _spot_location_x             = -1;
+static int                _spot_location_y             = -1;
+
 static int                _toolbar_window_x            = -1;
 static int                _toolbar_window_y            = -1;
 static int                _toolbar_hide_timeout_max    = 0;
@@ -467,10 +437,6 @@ static int                _toolbar_hide_timeout_count  = 0;
 static guint              _toolbar_hide_timeout        = 0;
 
 static bool               _ui_initialized              = false;
-
-#if HAVE_SCIM_SETUP
-static bool               _scim_setup_running          = false;
-#endif
 
 static int                _lookup_table_index [SCIM_LOOKUP_TABLE_MAX_PAGESIZE+1];
 
@@ -481,45 +447,31 @@ static GdkColor           _active_text;
 
 static ConfigModule      *_config_module               = 0;
 static ConfigPointer      _config;
-static String             _config_module_name          = "simple";
-
-static SocketServer       _socket_server;
-static SocketTransaction  _send_transaction;
-static SocketTransaction  _receive_transaction;
-static String             _socket_address;
-static int                _socket_timeout              = 500;
-
-static int                _current_socket_client       = -1;
-static uint32             _current_client_context      = 0;
-
-static int                _last_socket_client          = -1;
-static uint32             _last_client_context         = 0;
-
-static GThread           *_socket_server_thread        = 0;
 
 static guint              _check_exit_timeout          = 0;
 
 static bool               _should_exit                 = false;
-static bool               _should_reload_config        = false;
-
-static bool               _should_resident             = true;
 
 static bool               _panel_is_on                 = false;
+
+static GThread           *_panel_agent_thread          = 0;
+
+static PanelAgent        *_panel_agent                 = 0;
 
 static std::vector<String> _factory_menu_uuids;
 
 // client repository
-static ClientRepository              _client_repository;
 static PropertyRepository            _frontend_property_repository;
-static GUIPropertyRepository         _gui_property_repository;
+static HelperPropertyRepository      _helper_property_repository;
+static std::vector<HelperInfo>       _helper_list;
 
 G_LOCK_DEFINE_STATIC     (_global_resource_lock);
+G_LOCK_DEFINE_STATIC     (_panel_agent_lock);
 
 
 /////////////////////////////////////////////////////////////////////////////
 // Implementation of internal functions.
 /////////////////////////////////////////////////////////////////////////////
-
 static void
 ui_config_reload_callback (const ConfigPointer &config)
 {
@@ -601,10 +553,6 @@ ui_load_config (void)
             _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_FACTORY_NAME),
                            _toolbar_show_factory_name);
 
-        _toolbar_show_setup_icon =
-            _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_SETUP_ICON),
-                           _toolbar_show_setup_icon);
-
         _toolbar_show_stick_icon =
             _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_STICK_ICON),
                            _toolbar_show_stick_icon);
@@ -612,6 +560,10 @@ ui_load_config (void)
         _toolbar_show_help_icon =
             _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_HELP_ICON),
                            _toolbar_show_help_icon);
+
+        _toolbar_show_menu_icon =
+            _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_MENU_ICON),
+                           _toolbar_show_menu_icon);
 
         _toolbar_show_property_label =
             _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_SHOW_PROPERTY_LABEL),
@@ -661,10 +613,7 @@ ui_initialize (void)
 
 #if GDK_MULTIHEAD_SAFE
     // Initialize the Display and Screen.
-    {
-        _current_display = gdk_display_get_default ();
-        _current_screen  = gdk_display_get_default_screen (_current_display);
-    }
+    _current_screen  = gdk_screen_get_default ();
 #endif
 
     // Create input window
@@ -710,7 +659,6 @@ ui_initialize (void)
         scim_string_view_set_forward_event (SCIM_STRING_VIEW (_preedit_area), TRUE);
         scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_preedit_area), TRUE);
         scim_string_view_set_has_frame (SCIM_STRING_VIEW (_preedit_area), FALSE);
-        scim_string_view_set_max_width (SCIM_STRING_VIEW (_preedit_area), ui_screen_width () / 2);
         g_signal_connect (G_OBJECT (_preedit_area), "move_cursor",
                           G_CALLBACK (ui_preedit_area_move_cursor_cb),
                           0);
@@ -729,7 +677,6 @@ ui_initialize (void)
         scim_string_view_set_forward_event (SCIM_STRING_VIEW (_aux_area), TRUE);
         scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_aux_area), TRUE);
         scim_string_view_set_has_frame (SCIM_STRING_VIEW (_aux_area), FALSE);
-        scim_string_view_set_max_width (SCIM_STRING_VIEW (_aux_area), ui_screen_width () / 2);
         gtk_box_pack_start (GTK_BOX (vbox), _aux_area, TRUE, TRUE, 0);
 
         gtk_window_move (GTK_WINDOW (_input_window), ui_screen_width (), ui_screen_height ());
@@ -954,19 +901,17 @@ ui_initialize (void)
         gtk_box_pack_start (GTK_BOX (hbox), _client_properties_area, TRUE, TRUE, 0);
         gtk_widget_show (_client_properties_area);
 
-#if HAVE_SCIM_SETUP
-        //New setup button
-        if (check_scim_setup () && _toolbar_show_setup_icon) {
-            image = ui_create_setup_icon ();
-            _setup_button = gtk_button_new ();
-            gtk_button_set_relief (GTK_BUTTON (_setup_button), GTK_RELIEF_NONE);
-            gtk_container_add (GTK_CONTAINER (_setup_button), image);
-            gtk_box_pack_start (GTK_BOX (hbox), _setup_button, TRUE, TRUE, 0);
-            g_signal_connect (G_OBJECT (_setup_button), "clicked",
-                              G_CALLBACK (ui_setup_button_click_cb),
-                              0);
+        //New menu button
+        if (_toolbar_show_menu_icon) {
+            image = ui_create_menu_icon ();
+            _menu_button = gtk_button_new ();
+            gtk_button_set_relief (GTK_BUTTON (_menu_button), GTK_RELIEF_NONE);
+            gtk_container_add (GTK_CONTAINER (_menu_button), image);
+            gtk_box_pack_start (GTK_BOX (hbox), _menu_button, TRUE, TRUE, 0);
+            g_signal_connect (G_OBJECT (_menu_button), "clicked",
+                              G_CALLBACK (ui_menu_button_click_cb),
+                              image);
         }
-#endif
 
         //New help button
         if (_toolbar_show_help_icon) {
@@ -1081,16 +1026,14 @@ ui_initialize (void)
                                   _("Stick/unstick the input window and the toolbar."),
                                   NULL);
 
-#if HAVE_SCIM_SETUP
-        if (_setup_button)
-            gtk_tooltips_set_tip (_tooltips, _setup_button,
-                                  _("Start the SCIM Setup Utility."),
-                                  NULL);
-#endif
-
         if (_help_button)
             gtk_tooltips_set_tip (_tooltips, _help_button,
                                   _("Show a brief help about SCIM and the current input method."),
+                                  NULL);
+
+        if (_menu_button)
+            gtk_tooltips_set_tip (_tooltips, _menu_button,
+                                  _("Show command menu."),
                                   NULL);
     }
 
@@ -1098,26 +1041,27 @@ ui_initialize (void)
 }
 
 static void
-ui_settle_input_window (bool relative)
+ui_settle_input_window (bool relative, bool force)
 {
     SCIM_DEBUG_MAIN (2) << " Settle input window...\n";
 
-    if (_window_sticked)
+    if (_window_sticked) {
+        if (force)
+            gtk_window_move (GTK_WINDOW (_input_window), _input_window_x, _input_window_y);
         return;
+    }
 
     GtkRequisition ws;
-    gint old_x, old_y;
     gint spot_x, spot_y;
 
     gtk_widget_size_request (_input_window, &ws);
-    gtk_window_get_position (GTK_WINDOW (_input_window), &old_x, &old_y);
 
     if (!relative) {
         spot_x = _spot_location_x; 
         spot_y = _spot_location_y; 
     } else {
-        spot_x = old_x; 
-        spot_y = old_y;
+        spot_x = _input_window_x; 
+        spot_y = _input_window_y;
     }
 
     if (spot_x < 0) spot_x = 0;
@@ -1128,66 +1072,76 @@ ui_settle_input_window (bool relative)
     if (spot_y + ws.height + 8 > ui_screen_height () - 4)
         spot_y = ui_screen_height () - ws.height - 4;
 
-    if (old_x != spot_x || old_y != spot_y)
+    if (spot_x != _input_window_x || spot_y != _input_window_y || force) {
         gtk_window_move (GTK_WINDOW (_input_window), spot_x, spot_y);
+        _input_window_x = spot_x;
+        _input_window_y = spot_y;
+    }
 }
 
 static void
-ui_settle_lookup_table_window(bool relative)
+ui_settle_lookup_table_window(bool force)
 {
     SCIM_DEBUG_MAIN (2) << " Settle lookup table window...\n";
 
     if (_lookup_table_embedded)
-        return ui_settle_input_window (relative);
-
-    if (_window_sticked)
         return;
 
-    gint input_x, input_y;
+    if (_window_sticked) {
+        if (force)
+            gtk_window_move (GTK_WINDOW (_lookup_table_window), _lookup_table_window_x, _lookup_table_window_y);
+        return;
+    }
+
     gint pos_x, pos_y;
-    gint old_x, old_y;
 
     GtkRequisition iws;
     GtkRequisition ws;
 
     gtk_widget_size_request (_input_window, &iws);
     gtk_widget_size_request (_lookup_table_window, &ws);
-    gtk_window_get_position (GTK_WINDOW (_input_window), &input_x, &input_y);
-    gtk_window_get_position (GTK_WINDOW (_lookup_table_window), &old_x, &old_y);
 
-    pos_x = input_x;
-    pos_y = input_y + iws.height + 8;
+    pos_x = _input_window_x;
+    pos_y = _input_window_y + iws.height + 8;
 
     if (pos_x + ws.width > ui_screen_width () - 8) {
         pos_x = ui_screen_width () - ws.width - 8;
     }
 
     if (pos_y + ws.height > ui_screen_height () - 8) {
-        pos_y = input_y - ws.height - 40;
+        pos_y = ui_screen_height () - ws.height - 40;
     }
 
-    if (old_x != pos_x || old_y != pos_y)
+    // input window and lookup table window are overlapped.
+    if (pos_y < _input_window_y + iws.height && pos_y + ws.height > _input_window_y) {
+        pos_y = _input_window_y - ws.height - 8;
+    }
+
+    if (_lookup_table_window_x != pos_x || _lookup_table_window_y != pos_y || force) {
         gtk_window_move (GTK_WINDOW (_lookup_table_window), pos_x, pos_y);
+        _lookup_table_window_x = pos_x;
+        _lookup_table_window_y = pos_y;
+    }
 }
 
 static void
-ui_settle_toolbar_window (void)
+ui_settle_toolbar_window (bool force)
 {
     SCIM_DEBUG_MAIN (2) << " Settle toolbar window...\n";
 
-    if (_window_sticked) 
+    if (_window_sticked) {
+        if (force)
+            gtk_window_move (GTK_WINDOW (_toolbar_window), _toolbar_window_x, _toolbar_window_y);
         return;
-
-    gint old_x, old_y;
-    gint pos_x, pos_y;
+    }
 
     GtkRequisition ws;
+    gint pos_x, pos_y;
 
     gtk_widget_size_request (_toolbar_window, &ws);
-    gtk_window_get_position (GTK_WINDOW (_toolbar_window), &old_x, &old_y);
 
-    pos_x = old_x;
-    pos_y = old_y;
+    pos_x = _toolbar_window_x;
+    pos_y = _toolbar_window_y;
 
     if (_toolbar_auto_snap) {
         if ((ui_screen_width () - (pos_x + ws.width)) < pos_x)
@@ -1205,8 +1159,11 @@ ui_settle_toolbar_window (void)
     else if (pos_y < 0)
         pos_y = 0;
 
-    if (old_x != pos_x || old_y != pos_y)
+    if (_toolbar_window_x != pos_x || _toolbar_window_y != pos_y || force) {
         gtk_window_move (GTK_WINDOW (_toolbar_window), pos_x, pos_y);
+        _toolbar_window_x = pos_x;
+        _toolbar_window_y = pos_y;
+    }
 }
 
 static int
@@ -1236,9 +1193,11 @@ ui_switch_screen (GdkScreen *screen)
     if (screen) {
         if (_input_window) {
             gtk_window_set_screen (GTK_WINDOW (_input_window), screen);
-            gtk_window_move (GTK_WINDOW (_input_window),
-                             ui_screen_width (),
-                             ui_screen_height ());
+
+            _input_window_x = ui_screen_width ();
+            _input_window_y = ui_screen_height ();
+
+            gtk_window_move (GTK_WINDOW (_input_window), _input_window_x, _input_window_y);
         }
 
         if (_toolbar_window) {
@@ -1246,16 +1205,20 @@ ui_switch_screen (GdkScreen *screen)
             gtk_widget_size_request (_toolbar_window, &ws);
 
             gtk_window_set_screen (GTK_WINDOW (_toolbar_window), screen);
-            gtk_window_move (GTK_WINDOW (_toolbar_window),
-                             ui_screen_width () - ws.width - 16,
-                             ui_screen_height () - ws.height - 16);
+
+            _toolbar_window_x = ui_screen_width () - ws.width - 16;
+            _toolbar_window_y = ui_screen_height () - ws.height - 16;
+
+            gtk_window_move (GTK_WINDOW (_toolbar_window), _toolbar_window_x, _toolbar_window_y);
         }
 
         if (!_lookup_table_embedded && _lookup_table_window) {
             gtk_window_set_screen (GTK_WINDOW (_lookup_table_window), screen);
-            gtk_window_move (GTK_WINDOW (_lookup_table_window),
-                             ui_screen_width (),
-                             ui_screen_height ());
+
+            _lookup_table_window_x = ui_screen_width ();
+            _lookup_table_window_y = ui_screen_height ();
+
+            gtk_window_move (GTK_WINDOW (_lookup_table_window), _lookup_table_window_x, _lookup_table_window_y);
         }
 
 #if ENABLE_TRAY_ICON
@@ -1263,6 +1226,10 @@ ui_switch_screen (GdkScreen *screen)
             gtk_window_set_screen (GTK_WINDOW (_tray_icon), screen);
         }
 #endif
+
+        if (_help_dialog) {
+            gtk_window_set_screen (GTK_WINDOW (_help_dialog), screen);
+        }
 
         ui_settle_input_window ();
         ui_settle_lookup_table_window ();
@@ -1427,22 +1394,20 @@ ui_create_stick_icon (bool sticked)
                            TOOLBAR_ICON_SIZE);
 }
 
-#if HAVE_SCIM_SETUP
-static GtkWidget *
-ui_create_setup_icon (void)
-{
-    return ui_create_icon (SCIM_SETUP_ICON_FILE,
-                           (const char **) setup_xpm,
-                           TOOLBAR_ICON_SIZE,
-                           TOOLBAR_ICON_SIZE);
-}
-#endif
-
 static GtkWidget *
 ui_create_help_icon (void)
 {
     return ui_create_icon (SCIM_HELP_ICON_FILE,
                            (const char **) help_xpm,
+                           TOOLBAR_ICON_SIZE,
+                           TOOLBAR_ICON_SIZE);
+}
+
+static GtkWidget *
+ui_create_menu_icon (void)
+{
+    return ui_create_icon (SCIM_MENU_ICON_FILE,
+                           (const char **) menu_xpm,
                            TOOLBAR_ICON_SIZE,
                            TOOLBAR_ICON_SIZE);
 }
@@ -1490,17 +1455,8 @@ ui_preedit_area_move_cursor_cb (ScimStringView *view,
 {
     SCIM_DEBUG_MAIN (3) << "  ui_preedit_area_move_cursor_cb...\n";
 
-    action_move_preedit_caret (position);
+    _panel_agent->move_preedit_caret (position);
 }
-
-#if HAVE_SCIM_SETUP
-static void
-ui_setup_button_click_cb (GtkButton *button,
-                          gpointer   user_data)
-{
-    action_launch_setup_tool ();
-}
-#endif
 
 static void
 ui_help_button_click_cb (GtkButton *button,
@@ -1515,6 +1471,15 @@ ui_help_button_click_cb (GtkButton *button,
     }
 }
 
+static void
+ui_menu_button_click_cb (GtkButton *button,
+                         gpointer   user_data)
+{
+    SCIM_DEBUG_MAIN (3) << "  ui_menu_button_click_cb...\n";
+
+    action_show_command_menu ();
+}
+
 static gboolean
 ui_factory_button_click_cb (GtkWidget *button,
                             GdkEvent  *event,
@@ -1525,7 +1490,7 @@ ui_factory_button_click_cb (GtkWidget *button,
     GdkEventButton *bevent = (GdkEventButton *) event;
 
     if (bevent->button <= 1)
-        action_request_factory_menu ();
+        _panel_agent->request_factory_menu ();
     else
         action_show_command_menu ();
 
@@ -1539,9 +1504,9 @@ ui_factory_menu_activate_cb (GtkMenuItem *item,
     int id = GPOINTER_TO_INT (user_data);
 
     if (id >= 0 && id < _factory_menu_uuids.size ())
-        action_change_factory (_factory_menu_uuids [id]);
+        _panel_agent->change_factory (_factory_menu_uuids [id]);
     else
-        action_change_factory (String (""));
+        _panel_agent->change_factory ("");
 }
 
 static void
@@ -1558,7 +1523,7 @@ ui_lookup_table_vertical_click_cb (GtkWidget      *item,
 {
     SCIM_DEBUG_MAIN (3) << "  ui_lookup_table_vertical_click_cb...\n";
 
-    action_select_lookup_table ((uint32)GPOINTER_TO_INT (user_data));
+    _panel_agent->select_candidate ((uint32)GPOINTER_TO_INT (user_data));
 
     return TRUE;
 }
@@ -1574,7 +1539,7 @@ ui_lookup_table_horizontal_click_cb (GtkWidget *item,
 
     for (int i=0; i<SCIM_LOOKUP_TABLE_MAX_PAGESIZE && index [i] >= 0; ++i) {
         if (pos >= index [i] && pos < index [i+1]) {
-            action_select_lookup_table ((uint32) i);
+            _panel_agent->select_candidate ((uint32) i);
             return;
         }
     }
@@ -1586,7 +1551,7 @@ ui_lookup_table_up_button_click_cb (GtkButton *button,
 {
     SCIM_DEBUG_MAIN (3) << "  ui_lookup_table_up_button_click_cb...\n";
 
-    action_lookup_table_page_up ();
+    _panel_agent->lookup_table_page_up ();
 }
 
 static void
@@ -1595,7 +1560,7 @@ ui_lookup_table_down_button_click_cb (GtkButton *button,
 {
     SCIM_DEBUG_MAIN (3) << "  ui_lookup_table_down_button_click_cb...\n";
 
-    action_lookup_table_page_down ();
+    _panel_agent->lookup_table_page_down ();
 }
 
 static void
@@ -1664,6 +1629,9 @@ ui_input_window_click_cb (GtkWidget *window,
         g_signal_handler_disconnect (G_OBJECT (window), motion_handler);
         gdk_pointer_ungrab (event->time);
         _input_window_draging = FALSE;
+
+        gtk_window_get_position (GTK_WINDOW (window), &_input_window_x, &_input_window_y);
+
         return TRUE;
     }
 
@@ -1692,10 +1660,8 @@ ui_toolbar_window_crossing_cb (GtkWidget        *window,
             if (_client_properties_area)
                 gtk_widget_show (_client_properties_area);
 
-#if HAVE_SCIM_SETUP
-            if (_setup_button)
-                gtk_widget_show (_setup_button);
-#endif
+            if (_menu_button)
+                gtk_widget_show (_menu_button);
 
             if (_help_button)
                 gtk_widget_show (_help_button);
@@ -1781,9 +1747,10 @@ ui_toolbar_window_click_cb (GtkWidget *window,
             _config->write (
                 SCIM_CONFIG_PANEL_GTK_TOOLBAR_POS_Y, pos_y);
 
-            _toolbar_window_x = pos_x;
-            _toolbar_window_y = pos_y;
         }
+        _toolbar_window_x = pos_x;
+        _toolbar_window_y = pos_y;
+
         return TRUE;
     } else if (click_type == 1 && event->button > 1) {
         action_show_command_menu ();
@@ -1850,6 +1817,9 @@ ui_lookup_table_window_click_cb (GtkWidget *window,
         g_signal_handler_disconnect (G_OBJECT (window), motion_handler);
         gdk_pointer_ungrab (event->time);
         _lookup_table_window_draging = FALSE;
+
+        gtk_window_get_position (GTK_WINDOW (window), &_lookup_table_window_x, &_lookup_table_window_y);
+
         return TRUE;
     }
 
@@ -1882,11 +1852,9 @@ ui_hide_window_timeout_cb (gpointer data)
         if (_help_button)
             gtk_widget_hide (_help_button);
 
-#if HAVE_SCIM_SETUP
-        if (_setup_button)
-            gtk_widget_hide (_setup_button);
-#endif
-        
+        if (_menu_button)
+            gtk_widget_hide (_menu_button);
+
         if (_client_properties_area)
             gtk_widget_hide (_client_properties_area);
 
@@ -2023,7 +1991,7 @@ static void
 ui_command_menu_exit_activate_cb (GtkMenuItem *item,
                                   gpointer     user_data)
 {
-    action_exit ();
+    _panel_agent->exit ();
 }
 #endif
 
@@ -2031,7 +1999,9 @@ static void
 ui_command_menu_reload_activate_cb (GtkMenuItem *item,
                                     gpointer     user_data)
 {
-    action_reload_config ();
+    _panel_agent->reload_config ();
+
+    if (!_config.null ()) _config->reload ();
 }
 
 static void
@@ -2040,15 +2010,6 @@ ui_command_menu_stick_activate_cb (GtkMenuItem *item,
 {
     action_toggle_window_stick ();
 }
-
-#if HAVE_SCIM_SETUP
-static void
-ui_command_menu_setup_activate_cb (GtkMenuItem *item,
-                                   gpointer     user_data)
-{
-    action_launch_setup_tool ();
-}
-#endif
 
 static void
 ui_command_menu_help_activate_cb (GtkMenuItem *item,
@@ -2059,6 +2020,16 @@ ui_command_menu_help_activate_cb (GtkMenuItem *item,
     } else {
         action_request_help ();
     }
+}
+
+static void
+ui_command_menu_helper_activate_cb (GtkWidget *item,
+                                    gpointer   user_data)
+{
+    size_t i = (size_t) GPOINTER_TO_INT (user_data);
+
+    if (i < _helper_list.size ())
+        _panel_agent->start_helper (_helper_list [i].uuid);
 }
 
 static void
@@ -2091,6 +2062,10 @@ ui_property_activate_cb (GtkWidget      *widget,
     GtkWidget *submenu = (GtkWidget *) g_object_get_data (G_OBJECT (widget), "property_submenu");
 
     if (submenu) {
+#if GDK_MULTIHEAD_SAFE
+        if (_current_screen)
+            gtk_menu_set_screen (GTK_MENU (submenu), _current_screen);
+#endif
         guint32 activate_time = gtk_get_current_event_time ();
         _property_menu_activated = true;
         gtk_menu_popup (GTK_MENU (submenu), 0, 0, 0, 0, 1, activate_time);
@@ -2103,9 +2078,9 @@ ui_property_activate_cb (GtkWidget      *widget,
         int client = GPOINTER_TO_INT (user_data);
 
         if (client < 0)
-            action_trigger_frontend_property (key);
+            _panel_agent->trigger_property (key);
         else
-            action_trigger_gui_property (client, key);
+            _panel_agent->trigger_helper_property (client, key);
     }
 }
 
@@ -2118,191 +2093,16 @@ ui_property_menu_deactivate_cb (GtkWidget   *item,
 
 //Implementation of the action functions
 static void
-action_move_preedit_caret (uint32 position)
-{
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_MOVE_PREEDIT_CARET);
-        _send_transaction.put_data ((uint32) position);
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-#if HAVE_SCIM_SETUP
-static void
-action_launch_setup_tool (void)
-{
-    G_LOCK (_global_resource_lock);
-    run_scim_setup ();
-    G_UNLOCK (_global_resource_lock);
-}
-#endif
-
-static void
 action_request_help (void)
 {
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_PANEL_REQUEST_HELP);
-        _send_transaction.write_to_socket (client_socket);
-    } else {
+    if (!_panel_agent->request_help ()) {
         String help;
 
         help =  String (_("Smart Common Input Method platform ")) +
                 String (SCIM_VERSION) +
-                String (_("\n(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"));
+                String (_("\n(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"));
 
         ui_show_help (help);
-    }
-}
-
-static void
-action_request_factory_menu (void)
-{
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_PANEL_REQUEST_FACTORY_MENU);
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-static void
-action_change_factory (const String &uuid)
-{
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_PANEL_CHANGE_FACTORY);
-        _send_transaction.put_data (uuid);
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-static void
-action_select_lookup_table (uint32 item)
-{
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_SELECT_CANDIDATE);
-        _send_transaction.put_data ((uint32)item);
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-static void
-action_lookup_table_page_up (void)
-{
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_LOOKUP_TABLE_PAGE_UP);
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-static void
-action_lookup_table_page_down (void)
-{
-    int client;
-    uint32 context;
-
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_LOOKUP_TABLE_PAGE_DOWN);
-        _send_transaction.write_to_socket (client_socket);
     }
 }
 
@@ -2339,8 +2139,44 @@ action_show_command_menu (void)
 
     _command_menu = gtk_menu_new ();
 
+#if GDK_MULTIHEAD_SAFE
+    if (_current_screen)
+        gtk_menu_set_screen (GTK_MENU (_command_menu), _current_screen);
+#endif
+
     GtkWidget *menu_item;
     GtkWidget *icon;
+
+    gint width, height;
+
+    gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
+
+    // Add Helper object items.
+    for (size_t i = 0; i < _helper_list.size (); ++i) {
+        if ((_helper_list [i].option & SCIM_HELPER_STAND_ALONE) != 0 &&
+            (_helper_list [i].option & SCIM_HELPER_AUTO_START) == 0) {
+            menu_item = gtk_image_menu_item_new_with_label (_helper_list [i].name.c_str ());
+            gtk_tooltips_set_tip (_tooltips, menu_item, _helper_list [i].description.c_str (), NULL);
+            icon = ui_create_icon (_helper_list [i].icon, NULL, width, height, false);
+
+            if (icon)
+                gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item), icon);
+
+            gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
+
+            g_signal_connect (G_OBJECT (menu_item), "activate",
+                              G_CALLBACK (ui_command_menu_helper_activate_cb),
+                              GINT_TO_POINTER ((int)i));
+
+            gtk_widget_show (menu_item);
+        }
+    }
+
+    if (_helper_list.size ()) {
+        menu_item = gtk_separator_menu_item_new ();
+        gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
+        gtk_widget_show (menu_item);
+    }
 
     //Reload Configuration.
     menu_item = gtk_image_menu_item_new_with_label (_("Reload Configuration"));
@@ -2360,18 +2196,6 @@ action_show_command_menu (void)
                       G_CALLBACK (ui_command_menu_stick_activate_cb),
                       0);
     gtk_widget_show_all (menu_item);
-
-#if HAVE_SCIM_SETUP
-    //Setup
-    menu_item = gtk_image_menu_item_new_with_label (_("Setup ..."));
-    gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item),
-                                   gtk_image_new_from_stock (GTK_STOCK_PREFERENCES, GTK_ICON_SIZE_MENU));
-    gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
-    g_signal_connect (G_OBJECT (menu_item), "activate",
-                      G_CALLBACK (ui_command_menu_setup_activate_cb),
-                      0);
-    gtk_widget_show_all (menu_item);
-#endif
 
     //Help
     menu_item = gtk_image_menu_item_new_with_label (_("Help ..."));
@@ -2406,447 +2230,114 @@ action_show_command_menu (void)
     gtk_menu_popup (GTK_MENU (_command_menu), 0, 0, 0, 0, 2, activate_time);
 }
 
-static void
-action_trigger_frontend_property (const String &property)
+//////////////////////////////////////////////////////////////////////
+// Start of PanelAgent Functions
+//////////////////////////////////////////////////////////////////////
+static bool
+initialize_panel_agent (const String &config, const String &display, bool resident)
 {
-    int client;
-    uint32 context;
+    _panel_agent = new PanelAgent ();
 
-    if (_current_socket_client >= 0) {
-        client = _current_socket_client;
-        context = _current_client_context;
-    } else {
-        client = _last_socket_client;
-        context = _last_client_context;
-    }
-
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_data ((uint32) context);
-        _send_transaction.put_command (SCIM_TRANS_CMD_TRIGGER_PROPERTY);
-        _send_transaction.put_data (property);
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-static void
-action_trigger_gui_property (int client, const String &property)
-{
-    if (client >= 0) {
-        Socket client_socket (client);
-        _send_transaction.clear ();
-        _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-        _send_transaction.put_command (SCIM_TRANS_CMD_TRIGGER_PROPERTY);
-        _send_transaction.put_data (property);
-
-#if GDK_MULTIHEAD_SAFE
-        _send_transaction.put_data (String (gdk_display_get_name (_current_display)));
-        _send_transaction.put_data ((uint32) gdk_screen_get_number (_current_screen));
-#endif
-
-        _send_transaction.write_to_socket (client_socket);
-    }
-}
-
-static void
-action_reload_config (void)
-{
-    _send_transaction.clear ();
-    _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-    _send_transaction.put_command (SCIM_TRANS_CMD_RELOAD_CONFIG);
-
-    for (ClientRepository::iterator it = _client_repository.begin ();
-         it != _client_repository.end (); ++it) {
-        Socket client_socket (it->first);
-        _send_transaction.write_to_socket (client_socket);
-    }
-
-    if (!_config.null ()) _config->reload ();
-}
-
-#if ENABLE_DEBUG
-static void
-action_exit (void)
-{
-    _send_transaction.clear ();
-    _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-    _send_transaction.put_command (SCIM_TRANS_CMD_EXIT);
-
-    for (ClientRepository::iterator it = _client_repository.begin ();
-         it != _client_repository.end (); ++it) {
-        Socket client_socket (it->first);
-        _send_transaction.write_to_socket (client_socket);
-    }
-
-    G_LOCK (_global_resource_lock);
-    _should_exit = true;
-    G_UNLOCK (_global_resource_lock);
-}
-#endif
-
-// Implementation of socket related functions.
-static bool 
-initialize_socket (void)
-{
-    SCIM_DEBUG_MAIN (1) << "Initialize Socket Server...\n";
-
-    // Read configurations
-    _socket_address = scim_get_default_panel_socket_address ();
-    _socket_timeout = scim_get_default_socket_timeout ();
-    _current_socket_client = -1;
-    _current_client_context = 0;
-    _last_socket_client = -1;
-    _last_client_context = 0;
-
-    if (!_socket_server.create (SocketAddress (_socket_address))) {
-        std::cerr << "Cannot create SocketServer.\n";
+    if (!_panel_agent->initialize (config, display, resident))
         return false;
-    }
 
-    _socket_server.set_max_clients (1024);
+    _panel_agent->signal_connect_transaction_start          (slot (slot_transaction_start));
+    _panel_agent->signal_connect_transaction_end            (slot (slot_transaction_end));
+    _panel_agent->signal_connect_reload_config              (slot (slot_reload_config));
+    _panel_agent->signal_connect_turn_on                    (slot (slot_turn_on));
+    _panel_agent->signal_connect_turn_off                   (slot (slot_turn_off));
+    _panel_agent->signal_connect_update_screen              (slot (slot_update_screen));
+    _panel_agent->signal_connect_update_spot_location       (slot (slot_update_spot_location));
+    _panel_agent->signal_connect_update_factory_info        (slot (slot_update_factory_info));
+    _panel_agent->signal_connect_show_help                  (slot (slot_show_help));
+    _panel_agent->signal_connect_show_factory_menu          (slot (slot_show_factory_menu));
+    _panel_agent->signal_connect_show_preedit_string        (slot (slot_show_preedit_string));
+    _panel_agent->signal_connect_show_aux_string            (slot (slot_show_aux_string));
+    _panel_agent->signal_connect_show_lookup_table          (slot (slot_show_lookup_table));
+    _panel_agent->signal_connect_hide_preedit_string        (slot (slot_hide_preedit_string));
+    _panel_agent->signal_connect_hide_aux_string            (slot (slot_hide_aux_string));
+    _panel_agent->signal_connect_hide_lookup_table          (slot (slot_hide_lookup_table));
+    _panel_agent->signal_connect_update_preedit_string      (slot (slot_update_preedit_string));
+    _panel_agent->signal_connect_update_preedit_caret       (slot (slot_update_preedit_caret));
+    _panel_agent->signal_connect_update_aux_string          (slot (slot_update_aux_string));
+    _panel_agent->signal_connect_update_lookup_table        (slot (slot_update_lookup_table));
+    _panel_agent->signal_connect_register_properties        (slot (slot_register_properties));
+    _panel_agent->signal_connect_update_property            (slot (slot_update_property));
+    _panel_agent->signal_connect_register_helper_properties (slot (slot_register_helper_properties));
+    _panel_agent->signal_connect_update_helper_property     (slot (slot_update_helper_property));
+    _panel_agent->signal_connect_register_helper            (slot (slot_register_helper));
+    _panel_agent->signal_connect_remove_helper              (slot (slot_remove_helper));
+    _panel_agent->signal_connect_lock                       (slot (slot_lock));
+    _panel_agent->signal_connect_unlock                     (slot (slot_unlock));
 
-    _socket_server.signal_connect_accept (slot (socket_accept_callback));
-    _socket_server.signal_connect_receive (slot (socket_receive_callback));
-    _socket_server.signal_connect_exception(slot (socket_exception_callback));
+    _panel_agent->get_helper_list (_helper_list);
 
     return true;
 }
 
 static bool
-run_socket (void)
+run_panel_agent (void)
 {
-    SCIM_DEBUG_MAIN (1) << "Run Socket Server...\n";
+    SCIM_DEBUG_MAIN(1) << "run_panel_agent ()\n";
 
-    _socket_server_thread = NULL;
+    _panel_agent_thread = NULL;
 
-    if (_socket_server.valid ())
-        _socket_server_thread = g_thread_create (socket_thread_func, NULL, TRUE, NULL);
+    if (_panel_agent && _panel_agent->valid ())
+        _panel_agent_thread = g_thread_create (panel_agent_thread_func, NULL, TRUE, NULL);
 
-    return (_socket_server_thread != NULL);
+    return (_panel_agent_thread != NULL);
 }
 
 static gpointer
-socket_thread_func (gpointer data)
+panel_agent_thread_func (gpointer data)
 {
-    SCIM_DEBUG_MAIN (2) << " In Socket Server Thread...\n";
-    _socket_server.run ();
+    SCIM_DEBUG_MAIN(1) << "panel_agent_thread_func ()\n";
+
+    if (!_panel_agent->run ())
+        std::cerr << "Failed to run Panel.\n";
+
+    G_LOCK (_global_resource_lock);
+    _should_exit = true;
+    G_UNLOCK (_global_resource_lock);
+
     g_thread_exit (NULL);
     return ((gpointer) NULL);
 }
 
-static uint32 
-generate_key (void)
-{
-    return (uint32) rand ();
-}
-
-static bool
-check_client_connection (const Socket &client)
-{
-    SCIM_DEBUG_MAIN (3) << "  Check Client Connection...\n";
-
-    unsigned char buf [sizeof(uint32)];
-
-    int nbytes = client.read_with_timeout (buf, sizeof(uint32), _socket_timeout);
-
-    if (nbytes == sizeof (uint32))
-        return true;
-
-    if (nbytes < 0) {
-        SCIM_DEBUG_MAIN (4) << "   Error occurred when reading socket (" << client.get_id ()
-            << "):" << client.get_error_message () << "\n";
-    } else {
-        SCIM_DEBUG_MAIN (4) << "   Timeout when reading socket (" << client.get_id ()
-            << ").\n";
-    }
-
-    return false;
-}
-
-static bool
-socket_open_connection (SocketServer *server, const Socket &client)
-{
-    SCIM_DEBUG_MAIN (2) << " Open socket connection for client " << client.get_id () << "\n";
-
-    uint32 key;
-    String type = scim_socket_trans_accept_connection (key,
-                                                       String ("Panel"), 
-                                                       String ("FrontEnd,GUI"),
-                                                       client,
-                                                       _socket_timeout);
-
-    if (type.length ()) {
-        ClientInfo info;
-        info.key = key;
-        info.type = ((type == "FrontEnd") ? FRONTEND_CLIENT : GUI_CLIENT);
-        info.prop_widget = 0;
-
-        SCIM_DEBUG_MAIN (2) << " Add client to repository. Type=" << type << " key=" << key << "\n";
-        _client_repository [client.get_id ()] = info;
-        return true;
-    }
-
-    SCIM_DEBUG_MAIN (2) << " Close client connection " << client.get_id () << "\n";
-    server->close_connection (client);
-    return false;
-}
-
 static void
-socket_close_connection (SocketServer *server, const Socket &client)
+start_auto_start_helpers (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Client " << client.get_id () << " closed...\n";
+    SCIM_DEBUG_MAIN(1) << "start_auto_start_helpers ()\n";
 
-    ClientInfo client_info = socket_get_client_info (client);
-
-    _client_repository.erase (client.get_id ());
-
-    server->close_connection (client);
-
-    if (client_info.type == FRONTEND_CLIENT) {
-        // The focused client is closed.
-        if (_current_socket_client == client.get_id ()) {
-
-            _current_socket_client = -1;
-            _current_client_context = 0;
-
-            _last_socket_client = -1;
-            _last_client_context = 0;
-
-            if (_ui_initialized) {
-                gdk_threads_enter ();
-                socket_turn_off ();
-                gdk_threads_leave ();
-            }
+    // Add Helper object items.
+    for (size_t i = 0; i < _helper_list.size (); ++i) {
+        if ((_helper_list [i].option & SCIM_HELPER_AUTO_START) != 0) {
+            _panel_agent->start_helper (_helper_list [i].uuid);
         }
-    } else if (client_info.type == GUI_CLIENT) {
-        if (client_info.prop_widget) {
-            gdk_threads_enter ();
-            gtk_widget_destroy (client_info.prop_widget);
-            ui_settle_toolbar_window ();
-            gdk_threads_leave ();
-        }
-        _gui_property_repository.erase (client.get_id ());
     }
-
-    // Exit panel if there is no connected client anymore.
-    if (client_info.type != UNKNOWN_CLIENT &&
-        _client_repository.size () == 0 && !_should_resident) {
-        G_LOCK (_global_resource_lock);
-        _should_exit = true;
-        G_UNLOCK (_global_resource_lock);
-    }
-}
-
-static const ClientInfo &
-socket_get_client_info (const Socket &client)
-{
-    static ClientInfo null_client = { 0, UNKNOWN_CLIENT };
-
-    ClientRepository::iterator it = _client_repository.find (client.get_id ());
-
-    if (it != _client_repository.end ())
-        return it->second;
-
-    return null_client;
 }
 
 static void
-socket_accept_callback (SocketServer *server, const Socket &client)
+slot_transaction_start (void)
 {
-    SCIM_DEBUG_MAIN (2) << " Accept Client Connection...\n";
-
-    G_LOCK (_global_resource_lock);
-    if (_should_exit) {
-        SCIM_DEBUG_MAIN (3) << "  Exit Socket Server Thread.\n";
-        server->shutdown ();
-    }
-    G_UNLOCK (_global_resource_lock);
-}
-
-static void
-socket_receive_callback (SocketServer *server, const Socket &client)
-{
-    int id  = client.get_id ();
-    int cmd = 0;
-    uint32 key = 0;
-    uint32 context = 0;
-
-    ClientInfo client_info;
-
-    SCIM_DEBUG_MAIN (2) << " Receive data from client " << id << " ...\n";
-
-    // If the connection is closed then close this client.
-    if (!check_client_connection (client)) {
-        socket_close_connection (server, client);
-        return;
-    }
-
-    client_info = socket_get_client_info (client);
-
-    // If it's a new client, then request to open the connection first.
-    if (client_info.type == UNKNOWN_CLIENT) {
-        socket_open_connection (server, client);
-        return;
-    }
-
-    // If can not read the transaction,
-    // or the transaction is not started with SCIM_TRANS_CMD_REQUEST,
-    // or the key is mismatch,
-    // just return.
-    if (!_receive_transaction.read_from_socket (client, _socket_timeout) ||
-        !_receive_transaction.get_command (cmd) || cmd != SCIM_TRANS_CMD_REQUEST ||
-        !_receive_transaction.get_data (key) || key != (uint32) client_info.key)
-        return;
-
-    _send_transaction.clear ();
-    _send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
-    // Move the read ptr to the end.
-    _send_transaction.get_command (cmd);
-
-    // If the UI is not initialized, tell the client it's failed.
-    if (!_ui_initialized) {
-        _send_transaction.put_command (SCIM_TRANS_CMD_FAIL);
-        _send_transaction.write_to_socket (client);
-        return;
-    }
-
     gdk_threads_enter ();
+}
 
-    if (client_info.type == FRONTEND_CLIENT) {
-        if (_receive_transaction.get_data (context)) {
-            _send_transaction.put_data (context);
-            _send_transaction.get_data (context);
-
-            while (_receive_transaction.get_command (cmd)) {
-                if (cmd == SCIM_TRANS_CMD_FOCUS_IN) {
-                    _current_socket_client = id;
-                    _current_client_context = context;
-                    continue;
-                }
-
-                // If it's not focused, just continue.
-                if ((_current_socket_client != id || _current_client_context != context) &&
-                    (_current_socket_client >= 0  || _last_socket_client != id || _last_client_context != context))
-                    continue;
-
-                // Client must focus in before do any other things.
-                if (cmd == SCIM_TRANS_CMD_PANEL_TURN_ON)
-                    socket_turn_on ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_TURN_OFF)
-                    socket_turn_off ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_UPDATE_DISPLAY)
-                    socket_update_display ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_UPDATE_SCREEN)
-                    socket_update_screen ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_UPDATE_SPOT_LOCATION)
-                    socket_update_spot_location ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_UPDATE_FACTORY_INFO)
-                    socket_update_factory_info ();
-                else if (cmd == SCIM_TRANS_CMD_SHOW_PREEDIT_STRING)
-                    socket_show_preedit_string ();
-                else if (cmd == SCIM_TRANS_CMD_SHOW_AUX_STRING)
-                    socket_show_aux_string ();
-                else if (cmd == SCIM_TRANS_CMD_SHOW_LOOKUP_TABLE)
-                    socket_show_lookup_table ();
-                else if (cmd == SCIM_TRANS_CMD_HIDE_PREEDIT_STRING)
-                    socket_hide_preedit_string ();
-                else if (cmd == SCIM_TRANS_CMD_HIDE_AUX_STRING)
-                    socket_hide_aux_string ();
-                else if (cmd == SCIM_TRANS_CMD_HIDE_LOOKUP_TABLE)
-                    socket_hide_lookup_table ();
-                else if (cmd == SCIM_TRANS_CMD_UPDATE_PREEDIT_STRING)
-                    socket_update_preedit_string ();
-                else if (cmd == SCIM_TRANS_CMD_UPDATE_PREEDIT_CARET)
-                    socket_update_preedit_caret ();
-                else if (cmd == SCIM_TRANS_CMD_UPDATE_AUX_STRING)
-                    socket_update_aux_string ();
-                else if (cmd == SCIM_TRANS_CMD_UPDATE_LOOKUP_TABLE)
-                    socket_update_lookup_table ();
-                else if (cmd == SCIM_TRANS_CMD_REGISTER_PROPERTIES)
-                    socket_register_frontend_properties ();
-                else if (cmd == SCIM_TRANS_CMD_UPDATE_PROPERTY)
-                    socket_update_frontend_property ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_SHOW_HELP)
-                    socket_show_help ();
-                else if (cmd == SCIM_TRANS_CMD_PANEL_SHOW_FACTORY_MENU)
-                    socket_show_factory_menu ();
-                else if (cmd == SCIM_TRANS_CMD_FOCUS_OUT) {
-                    _last_socket_client = id;
-                    _last_client_context = context;
-                    _current_socket_client = -1;
-                    _current_client_context = 0;
-                    socket_turn_off ();
-                }
-            }
-        }
-
-    } else if (client_info.type == GUI_CLIENT) {
-        SocketTransaction forward;
-        int focused_id = -1;
-
-        forward.put_command (SCIM_TRANS_CMD_REPLY);
-        forward.get_command (cmd);
-
-        if (_current_socket_client > 0) {
-            forward.put_data (_current_client_context);
-            forward.get_data (context);
-            focused_id = _current_socket_client;
-        } else if (_last_socket_client > 0) {
-            forward.put_data (_last_client_context);
-            forward.get_data (context);
-            focused_id = _last_socket_client;
-        }
-
-        while (_receive_transaction.get_command (cmd)) {
-            if (cmd == SCIM_TRANS_CMD_COMMIT_STRING) {
-                String str;
-                if (_receive_transaction.get_data (str)) {
-                    forward.put_command (cmd);
-                    forward.put_data (str);
-                }
-            } else if (cmd == SCIM_TRANS_CMD_FORWARD_KEY_EVENT ||
-                       cmd == SCIM_TRANS_CMD_PROCESS_KEY_EVENT) {
-                KeyEvent key;
-                if (_receive_transaction.get_data (key)) {
-                    forward.put_command (cmd);
-                    forward.put_data (key);
-                }
-            } else if (cmd == SCIM_TRANS_CMD_REGISTER_PROPERTIES) {
-                socket_register_gui_properties (id);
-            } else if (cmd == SCIM_TRANS_CMD_UPDATE_PROPERTY) {
-                socket_update_gui_property (id);
-            }
-        }
-
-        if (focused_id > 0 && forward.get_data_type () != SCIM_TRANS_DATA_UNKNOWN) {
-            Socket focused (focused_id);
-            forward.write_to_socket (focused);
-        }
-    }
-
+static void
+slot_transaction_end (void)
+{
     gdk_threads_leave ();
-
-    // Send the reply only if necessary.
-    if (_send_transaction.get_data_type () != SCIM_TRANS_DATA_UNKNOWN)
-        _send_transaction.write_to_socket (client);
-
 }
 
 static void
-socket_exception_callback (SocketServer *server, const Socket &client)
+slot_reload_config (void)
 {
-    SCIM_DEBUG_MAIN (2) << "  Exception occurred on client " << client.get_id () << " ...\n";
-
-    socket_close_connection (server, client);
+    if (!_config.null ()) _config->reload ();
 }
 
 static void
-socket_turn_on (void)
+slot_turn_on (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Turn on panel...\n";
-
     _toolbar_should_hide = false;
     _toolbar_hidden = false;
     _panel_is_on = true;
@@ -2868,24 +2359,20 @@ socket_turn_on (void)
     if (_client_properties_area)
         gtk_widget_show (_client_properties_area);
 
-#if HAVE_SCIM_SETUP
-    if (_setup_button)
-        gtk_widget_show (_setup_button);
-#endif
+    if (_menu_button)
+        gtk_widget_show (_menu_button);
 
     if (_help_button)
         gtk_widget_show (_help_button);
 
     gtk_widget_show (_toolbar_window);
 
-    ui_settle_toolbar_window ();
+    ui_settle_toolbar_window (true);
 }
 
 static void
-socket_turn_off (void)
+slot_turn_off (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Turn off panel...\n";
-
     if (ui_any_menu_activated ()) return;
 
     _panel_is_on = false;
@@ -2910,16 +2397,14 @@ socket_turn_off (void)
             if (_client_properties_area)
                 gtk_widget_show (_client_properties_area);
 
-#if HAVE_SCIM_SETUP
-            if (_setup_button)
-                gtk_widget_show (_setup_button);
-#endif
+            if (_menu_button)
+                gtk_widget_show (_menu_button);
 
             if (_help_button)
                 gtk_widget_show (_help_button);
         }
-        ui_settle_toolbar_window ();
         gtk_widget_show (_toolbar_window);
+        ui_settle_toolbar_window (true);
         _toolbar_should_hide = true;
     } else {
         gtk_widget_hide (_toolbar_window);
@@ -2928,333 +2413,236 @@ socket_turn_off (void)
 }
 
 static void
-socket_update_display (void)
+slot_update_screen (int num)
 {
-    SCIM_DEBUG_MAIN (3) << "  socket_update_display...\n";
-
-    String name;
-
-    if (_receive_transaction.get_data (name)) {
-
 #if GDK_MULTIHEAD_SAFE
-        if (name == String (gdk_display_get_name (_current_display)))
-            return;
+    if (gdk_display_get_n_screens (gdk_display_get_default ()) > num) {
 
-        GdkDisplay *display = gdk_display_open (name.c_str ());
+        GdkScreen *screen = gdk_display_get_screen (gdk_display_get_default (), num);
 
-        if (!display) return;
-
-        GdkScreen *screen = gdk_display_get_default_screen (display);
-
-        if (!screen) return;
-
-        _current_display = display;
-        _current_screen  = screen;
-
-        gdk_display_manager_set_default_display (gdk_display_manager_get (), display);
-
-        ui_switch_screen (screen);
-#endif
-    }
-}
-
-static void
-socket_update_screen (void)
-{
-    SCIM_DEBUG_MAIN (3) << "  socket_update_screen...\n";
-
-    uint32 number;
-
-    if (_receive_transaction.get_data (number)) {
-
-#if GDK_MULTIHEAD_SAFE
-        if (gdk_screen_get_number (_current_screen) == number ||
-            gdk_display_get_n_screens (_current_display) <= number)
-            return;
-
-        GdkScreen *screen = gdk_display_get_screen (_current_display, number);
-
-        if (!screen) return;
-
-        _current_screen  = screen;
-
-        ui_switch_screen (screen);
-#endif
-    }
-}
-
-static void
-socket_update_factory_info (void)
-{
-    SCIM_DEBUG_MAIN (3) << "  socket_update_factory_info...\n";
-
-    String name;
-    String iconfile;
-
-    if (_receive_transaction.get_data (name) &&
-        _receive_transaction.get_data (iconfile)) {
-
-        SCIM_DEBUG_MAIN (4) << "  Icon file: " << iconfile <<"\n";
-
-        if (_factory_button) {
-            GtkWidget * newlabel = 0;
-
-            if (_toolbar_show_factory_icon) {
-                newlabel = ui_create_label (name,
-                                            iconfile,
-                                            0,
-                                            !_toolbar_show_factory_name,
-                                            false);
-            } else {
-                newlabel = gtk_label_new (name.c_str ());
-                if (_default_font_desc)
-                    gtk_widget_modify_font (newlabel, _default_font_desc);
-                gtk_widget_show (newlabel);
-            }
-
-            if (newlabel) {
-                GtkWidget * old = gtk_bin_get_child (GTK_BIN (_factory_button));
-                if (old)
-                    gtk_container_remove (GTK_CONTAINER (_factory_button), old);
-                gtk_container_add (GTK_CONTAINER (_factory_button), newlabel);
-            }
-
-            if (!GTK_WIDGET_VISIBLE (_factory_button) && !_toolbar_hidden)
-                gtk_widget_show (_factory_button);
-
-            if (_tooltips)
-                gtk_tooltips_set_tip (_tooltips, _factory_button, name.c_str (), NULL);
-
-            ui_settle_toolbar_window ();
+        if (screen) {
+            _current_screen = screen;
+            ui_switch_screen (screen);
         }
+#endif
+    }
+}
+
+static void
+slot_update_factory_info (const PanelFactoryInfo &info)
+{
+    if (_factory_button) {
+        GtkWidget * newlabel = 0;
+
+        if (_toolbar_show_factory_icon) {
+            newlabel = ui_create_label (info.name,
+                                        info.icon,
+                                        0,
+                                        !_toolbar_show_factory_name,
+                                        false);
+        } else {
+            newlabel = gtk_label_new (info.name.c_str ());
+            if (_default_font_desc)
+                gtk_widget_modify_font (newlabel, _default_font_desc);
+            gtk_widget_show (newlabel);
+        }
+
+        if (newlabel) {
+            GtkWidget * old = gtk_bin_get_child (GTK_BIN (_factory_button));
+            if (old)
+                gtk_container_remove (GTK_CONTAINER (_factory_button), old);
+            gtk_container_add (GTK_CONTAINER (_factory_button), newlabel);
+        }
+
+        if (!GTK_WIDGET_VISIBLE (_factory_button) && !_toolbar_hidden)
+            gtk_widget_show (_factory_button);
+
+        if (_tooltips)
+            gtk_tooltips_set_tip (_tooltips, _factory_button, info.name.c_str (), NULL);
+
+        ui_settle_toolbar_window ();
+    }
 
 #if ENABLE_TRAY_ICON
-        if (_tray_icon_factory_button) {
-            GtkWidget *icon = gtk_bin_get_child (GTK_BIN (_tray_icon_factory_button));
+    if (_tray_icon_factory_button) {
+        GtkWidget *icon = gtk_bin_get_child (GTK_BIN (_tray_icon_factory_button));
 
-            if (icon)
-                gtk_container_remove (GTK_CONTAINER (_tray_icon_factory_button), icon);
+        if (icon)
+            gtk_container_remove (GTK_CONTAINER (_tray_icon_factory_button), icon);
 
-            icon = ui_create_icon (iconfile, NULL, TRAY_ICON_SIZE, TRAY_ICON_SIZE, true);
+        icon = ui_create_icon (info.icon, NULL, TRAY_ICON_SIZE, TRAY_ICON_SIZE, true);
 
-            gtk_container_add (GTK_CONTAINER (_tray_icon_factory_button), icon);
+        gtk_container_add (GTK_CONTAINER (_tray_icon_factory_button), icon);
 
-            if (_tooltips)
-                gtk_tooltips_set_tip (_tooltips, _tray_icon_factory_button, name.c_str (), NULL);
-        }
+        if (_tooltips)
+            gtk_tooltips_set_tip (_tooltips, _tray_icon_factory_button, info.name.c_str (), NULL);
+    }
 #endif
-    }
 }
 
 static void
-socket_show_help (void)
+slot_show_help (const String &help)
 {
-    SCIM_DEBUG_MAIN (3) << "  socket_show_help...\n";
-    
-    String help;
-
-    if (_receive_transaction.get_data (help))
-        ui_show_help (help);
+    ui_show_help (help);
 }
 
 static void
-socket_show_factory_menu (void)
+slot_show_factory_menu (const std::vector <PanelFactoryInfo> &menu)
 {
-    SCIM_DEBUG_MAIN (3) << "  socket_show_factory_menu...\n";
+    if (!_factory_menu_activated && menu.size ()) {
+        size_t i;
 
-    std::vector <String> names;
-    std::vector <String> uuids;
-    std::vector <String> langs;
-    std::vector <String> icons;
+        MapStringVectorSizeT groups;
 
-    std::map <String, std::vector <size_t> > groups;
+        guint32 activate_time = gtk_get_current_event_time ();
 
-    String name;
-    String uuid;
-    String lang;
-    String icon;
+        _factory_menu_uuids.clear ();
 
-    size_t i;
+        _factory_menu_activated = true;
 
-    guint32 activate_time = gtk_get_current_event_time ();
-
-    while (_receive_transaction.get_data (uuid) &&
-           _receive_transaction.get_data (name) &&
-           _receive_transaction.get_data (lang) &&
-           _receive_transaction.get_data (icon)) {
-        uuids.push_back (uuid);
-        names.push_back (name);
-        langs.push_back (scim_get_normalized_language (lang));
-        icons.push_back (icon);
-    }
-
-    if (_factory_menu_activated || !uuids.size ()) return;
-
-    _factory_menu_activated = true;
-
-    for (i = 0; i < uuids.size (); ++i)
-        groups [langs [i]].push_back (i);
-
-    _factory_menu_uuids = uuids;
-
-    if (_factory_menu) {
-        gtk_widget_destroy (_factory_menu);
-        _factory_menu = 0;
-    }
-
-    _factory_menu = gtk_menu_new ();
-
-    GtkWidget *submenu;
-    GtkWidget *submenu_item;
-    GtkWidget *menu_item;
-    GtkWidget *icon_image;
-    gint width, height;
-
-    gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
-
-    for (std::map <String, std::vector <size_t> >::iterator it = groups.begin ();
-         it != groups.end (); ++ it) {
-        menu_item = gtk_menu_item_new_with_label (scim_get_language_name (it->first).c_str ());
-        submenu = gtk_menu_new ();
-        for (i = 0; i < it->second.size (); ++i) {
-            submenu_item = gtk_image_menu_item_new_with_label (names [it->second [i]].c_str ());
-            icon_image = ui_create_icon (icons [it->second [i]], NULL, width, height, false);
-
-            if (icon_image)
-                gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (submenu_item), icon_image);
-
-            gtk_menu_shell_append (GTK_MENU_SHELL (submenu), submenu_item);
-            g_signal_connect (G_OBJECT (submenu_item), "activate",
-                              G_CALLBACK (ui_factory_menu_activate_cb),
-                              GINT_TO_POINTER ((int)it->second [i]));
-            gtk_widget_show (submenu_item);
+        for (i = 0; i < menu.size (); ++i) {
+            groups [menu [i].lang].push_back (i);
+            _factory_menu_uuids.push_back (menu [i].uuid);
         }
-        gtk_menu_item_set_submenu (GTK_MENU_ITEM (menu_item), submenu);
-        gtk_widget_show (submenu);
+
+        if (_factory_menu) {
+            gtk_widget_destroy (_factory_menu);
+            _factory_menu = 0;
+        }
+
+        _factory_menu = gtk_menu_new ();
+
+#if GDK_MULTIHEAD_SAFE
+    if (_current_screen)
+        gtk_menu_set_screen (GTK_MENU (_factory_menu), _current_screen);
+#endif
+
+        GtkWidget *submenu;
+        GtkWidget *submenu_item;
+        GtkWidget *menu_item;
+        GtkWidget *icon_image;
+        gint width, height;
+
+        gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
+
+        for (MapStringVectorSizeT::iterator it = groups.begin (); it != groups.end (); ++ it) {
+            menu_item = gtk_menu_item_new_with_label (scim_get_language_name (it->first).c_str ());
+            submenu = gtk_menu_new ();
+            for (i = 0; i < it->second.size (); ++i) {
+                submenu_item = gtk_image_menu_item_new_with_label (menu [it->second [i]].name.c_str ());
+                icon_image = ui_create_icon (menu [it->second [i]].icon, NULL, width, height, false);
+
+                if (icon_image)
+                    gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (submenu_item), icon_image);
+
+                gtk_menu_shell_append (GTK_MENU_SHELL (submenu), submenu_item);
+                g_signal_connect (G_OBJECT (submenu_item), "activate",
+                                  G_CALLBACK (ui_factory_menu_activate_cb),
+                                  GINT_TO_POINTER ((int)it->second [i]));
+                gtk_widget_show (submenu_item);
+            }
+            gtk_menu_item_set_submenu (GTK_MENU_ITEM (menu_item), submenu);
+            gtk_widget_show (submenu);
+            gtk_menu_shell_append (GTK_MENU_SHELL (_factory_menu), menu_item);
+            gtk_widget_show (menu_item);
+        }
+
+        //Append an entry for forward mode.
+        menu_item = gtk_image_menu_item_new_with_label (_("English/Keyboard"));
+        icon_image = ui_create_icon (String (SCIM_KEYBOARD_ICON_FILE), NULL, width, height, false);
+
+        if (icon_image)
+            gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item), icon_image);
+
         gtk_menu_shell_append (GTK_MENU_SHELL (_factory_menu), menu_item);
+        g_signal_connect (G_OBJECT (menu_item), "activate",
+                          G_CALLBACK (ui_factory_menu_activate_cb),
+                          GINT_TO_POINTER (-1));
         gtk_widget_show (menu_item);
-    }
 
-    //Append an entry for forward mode.
-    menu_item = gtk_image_menu_item_new_with_label (_("English/Keyboard"));
-    icon_image = ui_create_icon (String (SCIM_KEYBOARD_ICON_FILE), NULL, width, height, false);
-
-    if (icon_image)
-        gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item), icon_image);
-
-    gtk_menu_shell_append (GTK_MENU_SHELL (_factory_menu), menu_item);
-    g_signal_connect (G_OBJECT (menu_item), "activate",
-                      G_CALLBACK (ui_factory_menu_activate_cb),
-                      GINT_TO_POINTER (-1));
-    gtk_widget_show (menu_item);
-
-    g_signal_connect (G_OBJECT (_factory_menu), "deactivate",
-                      G_CALLBACK (ui_factory_menu_deactivate_cb),
-                      NULL);
-    gtk_menu_popup (GTK_MENU (_factory_menu), 0, 0, 0, 0, 1, activate_time);
-}
-
-static void
-socket_update_spot_location (void)
-{
-    SCIM_DEBUG_MAIN (3) << "  Set spot location...\n";
-
-    uint32 x, y;
-
-    if (_receive_transaction.get_data (x) &&
-        _receive_transaction.get_data (y)) {
-
-        if (x > 0 && x < ui_screen_width () && y > 0 && y < ui_screen_height ())  {
-            _spot_location_x = (int) x;
-            _spot_location_y = (int) y;
-
-            ui_settle_input_window ();
-            if (!_lookup_table_embedded)
-                ui_settle_lookup_table_window ();
-        }
+        g_signal_connect (G_OBJECT (_factory_menu), "deactivate",
+                          G_CALLBACK (ui_factory_menu_deactivate_cb),
+                          NULL);
+        gtk_menu_popup (GTK_MENU (_factory_menu), 0, 0, 0, 0, 1, activate_time);
     }
 }
 
 static void
-socket_show_preedit_string (void)
+slot_update_spot_location (int x, int y)
 {
-    SCIM_DEBUG_MAIN (3) << "  Show preedit string...\n";
+    if (x > 0 && x < ui_screen_width () && y > 0 && y < ui_screen_height ()) {
+        _spot_location_x = x;
+        _spot_location_y = y;
 
+        ui_settle_input_window ();
+        ui_settle_lookup_table_window ();
+    }
+}
+
+static void
+slot_show_preedit_string (void)
+{
     gtk_widget_show (_preedit_area);
 
     if (_panel_is_on && !GTK_WIDGET_VISIBLE (_input_window))
         gtk_widget_show (_input_window);
 
-    ui_settle_input_window (true);
-
-    if (!_lookup_table_embedded)
-        ui_settle_lookup_table_window ();
+    ui_settle_input_window (true, true);
+    ui_settle_lookup_table_window ();
 }
 
 static void
-socket_show_aux_string (void)
+slot_show_aux_string (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Show aux string...\n";
-
     gtk_widget_show (_aux_area);
 
     if (_panel_is_on && !GTK_WIDGET_VISIBLE (_input_window))
         gtk_widget_show (_input_window);
 
-    ui_settle_input_window (true);
-
-    if (!_lookup_table_embedded)
-        ui_settle_lookup_table_window ();
+    ui_settle_input_window (true, true);
+    ui_settle_lookup_table_window ();
 }
 
 static void
-socket_show_lookup_table (void)
+slot_show_lookup_table (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Show lookup table...\n";
-
     gtk_widget_show (_lookup_table_window);
 
-    if (_panel_is_on && _lookup_table_embedded && !GTK_WIDGET_VISIBLE (_input_window))
+    if (_panel_is_on && _lookup_table_embedded && !GTK_WIDGET_VISIBLE (_input_window)) {
         gtk_widget_show (_input_window);
+        ui_settle_input_window (true, true);
+    }
 
     ui_settle_lookup_table_window (true);
 }
 
 static void
-socket_hide_preedit_string (void)
+slot_hide_preedit_string (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Hide preedit string...\n";
-
     gtk_widget_hide (_preedit_area);
     scim_string_view_set_text (SCIM_STRING_VIEW (_preedit_area), "");
 
     if (ui_can_hide_input_window ())
         gtk_widget_hide (_input_window);
 
-    if (!_lookup_table_embedded)
-        ui_settle_lookup_table_window ();
+    ui_settle_lookup_table_window ();
 }
 
 static void
-socket_hide_aux_string (void)
+slot_hide_aux_string (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Hide aux string...\n";
-
     gtk_widget_hide (_aux_area);
     scim_string_view_set_text (SCIM_STRING_VIEW (_aux_area), "");
 
     if (ui_can_hide_input_window ())
         gtk_widget_hide (_input_window);
 
-    if (!_lookup_table_embedded)
-        ui_settle_lookup_table_window ();
+    ui_settle_lookup_table_window ();
 }
 
 static void
-socket_hide_lookup_table (void)
+slot_hide_lookup_table (void)
 {
-    SCIM_DEBUG_MAIN (3) << "  Hide lookup table...\n";
-
     gtk_widget_hide (_lookup_table_window);
 
     if (_lookup_table_embedded && ui_can_hide_input_window ())
@@ -3262,269 +2650,245 @@ socket_hide_lookup_table (void)
 }
 
 static void
-socket_update_preedit_string (void)
+slot_update_preedit_string (const String &str, const AttributeList &attrs)
 {
-    SCIM_DEBUG_MAIN (3) << "  Update preedit string...\n";
+    PangoAttrList  *attrlist = create_pango_attrlist (str, attrs);
 
-    String str;
-    AttributeList attrs;
+    scim_string_view_set_attributes (SCIM_STRING_VIEW (_preedit_area), attrlist);
+    scim_string_view_set_text (SCIM_STRING_VIEW (_preedit_area), str.c_str ());
 
-    if (_receive_transaction.get_data (str) &&
-        _receive_transaction.get_data (attrs)) {
+    pango_attr_list_unref (attrlist);
 
-        PangoAttrList  *attrlist = create_pango_attrlist (str, attrs);
+    ui_settle_input_window (true);
 
-        scim_string_view_set_attributes (SCIM_STRING_VIEW (_preedit_area), attrlist);
-        scim_string_view_set_text (SCIM_STRING_VIEW (_preedit_area), str.c_str ());
-
-        pango_attr_list_unref (attrlist);
-
-        ui_settle_input_window (true);
-
-        if (!_lookup_table_embedded)
-            ui_settle_lookup_table_window ();
-    }
+    ui_settle_lookup_table_window ();
 }
 
 static void
-socket_update_preedit_caret (void)
+slot_update_preedit_caret (int caret)
 {
-    SCIM_DEBUG_MAIN (3) << "  Update preedit caret...\n";
-
-    uint32 caret;
-
-    if (_receive_transaction.get_data (caret)) {
-        scim_string_view_set_position (SCIM_STRING_VIEW (_preedit_area), caret);
-    }
+    scim_string_view_set_position (SCIM_STRING_VIEW (_preedit_area), caret);
 }
 
 static void
-socket_update_aux_string (void)
+slot_update_aux_string (const String &str, const AttributeList &attrs)
 {
-    SCIM_DEBUG_MAIN (3) << "  Update aux string...\n";
+    PangoAttrList  *attrlist = create_pango_attrlist (str, attrs);
 
-    String str;
-    AttributeList attrs;
+    scim_string_view_set_attributes (SCIM_STRING_VIEW (_aux_area), attrlist);
+    scim_string_view_set_text (SCIM_STRING_VIEW (_aux_area), str.c_str ());
 
-    if (_receive_transaction.get_data (str) &&
-        _receive_transaction.get_data (attrs)) {
+    pango_attr_list_unref (attrlist);
 
-        PangoAttrList  *attrlist = create_pango_attrlist (str, attrs);
+    ui_settle_input_window (true);
 
-        scim_string_view_set_attributes (SCIM_STRING_VIEW (_aux_area), attrlist);
-        scim_string_view_set_text (SCIM_STRING_VIEW (_aux_area), str.c_str ());
-
-        pango_attr_list_unref (attrlist);
-
-        ui_settle_input_window (true);
-
-        if (!_lookup_table_embedded)
-            ui_settle_lookup_table_window ();
-    }
+    ui_settle_lookup_table_window ();
 }
 
 static void
-socket_update_lookup_table (void)
+slot_update_lookup_table (const LookupTable &table)
 {
-    SCIM_DEBUG_MAIN (3) << "  Update lookup table...\n";
+    size_t i;
+    size_t item_num = table.get_current_page_size ();
 
-    CommonLookupTable table;
-    if (_receive_transaction.get_data (table)) {
+    String         mbs;
+    WideString     wcs;
+    WideString     label;
+    GtkRequisition size;
+    AttributeList  attrs;
+    PangoAttrList  *attrlist;
 
-        size_t i;
-        size_t item_num = table.get_current_page_size ();
+    if (_lookup_table_vertical) {
+        for (i = 0; i < SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++ i) {
+            if (i < item_num) {
+                mbs = String ();
 
-        String         mbs;
-        WideString     wcs;
-        WideString     label;
-        GtkRequisition size;
-        AttributeList  attrs;
-        PangoAttrList  *attrlist;
+                wcs = table.get_candidate_in_current_page (i);
 
-        if (_lookup_table_vertical) {
-            for (i = 0; i < SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++ i) {
-                if (i < item_num) {
-                    mbs = String ();
+                label = table.get_candidate_label (i);
 
-                    wcs = table.get_candidate_in_current_page (i);
-
-                    label = table.get_candidate_label (i);
-
-                    if (label.length ()) {
-                        label += utf8_mbstowcs (". ");
-                    } else {
-                        label = utf8_mbstowcs ("   ");
-                    }
-
-                    mbs = utf8_wcstombs (label+wcs);
-
-                    scim_string_view_set_text (SCIM_STRING_VIEW (_lookup_table_items [i]),
-                                               mbs.c_str ());
-
-                    // Update attributes;
-                    attrs = table.get_attributes_in_current_page (i);
-
-                    if (attrs.size ()) {
-                        for (AttributeList::iterator ait = attrs.begin (); ait != attrs.end (); ++ait)
-                            ait->set_start (ait->get_start () + label.length ());
-
-                        attrlist = create_pango_attrlist (mbs, attrs);
-                        scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [i]), attrlist);
-                        pango_attr_list_unref (attrlist);
-                    } else {
-                        scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [i]), 0);
-                    }
-
-                    if (i == table.get_cursor_pos_in_current_page () && table.is_cursor_visible ())
-                        scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [i]),
-                                                        0, wcs.length () + 3);
-                    else
-                        scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [i]),
-                                                        -1, -1);
-
-                    gtk_widget_show (_lookup_table_items [i]);
+                if (label.length ()) {
+                    label += utf8_mbstowcs (". ");
                 } else {
-                    gtk_widget_hide (_lookup_table_items [i]);
+                    label = utf8_mbstowcs ("   ");
                 }
+
+                mbs = utf8_wcstombs (label+wcs);
+
+                scim_string_view_set_text (SCIM_STRING_VIEW (_lookup_table_items [i]),
+                                           mbs.c_str ());
+
+                // Update attributes;
+                attrs = table.get_attributes_in_current_page (i);
+
+                if (attrs.size ()) {
+                    for (AttributeList::iterator ait = attrs.begin (); ait != attrs.end (); ++ait)
+                        ait->set_start (ait->get_start () + label.length ());
+
+                    attrlist = create_pango_attrlist (mbs, attrs);
+                    scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [i]), attrlist);
+                    pango_attr_list_unref (attrlist);
+                } else {
+                    scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [i]), 0);
+                }
+
+                if (i == table.get_cursor_pos_in_current_page () && table.is_cursor_visible ())
+                    scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [i]),
+                                                    0, wcs.length () + 3);
+                else
+                    scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [i]),
+                                                    -1, -1);
+
+                gtk_widget_show (_lookup_table_items [i]);
+            } else {
+                gtk_widget_hide (_lookup_table_items [i]);
             }
+        }
+    } else {
+        _lookup_table_index [0] = 0;
+        for (i=0; i<SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++i) {
+            if (i<item_num) {
+                // Update attributes
+                AttributeList item_attrs = table.get_attributes_in_current_page (i);
+                size_t attr_start, attr_end;
+
+                label = table.get_candidate_label (i);
+
+                if (label.length ()) {
+                    label += utf8_mbstowcs (".");
+                }
+
+                wcs += label;
+
+                attr_start = wcs.length ();
+
+                wcs += table.get_candidate_in_current_page (i);
+
+                attr_end = wcs.length ();
+
+                wcs.push_back (0x20);
+
+                _lookup_table_index [i+1] = wcs.length ();
+
+                mbs = utf8_wcstombs (wcs);
+
+                scim_string_view_set_text (SCIM_STRING_VIEW (_lookup_table_items [0]),
+                                           mbs.c_str ());
+
+                gtk_widget_size_request (_lookup_table_window, &size);
+
+                if (size.width >= ui_screen_width () / 3 && !table.is_page_size_fixed ()) {
+                    item_num = i+1;
+                }
+
+                if (item_attrs.size ()) {
+                    for (AttributeList::iterator ait = item_attrs.begin (); ait != item_attrs.end (); ++ait) {
+                        ait->set_start (ait->get_start () + attr_start);
+                        if (ait->get_end () + attr_start > attr_end)
+                            ait->set_length (attr_end - ait->get_start ());
+                    }
+
+                    attrs.insert (attrs.end (), item_attrs.begin (), item_attrs.end ());
+                }
+
+            } else {
+                _lookup_table_index [i+1] = -1;
+            }
+        }
+
+        if (attrs.size ()) {
+            attrlist = create_pango_attrlist (mbs, attrs);
+            scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [0]), attrlist);
+            pango_attr_list_unref (attrlist);
         } else {
-            _lookup_table_index [0] = 0;
-            for (i=0; i<SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++i) {
-                if (i<item_num) {
-                    // Update attributes
-                    AttributeList item_attrs = table.get_attributes_in_current_page (i);
-                    size_t attr_start, attr_end;
-
-                    label = table.get_candidate_label (i);
-
-                    if (label.length ()) {
-                        label += utf8_mbstowcs (".");
-                    }
-
-                    wcs += label;
-
-                    attr_start = wcs.length ();
-
-                    wcs += table.get_candidate_in_current_page (i);
-
-                    attr_end = wcs.length ();
-
-                    wcs.push_back (0x20);
-
-                    _lookup_table_index [i+1] = wcs.length ();
-
-                    mbs = utf8_wcstombs (wcs);
-
-                    scim_string_view_set_text (SCIM_STRING_VIEW (_lookup_table_items [0]),
-                                               mbs.c_str ());
-
-                    gtk_widget_size_request (_lookup_table_window, &size);
-
-                    if (size.width >= ui_screen_width () / 3) {
-                        item_num = i+1;
-                    }
-
-                    if (item_attrs.size ()) {
-                        for (AttributeList::iterator ait = item_attrs.begin (); ait != item_attrs.end (); ++ait) {
-                            ait->set_start (ait->get_start () + attr_start);
-                            if (ait->get_end () + attr_start > attr_end)
-                                ait->set_length (attr_end - ait->get_start ());
-                        }
-
-                        attrs.insert (attrs.end (), item_attrs.begin (), item_attrs.end ());
-                    }
-
-                } else {
-                    _lookup_table_index [i+1] = -1;
-                }
-            }
-
-            if (attrs.size ()) {
-                attrlist = create_pango_attrlist (mbs, attrs);
-                scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [0]), attrlist);
-                pango_attr_list_unref (attrlist);
-            } else {
-                scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [0]), 0);
-            }
-
-            if (table.is_cursor_visible ()) {
-                int start = _lookup_table_index [table.get_cursor_pos_in_current_page ()];
-                int end = _lookup_table_index [table.get_cursor_pos_in_current_page ()+1] - 1;
-                scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [0]), start, end);
-            } else {
-                scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [0]), -1, -1);
-            }
+            scim_string_view_set_attributes (SCIM_STRING_VIEW (_lookup_table_items [0]), 0);
         }
 
-        if (table.get_current_page_start ())
-            gtk_widget_set_sensitive (_lookup_table_up_button, TRUE);
-        else
-            gtk_widget_set_sensitive (_lookup_table_up_button, FALSE);
-
-        if (table.get_current_page_start () + item_num < table.number_of_candidates ())
-            gtk_widget_set_sensitive (_lookup_table_down_button, TRUE);
-        else
-            gtk_widget_set_sensitive (_lookup_table_down_button, FALSE);
-
-        if (item_num < table.get_current_page_size ()) {
-            _send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_LOOKUP_TABLE_PAGE_SIZE);
-            _send_transaction.put_data ((uint32) item_num);
+        if (table.is_cursor_visible ()) {
+            int start = _lookup_table_index [table.get_cursor_pos_in_current_page ()];
+            int end = _lookup_table_index [table.get_cursor_pos_in_current_page ()+1] - 1;
+            scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [0]), start, end);
+        } else {
+            scim_string_view_set_highlight (SCIM_STRING_VIEW (_lookup_table_items [0]), -1, -1);
         }
-
-        ui_settle_lookup_table_window (true);
     }
+
+    if (table.get_current_page_start ())
+        gtk_widget_set_sensitive (_lookup_table_up_button, TRUE);
+    else
+        gtk_widget_set_sensitive (_lookup_table_up_button, FALSE);
+
+    if (table.get_current_page_start () + item_num < table.number_of_candidates ())
+        gtk_widget_set_sensitive (_lookup_table_down_button, TRUE);
+    else
+        gtk_widget_set_sensitive (_lookup_table_down_button, FALSE);
+
+    if (item_num < table.get_current_page_size ())
+        _panel_agent->update_lookup_table_page_size (item_num);
+
+    if (_lookup_table_embedded)
+        ui_settle_input_window (true);
+    else
+        ui_settle_lookup_table_window ();
 }
 
 static void
-socket_register_frontend_properties (void)
+slot_register_properties (const PropertyList &props)
 {
-    SCIM_DEBUG_MAIN (3) << "  Register FrontEnd properties...\n";
-
-    PropertyList properties;
-
-    if (_receive_transaction.get_data (properties)) {
-        register_frontend_properties (properties);
-    }
+    register_frontend_properties (props);
 }
 
 static void
-socket_update_frontend_property (void)
+slot_update_property (const Property &prop)
 {
-    SCIM_DEBUG_MAIN (3) << "  Update FrontEnd property...\n";
-
-    Property property;
-
-    if (_receive_transaction.get_data (property)) {
-        update_frontend_property (property);
-    }
+    update_frontend_property (prop);
 }
 
 static void
-socket_register_gui_properties (int client)
+slot_register_helper_properties (int id, const PropertyList &props)
 {
-    SCIM_DEBUG_MAIN (3) << "  Register GUI properties...\n";
-
-    PropertyList properties;
-
-    if (_receive_transaction.get_data (properties)) {
-        register_gui_properties (client, properties);
-    }
+    register_helper_properties (id, props);
 }
 
 static void
-socket_update_gui_property (int client)
+slot_update_helper_property (int id, const Property &prop)
 {
-    SCIM_DEBUG_MAIN (3) << "  Update GUI property...\n";
-
-    Property property;
-
-    if (_receive_transaction.get_data (property)) {
-        update_gui_property (client, property);
-    }
+    update_helper_property (id, prop);
 }
+
+static void
+slot_register_helper (int id, const HelperInfo &helper)
+{
+}
+
+static void
+slot_remove_helper (int id)
+{
+    HelperPropertyRepository::iterator it = _helper_property_repository.find (id);
+
+    if (it != _helper_property_repository.end () && it->second.holder)
+        gtk_widget_destroy (it->second.holder);
+
+    _helper_property_repository.erase (id);
+}
+
+static void
+slot_lock (void)
+{
+    G_LOCK (_panel_agent_lock);
+}
+
+static void
+slot_unlock (void)
+{
+    G_UNLOCK (_panel_agent_lock);
+}
+//////////////////////////////////////////////////////////////////////
+// End of PanelAgent-Functions
+//////////////////////////////////////////////////////////////////////
 
 static GtkWidget *
-create_properties_node (PropertyRepository         &repository,
+create_properties_node (PropertyRepository           &repository,
                         PropertyList::const_iterator  begin,
                         PropertyList::const_iterator  end,
                         int                           client,
@@ -3534,7 +2898,7 @@ create_properties_node (PropertyRepository         &repository,
     PropertyList::const_iterator next;
 
     GtkWidget * node;
-    ClientPropertyInfo info;
+    PropertyInfo info;
     bool leaf = true;
 
     if (begin >= end) return 0;
@@ -3620,7 +2984,7 @@ create_properties_node (PropertyRepository         &repository,
 
 static void
 create_properties (GtkWidget *container,
-                   std::vector <ClientPropertyInfo> &repository,
+                   PropertyRepository &repository,
                    const PropertyList &properties,
                    int client,
                    int level)
@@ -3720,41 +3084,40 @@ update_frontend_property (const Property &property)
 }
 
 static void
-register_gui_properties (int client, const PropertyList &properties)
+register_helper_properties (int client, const PropertyList &properties)
 {
-    ClientRepository::iterator it = _client_repository.find (client);
+    HelperPropertyRepository::iterator it = _helper_property_repository.find (client);
 
-    if (it == _client_repository.end ()) return;
+    if (it == _helper_property_repository.end ()) {
+        _helper_property_repository [client] = HelperPropertyInfo ();
+        it = _helper_property_repository.find (client);
+    }
 
-    if (it->second.prop_widget)
-        gtk_widget_destroy (it->second.prop_widget);
+    if (it->second.holder)
+        gtk_widget_destroy (it->second.holder);
 
-    it->second.prop_widget = 0;
-
-    PropertyRepository repository;
+    it->second.holder = 0;
 
     if (properties.size ()) {
-        it->second.prop_widget = gtk_hbox_new (FALSE, 0);
+        it->second.holder = gtk_hbox_new (FALSE, 0);
 
-        create_properties (it->second.prop_widget,
-                           repository,
+        create_properties (it->second.holder,
+                           it->second.repository,
                            properties,
                            client,
                            0);
 
-        gtk_widget_show (it->second.prop_widget);
-        gtk_box_pack_end (GTK_BOX (_client_properties_area), it->second.prop_widget, TRUE,TRUE, 0);
+        gtk_widget_show (it->second.holder);
+        gtk_box_pack_end (GTK_BOX (_client_properties_area), it->second.holder, TRUE,TRUE, 0);
     }
-
-    _gui_property_repository [client] = repository;
 
     ui_settle_toolbar_window ();
 }
 
 static void
-update_gui_property (int client, const Property &property)
+update_helper_property (int client, const Property &property)
 {
-    update_property (_gui_property_repository [client], property);
+    update_property (_helper_property_repository [client].repository, property);
 }
 
 static void
@@ -3825,7 +3188,7 @@ restore_properties (void)
     _frontend_properties_area = 0;
 
     PropertyRepository::iterator it = _frontend_property_repository.begin ();
-    GUIPropertyRepository::iterator gui_it = _gui_property_repository.begin ();
+    HelperPropertyRepository::iterator helper_it = _helper_property_repository.begin ();
 
     for (; it != _frontend_property_repository.end (); ++it)
         properties.push_back (it->property);
@@ -3835,18 +3198,18 @@ restore_properties (void)
         register_frontend_properties (properties);
     }
 
-    for (; gui_it != _gui_property_repository.end (); ++ gui_it) {
+    for (; helper_it != _helper_property_repository.end (); ++ helper_it) {
 
-        _client_repository [gui_it->first].prop_widget = 0;
+        helper_it->second.holder = 0;
 
         properties.clear ();
 
-        for (it = gui_it->second.begin (); it != gui_it->second.end (); ++it)
+        for (it = helper_it->second.repository.begin (); it != helper_it->second.repository.end (); ++it)
             properties.push_back (it->property);
 
         if (properties.size ()) {
-            gui_it->second.clear ();
-            register_gui_properties (gui_it->first, properties);
+            helper_it->second.repository.clear ();
+            register_helper_properties (helper_it->first, properties);
         }
     }
 }
@@ -3860,10 +3223,6 @@ check_exit_timeout_cb (gpointer data)
         gtk_main_quit ();
         gdk_threads_leave ();
     }
-    if (_should_reload_config) {
-        _config->reload ();
-        _should_reload_config = false;
-    }
     G_UNLOCK (_global_resource_lock);
 
     return TRUE;
@@ -3874,109 +3233,26 @@ signalhandler(int sig)
 {
     SCIM_DEBUG_MAIN (1) << "In signal handler...\n";
 
-    G_LOCK (_global_resource_lock);
-    _should_exit = true;
-    G_UNLOCK (_global_resource_lock);
+    _panel_agent->stop ();
 }
-
-void make_daemon ()
-{
-#if HAVE_DAEMON
-    if (daemon (0, 0) == -1)
-        std::cerr << "Error to make myself into a daemon!\n";
-
-    return;
-#else        
-    pid_t id;
- 
-    id = fork ();
-    if (id == -1) {
-        std::cerr << "Error to make myself into a daemon!\n";
-        return;
-    } else if (id > 0) {
-        exit (0);
-    }
-
-    id = fork ();
-    if (id == -1) {
-        std::cerr << "Error to make myself into a daemon!\n";
-        return;
-    } else if (id > 0) {
-        exit (0);
-    }
-
-    return;
-#endif
-}
-
-#if HAVE_SCIM_SETUP
-static bool
-check_scim_setup ()
-{
-    return access (SCIM_SETUP_PROGRAM_PATH, X_OK) == 0;
-}
-
-static void
-sigchld_handler (int signum)
-{
-    pid_t pid;
-    int status, serrno;
-
-    serrno = errno;
-
-    signal (SIGCHLD, SIG_DFL);
-
-    pid = waitpid (WAIT_ANY, &status, 0);
-
-    if (pid > 0 && WIFEXITED (status) && WEXITSTATUS (status)) {
-        G_LOCK (_global_resource_lock);
-        _should_reload_config = true;
-        G_UNLOCK (_global_resource_lock);
-    }
-
-    _scim_setup_running = false;
-
-    errno = serrno;
-}
-
-static void
-run_scim_setup ()
-{
-    char * arg0 = const_cast <char *> (_config_module_name.c_str ());
-    char * argv [] = { SCIM_SETUP_PROGRAM, "-c", arg0, 0};
-    int pid;
-
-    if (!check_scim_setup () || _scim_setup_running)
-        return;
-
-    pid = fork ();
-
-    if (pid == 0) {
-        execv (SCIM_SETUP_PROGRAM_PATH, argv);
-        exit (-1);
-    } else if (pid > 0) {
-        _scim_setup_running = true;
-        signal (SIGCHLD, sigchld_handler);
-    }
-}
-#endif
 
 int main (int argc, char *argv [])
 {
     std::vector<String>  config_list;
 
-    String debug_output;
-
-    uint32 verbose_level = 0;
-
     int i;
 
     bool daemon = false;
 
-    char *argv0 = argv [0];
+    int    new_argc = 0;
+    char **new_argv = new char * [40];
+
+    String config_name ("simple");
+    String display_name;
+    bool should_resident = true;
 
     //Display version info
-    std::cout << "GTK Panel of SCIM " << SCIM_VERSION << "\n\n";
+    std::cerr << "GTK Panel of SCIM " << SCIM_VERSION << "\n\n";
 
     //get modules list
     scim_get_config_module_list (config_list);
@@ -3988,9 +3264,12 @@ int main (int argc, char *argv [])
     if (config_list.size ()) {
         if (std::find (config_list.begin (),
                        config_list.end (),
-                       _config_module_name) == config_list.end ())
-            _config_module_name = config_list [0];
+                       config_name) == config_list.end ())
+            config_name = config_list [0];
     }
+
+    DebugOutput::disable_debug (SCIM_DEBUG_AllMask);
+    DebugOutput::enable_debug (SCIM_DEBUG_MainMask);
 
     //parse command options
     i = 0;
@@ -4012,10 +3291,10 @@ int main (int argc, char *argv [])
         if (String ("-c") == argv [i] ||
             String ("--config") == argv [i]) {
             if (++i >= argc) {
-                std::cerr << "No argument for option " << argv [i-1] << "\n";
+                std::cerr << "no argument for option " << argv [i-1] << "\n";
                 return -1;
             }
-            _config_module_name = argv [i];
+            config_name = argv [i];
             continue;
         }
 
@@ -4023,15 +3302,16 @@ int main (int argc, char *argv [])
             String ("--help") == argv [i]) {
             std::cout << "Usage: " << argv [0] << " [option]...\n\n"
                  << "The options are: \n"
-                 << "  -l, --list\t\tList all of available config modules.\n"
-                 << "  -c, --config name\tUses specified Config module.\n"
-                 << "  -d, --daemon\t\tRun " << argv [0] << " as a daemon.\n"
-                 << "  -ns, --no-stay\t\tQuit if no connected client.\n"
+                 << "  --display DISPLAY    Run on display DISPLAY.\n"
+                 << "  -l, --list           List all of available config modules.\n"
+                 << "  -c, --config NAME    Uses specified Config module.\n"
+                 << "  -d, --daemon         Run " << argv [0] << " as a daemon.\n"
+                 << "  -ns, --no-stay       Quit if no connected client.\n"
 #if ENABLE_DEBUG
-                 << "  -v, --verbose\t\tEnable debug info, multiple -v for more.\n"
-                 << "  -o, --output file\tOutput debug information into file.\n"
+                 << "  -v, --verbose LEVEL  Enable debug info, to specific LEVEL.\n"
+                 << "  -o, --output FILE    Output debug information into FILE.\n"
 #endif
-                 << "  -h, --help\t\tShow this help message.\n";
+                 << "  -h, --help           Show this help message.\n";
             return 0;
         }
 
@@ -4043,13 +3323,17 @@ int main (int argc, char *argv [])
 
         if (String ("-ns") == argv [i] ||
             String ("--no-stay") == argv [i]) {
-            _should_resident = false;
+            should_resident = false;
             continue;
         }
 
         if (String ("-v") == argv [i] ||
             String ("--verbose") == argv [i]) {
-            verbose_level += 1;
+            if (++i >= argc) {
+                std::cerr << "no argument for option " << argv [i-1] << "\n";
+                return -1;
+            }
+            DebugOutput::set_verbose_level (atoi (argv [i]));
             continue;
         }
 
@@ -4059,42 +3343,66 @@ int main (int argc, char *argv [])
                 std::cerr << "No argument for option " << argv [i-1] << "\n";
                 return -1;
             }
-            debug_output = argv [i];
+            DebugOutput::set_output (argv [i]);
+            continue;
+        }
+
+        if (String ("--display") == argv [i]) {
+            if (++i >= argc) {
+                std::cerr << "No argument for option " << argv [i-1] << "\n";
+                return -1;
+            }
+            display_name = argv [i]; 
             continue;
         }
 
         if (String ("--") == argv [i])
             break;
+
+        std::cerr << "Invalid command line option: " << argv [i] << "\n";
+        return -1;
     } //End of command line parsing.
 
-    DebugOutput::set_output (debug_output);
-    DebugOutput::set_verbose_level (verbose_level);
-    DebugOutput::disable_debug (SCIM_DEBUG_AllMask);
-    DebugOutput::enable_debug (SCIM_DEBUG_MainMask | SCIM_DEBUG_SocketMask);
+    new_argv [new_argc ++] = argv [0];
 
-    if (!_config_module_name.length ()) {
+    // Store the rest argvs into new_argv.
+    for (++i; i < argc && new_argc < 40; ++i) {
+        new_argv [new_argc ++] = argv [i];
+    }
+
+    // Make up DISPLAY env.
+    if (display_name.length ()) {
+        new_argv [new_argc ++] = "--display";
+        new_argv [new_argc ++] = const_cast <char*> (display_name.c_str ());
+
+        setenv ("DISPLAY", display_name.c_str (), 1);
+    }
+
+    new_argv [new_argc] = 0;
+
+    if (!config_name.length ()) {
         std::cerr << "No Config module is available!\n";
         return -1;
     }
 
-    if (_config_module_name != "dummy") {
+    if (config_name != "dummy") {
         //load config module
-        _config_module = new ConfigModule (_config_module_name);
+        _config_module = new ConfigModule (config_name);
 
         if (!_config_module || !_config_module->valid ()) {
-            std::cerr << "Can not load " << _config_module_name << " Config module.\n";
+            std::cerr << "Can not load " << config_name << " Config module.\n";
             return -1;
         }
 
         //create config instance
-        _config = _config_module->create_config ("scim");
+        _config = _config_module->create_config ();
     } else {
-        _config = new DummyConfig ("scim");
+        _config = new DummyConfig ();
     }
 
     if (_config.null ()) {
         std::cerr << "Failed to create Config instance from "
-             << _config_module_name << " Config module.\n";
+             << config_name << " Config module.\n";
         return -1;
     }
 
@@ -4107,27 +3415,35 @@ int main (int argc, char *argv [])
     signal(SIGINT,  signalhandler);
     signal(SIGHUP,  signalhandler);
 
-    if (daemon) {
-        std::cout << "Starting as daemon ...\n";
-            make_daemon ();
-    }
-
-    gtk_init (&argc, &argv);
+    gtk_init (&new_argc, &new_argv);
 
     ui_initialize ();
+
+#if GDK_MULTIHEAD_SAFE
+    // get current display.
+    display_name = String (gdk_display_get_name (gdk_display_get_default ()));
+#else
+    char *p = getenv ("DISPLAY");
+    if (p) display_name = String (p);
+#endif
+
+    if (!initialize_panel_agent (config_name, display_name, should_resident)) {
+        std::cerr << "Failed to initialize Panel Agent!\n";
+        return -1;
+    }
+ 
+    if (daemon)
+        scim_daemon ();
 
     // connect the configuration reload signal.
     _config->signal_connect_reload (slot (ui_config_reload_callback));
 
-    if (!initialize_socket ()) {
-        std::cerr << "Failed to initialize Socket Server!\n";
-        return -1;
-    }
- 
-    if (!run_socket ()) {
+    if (!run_panel_agent()) {
         std::cerr << "Failed to run Socket Server!\n";
         return -1;
     }
+
+    start_auto_start_helpers ();
 
     _check_exit_timeout = gtk_timeout_add (500, check_exit_timeout_cb, NULL);
 
@@ -4136,18 +3452,10 @@ int main (int argc, char *argv [])
     gdk_threads_leave ();
 
     // Exiting...
-    {
-        SocketClient  client;
+    g_thread_join (_panel_agent_thread);
+    _config.reset ();
 
-        if (client.connect (SocketAddress (_socket_address))) {
-            client.close ();
-            g_thread_join (_socket_server_thread);
-        }
-
-        _config.reset ();
-
-        std::cout << "Successfully exited.\n";
-    }
+    std::cerr << "Successfully exited.\n";
 
     return 0;
 }

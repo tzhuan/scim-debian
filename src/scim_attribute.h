@@ -8,9 +8,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -28,7 +26,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_attribute.h,v 1.3 2004/06/06 02:32:28 suzhe Exp $
+ * $Id: scim_attribute.h,v 1.7 2005/08/05 16:12:31 suzhe Exp $
  */
 
 
@@ -38,9 +36,9 @@
 namespace scim {
 
 /**
- * @addtogroup Helper
+ * @addtogroup Accessories
  *
- * The helper classes and functions, including Attribute, IConvert, LookupTable etc.
+ * The accessorial classes and functions, including Attribute, IConvert, LookupTable etc.
  *
  * @{
  */
@@ -169,6 +167,18 @@ public:
      */
     void set_length (unsigned int length) { m_length = length; }
 };
+
+inline bool
+operator < (const Attribute &lhs, const Attribute &rhs)
+{
+    return lhs.get_start () < rhs.get_start () ||
+           (lhs.get_start () == rhs.get_start () &&
+            (lhs.get_length () < rhs.get_length () ||
+             (lhs.get_length () == rhs.get_length () &&
+              (lhs.get_type () < rhs.get_type () ||
+               (lhs.get_type () == rhs.get_type () &&
+                (lhs.get_value () < rhs.get_value ()))))));
+}
 
 /**
  * @typedef typedef std::vector<Attribute> AttributeList

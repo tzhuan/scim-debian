@@ -9,9 +9,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -29,7 +27,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_config_base.h,v 1.19 2004/07/02 14:06:38 suzhe Exp $
+ * $Id: scim_config_base.h,v 1.22 2005/04/09 15:38:39 suzhe Exp $
  */
 
 #ifndef __SCIM_CONFIG_BASE_H
@@ -86,7 +84,6 @@ typedef Signal1<void, const ConfigPointer &> ConfigSignalVoid;
  */
 class ConfigBase : public ReferencedObject
 {
-    String           m_app_name;
     ConfigSignalVoid m_signal_reload;
 
 public:
@@ -97,9 +94,8 @@ public:
 
     /**
      * @brief Contrustor
-     * @param app_name - the name of the running application, default is "scim".
      */
-    ConfigBase (const String& app_name = String ("scim"));
+    ConfigBase ();
 
     /**
      * @brief Virtual destructor 
@@ -121,6 +117,13 @@ public:
      * @return true if its valid and ready to work.
      */
     virtual bool valid () const = 0;
+
+    /**
+     * @brief Return the name of this configuration module.
+     *
+     * This name must be same as the config module's name.
+     */
+    virtual String get_name () const = 0;
 
     /**
      * @brief Read a string from the given key.
@@ -324,18 +327,6 @@ public:
     std::vector <int> read (const String& key, const std::vector <int>& defVal) const;
 
     /**
-     * @brief Get the application's name.
-     * @return the name of the current application.
-     */
-    const String& get_app_name() const;
-
-    /**
-     * @brief Set the name of the current application.
-     * @param name - the name of the current application.
-     */
-    void set_app_name (const String& name);
-
-    /**
      * @brief connect the given slot to the reload signal.
      * @param slot - the given slot to be connected.
      * @return the Connection object, can be used to disconnect this slot.
@@ -383,11 +374,12 @@ class DummyConfig : public ConfigBase
 {
 
 public:
-    DummyConfig (const String& app_name = String ("scim"));
+    DummyConfig ();
 
     virtual ~DummyConfig ();
 
     virtual bool valid () const;
+    virtual String get_name () const;
 
     virtual bool read (const String& key, String *ret) const;
     virtual bool read (const String& key, int *ret) const;

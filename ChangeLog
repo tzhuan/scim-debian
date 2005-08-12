@@ -1,33 +1,2204 @@
-2004-12-30	06:2	James Su <suzhe@tsinghua.org.cn>
+2005-08-10	06:2	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	configure.ac (1.110.2.5) (+3 -3)
+	Files:	configure.ac (1.144) (+2 -2)
+		po/scim.pot (1.105) (+40 -40)
 
-	Bump to 1.0.2
+	Bump to 1.4.1
 
-2004-12-30	04:5	James Su <suzhe@tsinghua.org.cn>
+2005-08-09	13:2	LiuCougar <liuspider@users.sourceforge.net>
 
-	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.137.2.1) (+11 -22)
-		src/scim_backend.cpp (1.25.2.2) (+9 -31)
+	Files:	AUTHORS (1.8) (+4 -0)
+		configure.ac (1.143) (+1 -1)
+		po/pa.po (1.1) ( )
 
-	Fixed Firefox+flash freezing issue in X11 FrontEnd.
+	added pa.po, thanks to Amanpreet Singh Alam
+
+2005-08-05	16:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_attribute.h (1.7) (+13 -1)
+
+	Added operator< for Attribute.
+
+2005-08-05	01:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_debug.cpp (1.10) (+6 -3)
+		src/scim_debug.h (1.18) (+12 -36)
+
+	Fix potential crash bug when libscim and external modules use different
+	debug compile option.
+
+2005-08-02	08:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	future-plan.txt (1.1) ( )
+
+	Added future-plan.txt
+
+2005-07-30	13:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.142) (+1 -1)
+		po/scim.pot (1.104) (+1 -1)
+
+	Fixed a typo in configure script.
+
+2005-07-14	09:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_event.h (1.25) (+5 -2)
+		src/scim_keyboard_layout_data.h (1.3) (+204 -4)
+
+	Three new Keyboard Layouts (Icelandic, Lithuanian, Ukrainian) were added.
+
+2005-07-13	08:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	TODO (1.14) (+7 -1)
+		src/scim_event.cpp (1.29) (+5 -1)
+
+	Return correct ascii code for some control keys.
+
+2005-07-12	15:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.61) (+21 -0)
+		scim.pc.in (1.17) (+0 -1)
+
+	Remove scimtabledir.
+
+2005-07-12	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	docs/Makefile.am (1.6) (+2 -2)
+		docs/scim.cfg.in (1.13) (+2 -2)
+		po/Makefile.in.in (1.8) (+4 -4)
+		po/scim.pot (1.103) (+1 -1)
+
+	Fixed some path issue in build system
+
+2005-07-12	03:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	docs/scim.cfg.in (1.12) (+1 -0)
+
+	Added Uses_SCIM_FILTER
+
+2005-07-10	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.60) (+106 -0)
+
+	Updated ChangeLog
+
+2005-07-10	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.141) (+24 -23)
+
+	Bump version to 1.4.0
+
+2005-07-10	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	TODO (1.13) (+0 -10)
+		extras/gtk2_immodule/Makefile.am (1.27) (+1 -0)
+		extras/panel/Makefile.am (1.17) (+1 -0)
+		extras/setup/Makefile.am (1.12) (+1 -0)
+		modules/Config/Makefile.am (1.18) (+1 -0)
+		modules/Filter/Makefile.am (1.2) (+1 -0)
+		modules/FrontEnd/Makefile.am (1.33) (+1 -0)
+		modules/IMEngine/Makefile.am (1.10) (+1 -0)
+		modules/SetupUI/Makefile.am (1.18) (+1 -0)
+		src/Makefile.am (1.55) (+1 -0)
+		tests/Makefile.am (1.15) (+1 -0)
+		utils/Makefile.am (1.11) (+1 -0)
+
+	Fixed build issue in separated directory.
+
+2005-07-10	07:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.140) (+3 -3)
+		extras/gtk2_immodule/Makefile.am (1.26) (+1 -1)
+		modules/Config/Makefile.am (1.17) (+1 -1)
+		modules/IMEngine/Makefile.am (1.9) (+1 -1)
+		src/Makefile.am (1.54) (+1 -1)
+
+	disable ld version script by default.
+
+2005-07-08	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/cs.po (1.14) (+27 -22)
+		po/de.po (1.34) (+1 -1)
+		po/fr.po (1.27) (+21 -13)
+		po/it.po (1.17) (+1 -1)
+		po/ja.po (1.46) (+1 -1)
+		po/ko.po (1.37) (+90 -122)
+		po/scim.pot (1.102) (+1 -1)
+		po/zh_CN.po (1.153) (+1 -1)
+		po/zh_TW.po (1.152) (+4 -5)
+
+	Updated ko.po
+
+2005-07-08	05:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_debug.cpp (1.9) (+12 -1)
+		src/scim_debug.h (1.17) (+4 -5)
+
+	Fixed a compilation warning when using gcc4.
+
+2005-07-07	11:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/cs.po (1.13) (+71 -146)
+
+	Updated cs.po
+
+2005-07-06	16:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/im-scim.version-script (1.2) (+8 -8)
+		src/libscim.version-script (1.2) (+2 -5)
+
+	Hide more symbols.
+
+2005-07-06	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/zh_TW.po (1.151) (+7 -11)
+
+	Updated zh_TW.po
+
+2005-07-06	13:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/ja.po (1.45) (+2 -2)
+
+	Updated ja.po
+
+2005-07-06	09:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/fr.po (1.26) (+18 -28)
+
+	Updated fr.po
+
+2005-07-06	04:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.139) (+1 -1)
+
+	Update version to 1.3.3
+
+2005-07-06	04:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.59) (+69 -0)
+		po/cs.po (1.12) (+17 -17)
+		po/de.po (1.33) (+37 -24)
+		po/fr.po (1.25) (+17 -17)
+		po/it.po (1.16) (+17 -17)
+		po/ja.po (1.44) (+17 -17)
+		po/ko.po (1.36) (+17 -17)
+		po/scim.pot (1.101) (+12 -12)
+		po/zh_CN.po (1.152) (+17 -17)
+		po/zh_TW.po (1.150) (+18 -18)
+
+	Ready to release 1.3.3
+
+2005-07-06	03:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.138) (+1 -1)
+		modules/Config/scim_simple_config.cpp (1.35) (+7 -1)
+		modules/Config/scim_simple_config.h (1.22) (+5 -2)
+		modules/Config/scim_socket_config.cpp (1.22) (+7 -1)
+		modules/Config/scim_socket_config.h (1.11) (+5 -2)
+		modules/IMEngine/scim_socket_imengine.cpp (1.21) (+5 -2)
+		modules/IMEngine/scim_socket_imengine.h (1.13) (+7 -2)
+
+	Put some module classes into scim namespace to prevent being conflict with external classes.
+	Bump version to 1.3.3
+
+2005-07-05	16:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.137) (+8 -0)
+		extras/gtk2_immodule/Makefile.am (1.25) (+6 -0)
+		extras/gtk2_immodule/im-scim.version-script (1.1) ( )
+		modules/Config/Makefile.am (1.16) (+7 -0)
+		modules/Config/config.version-script (1.1) ( )
+		modules/IMEngine/Makefile.am (1.8) (+7 -0)
+		modules/IMEngine/imengine.version-script (1.1) ( )
+		src/Makefile.am (1.53) (+6 -0)
+		src/libscim.version-script (1.1) ( )
+		src/scim_chartraits.cpp (1.11) (+2 -1)
+
+	Use ld --version-script command to limit the exported symbols of libscim-1.0.so, im-scim.so,
+	and all Config/IMEngine modules.
+	It could workaround the incompatibility issue of libstdc++.so.5 and libstdc++.so.6 in some gtk apps.
+	This hack is known to work with realplay. But acroread still doesn't work.
+
+2005-07-05	16:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_chartraits.cpp (1.12) (+1 -2)
+
+	*** empty log message ***
+
+2005-07-03	08:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.168) (+2 -2)
+		modules/Config/scim_simple_config.cpp (1.34) (+17 -13)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.37) (+3 -3)
+		src/scim_config_agent.cpp (1.10) (+30 -18)
+
+	Let string value could be empty.
+
+2005-07-01	00:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/de.po (1.32) (+29 -40)
+
+	Updated de.po
+
+2005-06-30	10:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.167) (+1 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.177) (+3 -3)
+		po/ja.po (1.43) (+11 -7)
+		po/scim.pot (1.100) (+1 -1)
+		src/scim_panel_agent.cpp (1.7) (+6 -4)
+
+	Focus the input context, no matter whether it's already focused or not, during inputing or focusing in.
+	Update ja.po
+
+2005-06-29	10:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.58) (+145 -0)
+
+	update ChangeLog
+
+2005-06-29	10:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.136) (+2 -2)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.166) (+7 -2)
+		po/scim.pot (1.99) (+13 -13)
+		po/zh_CN.po (1.151) (+2 -2)
+
+	Ready to release 1.3.2
+
+2005-06-29	10:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.176) (+47 -29)
+
+	Support On/Off keys.
+
+2005-06-29	08:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.165) (+17 -4)
+		modules/SetupUI/scim_frontend_setup.cpp (1.6) (+7 -1)
+
+	Added a hack to clean-up the immodule when exiting, no matter whether im_module_exit () will be called.
+	Fix a small issue in frontend setup module.
+
+2005-06-28	13:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.164) (+29 -24)
+
+	Destroy all instance before exiting.
+
+2005-06-27	15:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.163) (+146 -26)
+		extras/gtk2_immodule/gtkimcontextscim.h (1.12) (+2 -2)
+		extras/panel/scim_panel_gtk.cpp (1.116) (+17 -79)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.175) (+5 -5)
+		po/cs.po (1.11) (+19 -19)
+		po/de.po (1.31) (+19 -19)
+		po/fr.po (1.24) (+19 -19)
+		po/it.po (1.15) (+19 -19)
+		po/ja.po (1.42) (+19 -19)
+		po/ko.po (1.35) (+19 -19)
+		po/scim.pot (1.98) (+19 -19)
+		po/zh_CN.po (1.150) (+20 -20)
+		po/zh_TW.po (1.149) (+19 -19)
+
+	Implement "Shared Input Method" feature in gtkimmodule.
+	Optimized gtk panel to reduce glitters.
+
+2005-06-26	16:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configs/config (1.43) (+1 -0)
+		configs/global (1.2) (+1 -0)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.162) (+53 -32)
+		extras/panel/scim_panel_gtk.cpp (1.115) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.174) (+349 -249)
+		modules/FrontEnd/scim_x11_frontend.h (1.56) (+49 -32)
+		modules/FrontEnd/scim_x11_ic.cpp (1.19) (+31 -12)
+		modules/FrontEnd/scim_x11_ic.h (1.10) (+22 -20)
+		modules/SetupUI/scim_frontend_setup.cpp (1.5) (+53 -10)
+		po/cs.po (1.10) (+63 -39)
+		po/de.po (1.30) (+101 -61)
+		po/fr.po (1.23) (+68 -42)
+		po/it.po (1.14) (+69 -43)
+		po/ja.po (1.41) (+65 -43)
+		po/ko.po (1.34) (+63 -40)
+		po/scim.pot (1.97) (+58 -39)
+		po/zh_CN.po (1.149) (+73 -43)
+		po/zh_TW.po (1.148) (+69 -43)
+		src/scim_backend.cpp (1.37) (+14 -10)
+		src/scim_backend.h (1.25) (+2 -2)
+		src/scim_config_agent.cpp (1.9) (+121 -34)
+		src/scim_config_path.h (1.35) (+6 -3)
+		src/scim_debug.cpp (1.8) (+11 -1)
+		src/scim_debug.h (1.16) (+6 -2)
+		src/scim_frontend.cpp (1.44) (+84 -1)
+		src/scim_frontend.h (1.41) (+22 -22)
+		src/scim_panel_agent.cpp (1.6) (+109 -48)
+		src/scim_panel_client.cpp (1.6) (+23 -1)
+		src/scim_panel_client.h (1.4) (+3 -1)
+		src/scim_trans_commands.h (1.9) (+3 -1)
+
+	Implement "shared input method" feature in x11 frontend.
+	added register_input_context/remove_input_context methods in PanelClient.
+	various bugfixes.
+
+2005-06-25	23:5	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	po/ja.po (1.40) (+5 -5)
+
+	updated ja
+
+2005-06-25	18:1	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	po/de.po (1.29) (+87 -913)
+
+	updated de
+
+2005-06-23	05:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/cs.po (1.9) (+11 -11)
+		po/de.po (1.28) (+11 -11)
+		po/fr.po (1.22) (+11 -11)
+		po/it.po (1.13) (+11 -11)
+		po/ja.po (1.39) (+11 -11)
+		po/ko.po (1.33) (+12 -12)
+		po/scim.pot (1.96) (+11 -11)
+		po/zh_CN.po (1.148) (+11 -11)
+		po/zh_TW.po (1.147) (+11 -11)
+
+	*** empty log message ***
+
+2005-06-23	05:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configs/config (1.42) (+1 -1)
+		extras/setup/scim_setup_ui.cpp (1.52) (+11 -1)
+		po/scim.pot (1.95) (+1 -1)
+
+	Changed some default hotkeys to avoid conflict.
+	Set windows icon in Setup UI.
+
+2005-06-22	15:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.161) (+5 -4)
+
+	Only remove snooper if it's installed when finalizing gtkimmodule.
+
+2005-06-22	15:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.160) (+8 -2)
+
+	Finalize panel connection correctly when finalizing gtkimmodule.
+
+2005-06-18	13:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_hotkey.cpp (1.8) (+6 -6)
+
+	Change the default FrontEnd KeyEvents.
+
+2005-06-17	17:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.57) (+98 -0)
+		po/scim.pot (1.94) (+1 -1)
+
+	Updated ChangeLog
+
+2005-06-17	15:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.135) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.173) (+9 -9)
+		po/cs.po (1.8) (+14 -14)
+		po/de.po (1.27) (+14 -14)
+		po/fr.po (1.21) (+39 -32)
+		po/it.po (1.12) (+44 -35)
+		po/ja.po (1.38) (+14 -14)
+		po/ko.po (1.32) (+14 -14)
+		po/scim.pot (1.93) (+1 -1)
+		po/zh_CN.po (1.147) (+14 -14)
+		po/zh_TW.po (1.146) (+14 -14)
+
+	*** empty log message ***
+
+2005-06-15	00:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configs/config (1.41) (+1 -1)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.159) (+2 -2)
+		extras/panel/scim_panel_gtk.cpp (1.114) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.172) (+12 -8)
+		po/scim.pot (1.92) (+14 -14)
+		src/scim.cpp (1.51) (+3 -3)
+		src/scim_launcher.cpp (1.9) (+6 -6)
+
+	Output all information to stdcerr.
+
+2005-06-12	14:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.113) (+6 -1)
+
+	Fixed the input window and lookup table window overlapping issue.
+
+2005-06-11	14:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_panel_agent.cpp (1.5) (+40 -2)
+		src/scim_panel_agent.h (1.2) (+20 -1)
+
+	Addes transaction_start/end signals into PanelAgent.
+
+2005-06-05	14:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/fr.po (1.20) (+85 -903)
+		po/it.po (1.11) (+92 -133)
+
+	Updated fr.po and it.po
+
+2005-06-02	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/cs.po (1.7) (+7 -7)
+		po/de.po (1.26) (+7 -7)
+		po/fr.po (1.19) (+7 -7)
+		po/it.po (1.10) (+7 -7)
+		po/ja.po (1.37) (+10 -10)
+		po/ko.po (1.31) (+7 -7)
+		po/scim.pot (1.91) (+7 -7)
+		po/zh_CN.po (1.146) (+7 -7)
+		po/zh_TW.po (1.145) (+48 -80)
+
+	Updated zh_TW.po
+
+2005-05-31	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configs/config (1.40) (+1 -0)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.171) (+4 -2)
+		src/scim_event.cpp (1.28) (+2 -2)
+
+	Added /FrontEnd/X11/OnTheSpot back.
+
+2005-05-30	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/ja.po (1.36) (+33 -33)
+
+	Updated ja.po
+
+2005-05-29	11:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/cs.po (1.6) (+1 -1)
+		po/de.po (1.25) (+1 -1)
+		po/fr.po (1.18) (+1 -1)
+		po/it.po (1.9) (+1 -1)
+		po/ja.po (1.35) (+33 -49)
+		po/ko.po (1.30) (+1 -1)
+		po/zh_CN.po (1.145) (+1 -1)
+		po/zh_TW.po (1.144) (+1 -1)
+
+	ja.po was updated.
+
+2005-05-28	14:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.56) (+583 -74)
+		scim.spec.in (1.75) (+1 -1)
+		po/scim.pot (1.90) (+1 -1)
+		po/zh_CN.po (1.144) (+1 -1)
+
+	Ready to release 1.3.0
+
+2005-05-28	13:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/setup/scim_setup_ui.cpp (1.51) (+10 -11)
+		modules/Config/scim_simple_config.cpp (1.33) (+22 -1)
+		modules/Config/scim_simple_config.h (1.21) (+3 -1)
+		modules/Filter/scim_sctc_filter.cpp (1.7) (+7 -7)
+		modules/SetupUI/scim_imengine_setup.cpp (1.8) (+794 -115)
+		po/cs.po (1.5) (+258 -96)
+		po/de.po (1.24) (+251 -104)
+		po/fr.po (1.17) (+251 -103)
+		po/it.po (1.8) (+251 -104)
+		po/ja.po (1.34) (+262 -104)
+		po/ko.po (1.29) (+246 -102)
+		po/scim.pot (1.89) (+208 -89)
+		po/zh_CN.po (1.143) (+239 -104)
+		po/zh_TW.po (1.143) (+244 -91)
+		src/scim_event.h (1.24) (+60 -1)
+		src/scim_filter.h (1.5) (+2 -2)
+		src/scim_filter_manager.cpp (1.3) (+22 -1)
+		src/scim_filter_manager.h (1.3) (+14 -1)
+
+	* Implemented Filter configuration dialog in IMEngine setup module.
+	* Fixed erasing config key bug in simple config module.
+	* Fixed a small bug in scim-setup ui code.
+	* Added some useful methods into FilterManager.
+
+2005-05-26	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/Filter/scim_sctc_filter.cpp (1.6) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.36) (+3 -1)
+
+	*** empty log message ***
+
+2005-05-26	02:2	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.158) (+2 -2)
+
+	typo
+
+2005-05-26	02:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.157) (+9 -11)
+
+	Only update preedit string/caret when necessary.
+
+2005-05-25	03:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.156) (+5 -4)
+
+	Fixed preedit caret issue when turning off OnTheSpot mode.
+
+2005-05-24	18:2	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	modules/Filter/scim_sctc_filter.cpp (1.5) (+5 -5)
+
+	updated to the latest filter module API
+
+2005-05-24	15:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	scim.spec.in (1.74) (+0 -3)
+		configs/config (1.39) (+1 -2)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.155) (+7 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.170) (+2 -3)
+		modules/SetupUI/Makefile.am (1.17) (+1 -18)
+		modules/SetupUI/scim_frontend_setup.cpp (1.4) (+89 -7)
+		modules/SetupUI/scim_imengine_setup.cpp (1.7) (+2 -1)
+		po/POTFILES.in (1.20) (+4 -1)
+		src/scim_config_path.h (1.34) (+3 -1)
+		src/scim_imengine.h (1.18) (+3 -3)
+
+	* Added /FrontEnd/OnTheSpot for all FrontEnds.
+	* /FrontEnd/X11/OnTheSpot is now obsoleted.
+	* Remove X11 FrontEnd Setup module, it's now useless.
+
+2005-05-24	12:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.112) (+16 -3)
+		modules/Filter/scim_sctc_filter.cpp (1.4) (+3 -3)
+		modules/IMEngine/scim_socket_imengine.cpp (1.20) (+177 -144)
+		modules/IMEngine/scim_socket_imengine.h (1.12) (+3 -3)
+		src/scim_backend.cpp (1.36) (+3 -24)
+		src/scim_config_path.h (1.33) (+2 -1)
+		src/scim_filter_manager.cpp (1.2) (+140 -17)
+		src/scim_filter_manager.h (1.2) (+49 -2)
+		src/scim_filter_module.cpp (1.5) (+27 -27)
+		src/scim_filter_module.h (1.6) (+11 -11)
+		src/scim_helper.cpp (1.13) (+19 -6)
+		src/scim_helper.h (1.16) (+4 -1)
+		src/scim_module.cpp (1.26) (+2 -2)
+		src/scim_panel_agent.cpp (1.4) (+4 -1)
+		src/scim_transaction.cpp (1.13) (+10 -8)
+		src/scim_transaction.h (1.10) (+3 -2)
+
+	Various bugfix and update.
+
+2005-05-17	14:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configs/config (1.38) (+2 -2)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.154) (+9 -9)
+		modules/Filter/scim_sctc_filter.cpp (1.3) (+21 -10)
+		modules/Filter/scim_sctc_filter.h (1.2) (+2 -1)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.169) (+9 -9)
+
+	* Fixed Multi-level properties triggering issue.
+	* Fixed SCTC Filter module to handle encoding correctly.
+
+2005-05-17	08:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_filter_manager.cpp (1.1) ( )
+		src/scim_filter_manager.h (1.1) ( )
+
+	Added missing scim_filter_manager.h scim_filter_manager.cpp files.
+
+2005-05-17	06:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/Filter/scim_sctc_filter.cpp (1.2) (+15 -6)
+		src/Makefile.am (1.52) (+2 -0)
+		src/scim.h (1.38) (+9 -1)
+		src/scim_backend.cpp (1.35) (+54 -10)
+		src/scim_filter_module.cpp (1.4) (+8 -8)
+		src/scim_filter_module.h (1.5) (+18 -19)
+		src/scim_helper_manager.h (1.3) (+2 -1)
+
+	added class FilterManager to load and manage all Filter modules.
+
+2005-05-16	05:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.134) (+19 -0)
+		scim.spec.in (1.73) (+13 -1)
+		data/icons/Makefile.am (1.15) (+11 -2)
+		data/icons/sctc-sc-to-tc.png (1.1) ( )
+		data/icons/sctc-tc-to-sc.png (1.1) ( )
+		data/icons/sctc.png (1.1) ( )
+		modules/Makefile.am (1.5) (+1 -1)
+		modules/Filter/.cvsignore (1.1) ( )
+		modules/Filter/Makefile.am (1.1) ( )
+		modules/Filter/scim_sctc_filter.cpp (1.1) ( )
+		modules/Filter/scim_sctc_filter.h (1.1) ( )
+		modules/Filter/scim_sctc_filter_data.h (1.1) ( )
+
+	* Added Simplified/Traditional Chinese conversion Filter.
+
+2005-05-16	01:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_filter.cpp (1.4) (+2 -2)
+		src/scim_filter.h (1.4) (+3 -3)
+		src/scim_filter_module.h (1.4) (+3 -5)
+		src/scim_helper_launcher.cpp (1.6) (+6 -3)
+
+	* Small update for Filter interface.
+	* Make scim-helper-launcher uses the default config module set in global config file.
+
+2005-05-16	01:1	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	configs/config (1.37) (+0 -7)
+
+	scim-tables is in separate package now, so the default config file should not contain its default settings
+
+2005-05-14	05:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.111) (+2 -2)
+
+	Revert the LookupTable window size limitation.
+
+2005-05-13	17:0	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	po/ja.po (1.33) (+22 -38)
+
+	updated ja
+
+2005-05-13	04:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.110) (+2 -4)
+		src/scim_filter.h (1.3) (+17 -1)
+		src/scim_filter_module.cpp (1.3) (+5 -5)
+		src/scim_filter_module.h (1.3) (+3 -3)
+		src/scim_lookup_table.cpp (1.32) (+16 -2)
+		src/scim_lookup_table.h (1.32) (+12 -1)
+		src/scim_panel_common.h (1.4) (+4 -5)
+		src/scim_transaction.cpp (1.12) (+10 -1)
+
+	* Added is_page_size_fixed() and fix_page_size(bool) methods into LookupTable class
+	  to tell FrontEnd whether it's allowed to reduce the page size.
+	* Removed the limitation of input window size of gtk panel.
+	* Changed FilterModule interface a little.
+
+2005-05-11	09:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	.cvsignore (1.5) (+1 -0)
+		Makefile.am (1.19) (+6 -1)
+		configure.ac (1.133) (+23 -8)
+		scim-x11utils.pc.in (1.1) ( )
+		scim.spec.in (1.72) (+2 -1)
+		configs/config (1.36) (+3 -3)
+		extras/gtk2_immodule/Makefile.am (1.24) (+5 -1)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.153) (+59 -127)
+		modules/FrontEnd/Makefile.am (1.32) (+2 -1)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.168) (+5 -139)
+		modules/FrontEnd/scim_x11_frontend.h (1.55) (+1 -9)
+		po/POTFILES.in (1.19) (+1 -0)
+		po/cs.po (1.4) (+37 -25)
+		po/de.po (1.23) (+38 -28)
+		po/fr.po (1.16) (+38 -28)
+		po/it.po (1.7) (+38 -28)
+		po/ja.po (1.32) (+38 -28)
+		po/ko.po (1.28) (+38 -28)
+		po/scim.pot (1.88) (+126 -114)
+		po/zh_CN.po (1.142) (+37 -28)
+		po/zh_TW.po (1.142) (+37 -25)
+		src/scim_hotkey.cpp (1.7) (+4 -4)
+		tests/scim_test_imengine.cpp (1.6) (+7 -1)
+		utils/Makefile.am (1.10) (+28 -8)
+		utils/scim_x11_utils.cpp (1.1) ( )
+		utils/scim_x11_utils.h (1.1) ( )
+		utils/scimkeyselection.cpp (1.6) (+30 -107)
+
+	* Added new utility library scim-x11utils-1.0.la to provide X11 related utilities,
+	  such as XKeyEvent <-> scim::KeyEvent conversion, etc.
+	* Better Modifiers Mapping handling.
+
+2005-05-09	13:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.152) (+6 -6)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.167) (+4 -4)
+		utils/scimkeyselection.cpp (1.5) (+5 -5)
+
+	Match alt before meta in find_modifier_bits()
+
+2005-05-07	10:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.166) (+11 -11)
+
+	Don't exit event if it's impossible to restart panel.
+
+2005-05-07	09:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.151) (+34 -20)
+
+	Fixed the Panel restart issue.
+
+2005-05-06	17:1	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.150) (+12 -4)
+
+	remove input sources from main loop when panel exits: fixed CPU load issue
+
+2005-05-06	15:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.149) (+3 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.165) (+3 -3)
+		src/scim_panel_client.cpp (1.5) (+3 -13)
+
+	* Only match encoding when switching to next/previous factory. (X11 FrontEnd)
+
+2005-05-06	03:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_helper.cpp (1.12) (+7 -1)
+		src/scim_helper.h (1.15) (+6 -1)
+		src/scim_panel_client.cpp (1.4) (+12 -1)
+		src/scim_panel_client.h (1.3) (+6 -1)
+
+	Added is_connected() method in PanelClient and HelperAgent.
+
+2005-05-05	20:2	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.148) (+2 -5)
+
+	cleanup
+
+2005-05-04	13:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.147) (+3 -1)
+
+	Don't forward hotkeys to client.
+
+2005-05-04	13:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.146) (+4 -2)
+
+	Turn off ic when selection English/Keyboard in factory menu.
+
+2005-05-04	13:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.132) (+6 -6)
+		configs/config (1.35) (+4 -4)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.145) (+19 -24)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.164) (+4 -5)
+		modules/SetupUI/scim_imengine_setup.cpp (1.6) (+8 -1)
+		src/scim_hotkey.cpp (1.6) (+6 -6)
+		src/scim_panel_client.cpp (1.3) (+30 -16)
+		utils/scimkeyselection.cpp (1.4) (+129 -5)
+		utils/scimkeyselection.h (1.4) (+3 -0)
+
+	Fixed many bugs in gtkimmodule, X11 FrontEnd and PanelClient.
+	Handle meta, super, hyper modifier keys in scimkeyselection.
+
+2005-05-03	03:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.144) (+3 -3)
+
+	Only update preedit string when necessary.
+
+2005-05-02	15:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	TODO (1.12) (+4 -0)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.143) (+695 -872)
+		extras/gtk2_immodule/gtkimcontextscim.h (1.11) (+4 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.163) (+110 -81)
+		modules/FrontEnd/scim_x11_frontend.h (1.54) (+3 -1)
+		po/POTFILES.in (1.18) (+2 -1)
+		po/cs.po (1.3) (+102 -102)
+		po/de.po (1.22) (+102 -102)
+		po/fr.po (1.15) (+102 -102)
+		po/it.po (1.6) (+102 -102)
+		po/ja.po (1.31) (+102 -102)
+		po/ko.po (1.27) (+102 -102)
+		po/zh_CN.po (1.141) (+104 -104)
+		po/zh_TW.po (1.141) (+104 -104)
+		src/scim_launcher.cpp (1.8) (+2 -2)
+		src/scim_panel_common.h (1.3) (+2 -2)
+		src/scim_transaction.cpp (1.11) (+2 -2)
+		src/scim_transaction.h (1.9) (+2 -2)
+
+	Rewrite X11 FrontEnd and gtkimmodule using PanelClient and FrontEndHotkeyMatcher.
+
+2005-04-30	09:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/SetupUI/scim_imengine_setup.cpp (1.5) (+2 -2)
+
+	Rename IMEngineHotkeyMatcher::get_hotkeys() to get_all_hotkeys().
+
+2005-04-30	08:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.162) (+449 -776)
+		modules/FrontEnd/scim_x11_frontend.h (1.53) (+39 -52)
+		modules/FrontEnd/scim_x11_ic.cpp (1.18) (+12 -27)
+		modules/FrontEnd/scim_x11_ic.h (1.9) (+21 -20)
+
+	Updated X11FrontEnd to use PanelClient and FrontEndHotkeyMatcher.
+
+2005-04-30	08:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_config_path.h (1.32) (+3 -1)
+		src/scim_frontend.cpp (1.43) (+3 -3)
+		src/scim_frontend.h (1.40) (+5 -3)
+		src/scim_hotkey.cpp (1.5) (+182 -31)
+		src/scim_hotkey.h (1.4) (+144 -5)
+		src/scim_panel_client.cpp (1.2) (+5 -3)
+		src/scim_panel_common.h (1.2) (+6 -1)
+
+	* Added FrontEndHotkeyMatcher
+	* Added ON and OFF Hotkeys for FrontEnd.
+	* Validate encoding in FrontEndBase::validate_factory().
+	* ...
+
+2005-04-30	01:4	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	src/scim_utility.cpp (1.48) (+5 -1)
+
+	fixed: scim freeze after uninstall skim if skim was setup as the default panel
+
+2005-04-24	06:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/Makefile.am (1.51) (+1 -0)
+		src/scim_helper.cpp (1.11) (+2 -2)
+		src/scim_panel_agent.cpp (1.3) (+5 -5)
+		src/scim_panel_client.cpp (1.1) ( )
+		src/scim_panel_client.h (1.2) (+106 -2)
+
+	Added scim_panel_client.cpp
+	Modified COMMIT_STRING command in Helper->PanelAgent->FrontEnd protocol to
+	use WideString instead of String.
+
+2005-04-15	10:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.142) (+15 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.161) (+24 -2)
+
+	Call update_client_capabilities().
+
+2005-04-14	17:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	TODO (1.11) (+2 -0)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.141) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.35) (+25 -1)
+		modules/FrontEnd/scim_socket_frontend.h (1.26) (+2 -1)
+		modules/IMEngine/scim_socket_imengine.cpp (1.19) (+15 -1)
+		modules/IMEngine/scim_socket_imengine.h (1.11) (+2 -1)
+		src/Makefile.am (1.50) (+4 -2)
+		src/scim_frontend.cpp (1.42) (+9 -1)
+		src/scim_frontend.h (1.39) (+8 -1)
+		src/scim_imengine.h (1.17) (+3 -2)
+		src/scim_panel_agent.cpp (1.2) (+1 -29)
+		src/scim_trans_commands.h (1.8) (+3 -1)
+
+	Added update_client_capabilities () into IMEngineInstance interface.
+
+2005-04-13	15:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.109) (+2 -2)
+
+	Use macro Uses_SCIM_PANEL_AGENT instead of Uses_SCIM_PANEL.
+
+2005-04-13	15:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim.h (1.37) (+16 -3)
+		src/scim_panel_agent.cpp (1.1) ( )
+		src/scim_panel_agent.h (1.1) ( )
+		src/scim_panel_client.h (1.1) ( )
+		src/scim_panel_common.h (1.1) ( )
+
+	Rename scim_panel.* to scim_panel_agent.*. Added scim_panel_client.h
+
+2005-04-09	15:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	TODO (1.10) (+2 -0)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.140) (+2 -2)
+		extras/panel/scim_panel_gtk.cpp (1.108) (+3 -3)
+		modules/Config/scim_simple_config.cpp (1.32) (+15 -18)
+		modules/Config/scim_simple_config.h (1.20) (+4 -2)
+		modules/Config/scim_socket_config.cpp (1.21) (+11 -6)
+		modules/Config/scim_socket_config.h (1.10) (+4 -2)
+		src/scim_config_agent.cpp (1.8) (+2 -14)
+		src/scim_config_base.cpp (1.19) (+11 -20)
+		src/scim_config_base.h (1.22) (+11 -17)
+		src/scim_config_module.cpp (1.15) (+3 -3)
+		src/scim_config_module.h (1.15) (+3 -4)
+		src/scim_helper.cpp (1.10) (+6 -5)
+		src/scim_helper.h (1.14) (+5 -3)
+		src/scim_helper_launcher.cpp (1.5) (+2 -2)
+		src/scim_launcher.cpp (1.7) (+3 -3)
+		src/scim_utility.cpp (1.47) (+9 -1)
+		src/scim_utility.h (1.36) (+6 -1)
+
+	Added get_name() into ConfigBase class.
+	Removed app name parameter of ConfigBase class.
+	Removed get_app_name() from ConfigBase class.
+
+2005-04-08	15:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_filter.cpp (1.3) (+11 -1)
+		src/scim_filter.h (1.2) (+2 -1)
+		src/scim_filter_module.cpp (1.2) (+20 -11)
+		src/scim_filter_module.h (1.2) (+24 -10)
+		src/scim_imengine.cpp (1.15) (+6 -1)
+		src/scim_imengine.h (1.16) (+38 -1)
+
+	Added update_client_capabilities() method into IMEngineInstanceBase class.
+	One Filter Module could provide multiple Filters.
+
+2005-04-05	08:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.139) (+148 -22)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.160) (+88 -10)
+		modules/FrontEnd/scim_x11_frontend.h (1.52) (+11 -2)
+		src/scim_config_path.h (1.31) (+3 -1)
+		src/scim_event.h (1.23) (+23 -45)
+		src/scim_keyevent_data.h (1.2) (+4 -8)
+		src/scim_module.cpp (1.25) (+5 -3)
+
+	Fixed Modifier Keys issue. Removed Mod1-Mod5 and ScrollLock, added Meta,Super,Hyper.
+	X11 FrontEnd and gtkimmodule will set correct Alt,Meta,Super,Hyper and NumLock state
+	according to X11 ModifierMapping.
+
+2005-04-05	01:0	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	modules/IMEngine/Makefile.am (1.7) (+0 -1)
+
+	deleted remaining stuffs of removed table IMEngine
+
+2005-04-02	16:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_filter.cpp (1.2) (+18 -18)
+
+	*** empty log message ***
+
+2005-04-02	15:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/Makefile.am (1.49) (+4 -2)
+		src/scim.h (1.36) (+8 -8)
+		src/scim_filter.cpp (1.1) ( )
+		src/scim_filter.h (1.1) ( )
+		src/scim_filter_module.cpp (1.1) ( )
+		src/scim_filter_module.h (1.1) ( )
+		src/scim_imengine.cpp (1.14) (+11 -1)
+		src/scim_imengine.h (1.15) (+17 -1)
+
+	Rename FilterIMEngine to Filter.
+
+2005-04-02	15:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/zh_TW.po (1.140) (+31 -54)
+
+	Updated zh_TW.po
+
+2005-04-01	00:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.138) (+26 -11)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.159) (+87 -1)
+		modules/FrontEnd/scim_x11_frontend.h (1.51) (+4 -1)
+		modules/FrontEnd/IMdkit/i18nClbk.c (1.2) (+2 -7)
+		modules/SetupUI/scim_frontend_setup.cpp (1.3) (+2 -2)
+
+	Fixed nested transaction sending issue in gtkimmodule.
+
+2005-03-31	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/Makefile.am (1.48) (+2 -0)
+		src/scim.h (1.35) (+19 -1)
+		src/scim_imengine.cpp (1.13) (+2 -2)
+
+	Finished scim_filter_imengine.cpp
+
+2005-03-30	14:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_imengine.cpp (1.12) (+1 -12)
+		src/scim_imengine.h (1.14) (+6 -13)
+
+	Remove set_encoding() method.
+
+2005-03-24	14:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/IMEngine/scim_socket_imengine.cpp (1.18) (+2 -2)
+
+	Fixed a compile warning.
+
+2005-03-21	05:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	tests/Makefile.am (1.14) (+1 -0)
+
+	Added missing scim_test_imengine.h into Makefile.am
+
+2005-03-16	15:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/IMEngine/scim_rawcode_imengine.cpp (1.6) (+2 -2)
+		modules/SetupUI/scim_frontend_setup.cpp (1.2) (+2 -2)
+		po/POTFILES.in (1.17) (+3 -1)
+		po/cs.po (1.2) (+402 -277)
+		po/de.po (1.21) (+347 -260)
+		po/fr.po (1.14) (+349 -258)
+		po/it.po (1.5) (+347 -260)
+		po/ja.po (1.30) (+350 -258)
+		po/ko.po (1.26) (+347 -260)
+		po/scim.pot (1.87) (+129 -68)
+		po/zh_CN.po (1.140) (+337 -260)
+		po/zh_TW.po (1.139) (+343 -257)
+		src/scim_keyboard_layout_data.h (1.2) (+1 -1)
+		src/scim_utility.cpp (1.46) (+2 -2)
+
+	Updated some strings.
+
+2005-03-16	05:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.137) (+12 -2)
+		extras/setup/scim_setup_ui.cpp (1.50) (+3 -1)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.158) (+12 -2)
+		modules/FrontEnd/scim_x11_frontend.h (1.50) (+2 -1)
+		modules/SetupUI/Makefile.am (1.16) (+8 -8)
+		modules/SetupUI/scim_frontend_setup.cpp (1.1) ( )
+		src/Makefile.am (1.47) (+6 -1)
+		src/scim_config_path.h (1.30) (+2 -1)
+		src/scim_event.cpp (1.27) (+133 -2190)
+		src/scim_event.h (1.22) (+135 -1)
+		src/scim_keyboard_layout_data.h (1.1) ( )
+		src/scim_keyevent_data.h (1.1) ( )
+		tests/scim_test_imengine.cpp (1.5) (+6 -4)
+
+	Added Keyboard Layout mapping functions.
+
+2005-03-11	16:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.131) (+2 -2)
+
+	*** empty log message ***
+
+2005-03-11	16:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.55) (+160 -4)
+		README (1.13) (+11 -6)
+
+	Update ChangeLog and README.
+
+2005-03-11	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.130) (+4 -4)
+
+	Bump version to 1.2.1
+
+2005-03-11	04:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.129) (+1 -1)
+		po/cs.po (1.1) ( )
+
+	Added cs.po
+
+2005-03-08	23:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	intl/libgnuintl.h.in (1.1) ( )
+		intl/localcharset.h (1.1) ( )
+		intl/log.c (1.1) ( )
+		intl/printf-args.c (1.1) ( )
+		intl/printf-args.h (1.1) ( )
+		intl/printf-parse.c (1.1) ( )
+		intl/printf-parse.h (1.1) ( )
+		intl/printf.c (1.1) ( )
+		intl/relocatable.c (1.1) ( )
+		intl/relocatable.h (1.1) ( )
+		intl/vasnprintf.c (1.1) ( )
+		intl/vasnprintf.h (1.1) ( )
+		intl/vasnwprintf.h (1.1) ( )
+		intl/wprintf-parse.h (1.1) ( )
+		intl/xsize.h (1.1) ( )
+		m4/intmax.m4 (1.1) ( )
+		m4/longdouble.m4 (1.1) ( )
+		m4/longlong.m4 (1.1) ( )
+		m4/nls.m4 (1.1) ( )
+		m4/po.m4 (1.1) ( )
+		m4/printf-posix.m4 (1.1) ( )
+		m4/signed.m4 (1.1) ( )
+		m4/size_max.m4 (1.1) ( )
+		m4/wchar_t.m4 (1.1) ( )
+		m4/wint_t.m4 (1.1) ( )
+		m4/xsize.m4 (1.1) ( )
+		po/scim.pot (1.86) (+247 -245)
+		src/scim_event.cpp (1.26) (+2 -2)
+
+	Added missing files.
+
+2005-03-07	14:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.136) (+4 -19)
+
+	Fixed KeyEvent forward issue.
+
+2005-03-07	05:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	m4/Makefile.am (1.4) (+1 -1)
+
+	Added intltool.m4 to Makefile.am
+
+2005-03-07	04:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ABOUT-NLS (1.3) (+567 -234)
+		bootstrap (1.7) (+0 -1)
+		config.rpath (1.2) (+152 -117)
+		configure.ac (1.128) (+1 -1)
+		intltool-extract.in (1.2) (+188 -61)
+		intltool-merge.in (1.2) (+528 -134)
+		intltool-update.in (1.2) (+624 -330)
+		mkinstalldirs (1.2) (+136 -26)
+		intl/ChangeLog (1.3) (+2 -2)
+		intl/Makefile.in (1.3) (+238 -82)
+		intl/VERSION (1.3) (+1 -1)
+		intl/bindtextdom.c (1.3) (+19 -25)
+		intl/config.charset (1.3) (+214 -72)
+		intl/dcgettext.c (1.3) (+2 -5)
+		intl/dcigettext.c (1.3) (+93 -93)
+		intl/dcngettext.c (1.3) (+4 -8)
+		intl/dgettext.c (1.3) (+4 -5)
+		intl/dngettext.c (1.3) (+6 -8)
+		intl/eval-plural.h (1.2) (+4 -12)
+		intl/explodename.c (1.2) (+7 -14)
+		intl/finddomain.c (1.2) (+4 -10)
+		intl/gettext.c (1.3) (+2 -3)
+		intl/gettextP.h (1.3) (+46 -73)
+		intl/gmo.h (1.2) (+3 -2)
+		intl/hash-string.h (1.3) (+3 -14)
+		intl/intl-compat.c (1.3) (+36 -36)
+		intl/l10nflist.c (1.3) (+15 -47)
+		intl/loadinfo.h (1.3) (+18 -29)
+		intl/loadmsgcat.c (1.3) (+252 -148)
+		intl/localcharset.c (1.3) (+39 -10)
+		intl/locale.alias (1.2) (+6 -6)
+		intl/localealias.c (1.3) (+49 -54)
+		intl/localename.c (1.2) (+424 -54)
+		intl/ngettext.c (1.3) (+3 -6)
+		intl/plural-exp.c (1.2) (+3 -5)
+		intl/plural-exp.h (1.2) (+8 -16)
+		intl/plural.c (1.3) (+746 -578)
+		intl/plural.y (1.3) (+12 -40)
+		intl/textdomain.c (1.3) (+2 -3)
+		m4/ChangeLog (1.2) (+24 -0)
+		m4/Makefile.am (1.3) (+1 -1)
+		m4/gettext.m4 (1.2) (+101 -201)
+		m4/intltool.m4 (1.1) ( )
+		m4/inttypes_h.m4 (1.2) (+4 -4)
+		m4/lib-ld.m4 (1.2) (+27 -12)
+		m4/lib-link.m4 (1.2) (+4 -7)
+		m4/lib-prefix.m4 (1.2) (+10 -3)
+		m4/progtest.m4 (1.2) (+50 -18)
+		m4/stdint_h.m4 (1.2) (+4 -4)
+		m4/uintmax_t.m4 (1.2) (+9 -6)
+		m4/ulonglong.m4 (1.2) (+6 -4)
+		po/ChangeLog (1.3) (+5 -0)
+		po/Makefile.in.in (1.7) (+156 -198)
+		po/Makevars (1.2) (+16 -0)
+		po/Rules-quot (1.2) (+5 -0)
+		po/de.po (1.20) (+1 -1)
+		po/fr.po (1.13) (+1 -1)
+		po/it.po (1.4) (+1 -1)
+		po/ko.po (1.25) (+1 -1)
+		po/scim.pot (1.85) (+1 -1)
+		po/zh_CN.po (1.139) (+1 -1)
+		po/zh_TW.po (1.138) (+1 -1)
+
+	Upgrade gettext and intltool.
+
+2005-03-04	10:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_utility.cpp (1.45) (+8 -3)
+
+	Fixed scim_get_current_language ().
+
+2005-03-03	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_utility.cpp (1.44) (+8 -2)
+		src/scim_utility.h (1.35) (+7 -1)
+
+	Fix scim_get_locale_language () to return correct result when there is a '@'
+	in locale string.
+	Add scim_get_current_language () to return the current system language directly.
+
+2005-03-02	01:5	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	po/ja.po (1.29) (+3 -3)
+
+	updated ja translation
+
+2005-02-27	14:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.54) (+132 -0)
+		po/de.po (1.19) (+4 -5)
+		po/fr.po (1.12) (+7 -3)
+		po/it.po (1.3) (+4 -5)
+		po/ja.po (1.28) (+1 -1)
+		po/ko.po (1.24) (+4 -5)
+		po/scim.pot (1.84) (+1 -1)
+		po/zh_CN.po (1.138) (+1 -1)
+		po/zh_TW.po (1.137) (+1 -1)
+
+	Updated ChangeLog.
+
+2005-02-23	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	TODO (1.9) (+1 -1)
+		configure.ac (1.127) (+3 -3)
+		scim.spec.in (1.71) (+1 -1)
+		extras/panel/scim_panel_gtk.cpp (1.107) (+3 -2)
+		modules/SetupUI/Makefile.am (1.15) (+12 -12)
+		modules/SetupUI/scim_imengine_setup.cpp (1.4) (+10 -10)
+		po/zh_CN.po (1.137) (+1 -1)
+
+	Bump to 1.2.0.
+	Rename SetupUI/imengine-setup.so to aaa-imengine-setup.so in order to let it always on top of the list.
+
+2005-02-22	08:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/de.po (1.18) (+26 -26)
+		po/fr.po (1.11) (+42 -57)
+		po/it.po (1.2) (+1025 -1149)
+		po/ja.po (1.27) (+26 -26)
+		po/ko.po (1.23) (+26 -26)
+		po/scim.pot (1.83) (+26 -26)
+		po/zh_CN.po (1.136) (+26 -26)
+		po/zh_TW.po (1.136) (+30 -30)
+
+	Updated fr.po
+
+2005-02-21	12:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_config_agent.cpp (1.7) (+58 -13)
+		src/scim_helper_launcher.cpp (1.4) (+5 -2)
+
+	Added --reload and --display options into scim-config-agent to force scim reloading the configurations.
+
+2005-02-19	16:2	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	tests/.cvsignore (1.3) (+2 -0)
+
+	*** empty log message ***
+
+2005-02-02	15:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.126) (+2 -2)
+		tests/scim_test_imengine.cpp (1.4) (+26 -15)
+		tests/scim_test_imengine.h (1.2) (+2 -1)
+
+	Prepare for 1.1.3
+
+2005-02-01	14:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/zh_TW.po (1.135) (+28 -890)
+
+	Updated zh_TW.po, thanks Jim Huang.
+
+2005-01-30	13:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	AUTHORS (1.7) (+8 -0)
+		configure.ac (1.125) (+1 -1)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.135) (+264 -207)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.34) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.157) (+16 -94)
+		modules/FrontEnd/scim_x11_frontend.h (1.49) (+1 -16)
+		po/de.po (1.17) (+1 -1)
+		po/fr.po (1.10) (+1 -1)
+		po/ja.po (1.26) (+24 -25)
+		po/ko.po (1.22) (+1 -1)
+		po/scim.pot (1.82) (+1 -1)
+		po/zh_CN.po (1.135) (+1 -1)
+		po/zh_TW.po (1.134) (+1 -1)
+		src/scim_backend.cpp (1.34) (+215 -714)
+		src/scim_backend.h (1.24) (+52 -321)
+		src/scim_event.cpp (1.25) (+1366 -1353)
+		src/scim_event.h (1.21) (+22 -21)
+		src/scim_frontend.cpp (1.41) (+371 -57)
+		src/scim_frontend.h (1.38) (+56 -2)
+		src/scim_helper_manager_server.cpp (1.6) (+2 -1)
+		src/scim_hotkey.cpp (1.4) (+3 -3)
+		src/scim_imengine.cpp (1.11) (+17 -2)
+		src/scim_imengine.h (1.13) (+18 -2)
+		src/scim_signals.h (1.12) (+25 -1)
+		src/scim_transaction.cpp (1.10) (+14 -7)
+		utils/scimkeyselection.cpp (1.3) (+3 -3)
+
+	Refactory BackEnd and FrontEnd.
+	Add entry for keyboard layout in KeyEvent.
+
+2005-01-30	13:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/it.po (1.1) ( )
+
+	Added it.po
+
+2005-01-25	15:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.106) (+8 -7)
+		src/scim_socket.cpp (1.43) (+2 -2)
+		src/scim_socket.h (1.25) (+2 -2)
+
+	More fix for PanelAgent. initialize () and valid () were added.
+
+2005-01-25	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.105) (+92 -64)
+
+	exit when PanelAgent::run returns false.
+
+2005-01-15	11:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/de.po (1.16) (+19 -19)
+		po/fr.po (1.9) (+19 -19)
+		po/ja.po (1.25) (+25 -26)
+		po/ko.po (1.21) (+19 -19)
+		po/scim.pot (1.81) (+19 -19)
+		po/zh_CN.po (1.134) (+19 -19)
+		po/zh_TW.po (1.133) (+19 -19)
+
+	Updated ja.po
+
+2005-01-15	11:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.53) (+336 -81)
+
+	Updated ChangeLog
+
+2005-01-15	11:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.134) (+17 -4)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.156) (+6 -3)
+		src/scim_helper.cpp (1.9) (+29 -1)
+		src/scim_helper.h (1.13) (+48 -7)
+		src/scim_socket.cpp (1.42) (+2 -2)
+		src/scim_trans_commands.h (1.7) (+3 -1)
+		tests/scim_test_helper.cpp (1.3) (+25 -13)
+		tests/scim_test_imengine.cpp (1.3) (+17 -13)
+
+	Helper APIs finally work.
+
+2005-01-14	16:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.124) (+18 -1)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.133) (+24 -8)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.33) (+15 -1)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.155) (+24 -18)
+		modules/IMEngine/scim_socket_imengine.cpp (1.17) (+2 -3)
+		tests/Makefile.am (1.13) (+7 -3)
+		tests/scim_test_helper.cpp (1.2) (+19 -4)
+		tests/scim_test_imengine.cpp (1.2) (+31 -8)
+
+	Helper APIs are almost workable.
+
+2005-01-14	04:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/IMEngine/scim_socket_imengine.cpp (1.16) (+6 -7)
+		tests/Makefile.am (1.12) (+28 -0)
+		tests/scim_test_helper.cpp (1.1) ( )
+		tests/scim_test_imengine.cpp (1.1) ( )
+		tests/scim_test_imengine.h (1.1) ( )
+
+	Fixed a bug in SocketIMEngine which prevents from sending helper event correctly.
+	Addes test-imengine and test-helper modules to test Helper and surrounding APIs.
+
+2005-01-13	14:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.123) (+2 -2)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.132) (+72 -19)
+		extras/setup/scim_setup_helper.cpp (1.5) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.32) (+77 -2)
+		modules/FrontEnd/scim_socket_frontend.h (1.25) (+32 -24)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.154) (+14 -1)
+		modules/FrontEnd/scim_x11_frontend.h (1.48) (+25 -22)
+		modules/IMEngine/scim_rawcode_imengine.h (1.5) (+3 -3)
+		modules/IMEngine/scim_socket_imengine.cpp (1.15) (+52 -11)
+		modules/IMEngine/scim_socket_imengine.h (1.10) (+2 -2)
+		po/de.po (1.15) (+12 -12)
+		po/fr.po (1.8) (+12 -12)
+		po/ja.po (1.24) (+12 -12)
+		po/ko.po (1.20) (+12 -12)
+		po/scim.pot (1.80) (+12 -12)
+		po/zh_CN.po (1.133) (+14 -14)
+		po/zh_TW.po (1.132) (+12 -12)
+		src/scim_backend.cpp (1.33) (+57 -22)
+		src/scim_backend.h (1.23) (+28 -19)
+		src/scim_frontend.cpp (1.40) (+21 -19)
+		src/scim_frontend.h (1.37) (+42 -1)
+		src/scim_helper.cpp (1.8) (+19 -19)
+		src/scim_helper.h (1.12) (+16 -13)
+		src/scim_imengine.cpp (1.10) (+63 -20)
+		src/scim_imengine.h (1.12) (+68 -19)
+		src/scim_trans_commands.h (1.6) (+3 -1)
+		tests/testpanel.cpp (1.15) (+12 -12)
+
+	Implemented get_surrounding_text/delete_surrounding_text
+	Added parameter "const HelperAgent *" into signal-slot functions of HelperAgent.
+
+2005-01-11	01:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_helper_manager_server.cpp (1.5) (+2 -1)
+		src/scim_transaction.cpp (1.9) (+2 -1)
+
+	Fixed two stupid return value bugs.
+
+2005-01-10	11:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.122) (+2 -2)
+
+	Bump to 1.1.1
+
+2005-01-10	11:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/SetupUI/scim_imengine_setup.cpp (1.3) (+46 -45)
+
+	Load factory list in load_config ().
+
+2005-01-10	08:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.131) (+3 -21)
+		extras/gtk2_immodule/gtkimcontextscim.h (1.10) (+2 -2)
+		extras/gtk2_immodule/imscim.cpp (1.10) (+1 -1)
+		extras/panel/scim_panel_gtk.cpp (1.104) (+3 -3)
+		extras/setup/scim_setup_helper.cpp (1.4) (+2 -2)
+		extras/setup/scim_setup_module.cpp (1.9) (+2 -2)
+		extras/setup/scim_setup_module.h (1.9) (+2 -2)
+		extras/setup/scim_setup_ui.cpp (1.49) (+2 -2)
+		extras/setup/scim_setup_ui.h (1.23) (+2 -2)
+		modules/Config/scim_simple_config.cpp (1.31) (+2 -2)
+		modules/Config/scim_simple_config.h (1.19) (+2 -2)
+		modules/Config/scim_socket_config.cpp (1.20) (+2 -2)
+		modules/Config/scim_socket_config.h (1.9) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.31) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.h (1.24) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.153) (+2 -17)
+		modules/FrontEnd/scim_x11_frontend.h (1.47) (+2 -4)
+		modules/FrontEnd/scim_x11_ic.cpp (1.17) (+2 -2)
+		modules/FrontEnd/scim_x11_ic.h (1.8) (+2 -2)
+		modules/IMEngine/scim_rawcode_imengine.cpp (1.5) (+2 -2)
+		modules/IMEngine/scim_rawcode_imengine.h (1.4) (+2 -2)
+		modules/IMEngine/scim_socket_imengine.cpp (1.14) (+2 -2)
+		modules/IMEngine/scim_socket_imengine.h (1.9) (+2 -2)
+		modules/SetupUI/scim_imengine_setup.cpp (1.2) (+3 -3)
+		modules/SetupUI/scim_panel_gtk_setup.cpp (1.14) (+2 -2)
+		po/POTFILES.in (1.16) (+29 -6)
+		po/de.po (1.14) (+243 -158)
+		po/fr.po (1.7) (+241 -156)
+		po/ja.po (1.23) (+240 -155)
+		po/ko.po (1.19) (+240 -155)
+		po/scim.pot (1.79) (+154 -122)
+		po/zh_CN.po (1.132) (+223 -155)
+		po/zh_TW.po (1.131) (+227 -150)
+		src/scim.cpp (1.50) (+2 -2)
+		src/scim.h (1.34) (+2 -2)
+		src/scim_attribute.h (1.6) (+2 -2)
+		src/scim_backend.cpp (1.32) (+2 -2)
+		src/scim_backend.h (1.22) (+2 -2)
+		src/scim_bind.h (1.10) (+2 -2)
+		src/scim_chartraits.cpp (1.10) (+2 -2)
+		src/scim_compose_key.cpp (1.6) (+2 -2)
+		src/scim_compose_key.h (1.4) (+2 -2)
+		src/scim_config_agent.cpp (1.6) (+2 -2)
+		src/scim_config_base.cpp (1.18) (+2 -2)
+		src/scim_config_base.h (1.21) (+2 -2)
+		src/scim_config_module.cpp (1.14) (+2 -2)
+		src/scim_config_module.h (1.14) (+2 -2)
+		src/scim_config_path.h (1.29) (+2 -2)
+		src/scim_connection.cpp (1.7) (+2 -2)
+		src/scim_connection.h (1.10) (+2 -2)
+		src/scim_debug.cpp (1.7) (+2 -2)
+		src/scim_debug.h (1.15) (+2 -2)
+		src/scim_event.cpp (1.24) (+2 -2)
+		src/scim_exception.h (1.10) (+2 -2)
+		src/scim_frontend.cpp (1.39) (+2 -2)
+		src/scim_frontend.h (1.36) (+2 -2)
+		src/scim_frontend_module.cpp (1.13) (+2 -2)
+		src/scim_frontend_module.h (1.16) (+2 -2)
+		src/scim_global_config.cpp (1.6) (+2 -2)
+		src/scim_global_config.h (1.4) (+2 -2)
+		src/scim_helper.h (1.11) (+2 -2)
+		src/scim_helper_manager.h (1.2) (+2 -2)
+		src/scim_helper_module.h (1.6) (+2 -2)
+		src/scim_iconv.cpp (1.17) (+2 -2)
+		src/scim_iconv.h (1.17) (+2 -2)
+		src/scim_imengine.cpp (1.9) (+2 -2)
+		src/scim_imengine.h (1.11) (+2 -2)
+		src/scim_imengine_module.cpp (1.3) (+2 -2)
+		src/scim_imengine_module.h (1.4) (+2 -2)
+		src/scim_launcher.cpp (1.6) (+2 -2)
+		src/scim_lookup_table.cpp (1.31) (+2 -2)
+		src/scim_lookup_table.h (1.31) (+2 -2)
+		src/scim_module.cpp (1.24) (+2 -2)
+		src/scim_module.h (1.19) (+2 -2)
+		src/scim_object.cpp (1.9) (+2 -2)
+		src/scim_object.h (1.9) (+2 -2)
+		src/scim_pointer.h (1.11) (+2 -2)
+		src/scim_private.cpp (1.6) (+2 -2)
+		src/scim_private.h (1.11) (+2 -2)
+		src/scim_property.h (1.7) (+2 -2)
+		src/scim_signals.cpp (1.7) (+2 -2)
+		src/scim_signals.h (1.11) (+2 -2)
+		src/scim_slot.cpp (1.5) (+2 -2)
+		src/scim_slot.h (1.8) (+2 -2)
+		src/scim_socket.cpp (1.41) (+2 -2)
+		src/scim_socket.h (1.24) (+2 -2)
+		src/scim_trans_commands.h (1.5) (+2 -2)
+		src/scim_transaction.cpp (1.8) (+2 -2)
+		src/scim_transaction.h (1.8) (+2 -2)
+		src/scim_utility.cpp (1.43) (+2 -2)
+		src/scim_utility.h (1.34) (+2 -2)
+
+	Update copyright information and po files.
+
+2005-01-10	07:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	scim.spec.in (1.70) (+1 -0)
+		configs/config (1.34) (+5 -5)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.130) (+8 -8)
+		extras/setup/scim_setup_ui.cpp (1.48) (+3 -498)
+		extras/setup/scim_setup_ui.h (1.22) (+1 -21)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.152) (+6 -6)
+		modules/FrontEnd/scim_x11_frontend.h (1.46) (+3 -3)
+		modules/SetupUI/Makefile.am (1.14) (+15 -0)
+		modules/SetupUI/scim_imengine_setup.cpp (1.1) ( )
+		src/scim_config_path.h (1.28) (+9 -9)
+		src/scim_hotkey.cpp (1.3) (+40 -40)
+		src/scim_hotkey.h (1.3) (+57 -57)
+
+	Split IMEngine global setup into a separated module.
+
+2005-01-09	14:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.129) (+4 -4)
+
+	*** empty log message ***
+
+2005-01-09	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/ja.po (1.22) (+15 -19)
+
+	Update ja.po
+
+2005-01-09	14:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	scim.spec.in (1.69) (+1 -0)
+
+	Added frontend-hotkeys-setup.so into spec file.
+
+2005-01-09	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/SetupUI/Makefile.am (1.13) (+18 -13)
+
+	Split the Hot Keys setting into a separated module.
+
+2005-01-09	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.121) (+0 -27)
+		scim.spec.in (1.68) (+3 -18)
+		configs/Makefile.am (1.8) (+1 -13)
+		configs/config (1.33) (+5 -5)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.128) (+61 -67)
+		modules/Config/Makefile.am (1.15) (+1 -21)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.151) (+78 -103)
+		modules/FrontEnd/scim_x11_frontend.h (1.45) (+7 -8)
+		src/scim_config_path.h (1.27) (+8 -8)
+		src/scim_frontend.h (1.35) (+2 -1)
+
+	* Remove GConf Config module, it seems that this module is almost useless.
+	* Use new configuration key strings for FrontEnd HotKeys.
+	* Modify gtkimmodule and x11 frontend to use HotKeyMatcher.
+
+2005-01-09	11:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_hotkey.cpp (1.2) (+19 -1)
+		src/scim_hotkey.h (1.2) (+9 -1)
+
+	Added get_hot_keys () in IMEngineHotKeyMatcher.
+
+2005-01-08	17:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.120) (+5 -5)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.150) (+20 -1)
+		modules/FrontEnd/scim_x11_frontend.h (1.44) (+31 -29)
+		src/Makefile.am (1.46) (+3 -1)
+		src/scim.h (1.33) (+12 -1)
+		src/scim_backend.cpp (1.31) (+9 -1)
+		src/scim_backend.h (1.21) (+8 -1)
+		src/scim_config_path.h (1.26) (+24 -22)
+		src/scim_event.cpp (1.23) (+2 -1)
+		src/scim_event.h (1.20) (+4 -3)
+		src/scim_frontend.cpp (1.38) (+7 -1)
+		src/scim_frontend.h (1.34) (+8 -1)
+		src/scim_hotkey.cpp (1.1) ( )
+		src/scim_hotkey.h (1.1) ( )
+
+	Added HotKey support.
+
+2005-01-07	15:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.119) (+10 -1)
+		extras/panel/scim_panel_gtk.cpp (1.103) (+14 -5)
+		extras/setup/scim_setup_ui.cpp (1.47) (+13 -4)
+		modules/Config/scim_simple_config.cpp (1.30) (+24 -25)
+		modules/Config/scim_simple_config.h (1.18) (+13 -4)
+		modules/FrontEnd/scim_socket_frontend.h (1.23) (+10 -5)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.149) (+3 -4)
+		modules/FrontEnd/scim_x11_frontend.h (1.43) (+12 -2)
+		modules/FrontEnd/scim_x11_ic.cpp (1.16) (+1 -8)
+		modules/FrontEnd/scim_x11_ic.h (1.7) (+10 -3)
+		modules/IMEngine/scim_socket_imengine.cpp (1.13) (+14 -6)
+		src/scim_backend.cpp (1.30) (+12 -4)
+		src/scim_global_config.cpp (1.5) (+23 -15)
+		src/scim_helper_manager_server.cpp (1.4) (+11 -4)
+		src/scim_stl_map.h (1.1) ( )
+
+	Added option to choose between hash_map and map.
+
+2005-01-07	06:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	scim.spec.in (1.67) (+1 -1)
+
+	Don't strip.
+
+2005-01-06	08:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.118) (+1 -1)
+
+	Set libtool option correctly.
+
+2005-01-06	01:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/de.po (1.13) (+1 -1)
+		po/fr.po (1.6) (+1 -1)
+		po/ja.po (1.21) (+1 -1)
+		po/ko.po (1.18) (+1 -1)
+		po/scim.pot (1.78) (+1 -1)
+		po/zh_CN.po (1.131) (+1 -1)
+		po/zh_TW.po (1.130) (+1 -1)
+
+	*** empty log message ***
+
+2005-01-05	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_helper.cpp (1.7) (+2 -2)
+		src/scim_helper_launcher.cpp (1.3) (+2 -2)
+		src/scim_helper_manager.cpp (1.2) (+2 -2)
+		src/scim_helper_manager_server.cpp (1.3) (+2 -2)
+		src/scim_helper_module.cpp (1.5) (+2 -2)
+		src/scim_types.h.in (1.2) (+2 -3)
+		tests/testiconvert.cpp (1.2) (+2 -2)
+		tests/testlang.cpp (1.2) (+2 -2)
+		tests/testpanel.cpp (1.14) (+2 -2)
+		tests/testsocketclient.cpp (1.3) (+2 -2)
+		tests/testsocketserver.cpp (1.2) (+2 -2)
+
+	Updated copyright info.
+
+2005-01-05	13:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.52) (+709 -158)
+
+	Updated ChangeLog.
+
+2005-01-05	13:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_helper.h (1.10) (+62 -2)
+
+	Updated some comment.
+
+2005-01-05	10:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/setup/.cvsignore (1.3) (+2 -0)
+		src/.cvsignore (1.5) (+3 -1)
+
+	Updated .cvsignore files.
+
+2005-01-05	10:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/POTFILES.in (1.15) (+0 -4)
+		po/de.po (1.12) (+691 -901)
+		po/fr.po (1.5) (+694 -909)
+		po/ja.po (1.20) (+630 -863)
+		po/ko.po (1.17) (+656 -871)
+		po/scim.pot (1.77) (+9 -787)
+		po/zh_CN.po (1.130) (+562 -827)
+		po/zh_TW.po (1.129) (+613 -840)
+
+	Removed table IMEngine completely.
+
+2005-01-05	06:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.117) (+0 -16)
+		scim.spec.in (1.66) (+3 -12)
+		data/icons/Makefile.am (1.14) (+0 -1)
+		modules/IMEngine/Makefile.am (1.6) (+0 -29)
+		modules/SetupUI/Makefile.am (1.12) (+0 -21)
+
+	Split table IMEngine into scim-tables package.
+
+2005-01-04	01:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_lookup_table.cpp (1.30) (+3 -1)
+
+	*** empty log message ***
+
+2005-01-04	01:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_utility.cpp (1.42) (+2 -2)
+
+	Fixed a compilation issue with gcc-4.0.
+
+2005-01-03	07:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	scim.spec.in (1.65) (+9 -3)
+		po/de.po (1.11) (+4 -3)
+		po/fr.po (1.4) (+4 -3)
+		po/ja.po (1.19) (+4 -3)
+		po/ko.po (1.16) (+4 -3)
+		po/scim.pot (1.76) (+2 -2)
+		po/zh_CN.po (1.129) (+3 -3)
+		po/zh_TW.po (1.128) (+4 -3)
+
+	Updated spec file.
+
+2005-01-03	07:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/setup/scim_setup_helper.cpp (1.3) (+1 -1)
+		extras/setup/scim_setup_helper.cpp (1.2) (+1 -1)
+		extras/setup/scim_setup_module.cpp (1.8) (+0 -0)
+		extras/setup/scim_setup_module.cpp (1.7) (+1 -1)
+		extras/setup/scim_setup_module.h (1.8) (+0 -0)
+		extras/setup/scim_setup_module.h (1.7) (+1 -1)
+		extras/setup/scim_setup_ui.cpp (1.46) (+0 -0)
+		extras/setup/scim_setup_ui.cpp (1.45) (+1 -1)
+		extras/setup/scim_setup_ui.h (1.21) (+0 -0)
+		extras/setup/scim_setup_ui.h (1.20) (+1 -1)
+
+	*** empty log message ***
+
+2005-01-03	07:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/zh_CN.po (1.128) (+2 -2)
+
+	*** empty log message ***
+
+2005-01-03	06:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	data/icons/menu.png (1.2) (+2 -4)
+		extras/panel/scim_panel_gtk.cpp (1.102) (+60 -1)
+		modules/SetupUI/scim_panel_gtk_setup.cpp (1.13) (+23 -23)
+		po/POTFILES.in (1.14) (+1 -1)
+		po/de.po (1.10) (+190 -180)
+		po/fr.po (1.3) (+273 -242)
+		po/ja.po (1.18) (+190 -180)
+		po/ko.po (1.15) (+190 -180)
+		po/scim.pot (1.75) (+168 -179)
+		po/zh_CN.po (1.127) (+189 -182)
+		po/zh_TW.po (1.127) (+189 -182)
+
+	Added command menu button to panel toolbar.
+
+2005-01-03	05:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	data/icons/Makefile.am (1.13) (+4 -2)
+		data/icons/menu.png (1.1) ( )
+		data/icons/menu.xpm (1.1) ( )
+
+	Added menu icons
+
+2005-01-03	05:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	data/icons/menu.xpm (1.2) (+1 -1)
+
+	*** empty log message ***
+
+2005-01-03	03:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.116) (+18 -0)
+		data/icons/Makefile.am (1.12) (+1 -1)
+		extras/gtk2_immodule/Makefile.am (1.23) (+8 -9)
+		extras/panel/Makefile.am (1.16) (+7 -6)
+		extras/panel/scim_panel_gtk.cpp (1.101) (+75 -37)
+		extras/setup/Makefile.am (1.11) (+10 -15)
+		extras/setup/scim-setup.in (1.1) ( )
+		modules/Config/Makefile.am (1.14) (+6 -5)
+		modules/FrontEnd/Makefile.am (1.31) (+6 -7)
+		modules/IMEngine/Makefile.am (1.5) (+7 -7)
+		modules/SetupUI/Makefile.am (1.11) (+7 -6)
+		src/Makefile.am (1.45) (+6 -8)
+		src/scim_helper_launcher.cpp (1.2) (+47 -1)
+		src/scim_helper_manager_server.cpp (1.2) (+12 -45)
+		src/scim_launcher.cpp (1.5) (+2 -32)
+		src/scim_socket.cpp (1.40) (+5 -3)
+		src/scim_utility.cpp (1.41) (+31 -1)
+		src/scim_utility.h (1.33) (+6 -1)
+		tests/Makefile.am (1.11) (+6 -1)
+
+	Update Makefile.am, configure.ac. Addes scim-setup.in
+
+2005-01-03	02:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/setup/Makefile.am (1.10) (+24 -6)
+		extras/setup/scim_setup_helper.cpp (1.1) ( )
+		extras/setup/scim_setup_ui.cpp (1.44) (+33 -166)
+		extras/setup/scim_setup_ui.h (1.19) (+5 -9)
+
+	New Setup Helper Module.
+
+2005-01-02	16:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/Makefile.am (1.44) (+11 -1)
+		src/scim.h (1.32) (+10 -2)
+		src/scim_config_path.h (1.25) (+4 -1)
+		src/scim_helper.cpp (1.6) (+23 -1)
+		src/scim_helper.h (1.9) (+145 -6)
+		src/scim_helper_launcher.cpp (1.1) ( )
+		src/scim_helper_manager.cpp (1.1) ( )
+		src/scim_helper_manager.h (1.1) ( )
+		src/scim_helper_manager_server.cpp (1.1) ( )
+		src/scim_helper_module.cpp (1.4) (+3 -131)
+		src/scim_helper_module.h (1.5) (+8 -59)
+		src/scim_socket.cpp (1.39) (+21 -3)
+		src/scim_socket.h (1.23) (+6 -1)
+		src/scim_trans_commands.h (1.4) (+5 -1)
+
+	Implemented new class HelperManager, program scim-helper-launcher and scim-helper-manager.
+
+2004-12-31	06:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.148) (+11 -22)
+		src/Makefile.am (1.43) (+1 -0)
+		src/scim_helper.cpp (1.5) (+8 -4)
+		src/scim_helper.h (1.8) (+12 -2)
+		tests/testpanel.cpp (1.13) (+103 -127)
+
+	Updated HelperAgent,PanelAgent and testpanel.
+
+2004-12-29	02:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.100) (+131 -308)
+		src/scim.cpp (1.49) (+1 -39)
+
+	Now HEAD is workable again.
+
+2004-12-27	15:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.99) (+376 -402)
+
+	Implementing new GTK Panel.
+
+2004-12-27	12:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_lookup_table.cpp (1.29) (+3 -27)
+		src/scim_lookup_table.h (1.30) (+3 -27)
+		src/scim_transaction.cpp (1.7) (+4 -6)
+
+	Remove description support in LookupTable, it's hard to implement.
+
+2004-12-27	12:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_lookup_table.cpp (1.28) (+43 -28)
+		src/scim_lookup_table.h (1.29) (+7 -6)
+
+	Hide details of class CommonLookupTable.
+
+2004-12-26	14:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.115) (+1 -1)
+		extras/gtk2_immodule/Makefile.am (1.22) (+1 -1)
+		extras/panel/Makefile.am (1.15) (+1 -1)
+		extras/panel/scim_panel_gtk.cpp (1.98) (+118 -909)
+		extras/setup/Makefile.am (1.9) (+1 -1)
+		modules/Config/Makefile.am (1.13) (+3 -3)
+		modules/FrontEnd/Makefile.am (1.30) (+2 -2)
+		modules/IMEngine/Makefile.am (1.4) (+4 -4)
+		modules/SetupUI/Makefile.am (1.10) (+3 -3)
+		src/Makefile.am (1.42) (+7 -7)
+		tests/Makefile.am (1.10) (+5 -5)
+		utils/Makefile.am (1.9) (+1 -1)
+
+	New SCIM WIP.
+
+2004-12-25	16:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/Makefile.am (1.21) (+1 -1)
+		extras/panel/Makefile.am (1.14) (+1 -1)
+		extras/setup/Makefile.am (1.8) (+1 -1)
+		modules/Config/Makefile.am (1.12) (+3 -3)
+		modules/FrontEnd/Makefile.am (1.29) (+2 -2)
+		modules/IMEngine/Makefile.am (1.3) (+4 -4)
+		modules/SetupUI/Makefile.am (1.9) (+3 -3)
+		src/Makefile.am (1.41) (+7 -7)
+		src/scim.h (1.31) (+2 -1)
+		tests/Makefile.am (1.9) (+5 -5)
+		utils/Makefile.am (1.8) (+1 -1)
+
+	New SCIM WIP.
+
+2004-12-25	04:5	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.147) (+2 -2)
+
+	New SCIM WIP.
+
+2004-12-22	15:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	docs/scim.cfg.in (1.11) (+1 -0)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.127) (+8 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.146) (+8 -3)
+
+	New SCIM WIP.
+
+2004-12-22	15:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/Makefile.am (1.40) (+2 -0)
+		src/scim.h (1.30) (+10 -1)
+
+	Added scim_panel.{h,cpp}
+
+2004-12-13	02:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/panel/scim_panel_gtk.cpp (1.97) (+124 -214)
+
+	New gtk panel WIP.
+
+2004-12-11	09:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_lookup_table.cpp (1.27) (+25 -3)
+		src/scim_lookup_table.h (1.28) (+29 -3)
+		src/scim_property.h (1.6) (+4 -2)
+		src/scim_transaction.cpp (1.6) (+7 -8)
+
+	Add description to each candidate in LookupTable.
+
+2004-12-04	15:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	docs/scim.cfg.in (1.10) (+33 -25)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.126) (+7 -2)
+		extras/gtk2_immodule/imscim.cpp (1.9) (+0 -2)
+		extras/panel/scim_panel_gtk.cpp (1.96) (+461 -163)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.145) (+8 -3)
+		src/scim_frontend_module.h (1.15) (+5 -1)
+		src/scim_helper.cpp (1.4) (+2 -2)
+		src/scim_helper_module.h (1.4) (+2 -2)
+		src/scim_trans_commands.h (1.3) (+277 -27)
+		src/scim_utility.h (1.32) (+1 -4)
+
+	Helper implementation WIP.
 
 2004-12-01	14:4	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	src/scim_utility.cpp (1.37.2.1) (+2 -1)
+	Files:	src/scim_utility.cpp (1.40) (+2 -1)
 
 	Added ne_NP (Nepali language) into the language list.
 
+2004-11-30	16:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_helper.h (1.7) (+5 -4)
+		src/scim_launcher.cpp (1.4) (+1 -8)
+		src/scim_trans_commands.h (1.2) (+157 -2)
+
+	Added more comments in scim_trans_commands.h
+
+2004-11-26	13:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_frontend.cpp (1.37) (+7 -1)
+		src/scim_frontend.h (1.33) (+8 -1)
+		src/scim_helper.cpp (1.3) (+1 -4)
+		src/scim_helper.h (1.6) (+10 -1)
+
+	Added FrontEnd::get_instance_uuid ()
+
+2004-11-20	14:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_backend.cpp (1.29) (+16 -10)
+		src/scim_helper_module.cpp (1.3) (+99 -31)
+		src/scim_helper_module.h (1.3) (+58 -5)
+
+	Added HelperModuleManager.
+
+2004-11-18	03:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_helper_module.cpp (1.2) (+3 -3)
+		src/scim_helper_module.h (1.2) (+57 -2)
+		src/scim_imengine_module.h (1.3) (+2 -2)
+
+	Added some comments.
+
+2004-11-17	17:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_trans_commands.h (1.1) ( )
+
+	Put Transaction commands into scim_trans_commands.h
+
+2004-11-17	17:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/Makefile.am (1.39) (+2 -1)
+		src/scim.h (1.29) (+9 -1)
+		src/scim_helper.h (1.5) (+2 -2)
+		src/scim_helper_module.cpp (1.1) ( )
+		src/scim_helper_module.h (1.1) ( )
+
+	Added HelperModule class.
+
 2004-11-15	14:4	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.116.2.3) (+32 -12)
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.125) (+112 -12)
+		extras/panel/scim_panel_gtk.cpp (1.95) (+3 -3)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.30) (+56 -1)
+		modules/FrontEnd/scim_socket_frontend.h (1.22) (+6 -1)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.144) (+66 -1)
+		modules/FrontEnd/scim_x11_frontend.h (1.42) (+7 -1)
+		modules/IMEngine/scim_socket_imengine.cpp (1.12) (+45 -1)
+		modules/IMEngine/scim_socket_imengine.h (1.8) (+2 -1)
+		src/scim_helper.cpp (1.2) (+2 -2)
 
-	Fixed gnumeric killing data issue.
+	Implement start_helper, stop_helper, send_helper_event in SocketFrontEnd, SocketIMEngine and Gtk IMModule.
 
-2004-11-08	01:5	James Su <suzhe@tsinghua.org.cn>
+2004-11-15	05:5	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	src/scim_socket.cpp (1.31.2.1) (+3 -5)
+	Files:	configure.ac (1.114) (+1 -0)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.124) (+3 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.143) (+3 -3)
+		src/Makefile.am (1.38) (+3 -1)
+		src/scim.h (1.28) (+10 -1)
+		src/scim_helper.cpp (1.1) ( )
+		src/scim_helper.h (1.4) (+8 -7)
 
-	Fixed a bug in SocketServer::close_connection ().
+	Added scim_helper.cpp
+
+2004-11-14	16:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.123) (+1 -2)
+		extras/panel/scim_panel_gtk.cpp (1.94) (+1 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.142) (+1 -2)
+		src/scim.h (1.27) (+4 -7)
+		src/scim_helper.h (1.3) (+5 -2)
+		src/scim_transaction.h (1.7) (+1 -88)
+		tests/testpanel.cpp (1.12) (+1 -2)
+
+	Removed scim_panel.h, added scim_trans_commands.h instead.
+
+2004-11-14	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.122) (+2 -2)
+		extras/gtk2_immodule/gtkimcontextscim.h (1.9) (+2 -2)
+		extras/gtk2_immodule/imscim.cpp (1.8) (+3 -2)
+		extras/panel/scim_panel_gtk.cpp (1.93) (+2 -2)
+		extras/setup/scim_setup_module.cpp (1.6) (+2 -2)
+		extras/setup/scim_setup_module.h (1.6) (+2 -2)
+		extras/setup/scim_setup_ui.cpp (1.43) (+2 -2)
+		extras/setup/scim_setup_ui.h (1.18) (+2 -2)
+		modules/Config/scim_simple_config.cpp (1.29) (+2 -2)
+		modules/Config/scim_simple_config.h (1.17) (+2 -2)
+		modules/Config/scim_socket_config.cpp (1.19) (+2 -2)
+		modules/Config/scim_socket_config.h (1.8) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.29) (+2 -2)
+		modules/FrontEnd/scim_socket_frontend.h (1.21) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.141) (+2 -2)
+		modules/FrontEnd/scim_x11_frontend.h (1.41) (+2 -2)
+		modules/FrontEnd/scim_x11_ic.cpp (1.15) (+2 -2)
+		modules/FrontEnd/scim_x11_ic.h (1.6) (+2 -2)
+		modules/IMEngine/scim_rawcode_imengine.cpp (1.4) (+2 -2)
+		modules/IMEngine/scim_rawcode_imengine.h (1.3) (+2 -2)
+		modules/IMEngine/scim_socket_imengine.cpp (1.11) (+2 -2)
+		modules/IMEngine/scim_socket_imengine.h (1.7) (+2 -2)
+		modules/SetupUI/scim_panel_gtk_setup.cpp (1.12) (+2 -3)
+		src/scim.cpp (1.48) (+2 -4)
+		src/scim.h (1.26) (+2 -4)
+		src/scim_attribute.h (1.5) (+2 -4)
+		src/scim_backend.cpp (1.28) (+2 -3)
+		src/scim_backend.h (1.20) (+2 -4)
+		src/scim_bind.h (1.9) (+2 -4)
+		src/scim_chartraits.cpp (1.9) (+2 -3)
+		src/scim_compose_key.cpp (1.5) (+2 -3)
+		src/scim_compose_key.h (1.3) (+2 -5)
+		src/scim_config_agent.cpp (1.5) (+2 -4)
+		src/scim_config_base.cpp (1.17) (+2 -3)
+		src/scim_config_base.h (1.20) (+2 -4)
+		src/scim_config_module.cpp (1.13) (+2 -2)
+		src/scim_config_module.h (1.13) (+2 -4)
+		src/scim_config_path.h (1.24) (+2 -4)
+		src/scim_connection.cpp (1.6) (+2 -2)
+		src/scim_connection.h (1.9) (+2 -4)
+		src/scim_debug.cpp (1.6) (+2 -2)
+		src/scim_debug.h (1.14) (+2 -4)
+		src/scim_event.cpp (1.22) (+2 -2)
+		src/scim_event.h (1.19) (+2 -4)
+		src/scim_exception.h (1.9) (+2 -4)
+		src/scim_frontend.cpp (1.36) (+2 -2)
+		src/scim_frontend.h (1.32) (+2 -5)
+		src/scim_frontend_module.cpp (1.12) (+2 -2)
+		src/scim_frontend_module.h (1.14) (+2 -4)
+		src/scim_helper.h (1.2) (+7 -4)
+		src/scim_iconv.cpp (1.16) (+2 -2)
+		src/scim_iconv.h (1.16) (+2 -4)
+		src/scim_imengine.cpp (1.8) (+2 -2)
+		src/scim_imengine.h (1.10) (+2 -5)
+		src/scim_imengine_module.cpp (1.2) (+2 -2)
+		src/scim_imengine_module.h (1.2) (+2 -4)
+		src/scim_launcher.cpp (1.3) (+2 -5)
+		src/scim_lookup_table.cpp (1.26) (+2 -2)
+		src/scim_lookup_table.h (1.27) (+2 -4)
+		src/scim_module.cpp (1.23) (+2 -2)
+		src/scim_module.h (1.18) (+2 -4)
+		src/scim_object.cpp (1.8) (+2 -2)
+		src/scim_object.h (1.8) (+2 -4)
+		src/scim_pointer.h (1.10) (+2 -4)
+		src/scim_private.cpp (1.5) (+2 -2)
+		src/scim_private.h (1.10) (+2 -4)
+		src/scim_signals.cpp (1.6) (+2 -2)
+		src/scim_signals.h (1.10) (+2 -4)
+		src/scim_slot.cpp (1.4) (+2 -2)
+		src/scim_slot.h (1.7) (+2 -4)
+		src/scim_socket.cpp (1.38) (+2 -2)
+		src/scim_socket.h (1.22) (+2 -4)
+		src/scim_transaction.h (1.6) (+2 -4)
+		src/scim_utility.cpp (1.39) (+2 -2)
+		src/scim_utility.h (1.31) (+2 -4)
+
+	Updated copyright information.
+
+2004-11-12	14:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_backend.h (1.19) (+2 -2)
+		src/scim_helper.h (1.1) ( )
+		src/scim_socket.cpp (1.37) (+4 -2)
+		src/scim_socket.h (1.21) (+3 -2)
+
+	Added scim_helper.h
+
+2004-11-10	00:3	LiuCougar <liuspider@users.sourceforge.net>
+
+	Files:	configure.ac (1.113) (+1 -1)
+		po/fr.po (1.2) (+1994 -0)
+
+	added french translation, thanks to Damien Menanteau <damien.menanteau ZAI cegetel.net>
+
+2004-11-08	02:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_attribute.h (1.4) (+3 -3)
+		src/scim_event.h (1.18) (+2 -2)
+		src/scim_exception.h (1.8) (+2 -2)
+		src/scim_global_config.h (1.3) (+2 -2)
+		src/scim_iconv.h (1.15) (+2 -2)
+		src/scim_imengine.h (1.9) (+2 -2)
+		src/scim_lookup_table.h (1.26) (+2 -2)
+		src/scim_module.h (1.17) (+2 -2)
+		src/scim_object.h (1.7) (+2 -2)
+		src/scim_pointer.h (1.9) (+2 -2)
+		src/scim_property.h (1.5) (+2 -3)
+		src/scim_socket.cpp (1.36) (+45 -7)
+		src/scim_socket.h (1.20) (+19 -1)
+		src/scim_transaction.cpp (1.5) (+51 -1)
+		src/scim_transaction.h (1.5) (+24 -1)
+		src/scim_utility.h (1.30) (+2 -2)
+
+	Added:
+	SocketServer::insert_external_socket()
+	SocketServer::remove_external_socket()
+	Transaction::write_to_buffer()
+	Transaction::read_from_buffer ()
 
 2004-11-07	16:2	James Su <suzhe@tsinghua.org.cn>
 
@@ -35,100 +2206,149 @@
 
 	file fr.po was initially added on branch scim_1_0.
 
-2004-11-07	16:2	James Su <suzhe@tsinghua.org.cn>
+2004-11-02	09:3	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	AUTHORS (1.6.2.1) (+4 -0)
-		configure.ac (1.110.2.4) (+1 -1)
-		po/fr.po (1.1.2.1) (+1994 -0)
+	Files:	src/scim.h (1.25) (+13 -9)
+		src/scim_backend.cpp (1.27) (+58 -1)
+		src/scim_backend.h (1.18) (+18 -1)
+		src/scim_frontend.cpp (1.35) (+10 -1)
+		src/scim_frontend.h (1.31) (+35 -1)
+		src/scim_imengine.cpp (1.7) (+56 -45)
+		src/scim_imengine.h (1.8) (+35 -9)
 
-	Added fr.po
+	Added Helper APIs.
 
-2004-10-10	13:5	James Su <suzhe@tsinghua.org.cn>
+2004-10-30	04:5	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/IMEngine/scim_generic_table.cpp (1.4.2.1) (+1 -9)
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.121) (+11 -1)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.28) (+9 -1)
+		modules/FrontEnd/scim_socket_frontend.h (1.20) (+3 -1)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.140) (+12 -1)
+		modules/FrontEnd/scim_x11_frontend.h (1.40) (+2 -1)
+		modules/IMEngine/scim_socket_imengine.cpp (1.10) (+6 -1)
+		src/scim_backend.cpp (1.26) (+16 -1)
+		src/scim_backend.h (1.17) (+2 -1)
+		src/scim_frontend.cpp (1.34) (+2 -1)
+		src/scim_frontend.h (1.30) (+6 -1)
+		src/scim_imengine.cpp (1.6) (+15 -1)
+		src/scim_imengine.h (1.7) (+8 -1)
 
-	Change SELECT_KEYS, PAGE_UP_KEYS, PAGE_DOWN_KEYS and COMMIT_KEYS to optional.
+	Added beep method.
 
-2004-10-03	13:5	James Su <suzhe@tsinghua.org.cn>
+2004-10-26	15:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/gtk2_immodule/imscim.cpp (1.7.10.1) (+0 -2)
-		po/de.po (1.8.2.2) (+1 -1)
-		po/ja.po (1.16.2.2) (+1 -1)
-		po/ko.po (1.13.2.2) (+1 -1)
-		po/scim.pot (1.73.2.2) (+1 -1)
-		po/zh_CN.po (1.125.2.2) (+1 -1)
-		po/zh_TW.po (1.125.2.2) (+1 -1)
-		src/scim_backend.cpp (1.25.2.1) (+31 -10)
-		src/scim_launcher.cpp (1.1.2.1) (+37 -10)
+	Files:	modules/IMEngine/scim_socket_imengine.cpp (1.9) (+90 -86)
+		modules/IMEngine/scim_socket_imengine.h (1.6) (+10 -10)
 
-	Disable loading information by default.
+	Fixed the wrong usage of global Transaction object.
 
-2004-10-03	13:1	James Su <suzhe@tsinghua.org.cn>
+2004-10-26	12:5	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	src/scim_socket_transaction.cpp (1.26.2.1) (+3 -3)
+	Files:	configure.ac (1.112) (+6 -6)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.120) (+23 -31)
+		extras/panel/scim_panel_gtk.cpp (1.92) (+71 -66)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.139) (+8 -19)
+		modules/FrontEnd/scim_x11_frontend.h (1.39) (+3 -3)
+		src/scim.cpp (1.47) (+1 -7)
+		src/scim_launcher.cpp (1.2) (+126 -66)
+		src/scim_socket.cpp (1.35) (+16 -3)
+		src/scim_socket.h (1.19) (+2 -2)
+		src/scim_transaction.h (1.4) (+4 -1)
+		src/scim_utility.cpp (1.38) (+25 -37)
+		src/scim_utility.h (1.29) (+4 -9)
+		tests/testpanel.cpp (1.11) (+2 -2)
 
-	*** empty log message ***
+	Use independent panel process for each display.
+
+2004-10-23	10:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/IMEngine/scim_socket_imengine.cpp (1.8) (+160 -179)
+		modules/IMEngine/scim_socket_imengine.h (1.5) (+10 -10)
+
+	Use global Transaction object instead of dynamicly creating.
+
+2004-10-23	02:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.119) (+14 -14)
+		extras/panel/scim_panel_gtk.cpp (1.91) (+109 -109)
+		modules/Config/scim_socket_config.cpp (1.18) (+37 -52)
+		modules/FrontEnd/scim_socket_frontend.cpp (1.27) (+142 -141)
+		modules/FrontEnd/scim_socket_frontend.h (1.19) (+3 -3)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.138) (+62 -62)
+		modules/FrontEnd/scim_x11_frontend.h (1.38) (+2 -2)
+		modules/IMEngine/scim_socket_imengine.cpp (1.7) (+34 -34)
+		modules/IMEngine/scim_socket_imengine.h (1.4) (+3 -3)
+		src/scim.cpp (1.46) (+8 -8)
+		src/scim_socket.cpp (1.34) (+10 -13)
+		src/scim_transaction.cpp (1.4) (+124 -3)
+		src/scim_transaction.h (1.3) (+94 -4)
+		tests/testpanel.cpp (1.10) (+4 -5)
+
+	New Transaction and TransactionReader classes are OK.
+
+2004-10-21	15:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_socket.cpp (1.33) (+3 -2)
+		src/scim_transaction.cpp (1.3) (+253 -376)
+		src/scim_transaction.h (1.2) (+44 -38)
+
+	New Transaction and TransactionReader classes.
+
+2004-10-19	09:0	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	src/scim_transaction.cpp (1.2) (+246 -126)
+
+	New Transaction WIP.
+
+2004-10-15	05:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/Config/scim_socket_config.cpp (1.17) (+75 -59)
+		modules/Config/scim_socket_config.h (1.7) (+2 -2)
+		po/de.po (1.9) (+1 -1)
+		po/ja.po (1.17) (+1 -1)
+		po/ko.po (1.14) (+1 -1)
+		po/scim.pot (1.74) (+1 -1)
+		po/zh_CN.po (1.126) (+1 -1)
+		po/zh_TW.po (1.126) (+1 -1)
+		src/Makefile.am (1.37) (+2 -2)
+		src/scim.cpp (1.45) (+2 -2)
+		src/scim.h (1.24) (+5 -5)
+		src/scim_imengine.cpp (1.5) (+46 -1)
+		src/scim_imengine.h (1.6) (+13 -10)
+		src/scim_socket.cpp (1.32) (+94 -1)
+		src/scim_socket.h (1.18) (+62 -1)
+		src/scim_transaction.cpp (1.1) ( )
+		src/scim_transaction.h (1.1) ( )
+
+	Rename SocketTransaction to Transaction. Add TransactionReader.
 
 2004-09-29	06:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.116.2.2) (+2 -1)
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.118) (+2 -1)
 
 	Set preedit caret to the end of preedit string when updating preedit string.
 
-2004-09-28	05:1	LiuCougar <liuspider@users.sourceforge.net>
-
-	Files:	src/scim_frontend_module.h (1.13.2.1) (+5 -1)
-		src/scim_imengine_module.h (1.1.2.1) (+2 -2)
-		src/scim_property.h (1.4.2.1) (+2 -2)
-		src/scim_utility.h (1.28.2.1) (+1 -2)
-
-	updated typo
-
-2004-09-28	05:1	LiuCougar <liuspider@users.sourceforge.net>
-
-	Files:	configure.ac (1.110.2.3) (+1 -0)
-
-	DOT should only contain the path
-
-2004-09-21	04:2	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	ChangeLog (1.51.2.1) (+68 -1)
-		configure.ac (1.110.2.2) (+3 -3)
-
-	Bump to 1.0.1
-
 2004-09-21	04:0	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	utils/scimstringview.c (1.2.4.2) (+215 -39)
+	Files:	utils/scimstringview.c (1.4) (+215 -39)
 
 	Fixed gtk2 binary compatibility issue.
 
-2004-09-21	04:0	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	po/de.po (1.8.2.1) (+31 -31)
-		po/ja.po (1.16.2.1) (+31 -31)
-		po/ko.po (1.13.2.1) (+31 -31)
-		po/scim.pot (1.73.2.1) (+31 -31)
-		po/zh_CN.po (1.125.2.1) (+31 -31)
-		po/zh_TW.po (1.125.2.1) (+31 -31)
-
-	*** empty log message ***
-
 2004-09-21	03:0	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	utils/scimstringview.c (1.2.4.1) (+1 -1)
+	Files:	utils/scimstringview.c (1.3) (+1 -1)
 
 	Draw the second insertion cursor correctly.
 
 2004-09-11	13:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.116.2.1) (+2 -1)
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.117) (+2 -1)
 
 	Call focus_out when turning off instance.
 
 2004-09-06	06:4	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	configure.ac (1.110.2.1) (+3 -0)
+	Files:	configure.ac (1.111) (+3 -0)
 
 	Added missing SCIM_BUILD_GTK_UTILS definition
 
@@ -289,11 +2509,9 @@
 2004-08-24	14:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.32) (+1 -0)
-		configs/scim.schemas (1.29) (+10 -0)
 		extras/gtk2_immodule/gtkimcontextscim.cpp (1.113) (+13 -1)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.133) (+14 -34)
 		modules/FrontEnd/scim_x11_frontend.h (1.37) (+2 -1)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.11) (+21 -4)
 		po/de.po (1.2) (+423 -263)
 		po/ja.po (1.12) (+58 -36)
 		po/ko.po (1.9) (+55 -34)
@@ -325,13 +2543,6 @@
 
 	add German translation (thanks to Jan Hefti <j.hefti@hamburg.de>)
 
-2004-08-23	16:1	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/IMEngine/scim_table_imengine.cpp (1.9) (+7 -7)
-		modules/IMEngine/scim_table_imengine.h (1.3) (+2 -2)
-
-	Save user table immediately when adding or deleteing phrase.
-
 2004-08-22	11:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	ChangeLog (1.47) (+91 -0)
@@ -361,7 +2572,6 @@
 
 	Files:	Makefile.am (1.18) (+0 -2)
 		scim.pc.in (1.16) (+3 -0)
-		modules/SetupUI/scim_table_imengine_setup.cpp (1.8) (+2 -2)
 
 	Removed scim.m4, it's not necessary. We should use scim.pc instead.
 
@@ -391,8 +2601,7 @@
 
 2004-08-20	05:5	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/SetupUI/scim_table_imengine_setup.cpp (1.7) (+35 -2)
-		po/ja.po (1.9) (+173 -158)
+	Files:	po/ja.po (1.9) (+173 -158)
 		po/ko.po (1.5) (+173 -158)
 		po/zh_CN.po (1.119) (+172 -158)
 		po/zh_TW.po (1.119) (+172 -158)
@@ -429,14 +2638,6 @@
 
 	Bump to 0.99.7
 
-2004-08-18	16:5	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/IMEngine/scim_generic_table.cpp (1.4) (+8 -1)
-		modules/IMEngine/scim_generic_table.h (1.4) (+16 -1)
-		modules/IMEngine/scim_table_imengine.cpp (1.8) (+11 -1)
-
-	Added DISCARD_INVALID_KEY option (useful for WuBi table).
-
 2004-08-16	10:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	po/ko.po (1.3) (+65 -62)
@@ -453,7 +2654,6 @@
 2004-08-16	04:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	modules/IMEngine/scim_rawcode_imengine.cpp (1.3) (+3 -7)
-		modules/IMEngine/scim_table_imengine.cpp (1.7) (+5 -1)
 
 	Hide preedit string before committing.
 
@@ -504,7 +2704,6 @@
 2004-08-13	00:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.31) (+1 -1)
-		configs/scim.schemas (1.28) (+1 -1)
 
 	Turn off on the spot support by default.
 
@@ -565,12 +2764,6 @@
 
 	Added button for show_key_prompt option.
 
-2004-08-10	03:1	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/SetupUI/scim_table_imengine_setup.cpp (1.6) (+34 -2)
-
-	Added button for show_key_prompt option.
-
 2004-08-09	14:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configure.ac (1.100) (+1 -1)
@@ -582,10 +2775,7 @@
 
 2004-08-08	08:2	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/IMEngine/scim_generic_table.cpp (1.3) (+9 -5)
-		modules/IMEngine/scim_generic_table.h (1.3) (+16 -1)
-		modules/IMEngine/scim_table_imengine.cpp (1.6) (+30 -37)
-		po/zh_CN.po (1.112) (+139 -139)
+	Files:	po/zh_CN.po (1.112) (+139 -139)
 		po/zh_TW.po (1.112) (+139 -139)
 
 	Add SHOW_KEY_PROMPT option into generic table, in order to show
@@ -629,27 +2819,14 @@
 
 	Fixed get_key_string () behaviour on key mask string.
 
-2004-08-03	00:4	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/SetupUI/scim_table_imengine_setup.cpp (1.5) (+1 -4)
-
-	Delete some unused variables.
-
 2004-08-03	00:3	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/SetupUI/scim_table_imengine_setup.cpp (1.4) (+2 -2)
-		po/zh_CN.po (1.111) (+11 -11)
+	Files:	po/zh_CN.po (1.111) (+11 -11)
 		po/zh_TW.po (1.111) (+11 -11)
 		src/scim_utility.cpp (1.36) (+9 -3)
 		src/scim_utility.h (1.28) (+8 -1)
 
 	Added scim_get_language_name_english ()
-
-2004-07-28	15:0	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	configs/scim.schemas (1.27) (+1 -1)
-
-	*** empty log message ***
 
 2004-07-28	09:0	James Su <suzhe@tsinghua.org.cn>
 
@@ -703,9 +2880,7 @@
 
 2004-07-21	13:4	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/SetupUI/scim_table_imengine_setup.cpp (1.3) (+6 -6)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.10) (+6 -6)
-		po/zh_CN.po (1.108) (+25 -25)
+	Files:	po/zh_CN.po (1.108) (+25 -25)
 		po/zh_TW.po (1.108) (+25 -17)
 
 	Fixed some tooltips.
@@ -749,7 +2924,6 @@
 
 	Files:	modules/IMEngine/scim_socket_imengine.cpp (1.6) (+130 -75)
 		modules/IMEngine/scim_socket_imengine.h (1.3) (+1 -29)
-		modules/IMEngine/scim_table_imengine.cpp (1.5) (+2 -2)
 
 	Put all global variable into a class object to fix the wrong destruction sequence issue.
 
@@ -924,12 +3098,6 @@
 
 	Added .eucCN, .eucJP, .eucKR, .eucTW.
 
-2004-07-05	06:2	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	src/scim_socket_transaction.h (1.29) (+61 -42)
-
-	Update comments.
-
 2004-07-05	03:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/.cvsignore (1.4) (+1 -0)
@@ -953,12 +3121,6 @@
 		po/zh_TW.po (1.101) (+25 -24)
 
 	Updated zh_TW.po.
-
-2004-07-02	14:4	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/IMEngine/scim_table_imengine.cpp (1.4) (+4 -2)
-
-	Do not use different attrs for user defined phrases.
 
 2004-07-02	14:0	James Su <suzhe@tsinghua.org.cn>
 
@@ -1028,7 +3190,6 @@
 		configs/Makefile.am (1.6) (+1 -1)
 		configs/config (1.29) (+1 -4)
 		configs/global (1.1) ( )
-		configs/scim.schemas (1.26) (+2 -22)
 		extras/gtk2_immodule/gtkimcontextscim.cpp (1.100) (+3 -50)
 		extras/panel/Makefile.am (1.11) (+1 -2)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.127) (+7 -50)
@@ -1166,7 +3327,6 @@
 		extras/panel/scim_panel_gtk.cpp (1.86) (+55 -1)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.123) (+10 -2)
 		modules/FrontEnd/scim_x11_frontend.h (1.35) (+3 -1)
-		src/scim_socket_transaction.h (1.28) (+2 -1)
 
 	Added exit command. If debug is enabled, an "Exit" command will be shown on
 	the command menu of GTK Panel. This command is used to let all scim relates process exit.
@@ -1177,24 +3337,12 @@
 
 	Try socket frontend connection several times.
 
-2004-06-22	14:0	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/SetupUI/scim_x11_frontend_setup.cpp (1.9) (+0 -31)
-
-	Get rid off the "Show status box" option.
-
 2004-06-22	13:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/scim.cpp (1.38) (+3 -3)
 		src/scim_socket.cpp (1.30) (+3 -3)
 
 	Use AF_UNIX/PF_UNIX instead of AF_LOCAL/PF_LOCAL.
-
-2004-06-22	13:0	LiuCougar <liuspider@users.sourceforge.net>
-
-	Files:	modules/SetupUI/scim_x11_frontend_setup.cpp (1.8) (+2 -2)
-
-	default value of SCIM_CONFIG_FRONTEND_X11_ONTHESPOT should be false
 
 2004-06-21	04:2	James Su <suzhe@tsinghua.org.cn>
 
@@ -1299,7 +3447,6 @@
 		scim.pc.in (1.15) (+1 -1)
 		scim.spec.in (1.57) (+14 -14)
 		configs/config (1.28) (+1 -7)
-		configs/scim.schemas (1.25) (+1 -61)
 		docs/manual/zh_CN/user-manual.xml (1.18) (+75 -73)
 		docs/manual/zh_CN/figures/scim-setup-engines.png (1.1) ( )
 		docs/manual/zh_CN/figures/scim-setup-frontend-x11.png (1.3) (+322 -105)
@@ -1329,11 +3476,8 @@
 		src/scim_imengine.cpp (1.4) (+7 -1)
 		src/scim_imengine.h (1.4) (+15 -1)
 		src/scim_launcher.cpp (1.1) ( )
-		src/scim_panel.h (1.11) (+1 -6)
 		src/scim_socket.cpp (1.28) (+91 -1)
 		src/scim_socket.h (1.17) (+37 -1)
-		src/scim_socket_transaction.cpp (1.26) (+6 -4)
-		src/scim_socket_transaction.h (1.27) (+8 -1)
 		src/scim_utility.cpp (1.30) (+72 -1)
 		src/scim_utility.h (1.25) (+28 -1)
 		tests/Makefile.am (1.7) (+5 -5)
@@ -1385,7 +3529,6 @@
 
 	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.86) (+3 -3)
 		extras/panel/scim_panel_gtk.cpp (1.82) (+9 -7)
-		modules/SetupUI/scim_table_imengine_setup.cpp (1.2) (+3 -3)
 		po/zh_CN.po (1.88) (+148 -192)
 		po/zh_TW.po (1.87) (+120 -86)
 		src/scim_utility.cpp (1.29) (+9 -1)
@@ -1412,7 +3555,6 @@
 	Files:	extras/panel/scim_panel_gtk.cpp (1.80) (+4 -4)
 		src/scim_lookup_table.cpp (1.24) (+32 -2)
 		src/scim_lookup_table.h (1.25) (+17 -5)
-		src/scim_socket_transaction.cpp (1.25) (+3 -4)
 
 	Rename LookupTable::get_cursor_in_page to get_cursor_in_current_page.
 	Add LookupTable::set_cursor_pos and set_cursor_pos_in_current_page.
@@ -1428,8 +3570,6 @@
 	Files:	extras/setup/scim_setup_ui.cpp (1.36) (+2 -1)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.121) (+2 -2)
 		modules/FrontEnd/IMdkit/i18nMethod.c (1.2) (+3 -3)
-		modules/IMEngine/scim_table_imengine.cpp (1.3) (+2 -1)
-		modules/IMEngine/scim_table_imengine.h (1.2) (+2 -1)
 		src/scim_frontend.cpp (1.32) (+218 -233)
 		src/scim_frontend.h (1.28) (+4 -48)
 		src/scim_imengine.cpp (1.3) (+206 -49)
@@ -1457,21 +3597,12 @@
 
 	change liuspider's email
 
-2004-06-12	11:1	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/SetupUI/scim_table_imengine_setup.cpp (1.1) ( )
-
-	Added missing files.
-
 2004-06-12	11:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.120) (+22 -2)
 		modules/FrontEnd/scim_x11_frontend.h (1.34) (+3 -1)
-		modules/IMEngine/scim_generic_table.cpp (1.2) (+8 -8)
-		modules/IMEngine/scim_generic_table.h (1.2) (+12 -12)
 		modules/IMEngine/scim_rawcode_imengine.cpp (1.2) (+14 -17)
 		modules/IMEngine/scim_rawcode_imengine.h (1.2) (+2 -2)
-		modules/IMEngine/scim_table_imengine.cpp (1.2) (+2 -2)
 		po/zh_CN.po (1.86) (+1 -1)
 		po/zh_TW.po (1.85) (+1 -1)
 		src/scim_backend.cpp (1.16) (+19 -2)
@@ -1527,7 +3658,6 @@
 		configure.ac (1.89) (+39 -39)
 		scim.spec.in (1.56) (+19 -64)
 		configs/config (1.27) (+14 -14)
-		configs/scim.schemas (1.24) (+28 -28)
 		extras/gtk2_immodule/gtkimcontextscim.cpp (1.85) (+244 -275)
 		extras/panel/scim_panel_gtk.cpp (1.79) (+117 -117)
 		extras/setup/scim_setup_ui.cpp (1.34) (+128 -128)
@@ -1539,18 +3669,12 @@
 		modules/FrontEnd/scim_x11_frontend.h (1.33) (+10 -10)
 		modules/IMEngine/.cvsignore (1.1) ( )
 		modules/IMEngine/Makefile.am (1.1) ( )
-		modules/IMEngine/scim_generic_table.cpp (1.1) ( )
-		modules/IMEngine/scim_generic_table.h (1.1) ( )
-		modules/IMEngine/scim_make_table.cpp (1.1) ( )
 		modules/IMEngine/scim_rawcode_imengine.cpp (1.1) ( )
 		modules/IMEngine/scim_rawcode_imengine.h (1.1) ( )
 		modules/IMEngine/scim_socket_imengine.cpp (1.1) ( )
 		modules/IMEngine/scim_socket_imengine.h (1.1) ( )
-		modules/IMEngine/scim_table_imengine.cpp (1.1) ( )
-		modules/IMEngine/scim_table_imengine.h (1.1) ( )
 		modules/SetupUI/Makefile.am (1.6) (+18 -18)
 		modules/SetupUI/scim_panel_gtk_setup.cpp (1.8) (+50 -49)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.7) (+5 -5)
 		src/Makefile.am (1.30) (+4 -4)
 		src/scim.cpp (1.34) (+29 -115)
 		src/scim.h (1.21) (+20 -20)
@@ -1567,9 +3691,7 @@
 		src/scim_imengine_module.cpp (1.1) ( )
 		src/scim_imengine_module.h (1.1) ( )
 		src/scim_lookup_table.h (1.23) (+2 -2)
-		src/scim_panel.h (1.10) (+5 -5)
 		src/scim_property.h (1.4) (+4 -4)
-		src/scim_socket_transaction.h (1.26) (+17 -17)
 
 	Rename ServerFactory to IMEngineFactory, ServerInstance to IMEngineInstance.
 
@@ -1614,7 +3736,6 @@
 		modules/FrontEnd/scim_x11_frontend.h (1.32) (+3 -3)
 		src/scim_frontend.cpp (1.30) (+9 -1)
 		src/scim_lookup_table.h (1.22) (+9 -3)
-		src/scim_socket_transaction.h (1.25) (+2 -2)
 		tests/testpanel.cpp (1.7) (+5 -5)
 
 	Updated LookupTable API:
@@ -1629,7 +3750,6 @@
 
 	Files:	src/scim_lookup_table.cpp (1.21) (+11 -11)
 		src/scim_lookup_table.h (1.21) (+12 -12)
-		src/scim_socket_transaction.cpp (1.24) (+5 -5)
 
 	Rename set_page_labels to set_candidate_labels.
 
@@ -1640,8 +3760,6 @@
 		src/scim_frontend.h (1.26) (+17 -7)
 		src/scim_lookup_table.cpp (1.20) (+87 -77)
 		src/scim_lookup_table.h (1.20) (+65 -59)
-		src/scim_socket_transaction.cpp (1.23) (+28 -31)
-		src/scim_socket_transaction.h (1.24) (+9 -7)
 
 	Updating LookupTable interface. WIP.
 
@@ -1659,15 +3777,12 @@
 		extras/panel/scim_panel_gtk.cpp (1.74) (+20 -8)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.117) (+4 -6)
 		src/scim_attribute.h (1.2) (+58 -20)
-		src/scim_socket_transaction.cpp (1.22) (+15 -10)
-		src/scim_socket_transaction.h (1.23) (+76 -78)
 
 	Extend Attribute to support foreground/background color.
 
 2004-06-05	23:3	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/panel/scim_panel_gtk.cpp (1.73) (+5 -5)
-		src/scim_socket_transaction.cpp (1.21) (+4 -4)
 
 	Rename set_tips to set_tip. It's not a typo.
 
@@ -1710,16 +3825,9 @@
 2004-06-04	03:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/panel/scim_panel_gtk.cpp (1.68) (+347 -535)
-		src/scim_socket_transaction.cpp (1.20) (+8 -4)
 		tests/testpanel.cpp (1.5) (+20 -29)
 
 	Property API, working in progress.
-
-2004-05-28	14:2	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	src/scim_panel.h (1.9) (+2 -2)
-
-	Add checkable option into Property.
 
 2004-05-28	10:0	James Su <suzhe@tsinghua.org.cn>
 
@@ -1741,9 +3849,6 @@
 	Files:	src/scim.h (1.18) (+8 -1)
 		src/scim_frontend.cpp (1.28) (+17 -60)
 		src/scim_frontend.h (1.25) (+34 -69)
-		src/scim_panel.h (1.8) (+1 -9)
-		src/scim_socket_transaction.cpp (1.19) (+132 -1)
-		src/scim_socket_transaction.h (1.22) (+38 -21)
 		src/scim_utility.h (1.23) (+4 -3)
 
 	Added Property and PropertyList interface.
@@ -1760,7 +3865,6 @@
 2004-05-23	14:1	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/scim_socket.h (1.16) (+170 -72)
-		src/scim_socket_transaction.h (1.21) (+5 -5)
 
 	Updated doxygen comments.
 
@@ -1842,8 +3946,6 @@
 2004-05-19	08:3	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/scim_private.cpp (1.3) (+25 -1)
-		src/scim_socket_transaction.cpp (1.18) (+90 -1)
-		src/scim_socket_transaction.h (1.20) (+55 -1)
 
 	Add scim_socket_trans_open_connection () and scim_socket_trans_accept_connection () to abstract the connection hand shake protocol.
 
@@ -1870,9 +3972,7 @@
 
 2004-05-13	09:0	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.17) (+16 -3)
-		modules/Config/scim_gconf_config.h (1.10) (+2 -1)
-		modules/Config/scim_simple_config.cpp (1.28) (+24 -2)
+	Files:	modules/Config/scim_simple_config.cpp (1.28) (+24 -2)
 		modules/Config/scim_simple_config.h (1.16) (+2 -1)
 
 	Fire the reload signal not only when the config file has been changed by other app,
@@ -1895,9 +3995,7 @@
 
 2004-05-13	06:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.16) (+25 -2)
-		modules/Config/scim_gconf_config.h (1.9) (+3 -2)
-		modules/Config/scim_simple_config.cpp (1.27) (+5 -1)
+	Files:	modules/Config/scim_simple_config.cpp (1.27) (+5 -1)
 
 	flush only when modification took place.
 
@@ -1919,25 +4017,12 @@
 
 	The reply from Socket FrontEnd contains a REPLY command.
 
-2004-05-10	08:4	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	ChangeLog (1.32.2.1) (+4800 -3963)
-		modules/FrontEnd/scim_x11_frontend.cpp (1.100.2.1) (+3 -2)
-		po/zh_CN.po (1.80.2.2) (+1 -1)
-		po/zh_TW.po (1.79.2.2) (+1 -1)
-		src/scim_socket.cpp (1.25.2.1) (+14 -8)
-
-	Workaround for gcc 3.4 compilation issue.
-
 2004-05-10	08:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	ChangeLog (1.37) (+64 -0)
 		extras/panel/scim_panel_gtk.cpp (1.63) (+3 -1)
-		extras/setup/scim_setup.cpp (1.12) (+5 -3)
 		extras/setup/scim_setup_ui.cpp (1.32) (+3 -2)
 		extras/setup/scim_setup_ui.h (1.16) (+3 -2)
-		modules/Config/scim_gconf_config.cpp (1.15) (+49 -19)
-		modules/Config/scim_gconf_config.h (1.8) (+5 -1)
 		modules/Config/scim_simple_config.cpp (1.26) (+52 -16)
 		modules/Config/scim_simple_config.h (1.15) (+7 -3)
 		modules/Config/scim_socket_config.cpp (1.12) (+24 -5)
@@ -1971,8 +4056,7 @@
 
 2004-05-08	08:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.14) (+2 -2)
-		modules/Config/scim_simple_config.cpp (1.25) (+2 -2)
+	Files:	modules/Config/scim_simple_config.cpp (1.25) (+2 -2)
 		modules/Config/scim_socket_config.cpp (1.11) (+3 -2)
 		src/scim_config_base.cpp (1.15) (+18 -2)
 		src/scim_config_base.h (1.16) (+29 -3)
@@ -1982,9 +4066,7 @@
 
 2004-05-08	06:2	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.13) (+23 -2)
-		modules/Config/scim_gconf_config.h (1.7) (+2 -1)
-		modules/Config/scim_simple_config.cpp (1.24) (+15 -1)
+	Files:	modules/Config/scim_simple_config.cpp (1.24) (+15 -1)
 		modules/Config/scim_simple_config.h (1.14) (+3 -1)
 		modules/Config/scim_socket_config.cpp (1.10) (+19 -1)
 		modules/Config/scim_socket_config.h (1.4) (+3 -1)
@@ -1993,7 +4075,6 @@
 		modules/FrontEnd/scim_x11_frontend.cpp (1.110) (+3 -3)
 		src/scim_config_base.cpp (1.14) (+8 -1)
 		src/scim_config_base.h (1.15) (+11 -1)
-		src/scim_socket_transaction.h (1.19) (+3 -1)
 
 	Added reload () method into config interface.
 
@@ -2002,12 +4083,6 @@
 	Files:	modules/FrontEnd/scim_x11_frontend.cpp (1.109) (+9 -5)
 
 	do not send SCIM_TRANS_CMD_PANEL_UPDATE_SPOT_LOCATION if the position is the same as before
-
-2004-05-07	02:0	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	configure.ac (1.86.2.2) (+4 -4)
-
-	Release 0.9.7
 
 2004-05-06	16:3	James Su <suzhe@tsinghua.org.cn>
 
@@ -2061,12 +4136,6 @@
 
 	Fixed the icon loading issue. Added GUI Client commands into the command menu.
 
-2004-05-04	16:1	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	configure.ac (1.86.2.1) (+5 -0)
-
-	Fixed the gtkimmodule install path issue.
-
 2004-05-04	14:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configure.ac (1.88) (+5 -0)
@@ -2085,7 +4154,6 @@
 2004-05-04	04:1	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/panel/scim_panel_gtk.cpp (1.57) (+2 -2)
-		src/scim_panel.h (1.7) (+2 -2)
 		tests/Makefile.am (1.5) (+2 -1)
 		tests/testpanel.cpp (1.3) (+2 -2)
 
@@ -2094,7 +4162,6 @@
 2004-05-04	03:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/panel/scim_panel_gtk.cpp (1.56) (+239 -37)
-		src/scim_panel.h (1.6) (+5 -4)
 		tests/testpanel.cpp (1.2) (+86 -44)
 
 	Implemented GUI_ADD_COMMAND, GUI_DEL_COMMAND, GUI_UPDATE_COMMAND.
@@ -2104,13 +4171,6 @@
 	Files:	extras/setup/scim_setup_ui.cpp (1.29) (+30 -23)
 
 	fixed bugs: disabled server list can not be saved and loaded
-
-2004-05-03	06:4	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	po/zh_CN.po (1.80.2.1) (+54 -54)
-		po/zh_TW.po (1.79.2.1) (+54 -54)
-
-	*** empty log message ***
 
 2004-05-03	04:4	James Su <suzhe@tsinghua.org.cn>
 
@@ -2123,8 +4183,6 @@
 	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.75) (+40 -23)
 		extras/panel/scim_panel_gtk.cpp (1.55) (+53 -36)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.107) (+3 -2)
-		src/scim_panel.h (1.5) (+23 -16)
-		src/scim_socket_transaction.h (1.18) (+4 -1)
 		tests/Makefile.am (1.4) (+4 -1)
 		tests/testpanel.cpp (1.1) ( )
 
@@ -2144,7 +4202,6 @@
 		modules/FrontEnd/scim_socket_frontend.cpp (1.16) (+172 -220)
 		modules/FrontEnd/scim_socket_frontend.h (1.11) (+16 -8)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.106) (+10 -2)
-		src/scim_panel.h (1.4) (+1 -3)
 
 	Unified the protocol of SocketFrontEnd and Panel.
 
@@ -2168,7 +4225,6 @@
 
 	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.72) (+1 -4)
 		extras/panel/scim_panel_gtk.cpp (1.52) (+1 -7)
-		extras/setup/scim_setup.cpp (1.11) (+1 -7)
 		src/Makefile.am (1.28) (+2 -1)
 		src/scim.cpp (1.32) (+1 -7)
 		src/scim_config_agent.cpp (1.3) (+1 -7)
@@ -2183,12 +4239,6 @@
 	Files:	src/scim_private.cpp (1.1) ( )
 
 	file scim_private.cpp was initially added on branch scim_0_9.
-
-2004-05-01	13:2	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.68.2.1) (+1 -4)
-
-	Fixed the libintl detection issue and the textdomain binding issue.
 
 2004-04-30	14:5	James Su <suzhe@tsinghua.org.cn>
 
@@ -2207,7 +4257,6 @@
 
 	Files:	modules/Config/scim_socket_config.cpp (1.8) (+2 -2)
 		modules/FrontEnd/scim_socket_frontend.cpp (1.13) (+3 -2)
-		src/scim_panel.h (1.3) (+2 -3)
 
 	*** empty log message ***
 
@@ -2215,7 +4264,6 @@
 
 	Files:	modules/Config/scim_socket_config.cpp (1.7) (+17 -15)
 		modules/FrontEnd/scim_socket_frontend.cpp (1.12) (+16 -2)
-		src/scim_panel.h (1.2) (+4 -1)
 
 	Add version check in socket frontend/server communication protocol.
 
@@ -2305,7 +4353,6 @@
 		po/zh_TW.po (1.80) (+34 -34)
 		src/scim_frontend.cpp (1.26) (+11 -1)
 		src/scim_frontend.h (1.24) (+8 -1)
-		src/scim_socket_transaction.h (1.17) (+2 -1)
 		src/scim_utility.cpp (1.22) (+96 -1)
 		src/scim_utility.h (1.19) (+8 -1)
 
@@ -2450,7 +4497,6 @@
 		intl/hash-string.h (1.2) (+1 -1)
 		intl/intl-compat.c (1.2) (+16 -51)
 		intl/l10nflist.c (1.2) (+96 -48)
-		intl/libgnuintl.h (1.2) (+213 -45)
 		intl/loadinfo.h (1.2) (+52 -5)
 		intl/loadmsgcat.c (1.2) (+893 -144)
 		intl/localcharset.c (1.2) (+111 -13)
@@ -2523,7 +4569,6 @@
 		modules/SetupUI/scim_panel_gtk_setup.cpp (1.7) (+2 -2)
 		src/Makefile.am (1.26) (+17 -16)
 		src/scim.h (1.17) (+9 -1)
-		src/scim_panel.h (1.1) ( )
 
 	Move scim_panel.h to src/
 
@@ -2630,7 +4675,6 @@
 
 	Files:	AUTHORS (1.3) (+4 -0)
 		modules/SetupUI/scim_panel_gtk_setup.cpp (1.6) (+8 -8)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.6) (+2 -2)
 		po/scim.pot (1.64) (+55 -45)
 		po/zh_CN.po (1.71) (+83 -60)
 		po/zh_TW.po (1.70) (+84 -47)
@@ -2680,8 +4724,7 @@
 
 2004-03-02	09:0	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.12) (+2 -2)
-		modules/Config/scim_simple_config.cpp (1.20) (+11 -1)
+	Files:	modules/Config/scim_simple_config.cpp (1.20) (+11 -1)
 		modules/Config/scim_simple_config.h (1.11) (+2 -1)
 		po/scim.pot (1.63) (+1 -1)
 		po/zh_CN.po (1.70) (+8 -15)
@@ -2805,7 +4848,6 @@
 		src/scim_signals.h (1.7) (+3 -1)
 		src/scim_slot.h (1.6) (+3 -1)
 		src/scim_socket.h (1.15) (+3 -1)
-		src/scim_socket_transaction.h (1.16) (+3 -1)
 		src/scim_utility.h (1.17) (+3 -1)
 
 	Added copyright msgs.
@@ -2972,8 +5014,6 @@
 		src/scim_signals.h (1.6) (+9 -2)
 		src/scim_slot.h (1.5) (+8 -1)
 		src/scim_socket.h (1.14) (+8 -1)
-		src/scim_socket_transaction.cpp (1.17) (+5 -5)
-		src/scim_socket_transaction.h (1.15) (+9 -2)
 		src/scim_utility.h (1.15) (+7 -1)
 
 	Updated the doxygen documentation.
@@ -2982,7 +5022,6 @@
 2003-12-29	04:5	
 
 	Files:	configure.ac (1.71) (+40 -5)
-		configs/scim.schemas (1.23) (+96 -0)
 		po/scim.pot (1.55) (+1 -1)
 		po/zh_CN.po (1.61) (+1 -1)
 		po/zh_TW.po (1.60) (+1 -1)
@@ -3014,9 +5053,7 @@
 
 2003-12-26	04:4	
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.11) (+1 -37)
-		modules/Config/scim_gconf_config.h (1.6) (+1 -7)
-		modules/Config/scim_simple_config.cpp (1.19) (+1 -37)
+	Files:	modules/Config/scim_simple_config.cpp (1.19) (+1 -37)
 		modules/Config/scim_simple_config.h (1.9) (+1 -7)
 		modules/Config/scim_socket_config.cpp (1.5) (+1 -37)
 		modules/Config/scim_socket_config.h (1.3) (+1 -7)
@@ -3054,14 +5091,12 @@
 2003-11-21	02:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.26) (+2 -0)
-		configs/scim.schemas (1.22) (+16 -0)
 
 	Added entries /FrontEnd/X11/PanelProgram and /GtkIMModule/PanelProgram.
 
 2003-11-20	04:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.25) (+1 -0)
-		configs/scim.schemas (1.21) (+8 -0)
 
 	Added /Server/Table/ShowKeyHint entry
 
@@ -3078,7 +5113,6 @@
 		src/scim.h (1.14) (+2 -2)
 		src/scim_config_module.cpp (1.12) (+17 -10)
 		src/scim_frontend_module.cpp (1.11) (+16 -8)
-		src/scim_socket_transaction.cpp (1.16) (+1 -2)
 
 	Make scim.cpp exception safe
 
@@ -3108,8 +5142,6 @@
 		src/scim_slot.h (1.4) (+4 -4)
 		src/scim_socket.cpp (1.24) (+3 -4)
 		src/scim_socket.h (1.13) (+3 -3)
-		src/scim_socket_transaction.cpp (1.15) (+241 -236)
-		src/scim_socket_transaction.h (1.14) (+5 -12)
 		src/scim_utility.h (1.14) (+3 -3)
 		tests/Makefile.am (1.2) (+5 -1)
 		tests/testiconvert.cpp (1.1) ( )
@@ -3357,7 +5389,6 @@
 		scim.spec.in (1.46) (+52 -3)
 		data/icons/Makefile.am (1.11) (+1 -1)
 		data/icons/rawcode.png (1.2) (+4 -7)
-		data/icons/table.png (1.2) (+3 -3)
 		extras/panel/scim_panel_gtk.cpp (1.39) (+8 -2)
 		po/scim.pot (1.48) (+3 -3)
 		po/zh_CN.po (1.52) (+2 -3)
@@ -3368,12 +5399,10 @@
 2003-09-02	06:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.24) (+32 -26)
-		configs/scim.schemas (1.20) (+166 -240)
 		data/icons/Makefile.am (1.10) (+0 -1)
 		extras/panel/scim_panel_gtk.cpp (1.38) (+7 -3)
 		extras/setup/scim_setup_ui.cpp (1.17) (+2 -2)
 		modules/SetupUI/scim_panel_gtk_setup.cpp (1.4) (+8 -6)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.5) (+2 -5)
 		po/scim.pot (1.47) (+303 -194)
 		po/zh_CN.po (1.51) (+397 -273)
 		po/zh_TW.po (1.50) (+397 -273)
@@ -3409,7 +5438,6 @@
 
 	Files:	extras/panel/scim_panel_gtk.cpp (1.33) (+15 -4)
 		modules/SetupUI/scim_panel_gtk_setup.cpp (1.3) (+2 -2)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.4) (+230 -719)
 
 	*** empty log message ***
 
@@ -3650,7 +5678,6 @@
 	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.58) (+2 -1)
 		extras/panel/scim_panel_gtk.cpp (1.17) (+96 -5)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.88) (+24 -25)
-		src/scim_socket_transaction.cpp (1.14) (+2 -2)
 		src/scim_utility.cpp (1.17) (+14 -5)
 
 	*** empty log message ***
@@ -3665,8 +5692,6 @@
 		src/scim_frontend.cpp (1.23) (+11 -1)
 		src/scim_frontend.h (1.18) (+6 -1)
 		src/scim_module.cpp (1.17) (+6 -6)
-		src/scim_socket_transaction.cpp (1.13) (+4 -4)
-		src/scim_socket_transaction.h (1.13) (+64 -60)
 		src/scim_utility.cpp (1.16) (+36 -1)
 		src/scim_utility.h (1.12) (+15 -2)
 
@@ -3684,7 +5709,6 @@
 
 	Files:	data/icons/Makefile.am (1.4) (+11 -1)
 		data/icons/rawcode.png (1.1) ( )
-		data/icons/table.png (1.1) ( )
 
 	*** empty log message ***
 
@@ -3717,7 +5741,6 @@
 2003-08-10	05:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/scim_debug.h (1.9) (+3 -3)
-		src/scim_socket_transaction.h (1.12) (+9 -9)
 
 	*** empty log message ***
 
@@ -3730,7 +5753,6 @@
 2003-08-01	10:1	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/panel/scim_panel_gtk.cpp (1.14) (+1 -2)
-		src/scim_socket_transaction.cpp (1.12) (+4 -3)
 
 	*** empty log message ***
 
@@ -3738,7 +5760,6 @@
 
 	Files:	configs/config (1.23) (+1 -0)
 		extras/panel/scim_panel_gtk.cpp (1.13) (+22 -11)
-		extras/setup/scim_setup.cpp (1.10) (+32 -32)
 		extras/setup/scim_setup_module.cpp (1.5) (+61 -61)
 		extras/setup/scim_setup_module.h (1.5) (+23 -23)
 		extras/setup/scim_setup_ui.cpp (1.15) (+549 -549)
@@ -3746,16 +5767,13 @@
 		po/scim.pot (1.43) (+1 -1)
 		po/zh_CN.po (1.47) (+1 -1)
 		po/zh_TW.po (1.46) (+1 -1)
-		src/scim_socket_transaction.cpp (1.11) (+15 -5)
 		src/scim_utility.h (1.11) (+2 -2)
 
 	*** empty log message ***
 
 2003-08-01	08:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.10) (+290 -290)
-		modules/Config/scim_gconf_config.h (1.5) (+44 -44)
-		modules/Config/scim_simple_config.cpp (1.17) (+352 -352)
+	Files:	modules/Config/scim_simple_config.cpp (1.17) (+352 -352)
 		modules/Config/scim_simple_config.h (1.8) (+56 -56)
 		modules/Config/scim_socket_config.cpp (1.4) (+316 -316)
 		modules/Config/scim_socket_config.h (1.2) (+46 -46)
@@ -3807,7 +5825,6 @@
 		src/scim_signals.cpp (1.3) (+21 -21)
 		src/scim_slot.cpp (1.3) (+2 -2)
 		src/scim_socket.cpp (1.17) (+597 -597)
-		src/scim_socket_transaction.cpp (1.10) (+537 -537)
 		src/scim_utility.cpp (1.15) (+346 -346)
 
 	*** empty log message ***
@@ -3838,7 +5855,6 @@
 		src/scim_signals.h (1.4) (+725 -725)
 		src/scim_slot.h (1.3) (+288 -288)
 		src/scim_socket.h (1.10) (+304 -304)
-		src/scim_socket_transaction.h (1.11) (+258 -258)
 		src/scim_utility.h (1.10) (+10 -10)
 
 	Replace all tab with spaces
@@ -3895,7 +5911,6 @@
 2003-07-29	04:3	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.22) (+19 -29)
-		configs/scim.schemas (1.19) (+167 -155)
 		extras/gtk2_immodule/gtkimcontextscim.cpp (1.52) (+13 -7)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.81) (+10 -8)
 
@@ -3905,7 +5920,6 @@
 
 	Files:	configure.ac (1.62) (+5 -5)
 		extras/panel/Makefile.am (1.4) (+2 -2)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.3) (+10 -10)
 
 	*** empty log message ***
 
@@ -3915,9 +5929,7 @@
 		extras/panel/Makefile.am (1.3) (+1 -1)
 		extras/panel/scim_panel_gtk.cpp (1.11) (+7 -5)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.80) (+2 -2)
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.2) (+48 -37)
 		src/scim.cpp (1.22) (+3 -3)
-		src/scim_socket_transaction.h (1.10) (+2 -2)
 
 	*** empty log message ***
 
@@ -3937,7 +5949,6 @@
 
 	Files:	modules/FrontEnd/Makefile.am (1.24) (+1 -43)
 		modules/SetupUI/Makefile.am (1.1) ( )
-		modules/SetupUI/scim_x11_frontend_setup.cpp (1.1) ( )
 
 	Split setup modules into SetupUI dir
 
@@ -4076,12 +6087,6 @@
 
 	*** empty log message ***
 
-2003-07-15	09:1	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	src/scim_socket_transaction.cpp (1.9) (+27 -26)
-
-	*** empty log message ***
-
 2003-07-15	08:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/scim_frontend.cpp (1.21) (+2 -3)
@@ -4106,7 +6111,6 @@
 
 	Files:	configure.ac (1.58) (+4 -0)
 		extras/gtk2_immodule/gtkimcontextscim.cpp (1.45) (+50 -15)
-		extras/setup/scim_setup.cpp (1.9) (+4 -4)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.74) (+4 -4)
 		src/scim.cpp (1.20) (+4 -4)
 		src/scim_private.h (1.4) (+2 -2)
@@ -4153,12 +6157,6 @@
 
 	*** empty log message ***
 
-2003-07-11	06:1	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	src/scim_socket_transaction.cpp (1.8) (+2 -2)
-
-	*** empty log message ***
-
 2003-07-10	10:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.39) (+30 -18)
@@ -4199,13 +6197,6 @@
 		modules/FrontEnd/scim_x11_ic.cpp (1.10) (+3 -3)
 
 	*** empty log message ***
-
-2003-07-07	08:0	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	modules/Config/scim_gconf_config.cpp (1.9) (+32 -33)
-		modules/Config/scim_gconf_config.h (1.4) (+2 -5)
-
-	Use GConfClient instead of GConfEngine.
 
 2003-07-07	03:4	James Su <suzhe@tsinghua.org.cn>
 
@@ -4264,7 +6255,6 @@
 	Files:	THANKS (1.2) (+2 -0)
 		configure.ac (1.54) (+4 -4)
 		scim.spec.in (1.41) (+1 -1)
-		extras/setup/scim_setup.cpp (1.8) (+2 -1)
 		extras/setup/scim_setup_ui.cpp (1.14) (+2 -1)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.72) (+190 -131)
 		modules/FrontEnd/scim_x11_frontend.h (1.19) (+9 -2)
@@ -4391,7 +6381,6 @@
 
 	Files:	extras/setup/Makefile.am (1.2) (+9 -0)
 		extras/setup/scim-setup.desktop.in (1.1) ( )
-		extras/setup/scim_setup.cpp (1.7) (+2 -90)
 		extras/setup/scim_setup_ui.cpp (1.12) (+185 -22)
 		extras/setup/scim_setup_ui.h (1.9) (+10 -2)
 
@@ -4466,7 +6455,6 @@
 2003-06-18	05:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.19) (+1 -1)
-		configs/scim.schemas (1.18) (+4 -4)
 
 	rename UserTableFormat to UserTableBinary
 
@@ -4502,16 +6490,14 @@
 
 2003-06-16	06:0	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/setup/scim_setup.cpp (1.6) (+7 -1)
-		extras/setup/scim_setup_ui.cpp (1.10) (+50 -26)
+	Files:	extras/setup/scim_setup_ui.cpp (1.10) (+50 -26)
 		extras/setup/scim_setup_ui.h (1.8) (+9 -1)
 
 	*** empty log message ***
 
 2003-06-16	04:1	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/setup/scim_setup.cpp (1.5) (+3 -2)
-		extras/setup/scim_setup_ui.cpp (1.9) (+35 -13)
+	Files:	extras/setup/scim_setup_ui.cpp (1.9) (+35 -13)
 		extras/setup/scim_setup_ui.h (1.7) (+5 -1)
 
 	*** empty log message ***
@@ -4524,8 +6510,7 @@
 
 2003-06-13	09:0	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/setup/scim_setup.cpp (1.4) (+115 -15)
-		extras/setup/scim_setup_ui.cpp (1.7) (+95 -21)
+	Files:	extras/setup/scim_setup_ui.cpp (1.7) (+95 -21)
 		extras/setup/scim_setup_ui.h (1.6) (+11 -3)
 
 	*** empty log message ***
@@ -4567,7 +6552,6 @@
 
 	Files:	configure.ac (1.45) (+17 -0)
 		extras/Makefile.am (1.2) (+1 -1)
-		extras/setup/scim_setup.cpp (1.3) (+24 -1)
 		extras/setup/scim_setup_module.cpp (1.3) (+5 -5)
 		extras/setup/scim_setup_module.h (1.3) (+6 -6)
 		extras/setup/scim_setup_ui.cpp (1.3) (+119 -14)
@@ -4578,8 +6562,7 @@
 
 2003-06-12	07:2	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	extras/setup/scim_setup.cpp (1.2) (+9 -2)
-		extras/setup/scim_setup_module.cpp (1.2) (+15 -10)
+	Files:	extras/setup/scim_setup_module.cpp (1.2) (+15 -10)
 		extras/setup/scim_setup_module.h (1.2) (+8 -4)
 		extras/setup/scim_setup_ui.cpp (1.2) (+87 -7)
 		extras/setup/scim_setup_ui.h (1.2) (+11 -3)
@@ -4589,20 +6572,12 @@
 2003-06-12	05:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/setup/Makefile.am (1.1) ( )
-		extras/setup/scim_setup.cpp (1.1) ( )
-		extras/setup/scim_setup.h (1.1) ( )
 		extras/setup/scim_setup_module.cpp (1.1) ( )
 		extras/setup/scim_setup_module.h (1.1) ( )
 		extras/setup/scim_setup_ui.cpp (1.1) ( )
 		extras/setup/scim_setup_ui.h (1.1) ( )
 
 	Initial import scim-setup
-
-2003-06-10	01:5	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	src/scim_socket_transaction.h (1.9) (+5 -2)
-
-	Added SCIM_TRANS_CMD_USER_DEFINED
 
 2003-05-27	04:0	James Su <suzhe@tsinghua.org.cn>
 
@@ -4642,7 +6617,6 @@
 2003-05-21	09:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.18) (+3 -1)
-		configs/scim.schemas (1.17) (+25 -1)
 
 	*** empty log message ***
 
@@ -4672,14 +6646,11 @@
 
 	Files:	configure.ac (1.44) (+2 -2)
 		configs/config (1.17) (+4 -1)
-		configs/scim.schemas (1.16) (+12 -0)
 		modules/Config/scim_socket_config.cpp (1.3) (+16 -16)
 		modules/FrontEnd/scim_socket_frontend.cpp (1.6) (+3 -3)
 		po/scim.pot (1.28) (+20 -11)
 		po/zh_CN.po (1.29) (+20 -11)
 		po/zh_TW.po (1.28) (+20 -11)
-		src/scim_socket_transaction.cpp (1.7) (+134 -10)
-		src/scim_socket_transaction.h (1.8) (+88 -71)
 
 	Use int for SocketCommand instead of a special enum type.
 	Added SCIM_TRANS_DATA_RAW data type to transfer a raw buffer.
@@ -4894,7 +6865,6 @@
 2003-03-31	04:3	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.16) (+7 -0)
-		configs/scim.schemas (1.15) (+73 -0)
 
 	Updated the configuration for Socket FrontEnd/Server
 
@@ -4994,7 +6964,6 @@
 		modules/Config/scim_socket_config.h (1.1) ( )
 		modules/FrontEnd/scim_socket_frontend.cpp (1.3) (+55 -18)
 		modules/FrontEnd/scim_socket_frontend.h (1.5) (+3 -1)
-		src/scim_socket_transaction.h (1.7) (+3 -1)
 
 	Added SocketConfig module
 
@@ -5003,7 +6972,6 @@
 	Files:	configure.ac (1.42) (+53 -10)
 		extras/gtk2_immodule/gtkimcontextscim.cpp (1.32) (+7 -1)
 		modules/FrontEnd/Makefile.am (1.14) (+2 -1)
-		src/scim_socket_transaction.cpp (1.6) (+1 -4)
 
 	Finished SocketServer module
 
@@ -5013,8 +6981,6 @@
 		modules/FrontEnd/Makefile.am (1.13) (+16 -1)
 		modules/FrontEnd/scim_socket_frontend.cpp (1.2) (+1111 -51)
 		modules/FrontEnd/scim_socket_frontend.h (1.4) (+28 -13)
-		src/scim_socket_transaction.cpp (1.5) (+2 -2)
-		src/scim_socket_transaction.h (1.6) (+20 -5)
 
 	Finished SocketFrontEnd
 
@@ -5032,7 +6998,6 @@
 		src/scim_frontend.h (1.16) (+6 -5)
 		src/scim_socket.cpp (1.10) (+31 -4)
 		src/scim_socket.h (1.9) (+13 -3)
-		src/scim_socket_transaction.h (1.5) (+4 -3)
 
 	*** empty log message ***
 
@@ -5063,7 +7028,6 @@
 	Files:	src/scim_frontend.cpp (1.18) (+135 -294)
 		src/scim_frontend.h (1.15) (+28 -21)
 		src/scim_lookup_table.cpp (1.16) (+3 -3)
-		src/scim_socket_transaction.cpp (1.4) (+4 -3)
 
 	*** empty log message ***
 
@@ -5094,7 +7058,6 @@
 
 	Files:	src/scim_frontend.cpp (1.17) (+11 -1)
 		src/scim_frontend.h (1.13) (+5 -1)
-		src/scim_socket_transaction.h (1.4) (+21 -9)
 
 	*** empty log message ***
 
@@ -5102,16 +7065,12 @@
 
 	Files:	src/scim_socket.cpp (1.8) (+32 -1)
 		src/scim_socket.h (1.8) (+15 -2)
-		src/scim_socket_transaction.cpp (1.3) (+82 -40)
-		src/scim_socket_transaction.h (1.3) (+113 -6)
 
 	*** empty log message ***
 
 2003-03-19	12:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	src/scim_socket.cpp (1.7) (+2 -2)
-		src/scim_socket_transaction.cpp (1.2) (+27 -21)
-		src/scim_socket_transaction.h (1.2) (+10 -10)
 
 	*** empty log message ***
 
@@ -5122,8 +7081,6 @@
 		src/scim_frontend.h (1.12) (+2 -2)
 		src/scim_lookup_table.cpp (1.14) (+2 -2)
 		src/scim_lookup_table.h (1.11) (+2 -2)
-		src/scim_socket_transaction.cpp (1.1) ( )
-		src/scim_socket_transaction.h (1.1) ( )
 
 	*** empty log message ***
 
@@ -5198,7 +7155,6 @@
 2003-03-12	10:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.29) (+41 -13)
-		modules/Config/scim_gconf_config.cpp (1.8) (+29 -19)
 		src/scim.cpp (1.13) (+22 -12)
 		src/scim_config_base.cpp (1.9) (+162 -13)
 		src/scim_config_base.h (1.7) (+51 -1)
@@ -5426,7 +7382,6 @@
 2003-02-26	11:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.15) (+1 -0)
-		configs/scim.schemas (1.14) (+12 -0)
 
 	*** empty log message ***
 
@@ -5453,7 +7408,6 @@
 2003-02-14	07:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.14) (+1 -1)
-		configs/scim.schemas (1.13) (+1 -1)
 
 	*** empty log message ***
 
@@ -5738,7 +7692,6 @@
 
 	Files:	ChangeLog (1.20) (+6 -0)
 		scim.spec.in (1.26) (+6 -0)
-		modules/Config/scim_gconf_config.cpp (1.7) (+3 -3)
 		modules/Config/scim_simple_config.cpp (1.10) (+4 -4)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.30) (+9 -9)
 		modules/FrontEnd/scim_x11_ic.cpp (1.6) (+7 -7)
@@ -5803,7 +7756,6 @@
 2002-11-11	10:5	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configure.ac (1.27) (+30 -20)
-		modules/Config/scim_gconf_config.cpp (1.6) (+2 -2)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.28) (+13 -8)
 		src/scim.cpp (1.9) (+27 -20)
 		src/scim_config_module.cpp (1.8) (+8 -2)
@@ -5849,8 +7801,7 @@
 
 2002-11-11	01:4	James Su <suzhe@tsinghua.org.cn>
 
-	Files:	modules/Config/scim_gconf_config.cpp (1.5) (+18 -18)
-		modules/Config/scim_simple_config.cpp (1.9) (+2 -2)
+	Files:	modules/Config/scim_simple_config.cpp (1.9) (+2 -2)
 		modules/Config/scim_simple_config.h (1.6) (+7 -7)
 
 	*** empty log message ***
@@ -5889,8 +7840,6 @@
 2002-11-09	15:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configure.ac (1.25) (+5 -5)
-		modules/Config/scim_gconf_config.cpp (1.4) (+73 -71)
-		modules/Config/scim_gconf_config.h (1.3) (+29 -29)
 		modules/Config/scim_simple_config.cpp (1.8) (+123 -123)
 		modules/Config/scim_simple_config.h (1.5) (+40 -40)
 		modules/FrontEnd/Makefile.am (1.6) (+0 -3)
@@ -6156,7 +8105,6 @@
 	Files:	configure.ac (1.20) (+5 -5)
 		scim.spec.in (1.18) (+20 -0)
 		configs/config (1.12) (+6 -0)
-		configs/scim.schemas (1.12) (+72 -0)
 		po/POTFILES.in (1.2) (+3 -0)
 		po/scim.pot (1.3) (+75 -11)
 		po/zh_CN.po (1.3) (+86 -11)
@@ -6214,7 +8162,6 @@
 2002-10-22	12:0	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.11) (+2 -2)
-		configs/scim.schemas (1.11) (+2 -2)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.23) (+9 -5)
 
 	*** empty log message ***
@@ -6222,7 +8169,6 @@
 2002-10-22	11:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.10) (+3 -3)
-		configs/scim.schemas (1.10) (+1 -1)
 		modules/Config/Makefile.am (1.6) (+1 -1)
 		modules/FrontEnd/Makefile.am (1.5) (+1 -1)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.22) (+57 -35)
@@ -6255,7 +8201,6 @@
 
 	Files:	configs/Makefile.am (1.4) (+1 -1)
 		configs/config (1.9) (+0 -2)
-		configs/scim.schemas (1.9) (+0 -22)
 
 	*** empty log message ***
 
@@ -6263,12 +8208,6 @@
 
 	Files:	configs/config (1.8) (+2 -2)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.21) (+12 -15)
-
-	*** empty log message ***
-
-2002-10-22	02:3	James Su <suzhe@tsinghua.org.cn>
-
-	Files:	configs/scim.schemas (1.8) (+4 -4)
 
 	*** empty log message ***
 
@@ -6311,13 +8250,10 @@
 		intl/explodename.c (1.1) ( )
 		intl/finddomain.c (1.1) ( )
 		intl/gettext.c (1.1) ( )
-		intl/gettext.h (1.1) ( )
 		intl/gettextP.h (1.1) ( )
 		intl/hash-string.h (1.1) ( )
 		intl/intl-compat.c (1.1) ( )
 		intl/l10nflist.c (1.1) ( )
-		intl/libgettext.h (1.1) ( )
-		intl/libgnuintl.h (1.1) ( )
 		intl/loadinfo.h (1.1) ( )
 		intl/loadmsgcat.c (1.1) ( )
 		intl/localcharset.c (1.1) ( )
@@ -6330,7 +8266,6 @@
 		intl/ref-del.sin (1.1) ( )
 		intl/textdomain.c (1.1) ( )
 		modules/Config/Makefile.am (1.5) (+10 -5)
-		modules/Config/scim_gconf_config.cpp (1.3) (+2 -1)
 		modules/Config/scim_simple_config.cpp (1.7) (+2 -1)
 		modules/FrontEnd/Makefile.am (1.4) (+9 -4)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.20) (+2 -1)
@@ -6369,7 +8304,6 @@
 		configure.ac (1.15) (+4 -4)
 		scim.spec.in (1.16) (+6 -2)
 		configs/config (1.7) (+1 -0)
-		configs/scim.schemas (1.7) (+12 -0)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.19) (+53 -33)
 		src/Makefile.am (1.6) (+1 -0)
 		src/scim_utility.cpp (1.5) (+1 -3)
@@ -6401,8 +8335,6 @@
 
 	Files:	ChangeLog (1.11) (+3 -0)
 		scim.spec.in (1.13) (+1 -1)
-		modules/Config/scim_gconf_config.cpp (1.2) (+9 -10)
-		modules/Config/scim_gconf_config.h (1.2) (+7 -7)
 		modules/Config/scim_simple_config.cpp (1.6) (+12 -17)
 		modules/Config/scim_simple_config.h (1.4) (+7 -7)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.17) (+21 -32)
@@ -6422,7 +8354,6 @@
 		scim.spec.in (1.12) (+36 -2)
 		configs/Makefile.am (1.2) (+9 -7)
 		configs/config (1.6) (+1 -0)
-		configs/scim.schemas (1.6) (+12 -0)
 		modules/Config/Makefile.am (1.4) (+13 -4)
 		modules/FrontEnd/Makefile.am (1.3) (+7 -2)
 
@@ -6452,7 +8383,6 @@
 		configure.ac (1.12) (+4 -4)
 		scim.spec.in (1.11) (+5 -1)
 		configs/config (1.5) (+6 -1)
-		configs/scim.schemas (1.5) (+65 -5)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.14) (+96 -10)
 
 	X11 FrontEnd was enhanced.
@@ -6485,7 +8415,6 @@
 2002-08-07	07:1	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.4) (+1 -0)
-		configs/scim.schemas (1.4) (+12 -0)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.11) (+11 -1)
 		src/scim_config_path.h (1.6) (+6 -5)
 
@@ -6504,7 +8433,6 @@
 2002-07-31	12:4	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configs/config (1.3) (+1 -0)
-		configs/scim.schemas (1.3) (+12 -0)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.9) (+18 -4)
 
 	*** empty log message ***
@@ -6515,7 +8443,6 @@
 		configure.ac (1.9) (+4 -4)
 		scim.spec.in (1.8) (+5 -1)
 		configs/config (1.2) (+1 -0)
-		configs/scim.schemas (1.2) (+12 -0)
 		modules/FrontEnd/scim_x11_frontend.cpp (1.8) (+15 -3)
 		src/scim_config_path.h (1.5) (+1 -18)
 
@@ -6565,7 +8492,6 @@
 		scim.spec.in (1.4) (+69 -13)
 		configs/Makefile.am (1.1) ( )
 		configs/config (1.1) ( )
-		configs/scim.schemas (1.1) ( )
 		modules/Makefile.am (1.2) (+1 -0)
 		modules/Config/Makefile.am (1.3) (+1 -0)
 		modules/FrontEnd/Makefile.am (1.2) (+1 -0)
@@ -6719,7 +8645,6 @@
 		modules/FrontEnd/IMdkit/XimProto.h (1.1.1.1) (+0 -0)
 		modules/FrontEnd/IMdkit/Xtrans.h (1.1.1.1) (+0 -0)
 		modules/FrontEnd/IMdkit/i18nAttr.c (1.1.1.1) (+0 -0)
-		modules/FrontEnd/IMdkit/i18nClbk.c (1.1.1.1) (+0 -0)
 		modules/FrontEnd/IMdkit/i18nIMProto.c (1.1.1.1) (+0 -0)
 		modules/FrontEnd/IMdkit/i18nTr.c (1.1.1.1) (+0 -0)
 		modules/FrontEnd/IMdkit/i18nUtil.c (1.1.1.1) (+0 -0)
@@ -6744,8 +8669,6 @@
 		docs/scim.cfg.in (1.1) ( )
 		modules/Makefile.am (1.1) ( )
 		modules/Config/Makefile.am (1.1) ( )
-		modules/Config/scim_gconf_config.cpp (1.1) ( )
-		modules/Config/scim_gconf_config.h (1.1) ( )
 		modules/FrontEnd/Makefile.am (1.1) ( )
 		modules/FrontEnd/scim_x11_frontend.cpp (1.1) ( )
 		modules/FrontEnd/scim_x11_frontend.h (1.1) ( )

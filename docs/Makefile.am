@@ -28,10 +28,10 @@ SUBDIRS			= manual
 
 if HAVE_DOXYGEN
 html: 
-	(cd $(srcdir); rm -fr html/*; $(DOXYGEN) scim.cfg)
+	(cd $(top_builddir)/docs; rm -fr html/*; $(DOXYGEN) scim.cfg)
 
 dist-hook: html
-	cp -Rp $(srcdir)/html $(distdir)
+	cp -Rp $(top_builddir)/docs/html $(distdir)
 else
 html:
 	echo "***"

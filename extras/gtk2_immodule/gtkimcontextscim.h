@@ -5,7 +5,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: gtkimcontextscim.h,v 1.8 2004/07/23 16:17:30 suzhe Exp $
+ * $Id: gtkimcontextscim.h,v 1.12 2005/06/27 15:31:49 suzhe Exp $
  */
 
 #ifndef __GTK_IM_CONTEXT_SCIM_H__
@@ -33,8 +33,7 @@
 
 typedef struct _GtkIMContextSCIM       GtkIMContextSCIM;
 typedef struct _GtkIMContextSCIMClass  GtkIMContextSCIMClass;
-
-typedef struct _GtkIMContextSCIMImpl GtkIMContextSCIMImpl;
+typedef struct _GtkIMContextSCIMImpl   GtkIMContextSCIMImpl;
 
 struct _GtkIMContextSCIM
 {
@@ -42,6 +41,8 @@ struct _GtkIMContextSCIM
   GtkIMContext *slave;
 
   GtkIMContextSCIMImpl *impl;
+
+  int id; /* Input Context id*/
 };
 
 struct _GtkIMContextSCIMClass

@@ -17,26 +17,24 @@
 
 MAINTAINERCLEANFILES	= Makefile.in
 CLEANFILES		= *.bak
+EXTRA_DIST		= config.version-script
 
 INCLUDES		= -I$(top_builddir) \
+			  -I$(top_builddir)/src \
 	    		  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
 			  -I$(top_srcdir)/intl \
-			  -DSCIM_LIBDIR=\"$(libdir)\" \
-			  -DSCIM_DATADIR=\"$(datadir)\" \
-			  -DSCIM_LOCALEDIR=\"$(datadir)/locale\" \
-			  -DSCIM_SYSCONFDIR=\"$(sysconfdir)\" \
-			  -DSCIM_MODULE_PATH=\"$(libdir)/scim-1.0/\"
+			  -DSCIM_DATADIR=\"@SCIM_DATADIR@\" \
+			  -DSCIM_LOCALEDIR=\"@SCIM_LOCALEDIR@\" \
+			  -DSCIM_SYSCONFDIR=\"@SCIM_SYSCONFDIR@\" \
+			  -DSCIM_LIBEXECDIR=\"@SCIM_LIBEXECDIR@\" \
+			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
+			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\"
 
 moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/Config
 
-noinst_HEADERS		= scim_gconf_config.h \
-		  	  scim_simple_config.h \
+noinst_HEADERS		= scim_simple_config.h \
 			  scim_socket_config.h
-
-if SCIM_BUILD_CONFIG_GCONF
-CONFIG_GCONF_MODULE	= gconf.la
-endif
 
 if SCIM_BUILD_CONFIG_SIMPLE
 CONFIG_SIMPLE_MODULE	= simple.la
@@ -46,30 +44,20 @@ if SCIM_BUILD_CONFIG_SOCKET
 CONFIG_SOCKET_MODULE	= socket.la
 endif
 
+if SCIM_LD_VERSION_SCRIPT
+LD_VERSION_SCRIPT_OPTION="-Wl,--version-script=$(srcdir)/config.version-script"
+endif
+
 module_LTLIBRARIES	= \
-		     	  $(CONFIG_GCONF_MODULE) \
 		     	  $(CONFIG_SIMPLE_MODULE) \
 		     	  $(CONFIG_SOCKET_MODULE)
-
-gconf_la_SOURCES 	= scim_gconf_config.cpp
-
-gconf_la_CFLAGS		= @GCONF_CFLAGS@
-gconf_la_CXXFLAGS	= @GCONF_CFLAGS@
-
-gconf_la_LDFLAGS	= -avoid-version \
-		     	  -rpath $(moduledir) \
-			  -module \
-			  @LIBTOOL_EXPORT_OPTIONS@ \
-			  @GCONF_LIBS@ \
-			  @LTLIBINTL@
-
-gconf_la_LIBADD		= $(top_builddir)/src/libscim-1.0.la
 
 simple_la_SOURCES 	= scim_simple_config.cpp
 
 simple_la_LDFLAGS	= -avoid-version \
 		     	  -rpath $(moduledir) \
 			  -module \
+			  $(LD_VERSION_SCRIPT_OPTION) \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 
@@ -80,6 +68,7 @@ socket_la_SOURCES 	= scim_socket_config.cpp
 socket_la_LDFLAGS	= -avoid-version \
 		     	  -rpath $(moduledir) \
 			  -module \
+			  $(LD_VERSION_SCRIPT_OPTION) \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 

@@ -5,16 +5,13 @@
  * scim::IMEngineFactoryBase and scim::IMEngineInstanceBase are the most important
  * part of SCIM platform.
  *
- * These interfaces are used to writing input method engine modules.
+ * These interfaces are used to write input method engine modules.
  */
 
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -32,7 +29,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_imengine.h,v 1.5 2004/07/20 10:33:53 suzhe Exp $
+ * $Id: scim_imengine.h,v 1.18 2005/05/24 15:12:12 suzhe Exp $
  */
 
 #ifndef __SCIM_IMENGINE_H
@@ -44,6 +41,25 @@ namespace scim {
  * The base classes for input method engine modules.
  * @{
  */
+
+/**
+ * @brief Enum values of all Client Capabilities bitmask.
+ *
+ * These capabilities are not always supported by all kinds of clients.
+ * So if an IMEngine requires some of them to realize some features,
+ * it should make sure that they are supported by client by checking the cap value
+ * sent by update_client_capabilities() action.
+ */
+enum ClientCapability
+{
+    SCIM_CLIENT_CAP_ONTHESPOT_PREEDIT     = (1 << 0),   /**< The client support OnTheSpot preedit (embed preedit string into client window) */
+    SCIM_CLIENT_CAP_SINGLE_LEVEL_PROPERTY = (1 << 1),   /**< The client support displaying single level property, property tree may not be supported*/ 
+    SCIM_CLIENT_CAP_MULTI_LEVEL_PROPERTY  = (1 << 2),   /**< The client support displaying multiple level property, aka. property tree */
+    SCIM_CLIENT_CAP_TRIGGER_PROPERTY      = (1 << 3),   /**< The client is capabile to trigger the IMEngine property. */
+    SCIM_CLIENT_CAP_HELPER_MODULE         = (1 << 4),   /**< The client support helper module */
+    SCIM_CLIENT_CAP_SURROUNDING_TEXT      = (1 << 5),   /**< The client support get/delete surrounding text operations */
+    SCIM_CLIENT_CAP_ALL_CAPABILITIES      = 0x3F
+};
 
 /**
  * @brief An exception class to hold IMEngine related errors.
@@ -84,6 +100,9 @@ typedef Slot2<void, IMEngineInstanceBase*,int>
 typedef Slot2<void, IMEngineInstanceBase*,bool>
         IMEngineSlotBool;
 
+typedef Slot2<void, IMEngineInstanceBase*,const String&>
+        IMEngineSlotString;
+
 typedef Slot2<void, IMEngineInstanceBase*,const WideString&>
         IMEngineSlotWideString;
 
@@ -99,8 +118,17 @@ typedef Slot2<void, IMEngineInstanceBase*,const Property&>
 typedef Slot2<void, IMEngineInstanceBase*,const PropertyList&>
         IMEngineSlotPropertyList;
 
+typedef Slot3<void, IMEngineInstanceBase*,const String&,const Transaction&>
+        IMEngineSlotStringTransaction;
+
 typedef Slot3<void, IMEngineInstanceBase*,const WideString&,const AttributeList&>
         IMEngineSlotWideStringAttributeList;
+
+typedef Slot5<bool, IMEngineInstanceBase*,WideString&,int&,int,int>
+        IMEngineSlotGetSurroundingText;
+
+typedef Slot3<bool, IMEngineInstanceBase*,int,int>
+        IMEngineSlotDeleteSurroundingText;
 
 /**
  * @brief The base class of the real input methods' IMEngineFactory classes.
@@ -200,7 +228,7 @@ public:
      */
 
     /**
-     * @brief Check if a encoding is supported by this IMEngineFactory.
+     * @brief Check if an encoding is supported by this IMEngineFactory.
      *
      * The default implementation of this virtual function validates the
      * encoding against the locale list set by method set_locales.
@@ -356,15 +384,24 @@ public:
      *
      * One engine instance can only support one client encoding at the same time.
      * This encoding must be supported by the IMEngineFactory as well.
+     *
+     * This method could be overrided in derived class to do some extra job. But
+     * the method of this base class must be invoked within the new method.
+     *
+     * After invoking this method, reset() should be invoked to
+     * let the new encoding take effect.
      * 
      * @return true if the encoding is supported, otherwise false.
      */
-    bool set_encoding (const String &encoding);
+    virtual bool set_encoding (const String &encoding);
 
     /**
      * @brief Get the working encoding of this instance.
      *
-     * @return The current working encoding.
+     * This method returns the encoding passed to the
+     * constructor when constructing this object.
+     *
+     * @return The working encoding.
      */
     String get_encoding () const;
 
@@ -382,6 +419,20 @@ public:
      */
     String get_factory_uuid () const;
 
+    /**
+     * @brief Attach a pointer to this IMEngineInstance, which is pointed to corresponding FrontEnd data.
+     *
+     * @param data The pointer to corresponding FrontEnd data, eg. input context object.
+     */
+    void   set_frontend_data (void *data);
+
+    /**
+     * @brief Retrieve the pointer previously attached by set_frontend_data();
+     *
+     * @return The pointer previously attached by set_frontend_data();
+     */
+    void * get_frontend_data (void);
+
 public:
     /**
      * @name Signal connection functions.
@@ -391,20 +442,27 @@ public:
      *
      * @{
      */
-    Connection signal_connect_show_preedit_string   (IMEngineSlotVoid *slot);
-    Connection signal_connect_show_aux_string       (IMEngineSlotVoid *slot);
-    Connection signal_connect_show_lookup_table     (IMEngineSlotVoid *slot);
-    Connection signal_connect_hide_preedit_string   (IMEngineSlotVoid *slot);
-    Connection signal_connect_hide_aux_string       (IMEngineSlotVoid *slot);
-    Connection signal_connect_hide_lookup_table     (IMEngineSlotVoid *slot);
-    Connection signal_connect_update_preedit_caret  (IMEngineSlotInt *slot);
-    Connection signal_connect_update_preedit_string (IMEngineSlotWideStringAttributeList *slot);
-    Connection signal_connect_update_aux_string     (IMEngineSlotWideStringAttributeList *slot);
-    Connection signal_connect_update_lookup_table   (IMEngineSlotLookupTable *slot);
-    Connection signal_connect_commit_string         (IMEngineSlotWideString *slot);
-    Connection signal_connect_forward_key_event     (IMEngineSlotKeyEvent *slot);
-    Connection signal_connect_register_properties   (IMEngineSlotPropertyList *slot);
-    Connection signal_connect_update_property       (IMEngineSlotProperty *slot);
+    Connection signal_connect_show_preedit_string     (IMEngineSlotVoid *slot);
+    Connection signal_connect_show_aux_string         (IMEngineSlotVoid *slot);
+    Connection signal_connect_show_lookup_table       (IMEngineSlotVoid *slot);
+    Connection signal_connect_hide_preedit_string     (IMEngineSlotVoid *slot);
+    Connection signal_connect_hide_aux_string         (IMEngineSlotVoid *slot);
+    Connection signal_connect_hide_lookup_table       (IMEngineSlotVoid *slot);
+    Connection signal_connect_update_preedit_caret    (IMEngineSlotInt *slot);
+    Connection signal_connect_update_preedit_string   (IMEngineSlotWideStringAttributeList *slot);
+    Connection signal_connect_update_aux_string       (IMEngineSlotWideStringAttributeList *slot);
+    Connection signal_connect_update_lookup_table     (IMEngineSlotLookupTable *slot);
+    Connection signal_connect_commit_string           (IMEngineSlotWideString *slot);
+    Connection signal_connect_forward_key_event       (IMEngineSlotKeyEvent *slot);
+    Connection signal_connect_register_properties     (IMEngineSlotPropertyList *slot);
+    Connection signal_connect_update_property         (IMEngineSlotProperty *slot);
+    Connection signal_connect_beep                    (IMEngineSlotVoid *slot);
+    Connection signal_connect_start_helper            (IMEngineSlotString *slot);
+    Connection signal_connect_stop_helper             (IMEngineSlotString *slot);
+    Connection signal_connect_send_helper_event       (IMEngineSlotStringTransaction *slot);
+
+    Connection signal_connect_get_surrounding_text    (IMEngineSlotGetSurroundingText *slot);
+    Connection signal_connect_delete_surrounding_text (IMEngineSlotDeleteSurroundingText *slot);
     /** @} */
 
 public:
@@ -431,7 +489,7 @@ public:
      *
      * @param pos - the new position that user requested.
      */
-    virtual void move_preedit_caret (unsigned int pos) = 0;
+    virtual void move_preedit_caret (unsigned int pos);
 
     /**
      * @brief Select a candidate in current lookup table.
@@ -441,7 +499,7 @@ public:
      *
      * @param index - the index in current page of the selected candidate.
      */
-    virtual void select_candidate (unsigned int index) = 0;
+    virtual void select_candidate (unsigned int index);
 
     /**
      * @brief Update the page size of current lookup table.
@@ -451,7 +509,7 @@ public:
      *
      * @param page_size - the new size of current page.
      */
-    virtual void update_lookup_table_page_size (unsigned int page_size) = 0;
+    virtual void update_lookup_table_page_size (unsigned int page_size);
 
     /**
      * @brief Flip the lookup table to the previous page.
@@ -459,7 +517,7 @@ public:
      * The method will be invoked by FrontEnd when user click
      * the lookup table page up button.
      */
-    virtual void lookup_table_page_up () = 0;
+    virtual void lookup_table_page_up ();
 
     /**
      * @brief Flip the lookup table to the next page.
@@ -467,7 +525,7 @@ public:
      * The method will be invoked by FrontEnd when user click
      * the lookup table page down button.
      */
-    virtual void lookup_table_page_down () = 0;
+    virtual void lookup_table_page_down ();
 
     /**
      * @brief Reset this engine instance.
@@ -475,7 +533,7 @@ public:
      * All status of this engine instance should be reset,
      * including the working encoding.
      */
-    virtual void reset () = 0;
+    virtual void reset ();
 
     /**
      * @brief Focus in this engine instance.
@@ -484,12 +542,12 @@ public:
      * preedit area and lookup table, and update the
      * full width punctuation/letter state.
      */
-    virtual void focus_in () = 0;
+    virtual void focus_in ();
 
     /**
      * @brief Focus out this engine instance.
      */
-    virtual void focus_out () = 0;
+    virtual void focus_out ();
 
     /**
      * @brief Trigger a property.
@@ -500,8 +558,34 @@ public:
      *
      * @param property the key of the triggered property.
      */
-    virtual void trigger_property (const String &property) = 0;
+    virtual void trigger_property (const String &property);
 
+    /**
+     * @brief Process the events sent from a Client Helper process.
+     *
+     * @param helper_uuid The UUID of the Helper process which sent the events.
+     * @param trans The transaction which contains the events.
+     */
+    virtual void process_helper_event (const String &helper_uuid, const Transaction &trans);
+
+    /**
+     * @brief Update the capabilities of current client application which is attached to this IMEngineInstance.
+     *
+     * Some client may not support all capabilities provided by the IMEngine API. For example:
+     *
+     * - OnTheSpot preedit string display (Embedded into client window).
+     * - Property display
+     * - Helper module
+     * - etc.
+     *
+     * This method will be called to inform this IMEngineInstance object which capabilities are supported by the
+     * client application. It may be called multiple times, if the capabilities was changed.
+     *
+     * @param cap A bitmask to indicate which client capabilities are supported by the client application.
+     *
+     * @sa scim::ClientCapability
+     */
+    virtual void update_client_capabilities (unsigned int cap);
     /** @} */
 
 protected:
@@ -615,7 +699,9 @@ protected:
     /**
      * @brief Register all properties of this IMEngineInstance into the FrontEnd.
      *
-     * The old properties previously registered by other IMEngineInstance will be discarded.
+     * The old properties previously registered by other IMEngineInstance will be discarded,
+     * so for each time focus_in() is called, all properties should be registered
+     * no matter whether they had been registered before.
      *
      * @param properties the PropertyList contains all of the properties.
      */
@@ -629,6 +715,73 @@ protected:
      * @param property the property to be updated.
      */
     void update_property (const Property &property);
+
+    /**
+     * @brief Generate a short beep.
+     */
+    void beep ();
+
+    /**
+     * @brief Start a Client Helper process.
+     *
+     * @param helper_uuid The UUID of the Helper object.
+     */
+    void start_helper (const String &helper_uuid);
+
+    /**
+     * @brief Stop a Client Helper process which was started by start_helper.
+     *
+     * @param helper_uuid The UUID of the Helper object.
+     */
+    void stop_helper (const String &helper_uuid);
+
+    /**
+     * @brief Send an events transaction to a client helper process.
+     * 
+     * @param helper_uuid The UUID of the Helper object.
+     * @param trans The transaction which contains events.
+     */
+    void send_helper_event (const String &helper_uuid, const Transaction &trans);
+
+    /**
+     * @brief Retrieves context around the insertion point.
+     * 
+     * Input methods typically want context in order to constrain
+     * input text based on existing text;
+     * this is important for languages such as Thai where
+     * only some sequences of characters are allowed.
+     *
+     * Unlike other signal activation actions, this action will return the result
+     * immediately.
+     *
+     * @param text          location to store the context string around the insertion point.
+     * @param cursor        location to store index of the insertion cursor within @text.
+     * @param maxlen_before the maxmium length of context string to be retrieved
+     *                      before the cursor; -1 means unlimited.
+     * @param maxlen_after  the maxmium length of context string to be retrieved
+     *                      after the cursor; -1 means unlimited.
+     *
+     * @return true if surrounding text was provided.
+     */
+    bool get_surrounding_text (WideString &text, int &cursor, int maxlen_before = -1, int maxlen_after = -1);
+
+    /**
+     * @brief Ask the client to delete characters around the cursor position.
+     * 
+     * In order to use this function, you should first call
+     * get_surrounding_text () to get the current context, and
+     * call this function immediately afterwards to make sure that you
+     * know what you are deleting. You should also account for the fact
+     * that even if the signal was handled, the input context might not
+     * have deleted all the characters that were requested to be deleted.
+     *
+     * @param offset offset from cursor position in chars;
+     *               a negative value means start before the cursor.
+     * @param len number of characters to delete.
+     *
+     * @return true if the signal was handled.
+     */
+    bool delete_surrounding_text (int offset, int len);
     /** @} */
 };
 
@@ -664,15 +817,7 @@ public:
     virtual ~DummyIMEngineInstance ();
 
     virtual bool process_key_event (const KeyEvent& key);
-    virtual void move_preedit_caret (unsigned int pos);
-    virtual void select_candidate (unsigned int index);
-    virtual void update_lookup_table_page_size (unsigned int page_size);
-    virtual void lookup_table_page_up ();
-    virtual void lookup_table_page_down ();
-    virtual void reset ();
     virtual void focus_in ();
-    virtual void focus_out ();
-    virtual void trigger_property (const String& property);
 };
 
 /**  @} */

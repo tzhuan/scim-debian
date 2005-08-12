@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: testlang.cpp,v 1.1 2004/06/09 05:41:46 suzhe Exp $
+ * $Id: testlang.cpp,v 1.2 2005/01/05 13:41:13 suzhe Exp $
  *
  */
 

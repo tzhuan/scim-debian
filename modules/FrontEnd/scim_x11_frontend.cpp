@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_x11_frontend.cpp,v 1.137.2.1 2004/12/30 04:51:53 suzhe Exp $
+ * $Id: scim_x11_frontend.cpp,v 1.177 2005/06/30 10:25:14 suzhe Exp $
  *
  */
 
@@ -31,9 +31,9 @@
 #define Uses_SCIM_FRONTEND
 #define Uses_SCIM_ICONV
 #define Uses_SCIM_SOCKET
-#define Uses_SCIM_SOCKET_TRANSACTION
-#define Uses_SCIM_PANEL
-#define Uses_STL_MAP
+#define Uses_SCIM_TRANSACTION
+#define Uses_SCIM_HOTKEY
+#define Uses_SCIM_PANEL_CLIENT
 #define Uses_C_LOCALE
 #define Uses_C_STDIO
 #define Uses_C_STDLIB
@@ -42,10 +42,10 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <errno.h>
+#include <X11/Xproto.h>
 #include <X11/Xlib.h>
 #include <X11/keysym.h>
 #include <X11/Xutil.h>
-#include <X11/Xproto.h>
 #include "IMdkit/IMdkit.h"
 #include "IMdkit/Xi18n.h"
 
@@ -54,6 +54,7 @@
 
 #include "scim_x11_ic.h"
 #include "scim_x11_frontend.h"
+#include "scim_x11_utils.h"
 
 #define scim_module_init x11_LTX_scim_module_init
 #define scim_module_exit x11_LTX_scim_module_exit
@@ -64,7 +65,6 @@
 #define SCIM_CONFIG_FRONTEND_X11_DYNAMIC         "/FrontEnd/X11/Dynamic"
 #define SCIM_CONFIG_FRONTEND_X11_SERVER_NAME     "/FrontEnd/X11/ServerName"
 #define SCIM_CONFIG_FRONTEND_X11_ONTHESPOT       "/FrontEnd/X11/OnTheSpot"
-#define SCIM_CONFIG_FRONTEND_X11_PANEL_PROGRAM   "/FrontEnd/X11/PanelProgram"
 
 #define SCIM_KEYBOARD_ICON_FILE            (SCIM_ICONDIR "/keyboard.png")
 
@@ -72,10 +72,6 @@ using namespace scim;
 
 //Local static data
 static Pointer <X11FrontEnd> _scim_frontend (0);
-static X11IC *_last_focused_ic; //Uses only in factory menu activate cb
-
-static int _argc;
-static char **_argv;
 
 //Module Interface
 extern "C" {
@@ -95,11 +91,13 @@ extern "C" {
                                     int argc,
                                      char **argv)
     {
+        if (config.null () || backend.null ()) 
+            throw FrontEndError (String ("X11 FrontEnd couldn't run without Config and BackEnd.\n")); 
+
         if (_scim_frontend.null ()) {
             SCIM_DEBUG_FRONTEND(1) << "Initializing X11 FrontEnd module (more)...\n";
             _scim_frontend = new X11FrontEnd (backend, config);
-            _argc = argc;
-            _argv = argv;
+            _scim_frontend->init (argc, argv);
         }
     }
 
@@ -107,7 +105,6 @@ extern "C" {
     {
         if (!_scim_frontend.null ()) {
             SCIM_DEBUG_FRONTEND(1) << "Starting X11 FrontEnd module...\n";
-            _scim_frontend->init (_argc, _argv);
             _scim_frontend->run ();
         }
     }
@@ -121,16 +118,16 @@ X11FrontEnd::X11FrontEnd (const BackEndPointer &backend,
       m_display (0),
       m_xims_window (0),
       m_server_name (server_name),
-      m_panel_socket_address (scim_get_default_panel_socket_address ()),
-      m_panel_socket_timeout (scim_get_default_socket_timeout ()),
       m_focus_ic (0),
       m_xims_dynamic (true),
       m_wchar_ucs4_equal (scim_if_wchar_ucs4_equal ()),
       m_broken_wchar (false),
-      m_valid_key_mask (0xFFFF),
+      m_shared_input_method (false),
+      m_keyboard_layout (SCIM_KEYBOARD_Default),
+      m_valid_key_mask (SCIM_KEY_AllMasks),
+      m_should_exit (false),
       m_iconv (String ()),
       m_config (config),
-      m_should_exit (false),
       m_old_x_error_handler (0)
 {
     if (!_scim_frontend.null () && _scim_frontend != this) {
@@ -138,22 +135,35 @@ X11FrontEnd::X11FrontEnd (const BackEndPointer &backend,
             String ("X11 -- only one frontend can be created!"));
     }
 
-    _scim_frontend = this;
-
     if (!m_server_name.length ())
         m_server_name = String ("SCIM");
+
+    // Attach Panel Client signal.
+    m_panel_client.signal_connect_reload_config                 (slot (this, &X11FrontEnd::panel_slot_reload_config));
+    m_panel_client.signal_connect_exit                          (slot (this, &X11FrontEnd::panel_slot_exit));
+    m_panel_client.signal_connect_update_lookup_table_page_size (slot (this, &X11FrontEnd::panel_slot_update_lookup_table_page_size));
+    m_panel_client.signal_connect_lookup_table_page_up          (slot (this, &X11FrontEnd::panel_slot_lookup_table_page_up));
+    m_panel_client.signal_connect_lookup_table_page_down        (slot (this, &X11FrontEnd::panel_slot_lookup_table_page_down));
+    m_panel_client.signal_connect_trigger_property              (slot (this, &X11FrontEnd::panel_slot_trigger_property));
+    m_panel_client.signal_connect_process_helper_event          (slot (this, &X11FrontEnd::panel_slot_process_helper_event));
+    m_panel_client.signal_connect_move_preedit_caret            (slot (this, &X11FrontEnd::panel_slot_move_preedit_caret));
+    m_panel_client.signal_connect_select_candidate              (slot (this, &X11FrontEnd::panel_slot_select_candidate));
+    m_panel_client.signal_connect_process_key_event             (slot (this, &X11FrontEnd::panel_slot_process_key_event));
+    m_panel_client.signal_connect_commit_string                 (slot (this, &X11FrontEnd::panel_slot_commit_string));
+    m_panel_client.signal_connect_forward_key_event             (slot (this, &X11FrontEnd::panel_slot_forward_key_event));
+    m_panel_client.signal_connect_request_help                  (slot (this, &X11FrontEnd::panel_slot_request_help));
+    m_panel_client.signal_connect_request_factory_menu          (slot (this, &X11FrontEnd::panel_slot_request_factory_menu));
+    m_panel_client.signal_connect_change_factory                (slot (this, &X11FrontEnd::panel_slot_change_factory));
 }
 
 X11FrontEnd::~X11FrontEnd ()
 {
     if (m_xims) {
         if (validate_ic (m_focus_ic)) {
-
-            socket_prepare_transaction (m_focus_ic);
-            focus_out (m_focus_ic->si_id);
-            socket_req_turn_off_panel (m_focus_ic);
-            socket_send_request ();
-
+            m_panel_client.prepare (m_focus_ic->icid);
+            focus_out (m_focus_ic->siid);
+            m_panel_client.turn_off (m_focus_ic->icid);
+            m_panel_client.send ();
             ims_sync_ic (m_focus_ic);
         }
 
@@ -166,181 +176,214 @@ X11FrontEnd::~X11FrontEnd ()
         XCloseDisplay (m_display);
     }
 
-    m_panel_socket.close ();
+    m_panel_client.close_connection ();
+}
 
-    if (!m_config.null () && m_default_factories.size ()) {
-        std::map<String, String>::iterator it;
-        for (it = m_default_factories.begin (); it != m_default_factories.end (); ++ it) {
-            scim_global_config_write (String (SCIM_GLOBAL_CONFIG_DEFAULT_IMENGINE_FACTORY) + String ("/") + it->first,
-                             it->second);
-        }
+void
+X11FrontEnd::show_preedit_string (int siid)
+{
+    SCIM_DEBUG_FRONTEND(2) << " Show preedit string, siid=" << siid << "\n";
+
+    if (is_inputing_ic (siid)) {
+        if (ims_is_preedit_callback_mode (m_focus_ic))
+            ims_preedit_callback_start (m_focus_ic);
+        else
+            m_panel_client.show_preedit_string (m_focus_ic->icid);
     }
 }
 
 void
-X11FrontEnd::show_preedit_string (int id)
+X11FrontEnd::show_aux_string (int siid)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Show preedit string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Show aux string, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    if (ims_is_preedit_callback_mode (m_focus_ic))
-        ims_preedit_callback_start (m_focus_ic);
-    else
-        socket_req_show_preedit_string (m_focus_ic);
+    if (is_inputing_ic (siid))
+        m_panel_client.show_aux_string (m_focus_ic->icid);
 }
 
 void
-X11FrontEnd::show_aux_string (int id)
+X11FrontEnd::show_lookup_table (int siid)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Show aux string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Show lookup table, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_show_aux_string (m_focus_ic);
+    if (is_inputing_ic (siid))
+        m_panel_client.show_lookup_table (m_focus_ic->icid);
 }
 
 void
-X11FrontEnd::show_lookup_table (int id)
+X11FrontEnd::hide_preedit_string (int siid)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Show lookup table, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Hide preedit string, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_show_lookup_table (m_focus_ic);
+    if (is_focused_ic (siid)) {
+        if (ims_is_preedit_callback_mode (m_focus_ic))
+            ims_preedit_callback_done (m_focus_ic);
+        else
+            m_panel_client.hide_preedit_string (m_focus_ic->icid);
+    }
 }
 
 void
-X11FrontEnd::hide_preedit_string (int id)
+X11FrontEnd::hide_aux_string (int siid)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Hide preedit string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Hide aux string, siid=" << siid << "\n";
 
-    if (!validate_ic (m_focus_ic) || m_focus_ic->si_id != id)
-        return;
-
-    if (ims_is_preedit_callback_mode (m_focus_ic))
-        ims_preedit_callback_done (m_focus_ic);
-    else
-        socket_req_hide_preedit_string (m_focus_ic);
+    if (is_focused_ic (siid))
+        m_panel_client.hide_aux_string (m_focus_ic->icid);
 }
 
 void
-X11FrontEnd::hide_aux_string (int id)
+X11FrontEnd::hide_lookup_table (int siid)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Hide aux string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Hide lookup table, siid=" << siid << "\n";
 
-    if (!validate_ic (m_focus_ic) || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_hide_aux_string (m_focus_ic);
+    if (is_focused_ic (siid))
+        m_panel_client.hide_lookup_table (m_focus_ic->icid);
 }
 
 void
-X11FrontEnd::hide_lookup_table (int id)
+X11FrontEnd::update_preedit_caret (int siid, int caret)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Hide lookup table, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Update preedit caret, siid=" << siid << " caret=" << caret << "\n";
 
-    if (!validate_ic (m_focus_ic) || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_hide_lookup_table (m_focus_ic);
+    if (is_inputing_ic (siid)) {
+        if (ims_is_preedit_callback_mode (m_focus_ic))
+            ims_preedit_callback_caret (m_focus_ic, caret);
+        else
+            m_panel_client.update_preedit_caret (m_focus_ic->icid, caret);
+    }
 }
 
 void
-X11FrontEnd::update_preedit_caret (int id, int caret)
+X11FrontEnd::update_preedit_string (int siid, const WideString & str, const AttributeList & attrs)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Update preedit caret, id=" << id << " caret=" << caret << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Update preedit string, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    if (ims_is_preedit_callback_mode (m_focus_ic))
-        ims_preedit_callback_caret (m_focus_ic, caret);
-    else
-        socket_req_update_preedit_caret (m_focus_ic, caret);
+    if (is_inputing_ic (siid)) {
+        if (ims_is_preedit_callback_mode (m_focus_ic))
+            ims_preedit_callback_draw (m_focus_ic, str, attrs);
+        else
+            m_panel_client.update_preedit_string (m_focus_ic->icid, str, attrs); 
+    }
 }
 
 void
-X11FrontEnd::update_preedit_string (int id, const WideString & str, const AttributeList & attrs)
+X11FrontEnd::update_aux_string (int siid, const WideString & str, const AttributeList & attrs)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Update preedit string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Update aux string, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    if (ims_is_preedit_callback_mode (m_focus_ic))
-        ims_preedit_callback_draw (m_focus_ic, str, attrs);
-    else
-        socket_req_update_preedit_string (m_focus_ic, str, attrs);
+    if (is_inputing_ic (siid))
+        m_panel_client.update_aux_string (m_focus_ic->icid, str, attrs); 
 }
 
 void
-X11FrontEnd::update_aux_string (int id, const WideString & str, const AttributeList & attrs)
+X11FrontEnd::update_lookup_table (int siid, const LookupTable & table)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Update aux string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Update lookup table, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_update_aux_string (m_focus_ic, str, attrs);
+    if (is_inputing_ic (siid))
+        m_panel_client.update_lookup_table (m_focus_ic->icid, table);
 }
 
 void
-X11FrontEnd::update_lookup_table (int id, const LookupTable & table)
+X11FrontEnd::commit_string (int siid, const WideString & str)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Update lookup table, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Commit string, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_update_lookup_table (m_focus_ic, table);
+    if (is_focused_ic (siid))
+        ims_commit_string (m_focus_ic, str);
 }
 
 void
-X11FrontEnd::commit_string (int id, const WideString & str)
+X11FrontEnd::forward_key_event (int siid, const KeyEvent & key)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Commit string, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Forward keyevent, siid=" << siid << "\n";
 
-    X11IC *ic = m_ic_manager.find_ic_by_siid (id);
-
-    if (validate_ic (ic))
-        ims_commit_string (ic, str);
+    if (is_focused_ic (siid))
+        ims_forward_key_event (m_focus_ic, key);
 }
 
 void
-X11FrontEnd::forward_key_event (int id, const KeyEvent & key)
+X11FrontEnd::register_properties (int siid, const PropertyList &properties)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Forward keyevent, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Register properties, siid=" << siid << "\n";
 
-    X11IC *ic = m_ic_manager.find_ic_by_siid (id);
-
-    if (validate_ic (ic))
-        ims_forward_key_event (ic, key);
+    if (is_inputing_ic (siid))
+        m_panel_client.register_properties (m_focus_ic->icid, properties);
 }
 
 void
-X11FrontEnd::register_properties (int id, const PropertyList &properties)
+X11FrontEnd::update_property (int siid, const Property &property)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Register properties, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Update property, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
-
-    socket_req_register_properties (m_focus_ic, properties);
+    if (is_inputing_ic (siid))
+        m_panel_client.update_property (m_focus_ic->icid, property);
 }
 
 void
-X11FrontEnd::update_property (int id, const Property &property)
+X11FrontEnd::beep (int siid)
 {
-    SCIM_DEBUG_FRONTEND(2) << " Update property, id=" << id << "\n";
+    SCIM_DEBUG_FRONTEND(2) << " Beep, siid=" << siid << "\n";
 
-    if (is_forward_mode () || m_focus_ic->si_id != id)
-        return;
+    if (is_inputing_ic (siid))
+        XBell (m_display, 0);
+}
 
-    socket_req_update_property (m_focus_ic, property);
+void
+X11FrontEnd::start_helper (int siid, const String &helper_uuid)
+{
+    SCIM_DEBUG_FRONTEND(2) << " Start helper, siid=" << siid << " Helper=" << helper_uuid << "\n";
+
+    if (is_focused_ic (siid))
+        m_panel_client.start_helper (m_focus_ic->icid, helper_uuid);
+}
+
+void
+X11FrontEnd::stop_helper (int siid, const String &helper_uuid)
+{
+    SCIM_DEBUG_FRONTEND(2) << " Stop helper, siid=" << siid << " Helper=" << helper_uuid << "\n";
+
+    if (is_focused_ic (siid)) 
+        m_panel_client.stop_helper (m_focus_ic->icid, helper_uuid);
+}
+
+void
+X11FrontEnd::send_helper_event (int siid, const String &helper_uuid, const Transaction &trans)
+{
+    SCIM_DEBUG_FRONTEND(2) << " Send helper event, siid=" << siid << " Helper=" << helper_uuid << "\n";
+
+    if (is_focused_ic (siid))
+        m_panel_client.send_helper_event (m_focus_ic->icid, helper_uuid, trans);
+}
+
+bool
+X11FrontEnd::get_surrounding_text (int siid, WideString &text, int &cursor, int maxlen_before, int maxlen_after)
+{
+    SCIM_DEBUG_FRONTEND(2) << " Get surrounding text, siid=" << siid << "\n";
+
+    text.clear ();
+    cursor = 0;
+
+    if (is_inputing_ic (siid)) {
+//      return ims_string_conversion_callback_retrieval (m_focus_ic, text, cursor, maxlen_before, maxlen_after);
+        return false;
+    }
+
+    return false;
+}
+
+bool
+X11FrontEnd::delete_surrounding_text (int siid, int offset, int len)
+{
+    SCIM_DEBUG_FRONTEND(2) << " Delete surrounding text, siid=" << siid << " offset = " << offset << " len = " << len << "\n";
+
+    if (is_inputing_ic (siid)) {
+//      return ims_string_conversion_callback_substitution (m_focus_ic, offset, len);
+        return false;
+    }
+
+    return false;
 }
 
 void
@@ -348,68 +391,37 @@ X11FrontEnd::init (int argc, char **argv)
 {
     String str;
 
-    if (!m_config.null ()) {
-        SCIM_DEBUG_FRONTEND (1) << "X11 -- Loading configuration.\n";
+    SCIM_DEBUG_FRONTEND (1) << "X11 -- Loading configuration.\n";
 
-        //Read settings.
-        m_server_name =
-            m_config->read (String (SCIM_CONFIG_FRONTEND_X11_SERVER_NAME),
-                            m_server_name);
+    //Read settings.
+    reload_config_callback (m_config);
 
-        scim_string_to_key_list (m_trigger_keys,
-            m_config->read (String (SCIM_CONFIG_FRONTEND_KEYS_TRIGGER),
-                            String ("Control+space")));
+    m_server_name =
+        m_config->read (String (SCIM_CONFIG_FRONTEND_X11_SERVER_NAME),
+                        m_server_name);
 
-        scim_string_to_key_list (m_next_factory_keys, 
-            m_config->read (String (SCIM_CONFIG_FRONTEND_KEYS_NEXT_FACTORY),
-                            String ("Control+Alt+Down,Control+Shift_R,Control+Shift_L")));
+    m_xims_dynamic =
+        m_config->read (String (SCIM_CONFIG_FRONTEND_X11_DYNAMIC),
+                        true);
 
-        scim_string_to_key_list (m_previous_factory_keys, 
-            m_config->read (String (SCIM_CONFIG_FRONTEND_KEYS_PREVIOUS_FACTORY),
-                            String ("Control+Alt+Up,Shift+Control_R,Shift+Control_L")));
+    m_config->signal_connect_reload (slot (this, &X11FrontEnd::reload_config_callback));
 
-        scim_string_to_key_list (m_show_factory_menu_keys, 
-            m_config->read (String (SCIM_CONFIG_FRONTEND_KEYS_SHOW_FACTORY_MENU),
-                            String ("Control+Alt+l,Control+Alt+m,Control+Alt+s,Control+Alt+Right")));
+    m_display_name = init_ims ();
 
-        KeyEvent key;
-        scim_string_to_key (key,
-            m_config->read (String (SCIM_CONFIG_FRONTEND_KEYS_VALID_KEY_MASK),
-                            String ("Shift+Control+Alt+Lock")));
+    SCIM_DEBUG_FRONTEND (1) << "X11 -- Connecting to panel daemon.\n";
 
-        m_valid_key_mask = (key.mask > 0) ? key.mask : 0xFFFF;
-        m_valid_key_mask |= SCIM_KEY_ReleaseMask;
-
-        m_broken_wchar =
-            m_config->read (String (SCIM_CONFIG_FRONTEND_X11_BROKEN_WCHAR),
-                            false);
-
-        m_xims_dynamic =
-            m_config->read (String (SCIM_CONFIG_FRONTEND_X11_DYNAMIC),
-                            true);
-
-        m_config->signal_connect_reload (slot (this, &X11FrontEnd::reload_config_callback));
-    }
-
-    if (!m_server_name.length ())
-        m_server_name = String ("SCIM");
-
-    SCIM_DEBUG_FRONTEND (1) << "X11 -- Connecting to panel daemon: " << m_panel_socket_address << ".\n";
-
-    if (!socket_connect_panel (argc, argv))
+    if (m_panel_client.open_connection (m_config->get_name (), m_display_name) < 0)
         throw FrontEndError (String ("X11 -- failed to connect to the panel daemon!"));
 
     m_fallback_factory = new ComposeKeyFactory ();
     m_fallback_instance = m_fallback_factory->create_instance (String ("UTF-8"), 0);
     m_fallback_instance->signal_connect_commit_string (slot (this, &X11FrontEnd::fallback_commit_string_cb));
-
-    init_ims ();
 }
 
 void
 X11FrontEnd::run ()
 {
-    if (!m_display || !m_xims_window || !m_xims || !m_panel_socket.is_connected ()) {
+    if (!m_display || !m_xims_window || !m_xims || m_panel_client.get_connection_number () < 0) {
         SCIM_DEBUG_FRONTEND(1) << "X11 -- Cannot run without initialization!\n";
         return;
     }
@@ -418,7 +430,7 @@ X11FrontEnd::run ()
 
     fd_set read_fds, active_fds;
 
-    int panel_fd = m_panel_socket.get_id ();
+    int panel_fd = m_panel_client.get_connection_number ();
     int xserver_fd = ConnectionNumber (m_display);
     int max_fd = (panel_fd > xserver_fd) ? panel_fd : xserver_fd;
 
@@ -436,171 +448,48 @@ X11FrontEnd::run ()
 
     // Select between the X Server and the Panel GUI.
     while (!m_should_exit) {
-        read_fds = active_fds;
+        struct timeval tval;
+        int ret;
 
-        if (select (max_fd + 1, &read_fds, NULL, NULL, NULL) < 0) {
+        read_fds = active_fds;
+        tval.tv_usec = 100000;
+        tval.tv_sec = 0;
+
+        if ((ret = select (max_fd + 1, &read_fds, NULL, NULL, &tval)) < 0) {
             SCIM_DEBUG_FRONTEND(1) << "X11 -- Error when watching events!\n";
             return;
         }
 
+        if (m_should_exit) break;
+
         if (FD_ISSET (panel_fd, &read_fds)) {
-            Socket panel_socket (panel_fd);
-            if (!check_socket_connection (panel_socket)) {
-                if (!socket_connect_panel (_argc, _argv)) {
-                    SCIM_DEBUG_FRONTEND(1) << "X11 -- Lost connection with panel daemon!\n";
-                    return;
-                }
+            if (!m_panel_client.filter_event ()) {
+                SCIM_DEBUG_FRONTEND(1) << "X11 -- Lost connection with panel daemon, re-establish it!\n";
 
-                panel_fd = m_panel_socket.get_id ();
-                max_fd = (panel_fd > xserver_fd) ? panel_fd : xserver_fd;
+                m_panel_client.close_connection ();
 
+                max_fd = xserver_fd;
                 FD_ZERO (&active_fds);
-                FD_SET (panel_fd, &active_fds);
                 FD_SET (xserver_fd, &active_fds);
-            } else {
-                socket_receive_reply ();
+
+                if (m_panel_client.open_connection (m_config->get_name (), m_display_name) >= 0) {
+                    panel_fd = m_panel_client.get_connection_number ();
+                    FD_SET (panel_fd, &active_fds);
+                    max_fd = (panel_fd > xserver_fd) ? panel_fd : xserver_fd;
+                } else {
+                    panel_fd = -1;
+                    SCIM_DEBUG_FRONTEND(1) << "X11 -- Lost connection with panel daemon, can't re-establish it!\n";
+                }
             }
         }
 
-        if (FD_ISSET (xserver_fd, &read_fds)) {
+        if (FD_ISSET (xserver_fd, &read_fds) || ret == 0) {
             while (XPending (m_display)) {
                 XNextEvent (m_display, &event);
                 XFilterEvent (&event, None);
             }
         }
     }
-}
-
-String
-X11FrontEnd::get_factory (const String &locale)
-{
-    std::map<String, String>::iterator it
-        = m_default_factories.find (scim_get_locale_language (locale));
-
-    if (it != m_default_factories.end ())
-        return it->second;
-
-    std::vector<String> uuids;
-
-    if (get_factory_list (uuids, scim_get_locale_encoding (locale))) {
-        String def_uuid;
-
-        def_uuid = scim_global_config_read (String (SCIM_GLOBAL_CONFIG_DEFAULT_IMENGINE_FACTORY) +
-                                            String ("/") + scim_get_locale_language (locale),
-                                            String (""));
-
-        if (std::find (uuids.begin (), uuids.end (), def_uuid) == uuids.end ())
-            def_uuid = uuids [0];
-
-        set_factory (locale, def_uuid);
-
-        return def_uuid;
-    }
-
-    char buf [128];
-    snprintf (buf, 127, "X11 -- No IMEngine Factory for locale %s!", locale.c_str ());
-    throw FrontEndError (buf);
-}
-
-void
-X11FrontEnd::set_factory (const String &locale, const String &sf_uuid)
-{
-    m_default_factories [scim_get_locale_language (locale)] = sf_uuid;
-}
-
-void
-X11FrontEnd::next_factory (const String &locale)
-{
-    String sf_uuid = get_factory (locale);
-
-    std::vector<String> uuids;
-
-    if (get_factory_list (uuids, scim_get_locale_encoding (locale))) {
-        String new_uuid = uuids [0];
-
-        for (size_t i=0; i<uuids.size ()-1; ++i) {
-            if (sf_uuid == uuids [i]) {
-                new_uuid = uuids [i+1];
-                break;
-            }
-        }
-        set_factory (locale, new_uuid);
-    }
-}
-
-void
-X11FrontEnd::previous_factory (const String &locale)
-{
-    String sf_uuid = get_factory (locale);
-
-    std::vector<String> uuids;
-
-    if (get_factory_list (uuids, scim_get_locale_encoding (locale))) {
-        String new_uuid = uuids [uuids.size ()-1];
-
-        for (size_t i=uuids.size ()-1; i>0; --i) {
-            if (sf_uuid == uuids [i]) {
-                new_uuid = uuids [i-1];
-                break;
-            }
-        }
-        set_factory (locale, new_uuid);
-    }
-}
-
-static Time
-get_time (void)
-{
-    int tint;
-    struct timeval tv;
-    struct timezone tz;           /* is not used since ages */
-    gettimeofday (&tv, &tz); 
-    tint = (int) tv.tv_sec * 1000;
-    tint = tint / 1000 * 1000; 
-    tint = tint + tv.tv_usec / 1000;
-    return ((Time) tint);
-}
-
-XKeyEvent
-X11FrontEnd::keyevent_scim_to_x11 (const KeyEvent& key)
-{
-    XKeyEvent xkey;
-
-    xkey.type = (key.mask & SCIM_KEY_ReleaseMask) ? KeyRelease : KeyPress;
-    xkey.display = m_display;
-    xkey.serial = 0L;
-    xkey.send_event = False;
-    xkey.x = xkey.y = xkey.x_root = xkey.y_root = 0;
-    xkey.time = get_time ();
-    xkey.same_screen = False;
-    xkey.subwindow = None;
-    xkey.window = m_xims_window;
-    xkey.root = DefaultRootWindow (m_display);
-    xkey.keycode = XKeysymToKeycode (m_display, (KeySym) key.code);
-    xkey.state = key.mask & (~SCIM_KEY_ReleaseMask);
-
-    return xkey;
-}
-
-KeyEvent
-X11FrontEnd::keyevent_x11_to_scim (const XKeyEvent& key)
-{
-    KeyEvent scimkey;
-    KeySym keysym;
-    XKeyEvent xkey = key;
-    char buf [32];
-
-    XLookupString (&xkey, buf, 32, &keysym, 0);
-
-    scimkey.mask = xkey.state;
-    scimkey.code = keysym;
-
-    if (key.type == KeyPress)
-        scimkey.mask &= ~SCIM_KEY_ReleaseMask;
-    else
-        scimkey.mask |= SCIM_KEY_ReleaseMask;
-
-    return scimkey;
 }
 
 String
@@ -623,7 +512,25 @@ X11FrontEnd::get_supported_locales (void)
     return scim_combine_string_list (supported_locales, ',');
 }
 
-void
+int
+X11FrontEnd::get_default_instance (const String &language, const String &encoding)
+{
+    DefaultInstanceMap::iterator it = m_default_instance_map.find (encoding);
+    String sfid = get_default_factory (language, encoding);
+
+    if (it == m_default_instance_map.end ()) {
+        int siid = new_instance (sfid, encoding);
+
+        m_default_instance_map [encoding] = siid;
+
+        return siid;
+    } else if (get_instance_uuid (it->second) != sfid) {
+        replace_instance (it->second, sfid);
+    }
+    return it->second;
+}
+
+String
 X11FrontEnd::init_ims (void)
 {
     XIMStyle ims_styles_overspot [] = {
@@ -649,55 +556,25 @@ X11FrontEnd::init_ims (void)
         0
     };
 
-    XIMTriggerKey ims_keys[] = {
-        {XK_space, ControlMask, ControlMask},
-        {0L, 0L, 0L},
-        {0L, 0L, 0L},
-        {0L, 0L, 0L}
-    };
-
     XIMStyles styles;
-    XIMTriggerKeys keys;
     XIMEncodings encodings;
-    uint32 count_keys;
 
     String locales;
-
-    if (m_xims != (XIMS) 0) {
-        throw FrontEndError (String ("X11 -- XIMS already initialized!"));
-       }
-
-    for (count_keys=0; count_keys<3 && count_keys<m_trigger_keys.size (); ++count_keys) {
-        ims_keys [count_keys].keysym = m_trigger_keys[count_keys].code;
-        ims_keys [count_keys].modifier = m_trigger_keys[count_keys].mask;
-        ims_keys [count_keys].modifier_mask = m_trigger_keys[count_keys].mask;
-    }
-
-    if (!m_config.null () && 
-        m_config->read (String (SCIM_CONFIG_FRONTEND_X11_ONTHESPOT), false)) {
-        styles.count_styles = sizeof (ims_styles_onspot)/sizeof (XIMStyle) - 1;
-        styles.supported_styles = ims_styles_onspot;
-    } else {
-        styles.count_styles = sizeof (ims_styles_overspot)/sizeof (XIMStyle) - 1;
-        styles.supported_styles = ims_styles_overspot;
-    }
-
-    keys.count_keys = count_keys;
-    keys.keylist = ims_keys;
-
-    encodings.count_encodings = sizeof (ims_encodings)/sizeof (XIMEncoding) - 1;
-    encodings.supported_encodings = ims_encodings;
 
     locales = get_supported_locales ();
 
     SCIM_DEBUG_FRONTEND(1) << "Initializing XIMS: "
             << m_server_name << " with locale (" << locales.length () << "): " << locales << " ...\n";
 
+    // Initialize X Display and Root Windows.
+    if (m_xims != (XIMS) 0) {
+        throw FrontEndError (String ("X11 -- XIMS already initialized!"));
+       }
+
     m_display = XOpenDisplay (NULL);
 
     if (!m_display)
         throw FrontEndError (String ("X11 -- Cannot open Display!"));
-
 
     m_xims_window = XCreateSimpleWindow (m_display,
                                          DefaultRootWindow (m_display),
@@ -717,6 +594,19 @@ X11FrontEnd::init_ims (void)
 
     m_old_x_error_handler = XSetErrorHandler (x_error_handler);
 
+    // Initialize XIMS.
+    if (m_config->read (String (SCIM_CONFIG_FRONTEND_ON_THE_SPOT), true) &&
+        m_config->read (String (SCIM_CONFIG_FRONTEND_X11_ONTHESPOT), true)) {
+        styles.count_styles = sizeof (ims_styles_onspot)/sizeof (XIMStyle) - 1;
+        styles.supported_styles = ims_styles_onspot;
+    } else {
+        styles.count_styles = sizeof (ims_styles_overspot)/sizeof (XIMStyle) - 1;
+        styles.supported_styles = ims_styles_overspot;
+    }
+
+    encodings.count_encodings = sizeof (ims_encodings)/sizeof (XIMEncoding) - 1;
+    encodings.supported_encodings = ims_encodings;
+
     m_xims = IMOpenIM(m_display,
             IMModifiers, "Xi18n",
             IMServerWindow, m_xims_window,
@@ -733,10 +623,124 @@ X11FrontEnd::init_ims (void)
         throw FrontEndError (String ("X11 -- failed to initialize XIM Server!"));
 
     if (m_xims_dynamic) {
-            IMSetIMValues(m_xims,
-                IMOnKeysList, &keys,
-                NULL);
+        XIMTriggerKey xim_on_key_list[10];
+        XIMTriggerKey xim_off_key_list[10];
+ 
+        XIMTriggerKeys xim_on_keys;
+        XIMTriggerKeys xim_off_keys;
+ 
+        uint32 count_trigger_keys, count_on_keys, count_off_keys;
+ 
+        KeyEventList keys;
+ 
+        m_frontend_hotkey_matcher.find_hotkeys (SCIM_FRONTEND_HOTKEY_TRIGGER, keys);
+ 
+        for (count_trigger_keys=0; count_trigger_keys < 10 && count_trigger_keys < keys.size (); ++count_trigger_keys) {
+            XKeyEvent xkey = scim_x11_keyevent_scim_to_x11 (m_display, keys [count_trigger_keys]);
+            xim_on_key_list [count_trigger_keys].keysym = keys [count_trigger_keys].code;
+            xim_on_key_list [count_trigger_keys].modifier = xkey.state;
+            xim_on_key_list [count_trigger_keys].modifier_mask = xkey.state;
+        }
+ 
+        m_frontend_hotkey_matcher.find_hotkeys (SCIM_FRONTEND_HOTKEY_ON, keys);
+
+        for (count_on_keys=count_trigger_keys; count_on_keys < 10 && (count_on_keys - count_trigger_keys) < keys.size (); ++count_on_keys) {
+            XKeyEvent xkey = scim_x11_keyevent_scim_to_x11 (m_display, keys [count_on_keys - count_trigger_keys]);
+            xim_on_key_list [count_on_keys].keysym = keys [count_on_keys - count_trigger_keys].code;
+            xim_on_key_list [count_on_keys].modifier = xkey.state;
+            xim_on_key_list [count_on_keys].modifier_mask = xkey.state;
+        }
+ 
+        m_frontend_hotkey_matcher.find_hotkeys (SCIM_FRONTEND_HOTKEY_OFF, keys);
+
+        for (count_off_keys=0; count_off_keys < 10 && count_off_keys < keys.size (); ++count_off_keys) {
+            XKeyEvent xkey = scim_x11_keyevent_scim_to_x11 (m_display, keys [count_off_keys]);
+            xim_off_key_list [count_off_keys].keysym = keys [count_off_keys].code;
+            xim_off_key_list [count_off_keys].modifier = xkey.state;
+            xim_off_key_list [count_off_keys].modifier_mask = xkey.state;
+        }
+ 
+        xim_on_keys.count_keys = count_on_keys;
+        xim_on_keys.keylist = xim_on_key_list;
+
+        xim_off_keys.count_keys = count_off_keys;
+        xim_off_keys.keylist = xim_off_key_list;
+
+        IMSetIMValues(m_xims, IMOnKeysList, &xim_on_keys, IMOffKeysList, &xim_off_keys, NULL);
     }
+
+    return String (DisplayString (m_display));
+}
+
+bool
+X11FrontEnd::filter_hotkeys (X11IC *ic, const KeyEvent &scimkey)
+{
+    bool ok = false;
+
+    if (!is_focused_ic (ic)) return false;
+
+    m_frontend_hotkey_matcher.push_key_event (scimkey);
+    m_imengine_hotkey_matcher.push_key_event (scimkey);
+
+    FrontEndHotkeyAction hotkey_action = m_frontend_hotkey_matcher.get_match_result ();
+
+    // Match trigger and show factory menu hotkeys.
+    if (hotkey_action == SCIM_FRONTEND_HOTKEY_TRIGGER) {
+        if (!ic->xims_on)
+            ims_turn_on_ic (ic);
+        else
+            ims_turn_off_ic (ic);
+        ok = true;
+    } else if (hotkey_action == SCIM_FRONTEND_HOTKEY_ON) {
+        if (!ic->xims_on) ims_turn_on_ic (ic);
+        ok = true;
+    } else if (hotkey_action == SCIM_FRONTEND_HOTKEY_OFF) {
+        if (ic->xims_on) ims_turn_off_ic (ic);
+        ok = true;
+    } else if (hotkey_action == SCIM_FRONTEND_HOTKEY_NEXT_FACTORY) {
+        String encoding = scim_get_locale_encoding (ic->locale);
+        String language = scim_get_locale_language (ic->locale);
+        String sfid = get_next_factory ("", encoding, get_instance_uuid (ic->siid));
+        if (validate_factory (sfid, encoding)) {
+            ims_turn_off_ic (ic);
+            replace_instance (ic->siid, sfid);
+            m_panel_client.register_input_context (ic->icid, get_instance_uuid (ic->siid));
+            set_ic_capabilities (ic);
+            set_default_factory (language, sfid);
+            ims_turn_on_ic (ic);
+        }
+        ok = true;
+    } else if (hotkey_action == SCIM_FRONTEND_HOTKEY_PREVIOUS_FACTORY) {
+        String encoding = scim_get_locale_encoding (ic->locale);
+        String language = scim_get_locale_language (ic->locale);
+        String sfid = get_previous_factory ("", encoding, get_instance_uuid (ic->siid));
+        if (validate_factory (sfid, encoding)) {
+            ims_turn_off_ic (ic);
+            replace_instance (ic->siid, sfid);
+            m_panel_client.register_input_context (ic->icid, get_instance_uuid (ic->siid));
+            set_ic_capabilities (ic);
+            set_default_factory (language, sfid);
+            ims_turn_on_ic (ic);
+        }
+        ok = true;
+    } else if (hotkey_action == SCIM_FRONTEND_HOTKEY_SHOW_FACTORY_MENU) {
+        panel_req_show_factory_menu (ic);
+        ok = true;
+    } else if (m_imengine_hotkey_matcher.is_matched ()) {
+        String encoding = scim_get_locale_encoding (ic->locale);
+        String language = scim_get_locale_language (ic->locale);
+        String sfid = m_imengine_hotkey_matcher.get_match_result ();
+        if (validate_factory (sfid, encoding)) {
+            ims_turn_off_ic (ic); 
+            replace_instance (ic->siid, sfid);
+            m_panel_client.register_input_context (ic->icid, get_instance_uuid (ic->siid));
+            set_ic_capabilities (ic);
+            set_default_factory (language, sfid);
+            ims_turn_on_ic (ic);
+        }
+        ok = true;
+    }
+    return ok;
 }
 
 int
@@ -763,21 +767,45 @@ int
 X11FrontEnd::ims_create_ic_handler (XIMS ims, IMChangeICStruct *call_data)
 {
     String locale = m_ic_manager.get_connection_locale (call_data->connect_id);
+    String language = scim_get_locale_language (locale);
     String encoding = scim_get_locale_encoding (locale);
 
     SCIM_DEBUG_FRONTEND(2) << " IMS Create handler: Encoding=" << encoding << "\n";
 
-    if (locale.empty () || encoding.empty ())
+    if (language.empty () || encoding.empty ())
         return 0;
 
-    String sfid = get_factory (locale);
-    int siid = new_instance (sfid, encoding);
+    int siid = -1;
+
+    if (m_shared_input_method) {
+        siid = get_default_instance (language, encoding);
+    } else {
+        String sfid = get_default_factory (language, encoding);
+        siid = new_instance (sfid, encoding);
+    }
 
     if (siid >= 0) {
-        m_ic_manager.create_ic (call_data, siid);
+        uint32 attrs = m_ic_manager.create_ic (call_data, siid);
+
+        X11IC *ic = m_ic_manager.find_ic (call_data->icid);
 
         SCIM_DEBUG_FRONTEND(2) << " IMS Create handler OK: SIID="
-            << siid << " Connect ID=" << call_data->connect_id  << "\n";
+            << siid << " ICID = " << ic->icid << " Connect ID=" << call_data->connect_id  << "\n";
+
+        m_panel_client.prepare (ic->icid);
+
+        m_panel_client.register_input_context (ic->icid, get_instance_uuid (siid));
+
+        if (attrs & SCIM_X11_IC_INPUT_STYLE)
+            set_ic_capabilities (ic);
+
+        m_panel_client.send ();
+
+        if (m_shared_input_method) {
+            ic->xims_on = m_config->read (String (SCIM_CONFIG_FRONTEND_IM_OPENED_BY_DEFAULT), ic->xims_on);
+            ic->shared_siid = true;
+        }
+
         return 1;
     } else {
         SCIM_DEBUG_FRONTEND(2) << " IMS Create handler Failed: "
@@ -794,7 +822,7 @@ X11FrontEnd::ims_set_ic_values_handler (XIMS ims, IMChangeICStruct *call_data)
     X11IC *ic = m_ic_manager.find_ic (call_data->icid);
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
@@ -810,19 +838,19 @@ X11FrontEnd::ims_set_ic_values_handler (XIMS ims, IMChangeICStruct *call_data)
                     << call_data->connect_id << " Changes="
                     << changes << "\n";
 
-    socket_prepare_transaction (ic);
+    m_panel_client.prepare (ic->icid);
 
     //It's focus IC
-    if (!is_forward_mode () && m_focus_ic->id == call_data->icid) {
+    if (is_focused_ic (ic)) {
         if (changes & SCIM_X11_IC_PRE_SPOT_LOCATION)
-            socket_req_update_spot_location (ic);
-    } else if (!m_focus_ic && ic->xims_on) {
-        //In this case the previous focused IC
-        //was just unsetted, so we should focus this IC.
-        set_focus_ic (ic);
+            panel_req_update_spot_location (ic);
     }
 
-    socket_send_request ();
+    // Update the client capabilities, if the input style was changed.
+    if (changes & SCIM_X11_IC_INPUT_STYLE)
+        set_ic_capabilities (ic);
+
+    m_panel_client.send ();
 
     return 1;
 }
@@ -848,18 +876,31 @@ X11FrontEnd::ims_destroy_ic_handler (XIMS ims, IMDestroyICStruct *call_data)
                     << call_data->connect_id << "\n";
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
-    delete_instance (ic->si_id);
+    m_panel_client.prepare (ic->icid);
 
-    if (m_focus_ic && m_focus_ic->id == ic->id) {
-        socket_prepare_transaction (ic);
-        socket_req_turn_off_panel (ic);
-        socket_send_request ();
-        m_focus_ic = 0;
+    if (is_focused_ic (ic)) {
+        focus_out (ic->siid);
+        m_panel_client.turn_off (ic->icid);
+        m_panel_client.focus_out (ic->icid);
     }
+
+    X11IC *old_focus = m_focus_ic;
+
+    m_focus_ic = ic;
+
+    if (!ic->shared_siid) delete_instance (ic->siid);
+
+    m_panel_client.remove_input_context (ic->icid);
+    m_panel_client.send ();
+
+    if (is_focused_ic (ic))
+        m_focus_ic = 0;
+    else
+        m_focus_ic = old_focus;
 
     m_ic_manager.destroy_ic (call_data);
     return 1;
@@ -868,20 +909,76 @@ X11FrontEnd::ims_destroy_ic_handler (XIMS ims, IMDestroyICStruct *call_data)
 int
 X11FrontEnd::ims_set_ic_focus_handler (XIMS ims, IMChangeFocusStruct *call_data)
 {
-    SCIM_DEBUG_FRONTEND(2) << " IMS Set IC focus handler, ICID="
+    SCIM_DEBUG_FRONTEND(2) << " IMS Set IC focus handler, ID="
                     << call_data->icid << " Connect ID="
                     << call_data->connect_id << "\n";
     
     X11IC *ic =m_ic_manager.find_ic (call_data->icid);
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
-    socket_prepare_transaction (ic);
-    set_focus_ic (ic);
-    socket_send_request ();
+    if (validate_ic (m_focus_ic) && m_focus_ic->icid != ic->icid) {
+        m_panel_client.prepare (m_focus_ic->icid);
+        stop_ic (m_focus_ic);
+        m_panel_client.focus_out (m_focus_ic->icid);
+        m_panel_client.send ();
+    }
+
+    String encoding = scim_get_locale_encoding (ic->locale);
+    String language = scim_get_locale_language (ic->locale);
+    bool need_reg = false;
+    bool need_cap = false;
+    bool need_reset = false;
+
+    m_focus_ic = ic;
+
+    m_panel_client.prepare (ic->icid);
+
+    if (m_shared_input_method) {
+        SCIM_DEBUG_FRONTEND(3) << "Shared input method.\n";
+
+        if (!ic->shared_siid) {
+            delete_instance (ic->siid);
+            ic->shared_siid = true;
+        }
+
+        ic->siid = get_default_instance (language, encoding);
+        ic->onspot_preedit_started = false;
+        ic->onspot_preedit_length = 0;
+        ic->onspot_caret = 0;
+
+        ic->xims_on = m_config->read (String (SCIM_CONFIG_FRONTEND_IM_OPENED_BY_DEFAULT), ic->xims_on);
+
+        need_reg = true;
+        need_cap = true;
+        need_reset = true;
+    } else if (ic->shared_siid) {
+        String sfid = get_default_factory (language, encoding);
+        ic->siid = new_instance (sfid, encoding);
+        ic->onspot_preedit_started = false;
+        ic->onspot_preedit_length = 0;
+        ic->onspot_caret = 0;
+        ic->shared_siid = false;
+        need_reg = true;
+        need_cap = true;
+    }
+
+    panel_req_focus_in (ic);
+
+    if (need_reset) reset (ic->siid);
+    if (need_cap) set_ic_capabilities (ic);
+    if (need_reg) m_panel_client.register_input_context (ic->icid, get_instance_uuid (ic->siid));
+
+    if (ic->xims_on) {
+        start_ic (ic);
+    } else {
+        m_panel_client.turn_off (ic->icid);
+    }
+
+    m_panel_client.send ();
 
     return 1;
 }
@@ -889,21 +986,23 @@ X11FrontEnd::ims_set_ic_focus_handler (XIMS ims, IMChangeFocusStruct *call_data)
 int
 X11FrontEnd::ims_unset_ic_focus_handler (XIMS ims, IMChangeFocusStruct *call_data)
 {
-    SCIM_DEBUG_FRONTEND(2) << " IMS Unset IC focus handler, ICID="
+    SCIM_DEBUG_FRONTEND(2) << " IMS Unset IC focus handler, ID="
                     << call_data->icid << " Connect ID="
                     << call_data->connect_id << "\n";
 
     X11IC *ic =m_ic_manager.find_ic (call_data->icid);
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
-    if (validate_ic (m_focus_ic) && m_focus_ic->id == ic->id) {
-        socket_prepare_transaction (ic);
-        unset_focus_ic ();
-        socket_send_request ();
+    if (is_focused_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        stop_ic (ic);
+        m_panel_client.focus_out (ic->icid);
+        m_panel_client.send ();
+        m_focus_ic = 0;
     }
 
     return 1;
@@ -912,20 +1011,20 @@ X11FrontEnd::ims_unset_ic_focus_handler (XIMS ims, IMChangeFocusStruct *call_dat
 int
 X11FrontEnd::ims_reset_ic_handler (XIMS ims, IMResetICStruct *call_data)
 {
-    SCIM_DEBUG_FRONTEND(2) << " IMS Reset IC handler, ICID="
+    SCIM_DEBUG_FRONTEND(2) << " IMS Reset IC handler, ID="
                     << call_data->icid << " Connect ID="
                     << call_data->connect_id << "\n";
     
     X11IC *ic =m_ic_manager.find_ic (call_data->icid);
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
-    socket_prepare_transaction (ic);
-    reset (ic->si_id);
-    socket_send_request ();
+    m_panel_client.prepare (ic->icid);
+    reset (ic->siid);
+    m_panel_client.send ();
 
     return 1;
 }
@@ -941,23 +1040,25 @@ X11FrontEnd::ims_trigger_notify_handler (XIMS ims, IMTriggerNotifyStruct *call_d
     X11IC *ic =m_ic_manager.find_ic (call_data->icid);
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
-    socket_prepare_transaction (ic);
+    int ret = 0;
+
+    m_panel_client.prepare (ic->icid);
 
     if (!call_data->flag) {
         ims_turn_on_ic (ic);
-        socket_send_request ();
-        return 1;
+        ret = 1; 
     } else {
         ims_turn_off_ic (ic);
-        socket_send_request ();
-        return 1;
+        ret = 1;
     }
 
-    return 0;
+    m_panel_client.send ();
+
+    return ret;
 }
 
 int
@@ -975,14 +1076,23 @@ X11FrontEnd::ims_forward_event_handler (XIMS ims, IMForwardEventStruct *call_dat
     X11IC *ic = m_ic_manager.find_ic (call_data->icid);
 
     if (!validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for id " << call_data->icid << "\n";
+        SCIM_DEBUG_FRONTEND(1) << "Cannot find IC for icid " << call_data->icid << "\n";
         return 0;
     }
 
-    XKeyEvent *event = (XKeyEvent*) &(call_data->event);
-    KeyEvent scimkey = keyevent_x11_to_scim (*event);
+    // If the ic is not focused, then return.
+    if (!is_focused_ic (ic)) {
+        SCIM_DEBUG_FRONTEND(1) << "IC " << call_data->icid << " is not focused, focus it first.\n";
+        ims_set_ic_focus_handler (ims, (IMChangeFocusStruct *) call_data);
+    }
 
-    scimkey.mask &= m_valid_key_mask;
+    XKeyEvent *event = (XKeyEvent*) &(call_data->event);
+    KeyEvent scimkey = scim_x11_keyevent_x11_to_scim (m_display, *event);
+
+    scimkey.mask  &= m_valid_key_mask;
+
+    // Set keyboard layout information.
+    scimkey.layout = m_keyboard_layout;
 
     SCIM_DEBUG_FRONTEND(3)  << "  KeyEvent:\n"
                             << "   Type=" << event->type << " Display=" << event->display << " Serial=" << event->serial << " Send=" << event->send_event << "\n"
@@ -991,74 +1101,16 @@ X11FrontEnd::ims_forward_event_handler (XIMS ims, IMForwardEventStruct *call_dat
                             << "   Root=" << event->root << " KeyCode=" << event->keycode << " State=" << event->state << "\n"
                             << "  scimKeyEvent=(" << scimkey.code << "," << scimkey.mask << ")\n";
 
-    socket_prepare_transaction (ic);
+    m_panel_client.prepare (ic->icid);
 
-    // If the ic is not focused, then focus it first.
-    if (m_focus_ic != ic)
-        set_focus_ic (ic);
-
-    // No focused ic, just return.
-    if (!validate_ic (m_focus_ic))
-        return 1;
-
-    //handle on/off key for static event flow
-    if (match_key_event (m_trigger_keys, scimkey)) {
-        if (!m_focus_ic->xims_on) {
-            ims_turn_on_ic (m_focus_ic);
-        } else { 
-            ims_turn_off_ic (m_focus_ic);
+    if (!filter_hotkeys (ic, scimkey)) {
+        if (!ic->xims_on || !process_key_event (ic->siid, scimkey)) {
+            if (!m_fallback_instance->process_key_event (scimkey))
+                IMForwardEvent (ims, (XPointer) call_data);
         }
-        socket_send_request ();
-        return 1;
     }
 
-    if (match_key_event (m_show_factory_menu_keys, scimkey)) {
-        socket_req_show_factory_menu (m_focus_ic);
-        socket_send_request ();
-        return 1;
-    }
-
-    // If the ims is not turned on, just forward the event.
-    if (!m_focus_ic->xims_on) {
-        if (!m_fallback_instance->process_key_event (scimkey))
-            IMForwardEvent (ims, (XPointer) call_data);
-        return 1;
-    }
-
-    if (match_key_event (m_next_factory_keys, scimkey)) {
-        next_factory (ic->locale);
-
-        String sfid = get_factory (ic->locale);
-        replace_instance (ic->si_id, sfid);
-
-        set_focus_ic (ic);
-
-        socket_send_request ();
-
-        return 1;
-    }
-
-    if (match_key_event (m_previous_factory_keys, scimkey)) {
-        previous_factory (ic->locale);
-
-        String sfid = get_factory (ic->locale);
-        replace_instance (ic->si_id, sfid);
-
-        set_focus_ic (ic);
-
-        socket_send_request ();
-
-        return 1;
-    }
-
-    SCIM_DEBUG_FRONTEND(2) << " IMS Forward event handler -- forward keyevent to client.\n";
-
-    if (!process_key_event (m_focus_ic->si_id, scimkey)) {
-        if (!m_fallback_instance->process_key_event (scimkey))
-            IMForwardEvent (ims, (XPointer) call_data);
-    }
-
-    socket_send_request ();
+    m_panel_client.send ();
 
     return 1;
 }
@@ -1095,7 +1147,7 @@ X11FrontEnd::ims_commit_string (const X11IC *ic, const WideString& str)
     if (ims_wcstocts (tp, ic, str)) {
         memset (&cms, 0, sizeof (cms));
         cms.major_code = XIM_COMMIT;
-        cms.icid = ic->id;
+        cms.icid = ic->icid;
         cms.connect_id = ic->connect_id;
         cms.flag = XimLookupChars;
         cms.commit_string = (char *) tp.value;
@@ -1113,11 +1165,11 @@ X11FrontEnd::ims_forward_key_event (const X11IC *ic, const KeyEvent &key)
     XKeyEvent *event = (XKeyEvent*) (&xkp);
 
     //create event
-    xkp.xkey = keyevent_scim_to_x11 (key);
+    xkp.xkey = scim_x11_keyevent_scim_to_x11 (m_display, key);
 
     memset (&fe, 0, sizeof (fe));
     fe.major_code = XIM_FORWARD_EVENT;
-    fe.icid = ic->id;
+    fe.icid = ic->icid;
     fe.connect_id = ic->connect_id;
     fe.sync_bit = 0;
     fe.serial_number = 0L;
@@ -1127,8 +1179,6 @@ X11FrontEnd::ims_forward_key_event (const X11IC *ic, const KeyEvent &key)
     else if (ic->client_win)
         xkp.xkey.window = ic->client_win;
 
-    xkp.xkey.serial = 0L;
-    xkp.xkey.time = get_time ();
     memcpy (&(fe.event), &xkp, sizeof (fe.event));
     IMForwardEvent (m_xims, (XPointer) & fe);
 }
@@ -1185,9 +1235,7 @@ X11FrontEnd::ims_wcstocts (XTextProperty &tp,const X11IC *ic, const WideString& 
 bool
 X11FrontEnd::ims_is_preedit_callback_mode (const X11IC *ic)
 {
-    if (validate_ic (ic) && (ic->input_style & XIMPreeditCallbacks))
-        return true;
-    return false;
+    return validate_ic (ic) && (ic->input_style & XIMPreeditCallbacks);
 }
 
 void
@@ -1198,14 +1246,14 @@ X11FrontEnd::ims_preedit_callback_start (X11IC *ic)
     ic->onspot_preedit_started = true;
 
     SCIM_DEBUG_FRONTEND(2) << " Onspot preedit start, ICID="
-            << ic->id << " Connect ID=" << ic->connect_id << "\n";
+            << ic->icid << " Connect ID=" << ic->connect_id << "\n";
 
     IMPreeditCBStruct pcb;
 
     pcb.major_code        = XIM_PREEDIT_START;
     pcb.minor_code        = 0;
     pcb.connect_id        = ic->connect_id;
-    pcb.icid              = ic->id;
+    pcb.icid              = ic->icid;
     pcb.todo.return_value = 0;
     IMCallCallback (m_xims, (XPointer) & pcb);
 }
@@ -1216,7 +1264,7 @@ X11FrontEnd::ims_preedit_callback_done (X11IC *ic)
     if (!validate_ic (ic) || !ic->onspot_preedit_started) return;
 
     SCIM_DEBUG_FRONTEND(2) << " Onspot preedit done, ICID="
-            << ic->id << " Connect ID=" << ic->connect_id << "\n";
+            << ic->icid << " Connect ID=" << ic->connect_id << "\n";
 
     // First clear the preedit string.
     ims_preedit_callback_draw (ic, WideString ());
@@ -1228,7 +1276,7 @@ X11FrontEnd::ims_preedit_callback_done (X11IC *ic)
     pcb.major_code        = XIM_PREEDIT_DONE;
     pcb.minor_code        = 0;
     pcb.connect_id        = ic->connect_id;
-    pcb.icid              = ic->id;
+    pcb.icid              = ic->icid;
     pcb.todo.return_value = 0;
     IMCallCallback (m_xims, (XPointer) & pcb);
 }
@@ -1242,7 +1290,7 @@ X11FrontEnd::ims_preedit_callback_draw (X11IC *ic, const WideString& str, const 
         ims_preedit_callback_start (ic);
 
     SCIM_DEBUG_FRONTEND(2) << " Onspot preedit draw, ICID="
-            << ic->id << " Connect ID=" << ic->connect_id << "\n";
+            << ic->icid << " Connect ID=" << ic->connect_id << "\n";
 
     IMPreeditCBStruct pcb;
     XIMText text;
@@ -1277,7 +1325,7 @@ X11FrontEnd::ims_preedit_callback_draw (X11IC *ic, const WideString& str, const 
 
     pcb.major_code = XIM_PREEDIT_DRAW;
     pcb.connect_id = ic->connect_id;
-    pcb.icid = ic->id;
+    pcb.icid = ic->icid;
 
     pcb.todo.draw.caret = len;
     pcb.todo.draw.chg_first = 0;
@@ -1312,7 +1360,7 @@ X11FrontEnd::ims_preedit_callback_caret (X11IC *ic, int caret)
         return;
 
     SCIM_DEBUG_FRONTEND(2) << " Onspot preedit caret, ICID="
-            << ic->id << " Connect ID=" << ic->connect_id << "\n";
+            << ic->icid << " Connect ID=" << ic->connect_id << "\n";
 
     //save the caret position for future usage when updating preedit string.
     ic->onspot_caret = caret;
@@ -1322,57 +1370,119 @@ X11FrontEnd::ims_preedit_callback_caret (X11IC *ic, int caret)
 
     pcb.major_code = XIM_PREEDIT_CARET;
     pcb.connect_id = ic->connect_id;
-    pcb.icid       = ic->id;
+    pcb.icid       = ic->icid;
     pcb.todo.caret.direction = XIMAbsolutePosition;
     pcb.todo.caret.position = caret;
     pcb.todo.caret.style = XIMIsPrimary;
     IMCallCallback (m_xims, (XPointer) & pcb);
 }
 
+bool
+X11FrontEnd::ims_string_conversion_callback_retrieval (X11IC *ic, WideString &text, int &cursor, int maxlen_before, int maxlen_after)
+{
+#if 0
+    if (!validate_ic (ic) || (maxlen_before == 0 && maxlen_after == 0))
+        return false;
+
+    SCIM_DEBUG_FRONTEND(2) << " String conversion callback retrieval, ICID="
+            << ic->icid << " Connect ID=" << ic->connect_id << "\n";
+
+    //client usually does not support this callback
+    IMStrConvCBStruct sccb;
+
+    sccb.major_code        = XIM_STR_CONVERSION;
+    sccb.connect_id        = ic->connect_id;
+    sccb.icid              = ic->icid;
+    sccb.strconv.text      = 0;
+
+    sccb.strconv.operation = XIMStringConversionRetrieval;
+    sccb.strconv.position  = 0;
+
+    sccb.strconv.direction = XIMBackwardChar;
+    sccb.strconv.factor    = (short)((maxlen_before > 0) ? maxlen_before : 1);
+
+    IMCallCallback (m_xims, (XPointer) & sccb);
+
+    std::cerr << "Surrounding text: ";
+
+    if (sccb.strconv.text && sccb.strconv.text->string.mbs) {
+        std::cerr << sccb.strconv.text->string.mbs << " ";
+    }
+
+    sccb.strconv.direction = XIMForwardChar;
+    sccb.strconv.factor    = (maxlen_after > 0) ? maxlen_after : 1;
+
+    IMCallCallback (m_xims, (XPointer) & sccb);
+
+    if (sccb.strconv.text && sccb.strconv.text->string.mbs) {
+        std::cerr << sccb.strconv.text->string.mbs;
+    }
+
+    std::cerr << "\n";
+#endif
+    return false;
+}
+
+bool
+X11FrontEnd::ims_string_conversion_callback_substitution (X11IC *ic, int offset, int len)
+{
+#if 0
+    if (!validate_ic (ic) || len <= 0)
+        return false;
+
+    SCIM_DEBUG_FRONTEND(2) << " String conversion callback substitution, ICID="
+            << ic->icid << " Connect ID=" << ic->connect_id << "\n";
+
+    //client usually does not support this callback
+    IMStrConvCBStruct sccb;
+
+    sccb.major_code        = XIM_STR_CONVERSION;
+    sccb.connect_id        = ic->connect_id;
+    sccb.icid              = ic->icid;
+    sccb.strconv.text      = 0;
+    sccb.strconv.operation = XIMStringConversionSubstitution;
+    sccb.strconv.position  = (XIMStringConversionPosition) offset;
+    sccb.strconv.direction = XIMForwardChar;
+    sccb.strconv.factor    = (short) len;
+
+    IMCallCallback (m_xims, (XPointer) & sccb);
+
+    return sccb.strconv.text != NULL;
+#endif
+    return false;
+}
+
 void
 X11FrontEnd::ims_turn_on_ic (X11IC *ic)
 {
-    if (validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(2) << " IMS Forward event handler -- turn on server.\n";
+    if (validate_ic (ic) && !ic->xims_on) {
+        SCIM_DEBUG_FRONTEND(2) << "ims_turn_on_ic.\n";
+
         ic->xims_on = true;
 
-        if (m_xims_dynamic && validate_ic (ic)) {
-            IMPreeditStateStruct ips;
-            ips.major_code = 0;
-            ips.minor_code = 0;
-            ips.icid = ic->id;
-            ips.connect_id = ic->connect_id;
-            IMPreeditStart (m_xims, (XPointer) & ips);
-        }
+        //Record the IC on/off status
+        if (m_shared_input_method)
+            m_config->write (String (SCIM_CONFIG_FRONTEND_IM_OPENED_BY_DEFAULT), true);
 
-        set_focus_ic (ic);
+        if (is_focused_ic (ic))
+            start_ic (ic);
     }
 }
 
 void
 X11FrontEnd::ims_turn_off_ic (X11IC *ic)
 {
-    if (validate_ic (ic)) {
-        SCIM_DEBUG_FRONTEND(2) << " IMS Forward event handler -- turn off server.\n";
-
-        focus_out (ic->si_id);
+    if (validate_ic (ic) && ic->xims_on) {
+        SCIM_DEBUG_FRONTEND(2) << "ims_turn_off_ic.\n";
 
         ic->xims_on = false;
 
-        if (ims_is_preedit_callback_mode (ic))
-            ims_preedit_callback_done (ic);
+        //Record the IC on/off status
+        if (m_shared_input_method)
+            m_config->write (String (SCIM_CONFIG_FRONTEND_IM_OPENED_BY_DEFAULT), false);
 
-        socket_req_update_factory_info (ic);
-        socket_req_turn_off_panel (ic);
-
-        if (m_xims_dynamic && validate_ic (ic)) {
-            IMPreeditStateStruct ips;
-            ips.major_code = 0;
-            ips.minor_code = 0;
-            ips.icid = ic->id;
-            ips.connect_id = ic->connect_id;
-            IMPreeditEnd (m_xims, (XPointer) & ips);
-        }
+        if (is_focused_ic (ic))
+            stop_ic (ic);
     }
 }
 
@@ -1385,55 +1495,75 @@ X11FrontEnd::ims_sync_ic (X11IC *ic)
         data.major_code = XIM_SYNC;
         data.minor_code = 0;
         data.connect_id = ic->connect_id;
-        data.icid = ic->id;
+        data.icid       = ic->icid;
 
         IMSyncXlib(m_xims, (XPointer) &data);
     }
 }
 
 void
-X11FrontEnd::set_focus_ic (X11IC *ic)
+X11FrontEnd::set_ic_capabilities (const X11IC *ic)
 {
-    if (!validate_ic (ic)) {
-        unset_focus_ic ();
-        return;
-    }
+    if (validate_ic (ic)) {
+        unsigned int cap = SCIM_CLIENT_CAP_ALL_CAPABILITIES - SCIM_CLIENT_CAP_SURROUNDING_TEXT;
 
-    if (validate_ic (m_focus_ic) && m_focus_ic->id != ic->id) 
-        focus_out (m_focus_ic->si_id);
+        if (!ims_is_preedit_callback_mode (ic))
+            cap -= SCIM_CLIENT_CAP_ONTHESPOT_PREEDIT;
 
-    m_focus_ic = ic;
-
-    socket_req_focus_in (ic);
-    socket_req_update_display (ic);
-    socket_req_update_screen (ic);
-    socket_req_update_spot_location (ic);
-    socket_req_update_factory_info (ic);
-
-    if (validate_ic (ic) && ic->xims_on) {
-        socket_req_turn_on_panel (ic);
-        socket_req_hide_preedit_string (ic);
-        socket_req_hide_aux_string (ic);
-        socket_req_hide_lookup_table (ic);
-
-        // Focus in to let IMEngine show necessary areas.
-        focus_in (ic->si_id);
-    } else {
-        socket_req_turn_off_panel (ic);
+        update_client_capabilities (ic->siid, cap);
     }
 }
 
 void
-X11FrontEnd::unset_focus_ic ()
+X11FrontEnd::start_ic (X11IC *ic)
 {
-    if (validate_ic (m_focus_ic)) {
-        focus_out (m_focus_ic->si_id);
-        socket_req_update_factory_info (0);
-        socket_req_turn_off_panel (m_focus_ic);
-        socket_req_focus_out (m_focus_ic);
-    }
+    if (validate_ic (ic)) {
+        if (m_xims_dynamic) {
+            IMPreeditStateStruct ips;
+            ips.major_code = 0;
+            ips.minor_code = 0;
+            ips.icid = ic->icid;
+            ips.connect_id = ic->connect_id;
+            IMPreeditStart (m_xims, (XPointer) & ips);
+        }
 
-    m_focus_ic = 0;
+        panel_req_update_screen (ic);
+        panel_req_update_spot_location (ic);
+        panel_req_update_factory_info (ic);
+
+        m_panel_client.turn_on (ic->icid);
+        m_panel_client.hide_preedit_string (ic->icid);
+        m_panel_client.hide_aux_string (ic->icid);
+        m_panel_client.hide_lookup_table (ic->icid);
+
+        if (ic->shared_siid) reset (ic->siid);
+
+        focus_in (ic->siid);
+    }
+}
+
+void
+X11FrontEnd::stop_ic (X11IC *ic)
+{
+    if (validate_ic (ic)) {
+        focus_out (ic->siid);
+        if (ic->shared_siid) reset (ic->siid);
+
+        if (ims_is_preedit_callback_mode (ic))
+            ims_preedit_callback_done (ic);
+
+        panel_req_update_factory_info (ic);
+        m_panel_client.turn_off (ic->icid);
+
+        if (m_xims_dynamic) {
+            IMPreeditStateStruct ips;
+            ips.major_code = 0;
+            ips.minor_code = 0;
+            ips.icid = ic->icid;
+            ips.connect_id = ic->connect_id;
+            IMPreeditEnd (m_xims, (XPointer) & ips);
+        }
+    }
 }
 
 int
@@ -1478,21 +1608,6 @@ X11FrontEnd::ims_protocol_handler (XIMS ims, IMProtocol *call_data)
     return 1;
 }
 
-bool
-X11FrontEnd::match_key_event (const std::vector <KeyEvent> &keys,
-                               const KeyEvent &key)
-{
-    std::vector<KeyEvent>::const_iterator kit; 
-
-    for (kit = keys.begin (); kit != keys.end (); ++kit) {
-        if (key.code == kit->code &&
-            (key.mask & kit->mask) == kit->mask &&
-            (key.mask & SCIM_KEY_ReleaseMask) == (kit->mask & SCIM_KEY_ReleaseMask))
-            return true;
-    }
-    return false;
-}
-
 int
 X11FrontEnd::x_error_handler (Display *display, XErrorEvent *error)
 {
@@ -1528,496 +1643,283 @@ X11FrontEnd::x_error_handler (Display *display, XErrorEvent *error)
     return 0;
 }
 
-bool
-X11FrontEnd::socket_connect_panel (int argc, char **argv)
+
+//===================== Panel Slot callbacks =======================
+void
+X11FrontEnd::panel_slot_reload_config (int context)
 {
-    SocketAddress address (m_panel_socket_address);
-
-    if (address.valid ()) {
-        if (!m_panel_socket.connect (address)) {
-            launch_panel (argc, argv);
-            for (int i=0; i<200; ++i) {
-                if (m_panel_socket.connect (address))
-                    return socket_open_connection ();
-                scim_usleep (100000);
-            }
-            return false;
-        }
-        return socket_open_connection ();
-    }
-    return false;
-}
-
-bool
-X11FrontEnd::socket_open_connection ()
-{
-    if (!scim_socket_trans_open_connection (m_socket_magic_key,
-                                            String ("FrontEnd"),
-                                            String ("Panel"),
-                                            m_panel_socket,
-                                            m_panel_socket_timeout)) {
-        m_panel_socket.close ();
-        return false;
-    }
-
-    return true;
-}
-
-bool
-X11FrontEnd::socket_prepare_transaction (const X11IC *ic)
-{
-    m_send_transaction.clear ();
-    m_send_transaction.put_command (SCIM_TRANS_CMD_REQUEST);
-    m_send_transaction.put_data (m_socket_magic_key);
-
-    if (ic)
-        m_send_transaction.put_data ((uint32) ic->id);
-    else
-        m_send_transaction.put_data ((uint32) (-1));
-
-    int cmd;
-    uint32 data;
-
-    // forward the get ptr to skip the request header.
-    m_send_transaction.get_command (cmd);
-    m_send_transaction.get_data (data);
-    m_send_transaction.get_data (data);
-
-    return true;
-}
-
-bool
-X11FrontEnd::socket_send_request (void)
-{
-    if (m_panel_socket.is_connected () &&
-        m_send_transaction.get_data_type () != SCIM_TRANS_DATA_UNKNOWN) {
-        // Try to restart panel daemon if write to socket failed.
-        if (m_send_transaction.write_to_socket (m_panel_socket, 0x4d494353))
-            return true;
-
-        if (socket_connect_panel (_argc, _argv))
-            return m_send_transaction.write_to_socket (m_panel_socket, 0x4d494353);
-    }
-
-    return false;
-}
-
-bool
-X11FrontEnd::socket_receive_reply (void)
-{
-    SocketTransaction receive;
-
-    if (!m_panel_socket.is_connected () || !receive.read_from_socket (m_panel_socket, m_panel_socket_timeout))
-        return false;
-
-    int cmd;
-    uint32 context;
-    X11IC *ic;
-
-    if (!receive.get_command (cmd) || cmd != SCIM_TRANS_CMD_REPLY)
-        return false;
-
-    // No context id available, so there will be some global command.
-    if (receive.get_data_type () == SCIM_TRANS_DATA_COMMAND) {
-        while (receive.get_command (cmd)) {
-            switch (cmd) {
-                case SCIM_TRANS_CMD_RELOAD_CONFIG:
-                    {
-                        if (!m_config.null ())
-                            m_config->reload ();
-                    }
-                    break;
-                case SCIM_TRANS_CMD_EXIT:
-                    {
-                        m_should_exit = true;
-                        return true;
-                    }
-                default:
-                    break;
-            }
-        }
-        return true;
-    }
-
-    // Now for context related command.
-    if (!receive.get_data (context))
-        return false;
-
-    ic = m_ic_manager.find_ic (context);
-
-    if (!validate_ic (ic))
-        return false;
-
-    socket_prepare_transaction (ic);
-
-    while (receive.get_command (cmd)) {
-        switch (cmd) {
-            case SCIM_TRANS_CMD_UPDATE_LOOKUP_TABLE_PAGE_SIZE:
-                {
-                    uint32 size;
-                    if (receive.get_data (size))
-                        update_lookup_table_page_size (ic->si_id, size);
-                }
-                break;
-            case SCIM_TRANS_CMD_LOOKUP_TABLE_PAGE_UP:
-                {
-                    lookup_table_page_up (ic->si_id);
-                }
-                break;
-            case SCIM_TRANS_CMD_LOOKUP_TABLE_PAGE_DOWN:
-                {
-                    lookup_table_page_down (ic->si_id);
-                }
-                break;
-            case SCIM_TRANS_CMD_TRIGGER_PROPERTY:
-                {
-                    String property;
-                    if (receive.get_data (property) && ic->xims_on)
-                        trigger_property (ic->si_id, property);
-                }
-                break;
-            case SCIM_TRANS_CMD_MOVE_PREEDIT_CARET:
-                {
-                    uint32 caret;
-                    if (receive.get_data (caret))
-                        move_preedit_caret (ic->si_id, caret);
-                }
-                break;
-            case SCIM_TRANS_CMD_SELECT_CANDIDATE:
-                {
-                    uint32 item;
-                    if (receive.get_data (item))
-                        select_candidate (ic->si_id, item);
-                }
-                break;
-            case SCIM_TRANS_CMD_PROCESS_KEY_EVENT:
-                {
-                    KeyEvent key;
-                    if (receive.get_data (key)) {
-                        if (m_focus_ic != ic) set_focus_ic (ic);
-                        if (!process_key_event (ic->si_id, key)) {
-                            if (!m_fallback_instance->process_key_event (key))
-                                ims_forward_key_event (ic, key);
-                        }
-                    }
-                }
-                break;
-            case SCIM_TRANS_CMD_COMMIT_STRING:
-                {
-                    String str;
-                    if (receive.get_data (str))
-                        ims_commit_string (ic, utf8_mbstowcs (str));
-                }
-                break;
-            case SCIM_TRANS_CMD_FORWARD_KEY_EVENT:
-                {
-                    KeyEvent key;
-                    if (receive.get_data (key))
-                        ims_forward_key_event (ic, key);
-                }
-                break;
-            case SCIM_TRANS_CMD_PANEL_REQUEST_HELP:
-                {
-                    socket_req_show_help (ic);
-                }
-                break;
-            case SCIM_TRANS_CMD_PANEL_REQUEST_FACTORY_MENU:
-                {
-                    socket_req_show_factory_menu (ic);
-                }
-                break;
-            case SCIM_TRANS_CMD_PANEL_CHANGE_FACTORY:
-                {
-                    String sfid;
-                    if (receive.get_data (sfid)) {
-                        if (!sfid.length () && ic->xims_on) {
-                            ims_turn_off_ic (ic);
-                        } else if (sfid.length ()) {
-                            set_factory (ic->locale, sfid);
-                            replace_instance (ic->si_id, sfid);
-                            ims_turn_on_ic (ic);
-                        }
-                    }
-                }
-                break;
-            default:
-                break;
-        }
-    }
-    socket_send_request ();
-    return true;
+    m_config->reload ();
 }
 
 void
-X11FrontEnd::socket_req_turn_on_panel (const X11IC * /*ic*/)
+X11FrontEnd::panel_slot_exit (int context)
 {
-    m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_TURN_ON);
+    m_should_exit = true;
 }
 
 void
-X11FrontEnd::socket_req_turn_off_panel (const X11IC * ic)
+X11FrontEnd::panel_slot_update_lookup_table_page_size (int context, int page_size)
 {
-    m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_TURN_OFF);
-}
-
-void
-X11FrontEnd::socket_req_update_display (const X11IC * /*ic*/)
-{
-    if (m_display) {
-        String name (DisplayString (m_display));
-        if (name.length ()) {
-            m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_UPDATE_DISPLAY);
-            m_send_transaction.put_data (name);
-        }
-    }
-}
-
-void
-X11FrontEnd::socket_req_update_screen (const X11IC *ic)
-{
+    X11IC *ic = m_ic_manager.find_ic (context);
     if (validate_ic (ic)) {
-        Window target = ic->focus_win ? ic->focus_win : ic->client_win;
-        XWindowAttributes xwa;
-        if (target && 
-            XGetWindowAttributes (m_display, target, &xwa) &&
-            validate_ic (ic)) {
-            int num = ScreenCount (m_display);
-            int idx;
-            for (idx = 0; idx < num; ++ idx) {
-                if (ScreenOfDisplay (m_display, idx) == xwa.screen) {
-                    m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_UPDATE_SCREEN);
-                    m_send_transaction.put_data ((uint32) idx);
-                }
-            }
-        }
+        m_panel_client.prepare (ic->icid);
+        update_lookup_table_page_size (ic->siid, page_size);
+        m_panel_client.send ();
     }
 }
-
 void
-X11FrontEnd::socket_req_show_help (const X11IC *ic)
+X11FrontEnd::panel_slot_lookup_table_page_up (int context)
 {
-    String help = get_help_info (ic);
-    m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_SHOW_HELP);
-    m_send_transaction.put_data (help);
-}
-
-void
-X11FrontEnd::socket_req_show_factory_menu (const X11IC *ic)
-{
+    X11IC *ic = m_ic_manager.find_ic (context);
     if (validate_ic (ic)) {
-        std::vector<String> uuids;
-        if (get_factory_list (uuids, ic->encoding)) {
-            m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_SHOW_FACTORY_MENU);
-            for (size_t i = 0; i < uuids.size (); ++ i) {
-                m_send_transaction.put_data (uuids [i]);
-                m_send_transaction.put_data (utf8_wcstombs (get_factory_name (uuids [i])));
-                m_send_transaction.put_data (get_factory_language (uuids [i]));
-                m_send_transaction.put_data (get_factory_icon_file (uuids [i]));
-            }
-        }
+        m_panel_client.prepare (ic->icid);
+        lookup_table_page_up (ic->siid);
+        m_panel_client.send ();
     }
 }
-
 void
-X11FrontEnd::socket_req_focus_in (const X11IC * /*ic*/)
+X11FrontEnd::panel_slot_lookup_table_page_down (int context)
 {
-    m_send_transaction.put_command (SCIM_TRANS_CMD_FOCUS_IN);
-}
-
-void
-X11FrontEnd::socket_req_focus_out (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_FOCUS_OUT);
-}
-
-void
-X11FrontEnd::socket_req_update_factory_info (const X11IC *ic)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_UPDATE_FACTORY_INFO);
-
-    if (validate_ic (ic) && ic->xims_on) {
-        m_send_transaction.put_data (utf8_wcstombs (get_instance_name (ic->si_id)));
-        m_send_transaction.put_data (get_instance_icon_file (ic->si_id));
-    } else {
-        m_send_transaction.put_data (String (_("English/Keyboard")));
-        m_send_transaction.put_data (String (SCIM_KEYBOARD_ICON_FILE));
-    }
-}
-
-void
-X11FrontEnd::socket_req_update_spot_location (const X11IC *ic)
-{
+    X11IC *ic = m_ic_manager.find_ic (context);
     if (validate_ic (ic)) {
-        Window target = ic->focus_win ? ic->focus_win : ic->client_win;
-        XWindowAttributes xwa;
+        m_panel_client.prepare (ic->icid);
+        lookup_table_page_down (ic->siid);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_trigger_property (int context, const String &property)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        trigger_property (ic->siid, property);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_process_helper_event (int context, const String &target_uuid, const String &helper_uuid, const Transaction &trans)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic) && get_instance_uuid (ic->siid) == target_uuid) {
+        m_panel_client.prepare (ic->icid);
+        process_helper_event (ic->siid, helper_uuid, trans);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_move_preedit_caret (int context, int caret_pos)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        move_preedit_caret (ic->siid, caret_pos);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_select_candidate (int context, int cand_index)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        select_candidate (ic->siid, cand_index);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_process_key_event (int context, const KeyEvent &key)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
 
-        if (target && 
-            XGetWindowAttributes (m_display, target, &xwa) &&
-            validate_ic (ic)) {
-
-            static int original_x = 0, original_y = 0;
-            int spot_x, spot_y;
-            Window child;
-
-            if (m_focus_ic->pre_attr.spot_location.x >= 0 &&
-                m_focus_ic->pre_attr.spot_location.y >= 0) {
-                XTranslateCoordinates (m_display, target,
-                    xwa.root,
-                    m_focus_ic->pre_attr.spot_location.x + 8,
-                    m_focus_ic->pre_attr.spot_location.y + 8,
-                    &spot_x, &spot_y, &child);
-            } else {
-                XTranslateCoordinates (m_display, target,
-                    xwa.root,
-                    0,
-                    xwa.height,
-                    &spot_x, &spot_y, &child);
+        if (!filter_hotkeys (ic, key)) {
+            if (!ic->xims_on || !process_key_event (ic->siid, key)) {
+                if (!m_fallback_instance->process_key_event (key))
+                    ims_forward_key_event (ic, key);
             }
-    	    if (original_x != spot_x || original_y != spot_y) {
-                original_x = spot_x;
-                original_y = spot_y;
-                m_send_transaction.put_command (SCIM_TRANS_CMD_PANEL_UPDATE_SPOT_LOCATION);
-                m_send_transaction.put_data ((uint32) spot_x);
-                m_send_transaction.put_data ((uint32) spot_y);
+        }
+
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_commit_string (int context, const WideString &wstr)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        ims_commit_string (ic, wstr);
+    }
+}
+void
+X11FrontEnd::panel_slot_forward_key_event (int context, const KeyEvent &key)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        ims_forward_key_event (ic, key);
+    }
+}
+void
+X11FrontEnd::panel_slot_request_help (int context)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        panel_req_show_help (ic);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_request_factory_menu (int context)
+{
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        panel_req_show_factory_menu (ic);
+        m_panel_client.send ();
+    }
+}
+void
+X11FrontEnd::panel_slot_change_factory (int context, const String &uuid)
+{
+    SCIM_DEBUG_FRONTEND (1) << "panel_slot_change_factory " << uuid << "\n";
+
+    X11IC *ic = m_ic_manager.find_ic (context);
+    if (validate_ic (ic)) {
+        m_panel_client.prepare (ic->icid);
+        if (uuid.length () == 0 && ic->xims_on) {
+            SCIM_DEBUG_FRONTEND (2) << "panel_slot_change_factory : turn off.\n";
+            ims_turn_off_ic (ic);
+        } else if (uuid.length ()) {
+            String encoding = scim_get_locale_encoding (ic->locale);
+            String language = scim_get_locale_language (ic->locale);
+            if (validate_factory (uuid, encoding)) {
+                ims_turn_off_ic (ic);
+                replace_instance (ic->siid, uuid);
+                m_panel_client.register_input_context (ic->icid, get_instance_uuid (ic->siid));
+                set_ic_capabilities (ic);
+                set_default_factory (language, uuid);
+                ims_turn_on_ic (ic);
+            }
+        }
+        m_panel_client.send ();
+    }
+}
+
+//================ Panel Request methods ====================
+void
+X11FrontEnd::panel_req_update_screen (const X11IC *ic)
+{
+    Window target = ic->focus_win ? ic->focus_win : ic->client_win;
+    XWindowAttributes xwa;
+    if (target && 
+        XGetWindowAttributes (m_display, target, &xwa) &&
+        validate_ic (ic)) {
+        int num = ScreenCount (m_display);
+        int idx;
+        for (idx = 0; idx < num; ++ idx) {
+            if (ScreenOfDisplay (m_display, idx) == xwa.screen) {
+                m_panel_client.update_screen (ic->icid, idx);
+                return;
             }
         }
     }
 }
 
 void
-X11FrontEnd::socket_req_show_preedit_string (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_SHOW_PREEDIT_STRING);
-}
-
-void
-X11FrontEnd::socket_req_hide_preedit_string (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_HIDE_PREEDIT_STRING);
-}
-
-void
-X11FrontEnd::socket_req_update_preedit_string (const X11IC * /*ic*/, const WideString &str, const AttributeList &attrs)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_PREEDIT_STRING);
-    m_send_transaction.put_data (utf8_wcstombs (str));
-    m_send_transaction.put_data (attrs);
-}
-
-void
-X11FrontEnd::socket_req_update_preedit_caret (const X11IC * /*ic*/, int caret)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_PREEDIT_CARET);
-    m_send_transaction.put_data ((uint32) caret);
-}
-
-void
-X11FrontEnd::socket_req_show_aux_string (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_SHOW_AUX_STRING);
-}
-
-void
-X11FrontEnd::socket_req_hide_aux_string (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_HIDE_AUX_STRING);
-}
-
-void
-X11FrontEnd::socket_req_update_aux_string (const X11IC *ic, const WideString &str, const AttributeList &attrs)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_AUX_STRING);
-    m_send_transaction.put_data (utf8_wcstombs (str));
-    m_send_transaction.put_data (attrs);
-}
-
-void
-X11FrontEnd::socket_req_show_lookup_table (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_SHOW_LOOKUP_TABLE);
-}
-
-void
-X11FrontEnd::socket_req_hide_lookup_table (const X11IC * /*ic*/)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_HIDE_LOOKUP_TABLE);
-}
-
-void
-X11FrontEnd::socket_req_update_lookup_table (const X11IC * /*ic*/, const LookupTable &table)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_LOOKUP_TABLE);
-    m_send_transaction.put_data (table);
-}
-
-void
-X11FrontEnd::socket_req_register_properties (const X11IC * /*ic*/, const PropertyList &properties)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_REGISTER_PROPERTIES);
-    m_send_transaction.put_data (properties);
-}
-
-void
-X11FrontEnd::socket_req_update_property (const X11IC * /*ic*/, const Property &property)
-{
-    m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_PROPERTY);
-    m_send_transaction.put_data (property);
-}
-
-String
-X11FrontEnd::get_help_info (const X11IC *ic)
+X11FrontEnd::panel_req_show_help (const X11IC *ic)
 {
     String help;
     String tmp;
 
     help =  String (_("Smart Common Input Method platform ")) +
             String (SCIM_VERSION) +
-            String (_("\n(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>\n\n"
-                      "Hot keys:\n\n  "));
+            String (_("\n(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n\n"));
 
-    scim_key_list_to_string (tmp, m_trigger_keys);
-    help += tmp + String (_(":\n    open/close the input method.\n\n  "));
-    
-    scim_key_list_to_string (tmp, m_next_factory_keys);
-    help += tmp + String (_(":\n    switch to the next input method.\n\n  "));
-
-    scim_key_list_to_string (tmp, m_previous_factory_keys);
-    help += tmp + String (_(":\n    switch to the previous input method.\n\n\n"));
-
-    if (validate_ic (ic) && ic->xims_on) {
-        help += utf8_wcstombs (get_instance_name (ic->si_id));
+    if (ic->xims_on) {
+        help += utf8_wcstombs (get_instance_name (ic->siid));
         help += String (_(":\n\n"));
 
-        help += utf8_wcstombs (get_instance_authors (ic->si_id));
+        help += utf8_wcstombs (get_instance_authors (ic->siid));
         help += String (_("\n\n"));
 
-        help += utf8_wcstombs (get_instance_help (ic->si_id));
+        help += utf8_wcstombs (get_instance_help (ic->siid));
         help += String (_("\n\n"));
 
-        help += utf8_wcstombs (get_instance_credits (ic->si_id));
+        help += utf8_wcstombs (get_instance_credits (ic->siid));
     }
-    return help;
+
+    m_panel_client.show_help (ic->icid, help);
 }
 
 void
-X11FrontEnd::launch_panel (int argc, char **argv)
+X11FrontEnd::panel_req_show_factory_menu (const X11IC *ic)
 {
-    char * my_argv [2] = {"--no-stay", 0};
-
-    String config_module;
-
-    // Check the config module option.
-    for (int i=0; i<argc; ++i) {
-        if ((String (argv [i]) == "-c" || String (argv [i]) == "--config") && i < (argc-1)) {
-            config_module = argv [i+1];
-            break;
+    std::vector<String> uuids;
+    if (get_factory_list_for_encoding (uuids, ic->encoding)) {
+        std::vector <PanelFactoryInfo> menu;
+        for (size_t i = 0; i < uuids.size (); ++ i) {
+            menu.push_back (PanelFactoryInfo (
+                                    uuids [i],
+                                    utf8_wcstombs (get_factory_name (uuids [i])),
+                                    get_factory_language (uuids [i]),
+                                    get_factory_icon_file (uuids [i])));
         }
+        m_panel_client.show_factory_menu (ic->icid, menu);
     }
+}
 
-    if (!config_module.length ())
-        config_module = scim_global_config_read (SCIM_GLOBAL_CONFIG_DEFAULT_CONFIG_MODULE, String ("simple"));
+void
+X11FrontEnd::panel_req_focus_in (const X11IC * ic)
+{
+    m_panel_client.focus_in (ic->icid, get_instance_uuid (ic->siid));
+}
 
-    scim_launch_panel (true, config_module, 0, "none", my_argv);
+void
+X11FrontEnd::panel_req_update_factory_info (const X11IC *ic)
+{
+    if (is_focused_ic (ic)) {
+        PanelFactoryInfo info;
+        if (ic->xims_on) {
+            String uuid = get_instance_uuid (ic->siid);
+            info = PanelFactoryInfo (uuid, utf8_wcstombs (get_factory_name (uuid)), get_factory_language (uuid), get_factory_icon_file (uuid));
+        } else {
+            info = PanelFactoryInfo (String (""), String (_("English/Keyboard")), String ("C"), String (SCIM_KEYBOARD_ICON_FILE));
+        }
+        m_panel_client.update_factory_info (ic->icid, info);
+    }
+}
+
+void
+X11FrontEnd::panel_req_update_spot_location (const X11IC *ic)
+{
+    Window target = ic->focus_win ? ic->focus_win : ic->client_win;
+    XWindowAttributes xwa;
+
+    if (target && 
+        XGetWindowAttributes (m_display, target, &xwa) &&
+        validate_ic (ic)) {
+
+        int spot_x, spot_y;
+        Window child;
+
+        if (m_focus_ic->pre_attr.spot_location.x >= 0 &&
+            m_focus_ic->pre_attr.spot_location.y >= 0) {
+            XTranslateCoordinates (m_display, target,
+                xwa.root,
+                m_focus_ic->pre_attr.spot_location.x + 8,
+                m_focus_ic->pre_attr.spot_location.y + 8,
+                &spot_x, &spot_y, &child);
+        } else {
+            XTranslateCoordinates (m_display, target,
+                xwa.root,
+                0,
+                xwa.height,
+                &spot_x, &spot_y, &child);
+        }
+        m_panel_client.update_spot_location (ic->icid, spot_x, spot_y);
+    }
 }
 
 void
@@ -2025,37 +1927,31 @@ X11FrontEnd::reload_config_callback (const ConfigPointer &config)
 {
     SCIM_DEBUG_FRONTEND(1) << "Reload configuration.\n";
 
-    // Reload some configurations
- 
-    // Reload trigger keys if it's not using dynamic XIM.
-    if (!m_xims_dynamic) {
-        scim_string_to_key_list (m_trigger_keys,
-            config->read (String (SCIM_CONFIG_FRONTEND_KEYS_TRIGGER),
-                          String ("Control+space")));
-    }
-
-    scim_string_to_key_list (m_next_factory_keys, 
-        config->read (String (SCIM_CONFIG_FRONTEND_KEYS_NEXT_FACTORY),
-                      String ("Control+Alt+Down,Control+Shift_R,Control+Shift_L")));
-
-    scim_string_to_key_list (m_previous_factory_keys, 
-        config->read (String (SCIM_CONFIG_FRONTEND_KEYS_PREVIOUS_FACTORY),
-                      String ("Control+Alt+Up,Shift+Control_R,Shift+Control_L")));
-
-    scim_string_to_key_list (m_show_factory_menu_keys, 
-        config->read (String (SCIM_CONFIG_FRONTEND_KEYS_SHOW_FACTORY_MENU),
-                      String ("Control+Alt+l,Control+Alt+m,Control+Alt+s,Control+Alt+Right")));
+    m_frontend_hotkey_matcher.load_hotkeys (config);
+    m_imengine_hotkey_matcher.load_hotkeys (config);
 
     KeyEvent key;
+
     scim_string_to_key (key,
-        config->read (String (SCIM_CONFIG_FRONTEND_KEYS_VALID_KEY_MASK),
+        config->read (String (SCIM_CONFIG_HOTKEYS_FRONTEND_VALID_KEY_MASK),
                       String ("Shift+Control+Alt+Lock")));
 
-    m_valid_key_mask = (key.mask > 0)?(key.mask | SCIM_KEY_ReleaseMask):0xFFFF;
+    m_valid_key_mask = (key.mask > 0) ? key.mask : 0xFFFF;
+    m_valid_key_mask |= SCIM_KEY_ReleaseMask;
 
     m_broken_wchar =
         config->read (String (SCIM_CONFIG_FRONTEND_X11_BROKEN_WCHAR),
                       m_broken_wchar);
+
+    m_shared_input_method =
+        config->read (String (SCIM_CONFIG_FRONTEND_SHARED_INPUT_METHOD),
+                      m_shared_input_method);
+
+    // Get keyboard layout setting
+    // Flush the global config first, in order to load the new configs from disk.
+    scim_global_config_flush ();
+
+    m_keyboard_layout = scim_get_default_keyboard_layout ();
 }
 
 void
@@ -2064,20 +1960,6 @@ X11FrontEnd::fallback_commit_string_cb (IMEngineInstanceBase * si, const WideStr
     if (validate_ic (m_focus_ic))
         ims_commit_string (m_focus_ic, str);
 }
-
-bool
-X11FrontEnd::check_socket_connection (const Socket &socket)
-{
-    unsigned char buf [sizeof(uint32)];
-
-    int nbytes = socket.read_with_timeout (buf, sizeof(uint32), m_panel_socket_timeout);
-
-    if (nbytes == sizeof (uint32))
-        return true;
-
-    return false;
-}
-
 
 /*
 vi:ts=4:nowrap:expandtab

@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_rawcode_imengine.cpp,v 1.3 2004/08/16 04:08:51 suzhe Exp $
+ * $Id: scim_rawcode_imengine.cpp,v 1.6 2005/03/16 15:33:06 suzhe Exp $
  *
  */
 
@@ -129,7 +129,7 @@ WideString
 RawCodeFactory::get_authors () const
 {
     return utf8_mbstowcs (String (
-                _("(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>")));
+                _("(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>")));
 }
 
 WideString

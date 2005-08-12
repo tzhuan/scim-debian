@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script
-AC_INIT(scim, 1.0.2, suzhe@tsinghua.org.cn)
+AC_INIT(scim, 1.4.1, suzhe@tsinghua.org.cn)
 AC_CONFIG_SRCDIR([src/scim.h])
 
 ###########################################################
@@ -7,8 +7,8 @@ AC_CONFIG_SRCDIR([src/scim.h])
 ###########################################################
 
 SCIM_MAJOR_VERSION=1
-SCIM_MINOR_VERSION=0
-SCIM_MICRO_VERSION=2
+SCIM_MINOR_VERSION=4
+SCIM_MICRO_VERSION=1
 
 SCIM_VERSION=$SCIM_MAJOR_VERSION.$SCIM_MINOR_VERSION.$SCIM_MICRO_VERSION
 
@@ -20,15 +20,15 @@ AC_SUBST(SCIM_VERSION)
 # libtool versioning for SCIM
 
 # increment if the interface has additions, changes, removals.
-SCIM_CURRENT=5
+SCIM_CURRENT=8
 
 # increment any time the source changes; set to 0 if you increment CURRENT
-SCIM_REVISION=3
+SCIM_REVISION=0
 
 # increment if any interfaces have been added; set to 0
 # if any interfaces have been removed. removal has 
 # precedence over adding, so set to 0 if both happened.
-SCIM_AGE=5
+SCIM_AGE=0
 
 AC_SUBST(SCIM_CURRENT)
 AC_SUBST(SCIM_REVISION)
@@ -37,7 +37,7 @@ AC_SUBST(SCIM_AGE)
 # Define a string for the earliest version that this release has
 # binary compatibility with. This is used for module locations.
 #
-SCIM_BINARY_VERSION=1.0.0
+SCIM_BINARY_VERSION=1.4.0
 AC_SUBST(SCIM_BINARY_VERSION)
 
 AC_DEFINE_UNQUOTED(SCIM_BINARY_VERSION, "$SCIM_BINARY_VERSION", [The binary version of SCIM library.])
@@ -59,7 +59,7 @@ AM_INIT_AUTOMAKE
 AM_CONFIG_HEADER([config.h])
 
 # Init gettext
-ALL_LINGUAS="zh_CN zh_TW ja ko de fr"
+ALL_LINGUAS="zh_CN zh_TW ja ko de fr it cs pa"
 AM_GNU_GETTEXT
 
 # Init libtool
@@ -71,7 +71,7 @@ AC_SUBST(LIBTOOL_DEPS)
 # libtool option to control which symbols are exported
 # right now, symbols starting with _ are not exported
 LIBTOOL_EXPORT_OPTIONS='-export-symbols-regex "^[[^_]].*"'
-
+AC_SUBST(LIBTOOL_EXPORT_OPTIONS)
 
 # Checks for programs.
 AC_PROG_CXX
@@ -92,10 +92,6 @@ AC_SUBST(DOT)
 
 AC_PATH_PROG(PERL, perl)
 AC_SUBST(PERL)
-
-# Checks if gconftool-2 is available
-AC_PATH_PROG(GCONFTOOL, gconftool-2)
-AC_SUBST(GCONFTOOL)
 
 # Checks if xsltproc is available
 AC_PATH_PROG(XSLTPROC, xsltproc, no)
@@ -123,12 +119,12 @@ AM_CONDITIONAL(HAVE_DOCBOOK, test x$DOCBOOK_XSL != xno)
 AM_CONDITIONAL(BUILD_MANUAL, test x$XSLTPROC != xno -a x$DOCBOOK_XSL != xno)
 
 # Check intltool
-AC_PROG_INTLTOOL([0.22])
+IT_PROG_INTLTOOL([0.33], [no-xml])
 
 # Checks for libraries.
 AC_HEADER_STDC
 AC_HEADER_TIME
-AC_CHECK_HEADERS([langinfo.h libintl.h string.h dirent.h])
+AC_CHECK_HEADERS([langinfo.h libintl.h string.h dirent.h hash_map ext/hash_map])
 
 # Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST
@@ -201,13 +197,7 @@ AC_CHECK_FUNCS([gethostbyname gethostbyname_r socket bind accept connect listen]
 	       [socket_ok=yes],
 	       [socket_ok=no])
 
-AM_GCONF_SOURCE_2
 AM_ICONV
-
-# Check if we should build config-gconf module
-PKG_CHECK_MODULES(GCONF,[gconf-2.0 >= 1.2.0],
-			[SCIM_HAS_GCONF=yes],
-			[SCIM_HAS_GCONF=no])
 
 # Check if we should build scim-panel-gtk daemon
 PKG_CHECK_MODULES(GTK2, [gtk+-2.0 >= 2.0.0 pango >= 1.0.0 gdk-pixbuf-2.0 >= 2.0.0],
@@ -245,22 +235,32 @@ PKG_CHECK_MODULES(GTHREAD2,[gthread-2.0 >= 2.0.0],
 AC_PATH_XTRA
 
 # Add -lX11 to X_LIBS
-if test "$no_x" != "yes"; then
+if test "$have_x" = "yes"; then
   X_LIBS="$X_LIBS -lX11"
 fi
 
 ###########################################################
 ##             Definiation of compile args.              ##
 ###########################################################
+AC_ARG_ENABLE(ld-version-script,
+	      [  --enable-ld-version-script Use ld version script to limit exported symbols],
+       	      enable_ld_version_script=yes,
+       	      enable_ld_version_script=no)
+
 AC_ARG_ENABLE(debug,
 	      [  --enable-debug            Turn on debugging],
        	      enable_debug=yes,
 	      enable_debug=no)
 
-AC_ARG_ENABLE(config-gconf,
-	      [  --disable-config-gconf    Do not build GConf Config module],
-	      enable_config_gconf=no,
-       	      enable_config_gconf=yes)
+AC_ARG_ENABLE(tests,
+	      [  --enable-tests            Build tests/*],
+       	      enable_tests=yes,
+       	      enable_tests=no)
+
+AC_ARG_ENABLE(hash-map,
+	      [  --enable-hash-map         Use hast_map instead of std::map internally],
+       	      enable_hash_map=yes,
+	      enable_hash_map=no)
 
 AC_ARG_ENABLE(config-simple,
 	      [  --disable-config-simple   Do not build Simple Config module],
@@ -287,15 +287,15 @@ AC_ARG_ENABLE(im-rawcode,
        	      enable_im_rawcode=no,
        	      enable_im_rawcode=yes)
 
-AC_ARG_ENABLE(im-table,
-	      [  --disable-im-table        Do not build Generic Table IMEngine module],
-       	      enable_im_table=no,
-       	      enable_im_table=yes)
-
 AC_ARG_ENABLE(im-socket,
 	      [  --disable-im-socket       Do not build Socket IMEngine module],
        	      enable_im_socket=no,
        	      enable_im_socket=yes)
+
+AC_ARG_ENABLE(filter-sctc,
+	      [  --disable-filter-sctc     Do not build Simplified/Traditional Chinese conversion Filter module],
+       	      enable_filter_sctc=no,
+       	      enable_filter_sctc=yes)
 
 AC_ARG_ENABLE(gtk2-immodule,
 	      [  --disable-gtk2-immodule   Do not build GTK2 IMModule],
@@ -312,19 +312,31 @@ AC_ARG_ENABLE(setup-ui,
        	      enable_setup_ui=no,
        	      enable_setup_ui=yes)
 
+if test "$have_x" = "yes"; then
+  SCIM_BUILD_X11_UTILS=1
+  enable_x11_utils=yes
+else
+  SCIM_BUILD_X11_UTILS=0
+  enable_x11_utils=no
+fi
+
+if test "$enable_hash_map" = "yes"; then
+  AC_DEFINE(ENABLE_HASH_MAP,1,[Use hash map instead of map in libscim])
+fi
+
 if test "$enable_debug" = "yes"; then
   AC_DEFINE(ENABLE_DEBUG,1,[Define this to enable the debug facility in libscim])
   CFLAGS="$CFLAGS -g"
   CXXFLAGS="$CXXFLAGS -g"
 fi
 
-if test "$enable_config_gconf" = "yes" -a "$SCIM_HAS_GCONF" = "yes"; then
-  SCIM_BUILD_CONFIG_GCONF=1
+if test "$enable_tests" = "yes"; then
+  SCIM_BUILD_TESTS=1
 else
-  SCIM_BUILD_CONFIG_GCONF=0
-  enable_config_gconf=no
+  SCIM_BUILD_TESTS=0
+  enable_tests=no
 fi
-  
+
 if test "$enable_config_simple" = "yes"; then
   SCIM_BUILD_CONFIG_SIMPLE=1
 else
@@ -338,8 +350,8 @@ else
   SCIM_BUILD_CONFIG_SOCKET=0
   enable_config_socket=no
 fi
-  
-if test "$enable_frontend_x11" = "yes" -a "$no_x" != "yes"; then
+ 
+if test "$enable_frontend_x11" = "yes" -a "$have_x" = "yes"; then
   SCIM_BUILD_FRONTEND_X11=1
 else
   SCIM_BUILD_FRONTEND_X11=0
@@ -360,18 +372,18 @@ else
   enable_im_rawcode=no
 fi
 
-if test "$enable_im_table" = "yes"; then
-  SCIM_BUILD_IMENGINE_TABLE=1
-else
-  SCIM_BUILD_IMENGINE_TABLE=0
-  enable_im_table=no
-fi
-
 if test "$enable_im_socket" = "yes" -a "$socket_ok" = "yes"; then
   SCIM_BUILD_IMENGINE_SOCKET=1
 else
   SCIM_BUILD_IMENGINE_SOCKET=0
   enable_im_socket=no
+fi
+
+if test "$enable_filter_sctc" = "yes"; then
+  SCIM_BUILD_FILTER_SCTC=1
+else
+  SCIM_BUILD_FILTER_SCTC=0
+  enable_filter_sctc=no
 fi
 
 if test "$enable_gtk2_immodule" = "yes" -a "$SCIM_HAS_GTK2" = "yes"; then
@@ -418,8 +430,11 @@ if test "$enable_panel_gtk" != "yes" -a "$enable_setup_ui" != "yes"; then
   SCIM_BUILD_GTK_UTILS=0
 fi
 
-AM_CONDITIONAL(SCIM_BUILD_CONFIG_GCONF,
-		[test "$enable_config_gconf" = "yes"])
+AM_CONDITIONAL(SCIM_LD_VERSION_SCRIPT,
+		[test "$enable_ld_version_script" = "yes"])
+
+AM_CONDITIONAL(SCIM_BUILD_TESTS,
+		[test "$enable_tests" = "yes"])
 
 AM_CONDITIONAL(SCIM_BUILD_CONFIG_SIMPLE,
 		[test "$enable_config_simple" = "yes"])
@@ -439,11 +454,11 @@ AM_CONDITIONAL(SCIM_BUILD_IMENGINE_SOCKET,
 AM_CONDITIONAL(SCIM_BUILD_IMENGINE_RAWCODE,
 		[test "$enable_im_rawcode" = "yes"])
 
-AM_CONDITIONAL(SCIM_BUILD_IMENGINE_TABLE,
-		[test "$enable_im_table" = "yes"])
-
 AM_CONDITIONAL(SCIM_BUILD_GTK2_IMMODULE,
 		[test "$enable_gtk2_immodule" = "yes"])
+
+AM_CONDITIONAL(SCIM_BUILD_FILTER_SCTC,
+		[test "$enable_filter_sctc" = "yes"])
 
 AM_CONDITIONAL(SCIM_BUILD_SCIM_SETUP,
 		[test "$enable_setup_ui" = "yes"])
@@ -451,13 +466,16 @@ AM_CONDITIONAL(SCIM_BUILD_SCIM_SETUP,
 AM_CONDITIONAL(SCIM_BUILD_GTK_UTILS,
 	        [test "$enable_gtk_utils" = "yes"])
 
+AM_CONDITIONAL(SCIM_BUILD_X11_UTILS,
+	        [test "$enable_x11_utils" = "yes"])
+
 AM_CONDITIONAL(SCIM_BUILD_TRAY_ICON,
 	        [test "$enable_tray_icon" = "yes"])
 
 AM_CONDITIONAL(SCIM_BUILD_PANEL_GTK,
 	        [test "$enable_panel_gtk" = "yes"])
 
-AC_SUBST(SCIM_BUILD_CONFIG_GCONF)
+AC_SUBST(SCIM_BUILD_TESTS)
 AC_SUBST(SCIM_BUILD_CONFIG_SIMPLE)
 AC_SUBST(SCIM_BUILD_CONFIG_SOCKET)
 AC_SUBST(SCIM_BUILD_FRONTEND_X11)
@@ -465,10 +483,29 @@ AC_SUBST(SCIM_BUILD_FRONTEND_SOCKET)
 AC_SUBST(SCIM_BUILD_IMENGINE_RAWCODE)
 AC_SUBST(SCIM_BUILD_IMENGINE_TABLE)
 AC_SUBST(SCIM_BUILD_IMENGINE_SOCKET)
+AC_SUBST(SCIM_BUILD_FILTER_SCTC)
 AC_SUBST(SCIM_BUILD_GTK2_IMMODULE)
 AC_SUBST(SCIM_BUILD_SCIM_SETUP)
 AC_SUBST(SCIM_BUILD_PANEL_GTK)
 AC_SUBST(SCIM_BUILD_GTK_UTILS)
+AC_SUBST(SCIM_BUILD_X11_UTILS)
+
+# Output All necessary Paths.
+SCIM_DATADIR="$datadir/scim"
+SCIM_SYSCONFDIR="$sysconfdir"
+SCIM_ICONDIR="$datadir/scim/icons"
+SCIM_MODULE_PATH="$libdir/scim-1.0"
+SCIM_LIBEXECDIR="$libdir/scim-1.0"
+SCIM_LOCALEDIR="$datadir/locale"
+SCIM_TEMPDIR="/tmp"
+
+AC_SUBST(SCIM_DATADIR)
+AC_SUBST(SCIM_SYSCONFDIR)
+AC_SUBST(SCIM_ICONDIR)
+AC_SUBST(SCIM_MODULE_PATH)
+AC_SUBST(SCIM_LIBEXECDIR)
+AC_SUBST(SCIM_LOCALEDIR)
+AC_SUBST(SCIM_TEMPDIR)
 
 ###########################################################
 ##                      Output files.                    ##
@@ -488,6 +525,7 @@ AC_CONFIG_FILES([Makefile
 		 modules/FrontEnd/IMdkit/Makefile
 		 modules/FrontEnd/Makefile
 		 modules/IMEngine/Makefile
+		 modules/Filter/Makefile
 		 modules/Config/Makefile
 		 modules/SetupUI/Makefile
 	 	 docs/scim.cfg
@@ -499,6 +537,7 @@ AC_CONFIG_FILES([Makefile
 		 extras/Makefile
 		 extras/gtk2_immodule/Makefile
 		 extras/setup/Makefile
+		 extras/setup/scim-setup
 		 extras/panel/Makefile
 		 tests/Makefile
 		 intltool-extract
@@ -506,36 +545,41 @@ AC_CONFIG_FILES([Makefile
 		 intltool-update
 		 scim.pc
 		 scim-gtkutils.pc
+		 scim-x11utils.pc
 		 scim.spec])
 AC_OUTPUT
 
 AC_MSG_RESULT([
 Build options:
-  Version                 $SCIM_VERSION
-  Install prefix          $prefix
-  Build shared libs       $enable_shared
-  Build static libs       $enable_static
-  Enable debug            $enable_debug
-                          
-Module options:           
-  GConf config module     $enable_config_gconf
-  Simple config module    $enable_config_simple
-  Socket config module    $enable_config_socket
-                          
-  X11 FrontEnd module     $enable_frontend_x11
-  Socket FrontEnd module  $enable_frontend_socket
+  Version                  $SCIM_VERSION
+  Install prefix           $prefix
+  Build shared libs        $enable_shared
+  Build static libs        $enable_static
+  Build tests/*            $enable_tests
+  Enable debug             $enable_debug
+  Enable ld version script $enable_ld_version_script
 
-  RawCode IMEngine module $enable_im_rawcode
-  Table IMEngine module   $enable_im_table
-  Socket IMEngine module  $enable_im_socket
-                          
-  GTK2 IMModule           $enable_gtk2_immodule
-                          
-  GUI Setup Utility       $enable_setup_ui
-                          
-  GTK2 Panel GUI          $enable_panel_gtk
-                          
-  GTK2 Utility Library    $enable_gtk_utils
-  Enable TrayIcon         $enable_tray_icon
+Module options:           
+  Simple config module     $enable_config_simple
+  Socket config module     $enable_config_socket
+
+  X11 FrontEnd module      $enable_frontend_x11
+  Socket FrontEnd module   $enable_frontend_socket
+
+  RawCode IMEngine module  $enable_im_rawcode
+  Socket IMEngine module   $enable_im_socket
+
+  SCTC Filter module       $enable_filter_sctc
+
+  GTK2 Utility Library     $enable_gtk_utils
+  X11 Utility Library      $enable_x11_utils
+
+  GTK2 IMModule            $enable_gtk2_immodule
+
+  GUI Setup Utility        $enable_setup_ui
+
+  GTK2 Panel GUI           $enable_panel_gtk
+
+  Enable TrayIcon          $enable_tray_icon
 ])
-                          
+

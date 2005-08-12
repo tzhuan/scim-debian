@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,14 +19,13 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_global_config.cpp,v 1.4 2004/07/10 02:31:17 suzhe Exp $
+ * $Id: scim_global_config.cpp,v 1.6 2005/01/10 08:30:54 suzhe Exp $
  */
 
 #define Uses_SCIM_UTILITY
 #define Uses_SCIM_GLOBAL_CONFIG
 #define Uses_C_STDLIB
 #define Uses_C_STRING
-#define Uses_STL_MAP
 #define Uses_STL_FSTREAM
 
 #include <sys/stat.h>
@@ -35,15 +34,24 @@
 
 #include "scim_private.h"
 #include "scim.h"
+#include "scim_stl_map.h"
 
 namespace scim {
+
+#if SCIM_USE_STL_EXT_HASH_MAP
+typedef __gnu_cxx::hash_map <String, String, scim_hash_string> KeyValueRepository;
+#elif SCIM_USE_STL_HASH_MAP
+typedef std::hash_map <String, String, scim_hash_string> KeyValueRepository;
+#else
+typedef std::map <String, String> KeyValueRepository;
+#endif
 
 class GlobalConfigRepository
 {
 public:
-    std::map <String, String>  sys;
-    std::map <String, String>  usr;
-    std::map <String, String>  updated;
+    KeyValueRepository         sys;
+    KeyValueRepository         usr;
+    KeyValueRepository         updated;
 
     bool                       initialized;
 
@@ -87,7 +95,7 @@ __get_value_portion (const String &str)
 }
 
 static void
-__parse_config (std::ifstream &is, std::map <String,String> &repository)
+__parse_config (std::ifstream &is, KeyValueRepository &repository)
 {
     char *conf_line = new char [10000];
 
@@ -154,7 +162,7 @@ scim_global_config_read (const String &key, const String &defVal)
     if (!__config_repository.initialized) __initialize_config ();
 
     if (__config_repository.initialized) {
-        std::map <String, String>::iterator it = __config_repository.usr.find (key);
+        KeyValueRepository::iterator it = __config_repository.usr.find (key);
 
         if (it == __config_repository.usr.end ()) {
             it = __config_repository.sys.find (key);
@@ -174,7 +182,7 @@ scim_global_config_read (const String &key, int defVal)
     if (!__config_repository.initialized) __initialize_config ();
 
     if (__config_repository.initialized) {
-        std::map <String, String>::iterator it = __config_repository.usr.find (key);
+        KeyValueRepository::iterator it = __config_repository.usr.find (key);
 
         if (it == __config_repository.usr.end ()) {
             it = __config_repository.sys.find (key);
@@ -195,7 +203,7 @@ scim_global_config_read (const String &key, bool defVal)
     if (!__config_repository.initialized) __initialize_config ();
 
     if (__config_repository.initialized) {
-        std::map <String, String>::iterator it = __config_repository.usr.find (key);
+        KeyValueRepository::iterator it = __config_repository.usr.find (key);
 
         if (it == __config_repository.usr.end ()) {
             it = __config_repository.sys.find (key);
@@ -220,7 +228,7 @@ scim_global_config_read (const String &key, double defVal)
     if (!__config_repository.initialized) __initialize_config ();
 
     if (__config_repository.initialized) {
-        std::map <String, String>::iterator it = __config_repository.usr.find (key);
+        KeyValueRepository::iterator it = __config_repository.usr.find (key);
 
         if (it == __config_repository.usr.end ()) {
             it = __config_repository.sys.find (key);
@@ -241,7 +249,7 @@ scim_global_config_read (const String &key, const std::vector <String> &defVal)
     if (!__config_repository.initialized) __initialize_config ();
 
     if (__config_repository.initialized) {
-        std::map <String, String>::iterator it = __config_repository.usr.find (key);
+        KeyValueRepository::iterator it = __config_repository.usr.find (key);
 
         if (it == __config_repository.usr.end ()) {
             it = __config_repository.sys.find (key);
@@ -265,7 +273,7 @@ scim_global_config_read (const String &key, const std::vector <int> &defVal)
     if (!__config_repository.initialized) __initialize_config ();
 
     if (__config_repository.initialized) {
-        std::map <String, String>::iterator it = __config_repository.usr.find (key);
+        KeyValueRepository::iterator it = __config_repository.usr.find (key);
 
         if (it == __config_repository.usr.end ()) {
             it = __config_repository.sys.find (key);
@@ -399,12 +407,12 @@ scim_global_config_flush ()
             return false;
     }
 
-    std::map <String, String> backup_usr = __config_repository.usr;
+    KeyValueRepository backup_usr = __config_repository.usr;
 
     // Reload all configuration.
     __initialize_config ();
 
-    for (std::map <String, String>::iterator it = __config_repository.updated.begin ();
+    for (KeyValueRepository::iterator it = __config_repository.updated.begin ();
          it != __config_repository.updated.end (); ++it) {
          if (it->second == "updated")
              __config_repository.usr [it->first] = backup_usr [it->first];
@@ -415,7 +423,7 @@ scim_global_config_flush ()
     std::ofstream usr_os (usr_conf_file.c_str ());
 
     if (usr_os) {
-        for (std::map<String,String>::iterator it = __config_repository.usr.begin ();
+        for (KeyValueRepository::iterator it = __config_repository.usr.begin ();
              it != __config_repository.usr.end (); ++it) {
             usr_os << it->first << " = " << it->second << "\n";
         }

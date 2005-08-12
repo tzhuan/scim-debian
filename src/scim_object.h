@@ -10,9 +10,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  * Copyright (c) 2002 The Inti Development Team.
  *
  *
@@ -31,7 +29,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_object.h,v 1.6 2004/02/06 07:53:15 suzhe Exp $
+ * $Id: scim_object.h,v 1.9 2005/01/10 08:30:54 suzhe Exp $
  */
 
 #ifndef __SCIM_OBJECT_H
@@ -40,7 +38,7 @@
 namespace scim {
 
 /**
- * @addtogroup Helper
+ * @addtogroup Accessories
  * @{
  */
 

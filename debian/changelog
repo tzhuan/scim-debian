@@ -1,3 +1,49 @@
+scim (1.4.1-1) unstable; urgency=low
+
+  * New upstream release.
+  * debian/{libscim6c2,libscim8,libscim-dev,scim,scim-module-socket}.install,
+    debian/{control,rules}:  ABI change.  Change binary package libscim6c2 to
+    libscim8, and all modules are in /usr/lib/scim-1.0/1.4.0/ now.  There are
+    also a new shared library (libscim-x11utils-1.0) and new modules.
+  * debian/patches/{00list,10gtk-immodule-install-dir.dpatch}:  Unfuzzy patch,
+    and rename it to 10_gtk-immodule-install-dir.dpatch according to new
+    naming template.
+  * debian/watch:  Track 1.4 series.
+  * debian/NEWS:  Change news entry version from 1.2.3-1 to 1.4.1-1, since
+    1.2.3-1 was never released.  Also refer to scim 1.4 instead of 1.2.
+
+ -- Ming Hua <minghua@rice.edu>  Thu, 11 Aug 2005 22:38:20 -0500
+
+scim (1.2.3-1) unstable; urgency=low
+
+  * New upstream release.  (Closes: #308064)
+    - Build with GCC 4.0.  Use libscim6c2 as the shared library package name
+      to avoid problem with some unofficial builds.  [minghua]
+  * debian/NEWS:  Create this file, and add notes about scim 1.0 to 1.2
+    upgrade and C++ ABI transtion.  [minghua]
+  * debian/patches/{00list,20-gcc-4.0-ftbfs.dpatch}:  Already included by
+    upstream, removed.  [minghua]
+  * debian/control, debian/{scim,scim-dev,libscim6c2,libscim-dev}.install:
+    Build separate libscim6c2 and libscim-dev binary packages.  [minghua]
+  * debian/control, debian/scim-config-gconf.{install,prerm,postinst}:  Remove
+    binary package scim-config-gconf, as upstream doesn't provide this module
+    anymore.  [minghua]
+  * debian/control, debian/scim-{server,config,frontend}-socket.install,
+    debian/scim-modules-socket.install:  Combine configure, front end, and IM
+    engine modules for socket into one binary package.  [minghua]
+  * debian/rules, debian/scim-modules-socket.install, debian/scim.install:
+    Change the module path, and adjust to the added and deleted files by
+    upstream.  [minghua]
+  * debian/control: [minghua]
+    - Remove old Conflicts, we only support upgrade from sarge from now on.
+    - Make scim Conflicts with all old dynamic module packages.
+    - Have libscim-dev depends on libgtk2.0-dev and libpango1.0-dev since
+      their header files are #included directly.  Also remove useless
+      libc6-dev | libc-dev dependency.
+  * debian/watch:  Track 1.2 series.  [minghua]
+
+ -- Ming Hua <minghua@rice.edu>  Sun,  7 Aug 2005 14:18:29 -0500
+
 scim (1.0.2-3) unstable; urgency=medium
 
   * Urgency set to medium to push these documentation changes into sarge.

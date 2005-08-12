@@ -1,4 +1,4 @@
-/** @file scim_property.h
+/** @file scim_properties.h
  *  @brief Definition of scim::Property and scim::PropertyList
  *
  *  Provide class scim::Property to hold of a property 
@@ -8,7 +8,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -26,7 +26,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_property.h,v 1.4.2.1 2004/09/28 05:18:32 liuspider Exp $
+ * $Id: scim_property.h,v 1.7 2005/01/10 08:30:54 suzhe Exp $
  */
 
 #ifndef __SCIM_PROPERTY_H
@@ -38,8 +38,7 @@ namespace scim {
 #define SCIM_PROPERTY_VISIBLE    0x02
 
 /**
- * @addtogroup Helper
- * 
+ * @addtogroup Accessories
  * @{
  */
 
@@ -62,8 +61,10 @@ namespace scim {
  * With path like keys, the properties can form a cascade structure, which may be displayed
  * like a cascading menu.
  * 
- * But only the top most properties can act as trigger commands
+ * But only the leaf properties can act as trigger commands
  * and give feedback to IMEngineInstance.
+ *
+ * All strings should be encoded into UTF-8.
  */
 class Property
 {

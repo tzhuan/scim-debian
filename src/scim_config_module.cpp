@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_config_module.cpp,v 1.12 2003/11/19 02:13:35 suzhe Exp $
+ * $Id: scim_config_module.cpp,v 1.15 2005/04/09 15:38:39 suzhe Exp $
  *
  */
 
@@ -78,10 +78,10 @@ ConfigModule::valid () const
 }
 
 ConfigPointer
-ConfigModule::create_config (const String &app_name) const
+ConfigModule::create_config () const
 {
     if (valid ())
-        return m_config_create_config (app_name);
+        return m_config_create_config ();
 
     return ConfigPointer ();
 }

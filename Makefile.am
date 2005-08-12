@@ -53,7 +53,12 @@ if SCIM_BUILD_GTK_UTILS
 GTK_UTILS_PKGCONFIG     = scim-gtkutils.pc
 endif
 
+if SCIM_BUILD_X11_UTILS
+X11_UTILS_PKGCONFIG     = scim-x11utils.pc
+endif
+
 pkgconfig_DATA          = scim.pc \
-			  $(GTK_UTILS_PKGCONFIG)
+			  $(GTK_UTILS_PKGCONFIG) \
+			  $(X11_UTILS_PKGCONFIG)
 
 ACLOCAL_AMFLAGS = -I m4
