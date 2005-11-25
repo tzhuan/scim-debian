@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SCIM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-07-08 22:32+0800\n"
+"POT-Creation-Date: 2005-08-16 10:07+0800\n"
 "PO-Revision-Date: 2005-07-08 18:16+0900\n"
 "Last-Translator: Kitae Kim <bluetux@gmail.com>\n"
 "Language-Team: Korean <en@li.org>\n"
@@ -24,8 +24,8 @@ msgstr "영어/유럽어"
 
 #. Append an entry for forward mode.
 #: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:692
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1888
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1225
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1890
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1227
 #: ../extras/panel/scim_panel_gtk.cpp:2551
 msgid "English/Keyboard"
 msgstr "영어/키보드"
@@ -82,7 +82,7 @@ msgstr "보스니아어"
 msgid "Catalan"
 msgstr "카탈로니아어"
 
-#: ../src/scim_utility.cpp:707 ../src/scim_keyboard_layout_data.h:4398
+#: ../src/scim_utility.cpp:707 ../src/scim_keyboard_layout_data.h:4595
 msgid "Czech"
 msgstr "체코어"
 
@@ -90,15 +90,15 @@ msgstr "체코어"
 msgid "Welsh"
 msgstr "웨일즈어"
 
-#: ../src/scim_utility.cpp:709 ../src/scim_keyboard_layout_data.h:4400
+#: ../src/scim_utility.cpp:709 ../src/scim_keyboard_layout_data.h:4597
 msgid "Danish"
 msgstr "덴마크어"
 
-#: ../src/scim_utility.cpp:710 ../src/scim_keyboard_layout_data.h:4408
+#: ../src/scim_utility.cpp:710 ../src/scim_keyboard_layout_data.h:4605
 msgid "German"
 msgstr "독일어"
 
-#: ../src/scim_utility.cpp:711 ../src/scim_keyboard_layout_data.h:4411
+#: ../src/scim_utility.cpp:711 ../src/scim_keyboard_layout_data.h:4608
 msgid "Greek"
 msgstr "그리스어"
 
@@ -127,7 +127,7 @@ msgid "English (American)"
 msgstr "영어 (미국)"
 
 #: ../src/scim_utility.cpp:718 ../src/scim_utility.cpp:719
-#: ../src/scim_keyboard_layout_data.h:4424
+#: ../src/scim_keyboard_layout_data.h:4621
 msgid "Spanish"
 msgstr "스페인어"
 
@@ -135,7 +135,7 @@ msgstr "스페인어"
 msgid "Spanish (Mexico)"
 msgstr "스페인어 (멕시코)"
 
-#: ../src/scim_utility.cpp:721 ../src/scim_keyboard_layout_data.h:4403
+#: ../src/scim_utility.cpp:721 ../src/scim_keyboard_layout_data.h:4600
 msgid "Estonian"
 msgstr "에스토니아어"
 
@@ -147,11 +147,11 @@ msgstr "바스크어"
 msgid "Persian"
 msgstr "페드시아어"
 
-#: ../src/scim_utility.cpp:724 ../src/scim_keyboard_layout_data.h:4404
+#: ../src/scim_utility.cpp:724 ../src/scim_keyboard_layout_data.h:4601
 msgid "Finnish"
 msgstr "핀란드어"
 
-#: ../src/scim_utility.cpp:725 ../src/scim_keyboard_layout_data.h:4405
+#: ../src/scim_utility.cpp:725 ../src/scim_keyboard_layout_data.h:4602
 msgid "French"
 msgstr "프랑스어"
 
@@ -175,11 +175,11 @@ msgstr "히브리어"
 msgid "Hindi"
 msgstr "힌두어"
 
-#: ../src/scim_utility.cpp:731 ../src/scim_keyboard_layout_data.h:4397
+#: ../src/scim_utility.cpp:731 ../src/scim_keyboard_layout_data.h:4594
 msgid "Croatian"
 msgstr "크로아티아어"
 
-#: ../src/scim_utility.cpp:732 ../src/scim_keyboard_layout_data.h:4412
+#: ../src/scim_utility.cpp:732 ../src/scim_keyboard_layout_data.h:4609
 msgid "Hungarian"
 msgstr "헝가리어"
 
@@ -191,15 +191,15 @@ msgstr "국제어"
 msgid "Indonesian"
 msgstr "인도네시아어"
 
-#: ../src/scim_utility.cpp:735
+#: ../src/scim_utility.cpp:735 ../src/scim_keyboard_layout_data.h:4627
 msgid "Icelandic"
 msgstr "아이스랜드어"
 
-#: ../src/scim_utility.cpp:736 ../src/scim_keyboard_layout_data.h:4413
+#: ../src/scim_utility.cpp:736 ../src/scim_keyboard_layout_data.h:4610
 msgid "Italian"
 msgstr "이테리어"
 
-#: ../src/scim_utility.cpp:738 ../src/scim_keyboard_layout_data.h:4414
+#: ../src/scim_utility.cpp:738 ../src/scim_keyboard_layout_data.h:4611
 msgid "Japanese"
 msgstr "일본어"
 
@@ -223,7 +223,7 @@ msgstr "한글"
 msgid "Laothian"
 msgstr "라오스어"
 
-#: ../src/scim_utility.cpp:744
+#: ../src/scim_utility.cpp:744 ../src/scim_keyboard_layout_data.h:4628
 msgid "Lithuanian"
 msgstr "리투아니아어"
 
@@ -255,7 +255,7 @@ msgstr "말레이어"
 msgid "Nepali"
 msgstr "네팔어"
 
-#: ../src/scim_utility.cpp:752 ../src/scim_keyboard_layout_data.h:4401
+#: ../src/scim_utility.cpp:752 ../src/scim_keyboard_layout_data.h:4598
 msgid "Dutch"
 msgstr "네델란드어"
 
@@ -275,16 +275,16 @@ msgstr "오리야어"
 msgid "Panjabi"
 msgstr "펀자브어"
 
-#: ../src/scim_utility.cpp:757 ../src/scim_keyboard_layout_data.h:4416
+#: ../src/scim_utility.cpp:757 ../src/scim_keyboard_layout_data.h:4613
 msgid "Polish"
 msgstr "폴란드어"
 
 #: ../src/scim_utility.cpp:758 ../src/scim_utility.cpp:760
-#: ../src/scim_keyboard_layout_data.h:4417
+#: ../src/scim_keyboard_layout_data.h:4614
 msgid "Portuguese"
 msgstr "포루투칼어"
 
-#: ../src/scim_utility.cpp:759 ../src/scim_keyboard_layout_data.h:4418
+#: ../src/scim_utility.cpp:759 ../src/scim_keyboard_layout_data.h:4615
 msgid "Portuguese (Brazil)"
 msgstr "포루투칼어 (브라질)"
 
@@ -292,15 +292,15 @@ msgstr "포루투칼어 (브라질)"
 msgid "Romanian"
 msgstr "루마니아어"
 
-#: ../src/scim_utility.cpp:762 ../src/scim_keyboard_layout_data.h:4420
+#: ../src/scim_utility.cpp:762 ../src/scim_keyboard_layout_data.h:4617
 msgid "Russian"
 msgstr "러시안어"
 
-#: ../src/scim_utility.cpp:763 ../src/scim_keyboard_layout_data.h:4421
+#: ../src/scim_utility.cpp:763 ../src/scim_keyboard_layout_data.h:4618
 msgid "Slovak"
 msgstr "슬로바키아어"
 
-#: ../src/scim_utility.cpp:764 ../src/scim_keyboard_layout_data.h:4423
+#: ../src/scim_utility.cpp:764 ../src/scim_keyboard_layout_data.h:4620
 msgid "Slovenian"
 msgstr "슬로바키아어"
 
@@ -314,7 +314,7 @@ msgid "Serbian"
 msgstr "세르비아어"
 
 #: ../src/scim_utility.cpp:769 ../src/scim_utility.cpp:771
-#: ../src/scim_keyboard_layout_data.h:4427
+#: ../src/scim_keyboard_layout_data.h:4624
 msgid "Swedish"
 msgstr "스웨덴어"
 
@@ -334,7 +334,7 @@ msgstr "텔루구어"
 msgid "Thai"
 msgstr "타이어"
 
-#: ../src/scim_utility.cpp:775 ../src/scim_keyboard_layout_data.h:4428
+#: ../src/scim_utility.cpp:775 ../src/scim_keyboard_layout_data.h:4625
 msgid "Turkish"
 msgstr "터키어"
 
@@ -342,7 +342,7 @@ msgstr "터키어"
 msgid "Uighur"
 msgstr "위그루어"
 
-#: ../src/scim_utility.cpp:777
+#: ../src/scim_utility.cpp:777 ../src/scim_keyboard_layout_data.h:4629
 msgid "Ukrainian"
 msgstr "우크라니아어"
 
@@ -382,7 +382,7 @@ msgstr "중국어 (번체)"
 msgid "Other"
 msgstr "기타"
 
-#: ../src/scim_keyboard_layout_data.h:4394
+#: ../src/scim_keyboard_layout_data.h:4591
 #: ../modules/IMEngine/scim_socket_imengine.cpp:386
 #: ../modules/IMEngine/scim_socket_imengine.cpp:416
 #: ../modules/IMEngine/scim_socket_imengine.cpp:501
@@ -391,59 +391,59 @@ msgstr "기타"
 msgid "Unknown"
 msgstr "알수없는"
 
-#: ../src/scim_keyboard_layout_data.h:4395
+#: ../src/scim_keyboard_layout_data.h:4592
 msgid "English (US)"
 msgstr "영어 (미국)"
 
-#: ../src/scim_keyboard_layout_data.h:4396
+#: ../src/scim_keyboard_layout_data.h:4593
 msgid "Belgian"
 msgstr "벨기안어"
 
-#: ../src/scim_keyboard_layout_data.h:4399
+#: ../src/scim_keyboard_layout_data.h:4596
 msgid "Czech (qwerty)"
 msgstr "체코 (쿼티)"
 
-#: ../src/scim_keyboard_layout_data.h:4402
+#: ../src/scim_keyboard_layout_data.h:4599
 msgid "Dvorak"
 msgstr "드보락"
 
-#: ../src/scim_keyboard_layout_data.h:4406
+#: ../src/scim_keyboard_layout_data.h:4603
 msgid "French (Canadian)"
 msgstr "프랑스어 (캐나다)"
 
-#: ../src/scim_keyboard_layout_data.h:4407
+#: ../src/scim_keyboard_layout_data.h:4604
 msgid "French (Switzerland)"
 msgstr "프랑스어 (스위스)"
 
-#: ../src/scim_keyboard_layout_data.h:4409
+#: ../src/scim_keyboard_layout_data.h:4606
 msgid "German (with deadkeys)"
 msgstr "독일어 (데드 키포함)"
 
-#: ../src/scim_keyboard_layout_data.h:4410
+#: ../src/scim_keyboard_layout_data.h:4607
 msgid "German (Swiss)"
 msgstr "독일어 (스위스)"
 
-#: ../src/scim_keyboard_layout_data.h:4415
+#: ../src/scim_keyboard_layout_data.h:4612
 msgid "Norwegian"
 msgstr "노르웨이어 (부크말)어"
 
-#: ../src/scim_keyboard_layout_data.h:4419
+#: ../src/scim_keyboard_layout_data.h:4616
 msgid "Portuguese (Brazil US accents)"
 msgstr "포루투칼어 (브라질 미국 엑센트)"
 
-#: ../src/scim_keyboard_layout_data.h:4422
+#: ../src/scim_keyboard_layout_data.h:4619
 msgid "Slovak (qwerty)"
 msgstr "슬로바키아 (쿼티)"
 
-#: ../src/scim_keyboard_layout_data.h:4425
+#: ../src/scim_keyboard_layout_data.h:4622
 msgid "Spanish (CP 850)"
 msgstr "스페인어 (CP 850)"
 
-#: ../src/scim_keyboard_layout_data.h:4426
+#: ../src/scim_keyboard_layout_data.h:4623
 msgid "Spanish (Latin America)"
 msgstr "스페인어 (라틴 아메리카)"
 
-#: ../src/scim_keyboard_layout_data.h:4429
+#: ../src/scim_keyboard_layout_data.h:4626
 msgid "English (UK)"
 msgstr "영어 (영국)"
 
@@ -500,14 +500,14 @@ msgstr "간체->번체"
 msgid "TC->SC"
 msgstr "번체->간체"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1836
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1175
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1838
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
 #: ../extras/panel/scim_panel_gtk.cpp:2101
 msgid "Smart Common Input Method platform "
 msgstr "똑똑한 일반 입력방식 플랫폼 "
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1838
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1840
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1179
 msgid ""
 "\n"
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
@@ -517,8 +517,8 @@ msgstr ""
 "(C) 2002-2005 제임스 수 <suzhe@tsinghua.org.cn>\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1842
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1182
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1844
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1184
 msgid ""
 ":\n"
 "\n"
@@ -526,10 +526,10 @@ msgstr ""
 ":\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1845
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1848
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1185
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1188
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1847
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1850
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1187
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1190
 msgid ""
 "\n"
 "\n"
@@ -557,12 +557,6 @@ msgid ""
 "  Control+u:\n"
 "    switch between Multibyte encoding and Unicode.\n"
 "\n"
-"  Control+comma:\n"
-"    switch between full/half width punctuation mode.\n"
-"\n"
-"  Shift+space:\n"
-"    switch between full/half width letter mode.\n"
-"\n"
 "  Esc:\n"
 "    reset the input method.\n"
 msgstr ""
@@ -571,25 +565,19 @@ msgstr ""
 "  Control+u:\n"
 "    멀티바이트 엔코딩과 유니코드 전환.\n"
 "\n"
-"  Control+comma:\n"
-"    전각 반각 구두점 모드 전환.\n"
-"\n"
-"  Shift+space:\n"
-"    전각 반각 문자 모드 전환.\n"
-"\n"
 "  Esc:\n"
 "    입력보드 재설정.\n"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:199
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:423
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:195
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:434
 msgid "Unicode"
 msgstr "유니코드"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:199
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:195
 msgid "The status of the current input method. Click to change it."
 msgstr "현재 입력 방식입니다. 바꾸길 원하시면 \"선택\"버튼을 누른후 바꾸세요."
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:421
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:432
 msgid "En"
 msgstr "En"
 
@@ -840,21 +828,21 @@ msgstr "언어"
 msgid "Description"
 msgstr "설명"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1194
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1187
 #, c-format
 msgid "Edit Hotkeys for %s"
 msgstr "%s 단축기 수정"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1419
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1412
 #, c-format
 msgid "Select Filters for %s"
 msgstr "%s 를 위한 필터 선택"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1452
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1445
 msgid "Move _Up"
 msgstr "위로(_U)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1459
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1452
 msgid "Move _Down"
 msgstr "아래로(_D)"
 

@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_rawcode_imengine.cpp,v 1.6 2005/03/16 15:33:06 suzhe Exp $
+ * $Id: scim_rawcode_imengine.cpp,v 1.7 2005/08/15 14:27:56 suzhe Exp $
  *
  */
 
@@ -145,10 +145,6 @@ RawCodeFactory::get_help () const
                             "Hot Keys:\n\n"
                             "  Control+u:\n"
                             "    switch between Multibyte encoding and Unicode.\n\n"
-                            "  Control+comma:\n"
-                            "    switch between full/half width punctuation mode.\n\n"
-                            "  Shift+space:\n"
-                            "    switch between full/half width letter mode.\n\n"
                             "  Esc:\n"
                             "    reset the input method.\n")));
 }
@@ -200,7 +196,7 @@ RawCodeInstance::RawCodeInstance (RawCodeFactory *factory,
       m_unicode (true),
       m_forward (false),
       m_focused (false),
-      m_max_preedit_len (4),
+      m_max_preedit_len (6),
       m_iconv (encoding)
 {
 }
@@ -272,8 +268,21 @@ RawCodeInstance::process_key_event (const KeyEvent& key)
             return true;
         }
 
+        // commit key
+        if (key.code == SCIM_KEY_space && key.mask == 0 && m_preedit_string.length ()
+            && m_lookup_table.number_of_candidates ()) {
+            WideString str = m_lookup_table.get_candidate_label (0);
+            // It's already a complete char, commit it.
+            if (str.length () && str [0] == 0x20) {
+                commit_string (m_lookup_table.get_candidate_in_current_page (0));
+                reset ();
+                return true;
+            }
+        }
+
         //page up key.
-        if (key.code == SCIM_KEY_comma && key.mask == 0 &&
+        if ((key.code == SCIM_KEY_comma || key.code == SCIM_KEY_minus || key.code == SCIM_KEY_bracketleft
+             || key.code == SCIM_KEY_Page_Up) && key.mask == 0 &&
             m_preedit_string.length () && m_lookup_table.number_of_candidates ()) {
             m_lookup_table.page_up ();
             if (create_lookup_table (m_lookup_table.get_current_page_start ()) > 0)
@@ -283,7 +292,8 @@ RawCodeInstance::process_key_event (const KeyEvent& key)
         }
 
         //page down key.
-        if (key.code == SCIM_KEY_period && key.mask == 0 &&
+        if ((key.code == SCIM_KEY_period || key.code == SCIM_KEY_equal || key.code == SCIM_KEY_bracketright
+             || key.code == SCIM_KEY_Page_Down) && key.mask == 0 &&
             m_preedit_string.length () && m_lookup_table.number_of_candidates ()) {
             m_lookup_table.page_down ();
             if (create_lookup_table (m_lookup_table.get_current_page_start ()) > 0)
@@ -353,7 +363,7 @@ RawCodeInstance::reset ()
 {
     m_preedit_string = WideString ();
 
-    if (m_unicode) m_max_preedit_len = 4;
+    if (m_unicode) m_max_preedit_len = 6;
     else if (m_factory)
         m_max_preedit_len = m_factory->get_maxlen (get_encoding ()) * 2;
 
@@ -400,6 +410,7 @@ RawCodeInstance::trigger_property (const String &property)
             m_unicode = m_forward = true;
 
         refresh_status_property ();
+        reset ();
     }
 }
 
@@ -438,21 +449,20 @@ RawCodeInstance::process_preedit_string ()
     }
 
     if (m_unicode) {
-        if (m_preedit_string.length () == 3 &&
-            create_lookup_table () > 0) {
+        if (m_preedit_string.length () >= 3 && m_preedit_string.length () < 6 && create_lookup_table () > 0) {
             update_lookup_table (m_lookup_table);
-        } else if (m_preedit_string.length () == 4) {
+        } else if (m_preedit_string.length () == 6) {
             WideString str;
             ucs4_t code = get_unicode_value (m_preedit_string);
 
+            m_preedit_string = WideString ();
+            m_lookup_table.clear ();
+            hide_preedit_string ();
+
             // If code is valid under current encoding,
             // then commit it.
-            if (m_iconv.test_convert (&code, 1)) {
+            if (m_iconv.test_convert (&code, 1) && code > 0 && code < 0x10FFFF) {
                 str.push_back (code);
-                m_preedit_string = WideString ();
-                m_lookup_table.clear ();
-
-                hide_preedit_string ();
                 commit_string (str);
             }
         } else if (m_lookup_table.number_of_candidates ()){
@@ -546,13 +556,25 @@ RawCodeInstance::create_lookup_table (int start)
 
     m_lookup_table.clear ();
 
-    trail.push_back (0);
+    trail.push_back (0x20);
+
+    if (m_unicode) {
+        ucs_code = get_unicode_value (m_preedit_string);
+        if (m_iconv.test_convert (&ucs_code, 1) && ucs_code > 0 && ucs_code < 0x10FFFF) {
+            if (start == 0) {
+                labels.push_back (trail);
+                m_lookup_table.append_candidate (ucs_code);
+            } else {
+                -- start;
+            }
+        }
+    }
 
     for (int i=start; i<16; ++i) {
         trail [0] = (ucs4_t) hex_to_ascii (i);
         if (m_unicode) {
             ucs_code = get_unicode_value (m_preedit_string + trail);
-            if (m_iconv.test_convert (&ucs_code, 1)) {
+            if (m_iconv.test_convert (&ucs_code, 1) && ucs_code > 0 && ucs_code < 0x10FFFF) {
                 labels.push_back (trail);
                 m_lookup_table.append_candidate (ucs_code);
             }
@@ -570,7 +592,6 @@ RawCodeInstance::create_lookup_table (int start)
 
     return labels.size ();
 }
-
 /*
 vi:ts=4:nowrap:ai:expandtab
 */

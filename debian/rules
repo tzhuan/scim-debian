@@ -38,6 +38,10 @@ endif
 config.status: patch-stamp configure
 	dh_testdir
 
+	ln -s /usr/share/misc/config.guess config.guess
+	ln -s /usr/share/misc/config.sub config.sub
+	rm -f config.cache
+
 	# Add here commands to configure the package.
 	CFLAGS="$(CFLAGS)" CXXFLAGS="$(CXXFLAGS)" ./configure \
 		--host=$(DEB_HOST_GNU_TYPE) \
@@ -45,8 +49,7 @@ config.status: patch-stamp configure
 		--prefix=/usr \
 		--mandir=\$${prefix}/share/man \
 		--infodir=\$${prefix}/share/info \
-		--sysconfdir=/etc \
-		--disable-schemas-install
+		--sysconfdir=/etc
 
 build: build-stamp
 build-stamp:  config.status
@@ -60,15 +63,10 @@ clean-patched:
 	dh_testdir
 	dh_testroot
 	rm -f build-stamp install-stamp
+	rm -f config.guess config.sub
 
 	# Add here commands to clean up after the build process.
 	-$(MAKE) distclean
-ifneq "$(wildcard /usr/share/misc/config.sub)" ""
-	cp -f /usr/share/misc/config.sub config.sub
-endif
-ifneq "$(wildcard /usr/share/misc/config.guess)" ""
-	cp -f /usr/share/misc/config.guess config.guess
-endif
 
 	dh_clean 
 
@@ -101,6 +99,10 @@ install-stamp: build-stamp
 	# Prepare files for different packages to separate directories
 	dh_install --sourcedir=debian/tmp --fail-missing
 
+	# Install reportbug script for scim binary package
+	install -m 755 -D \
+		debian/scim.script debian/scim/usr/share/bug/scim/script
+
 	touch install-stamp
 
 # Must not depend on anything. This is to be called by
@@ -130,7 +132,7 @@ binary-common:
 #	dh_python
 	dh_makeshlibs -X usr/lib/gtk-2.0/2.4.0/immodules -X usr/lib/scim-1.0/1.4.0
 	dh_installdeb
-	dh_shlibdeps -L libscim8 -l debian/libscim8/usr/lib
+	dh_shlibdeps -L libscim8c2a -l debian/libscim8c2a/usr/lib
 	dh_gencontrol
 	dh_md5sums
 	dh_builddeb

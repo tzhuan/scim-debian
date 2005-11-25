@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_compose_key.cpp,v 1.6 2005/01/10 08:30:52 suzhe Exp $
+ * $Id: scim_compose_key.cpp,v 1.7 2005/08/16 07:26:54 suzhe Exp $
  *
  */
 
@@ -147,7 +147,7 @@ ComposeKeyFactory::get_help () const
 String
 ComposeKeyFactory::get_uuid () const
 {
-    return String ("c6bebc27-6324-4b77-8ad4-6d41dcaf2e08");
+    return String (SCIM_COMPOSE_KEY_FACTORY_UUID);
 }
 
 String

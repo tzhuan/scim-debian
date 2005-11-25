@@ -29,7 +29,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_imengine.h,v 1.18 2005/05/24 15:12:12 suzhe Exp $
+ * $Id: scim_imengine.h,v 1.19 2005/08/15 12:45:46 suzhe Exp $
  */
 
 #ifndef __SCIM_IMENGINE_H
@@ -532,6 +532,12 @@ public:
      *
      * All status of this engine instance should be reset,
      * including the working encoding.
+     *
+     * The client encoding may have been changed before calling
+     * this method, so if the IMEngine makes use of the client's encoding
+     * information, it should check whether the encoding has been changed.
+     * IMEngineInstance could call the get_encoding () method of base class
+     * to get the client encoding.
      */
     virtual void reset ();
 

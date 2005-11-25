@@ -24,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_compose_key.h,v 1.4 2005/01/10 08:30:53 suzhe Exp $
+ * $Id: scim_compose_key.h,v 1.5 2005/08/16 07:26:54 suzhe Exp $
  */
 
 #ifndef __SCIM_COMPOSE_KEY_H
@@ -35,6 +35,8 @@ namespace scim {
  * @addtogroup IMEngine
  * @{
  */
+
+#define SCIM_COMPOSE_KEY_FACTORY_UUID       "c6bebc27-6324-4b77-8ad4-6d41dcaf2e08"
 
 /**
  * @brief A simple IMEngine to deal with the Compose keys.
