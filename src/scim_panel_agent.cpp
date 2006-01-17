@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_panel_agent.cpp,v 1.8 2005/08/15 12:45:46 suzhe Exp $
+ * $Id: scim_panel_agent.cpp,v 1.8.2.1 2006/01/09 14:32:18 suzhe Exp $
  *
  */
 
@@ -1054,7 +1054,9 @@ private:
  
                 unlock ();
 
-                m_signal_turn_off ();
+                socket_transaction_start ();
+                socket_turn_off ();
+                socket_transaction_end ();
             }
 
             if (m_last_socket_client == client.get_id ()) {
@@ -1103,7 +1105,9 @@ private:
 
             unlock ();
 
+            socket_transaction_start ();
             m_signal_remove_helper (client.get_id ());
+            socket_transaction_end ();
         }
     }
 

@@ -26,7 +26,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_backend.h,v 1.25 2005/06/26 16:35:33 suzhe Exp $
+ * $Id: scim_backend.h,v 1.26 2005/10/06 18:02:06 liuspider Exp $
  */
 
 #ifndef __SCIM_BACKEND_H
@@ -69,7 +69,6 @@ protected:
      * @brief Default constructor.
      *
      * @param config  Config object to be used.
-     * @param modules A list of IMEngine modules to be loaded.
      */
     BackEndBase (const ConfigPointer &config);
 
@@ -113,7 +112,7 @@ public:
      *
      * @param factories the vector to store the factories which
      *                  support the encoding.
-     * @param encoding  the encoding to be queried. If empty,
+     * @param language  the language to be queried. If empty,
      *                  all IMEngine factories will be returned.
      *
      * @return the number of IMEngine factories found.
@@ -134,7 +133,7 @@ public:
      * @brief Set the default IMEngineFactory for a specific language.
      *
      * @param language the language to be set.
-     * @param the uuid of the default IMEngineFactory for this language.
+     * @param uuid the uuid of the default IMEngineFactory for this language.
      */
     void set_default_factory (const String &language, const String &uuid);
 

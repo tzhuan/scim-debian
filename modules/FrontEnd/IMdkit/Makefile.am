@@ -22,7 +22,6 @@ noinst_HEADERS		= FrameMgr.h \
 			  Xi18nX.h \
 			  XimProto.h \
 			  IMdkit.h \
-			  Xi18nTr.h \
 			  XimFunc.h \
 			  Xtrans.h
 
@@ -36,7 +35,6 @@ libXimd_la_SOURCES 	= FrameMgr.c \
 			  IMValues.c \
 			  i18nAttr.c \
 			  i18nIMProto.c \
-			  i18nTr.c \
 			  IMConn.c \
 			  i18nClbk.c \
 			  i18nMethod.c \

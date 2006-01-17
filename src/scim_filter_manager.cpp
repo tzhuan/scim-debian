@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_filter_manager.cpp,v 1.3 2005/05/28 13:54:59 suzhe Exp $
+ * $Id: scim_filter_manager.cpp,v 1.4 2005/12/16 11:12:27 suzhe Exp $
  */
 
 #define Uses_SCIM_FILTER_MODULE
@@ -84,12 +84,13 @@ class FilterManager::FilterManagerImpl
 {
 public:
     ConfigPointer        m_config;
+
+    FilterManagerImpl (const ConfigPointer &config) : m_config (config) { }
 };
 
 FilterManager::FilterManager (const ConfigPointer &config)
-    : m_impl (new FilterManagerImpl ())
+    : m_impl (new FilterManagerImpl (config))
 {
-    m_impl->m_config = config;
 }
 
 FilterManager::~FilterManager ()

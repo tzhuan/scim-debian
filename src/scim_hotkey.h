@@ -24,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_hotkey.h,v 1.4 2005/04/30 08:28:57 suzhe Exp $
+ * $Id: scim_hotkey.h,v 1.5 2005/10/06 18:02:06 liuspider Exp $
  */
 
 #ifndef __SCIM_HOTKEY_H
@@ -291,7 +291,7 @@ public:
      * @brief Add a Hotkey for an FrontEnd into this FrontEndHotkeyMatcher.
      *
      * @param key  The Hotkey.
-     * @param uuid The UUID of the corresponding FrontEnd.
+     * @param action The action to do when the hotkey is matched.
      */
     void   add_hotkey          (const KeyEvent &key, FrontEndHotkeyAction action);
 
@@ -299,7 +299,7 @@ public:
      * @brief Add a set of Hotkeys for an FrontEnd into this FrontEndHotkeyMatcher.
      *
      * @param keys  The Hotkeys.
-     * @param uuid The UUID of the corresponding FrontEnd.
+     * @param action The action to do when the hotkey is matched.
      */
     void   add_hotkeys         (const KeyEventList &keys, FrontEndHotkeyAction action);
 
@@ -316,7 +316,7 @@ public:
      * @brief Get all hotkeys in this FrontEndHotkeyMatcher.
      *
      * @param keys   A list of all Hotkeys.
-     * @param uuids  A list of all corresponding FrontEnd UUIDs.
+     * @param actions  A list of all corresponding actions
      */
     size_t get_all_hotkeys     (KeyEventList &keys, std::vector <FrontEndHotkeyAction> &actions) const;
 

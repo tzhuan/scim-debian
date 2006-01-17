@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_socket_config.cpp,v 1.22 2005/07/06 03:57:04 suzhe Exp $
+ * $Id: scim_socket_config.cpp,v 1.23 2005/12/16 11:12:26 suzhe Exp $
  */
 
 #define Uses_SCIM_CONFIG_BASE
@@ -82,6 +82,7 @@ SocketConfig::SocketConfig ()
 
 SocketConfig::~SocketConfig ()
 {
+    m_socket_client.close ();
 }
 
 bool

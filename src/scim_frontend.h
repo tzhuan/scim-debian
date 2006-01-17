@@ -24,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_frontend.h,v 1.41 2005/06/26 16:35:33 suzhe Exp $
+ * $Id: scim_frontend.h,v 1.42 2005/10/06 18:02:06 liuspider Exp $
  */
 
 #ifndef __SCIM_FRONTEND_H
@@ -132,7 +132,7 @@ protected:
      * @brief Set the default IMEngineFactory for a specific language.
      *
      * @param language the language to be set.
-     * @param the uuid of the default IMEngineFactory for this language.
+     * @param uuid the uuid of the default IMEngineFactory for this language.
      */
     void set_default_factory (const String &language, const String &uuid);
 

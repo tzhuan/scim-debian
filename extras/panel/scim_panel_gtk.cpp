@@ -22,7 +22,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_panel_gtk.cpp,v 1.116 2005/06/27 15:31:49 suzhe Exp $
+ * $Id: scim_panel_gtk.cpp,v 1.118.2.4 2006/01/12 07:23:53 suzhe Exp $
  */
 
 #include <sys/wait.h>
@@ -77,6 +77,7 @@ using namespace scim;
 #define SCIM_CONFIG_PANEL_GTK_COLOR_NORMAL_TEXT         "/Panel/Gtk/Color/NormalText"
 #define SCIM_CONFIG_PANEL_GTK_COLOR_ACTIVE_TEXT         "/Panel/Gtk/Color/ActiveText"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_ALWAYS_SHOW       "/Panel/Gtk/ToolBar/AlwaysShow"
+#define SCIM_CONFIG_PANEL_GTK_TOOLBAR_ALWAYS_HIDDEN     "/Panel/Gtk/ToolBar/AlwaysHidden"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_AUTO_SNAP         "/Panel/Gtk/ToolBar/AutoSnap"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_HIDE_TIMEOUT      "/Panel/Gtk/ToolBar/HideTimeout"
 #define SCIM_CONFIG_PANEL_GTK_TOOLBAR_POS_X             "/Panel/Gtk/ToolBar/POS_X"
@@ -249,6 +250,8 @@ static void       ui_command_menu_reload_activate_cb   (GtkMenuItem    *item,
                                                         gpointer        user_data);
 static void       ui_command_menu_stick_activate_cb    (GtkMenuItem    *item,
                                                         gpointer        user_data);
+static void       ui_command_menu_hide_toolbar_toggled_cb (GtkMenuItem    *item,
+                                                           gpointer        user_data);
 static void       ui_command_menu_help_activate_cb     (GtkMenuItem    *item,
                                                         gpointer        user_data);
 static void       ui_command_menu_helper_activate_cb   (GtkWidget      *item,
@@ -412,7 +415,8 @@ static bool               _window_sticked              = false;
 static bool               _show_tray_icon              = true;
 #endif
 
-static bool               _toolbar_always_show         = true;
+static bool               _toolbar_always_show         = false;
+static bool               _toolbar_always_hidden       = false;
 static bool               _toolbar_auto_snap           = true;
 static bool               _toolbar_show_factory_icon   = true;
 static bool               _toolbar_show_factory_name   = false;
@@ -540,6 +544,14 @@ ui_load_config (void)
         _toolbar_always_show =
             _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_ALWAYS_SHOW),
                            _toolbar_always_show);
+
+        _toolbar_always_hidden =
+            _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_ALWAYS_HIDDEN),
+                           _toolbar_always_hidden);
+
+        // Impossible
+        if (_toolbar_always_show && _toolbar_always_hidden)
+            _toolbar_always_hidden = false;
 
         _toolbar_auto_snap =
             _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_AUTO_SNAP),
@@ -728,30 +740,6 @@ ui_initialize (void)
             vbox = gtk_vbox_new (FALSE, 0);
             gtk_container_add (GTK_CONTAINER (lookup_table_parent), vbox);
 
-            //New table items
-            for (int i=0; i<SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++i) {
-                _lookup_table_items [i] = scim_string_view_new ();
-                if (_default_font_desc)
-                    gtk_widget_modify_font (_lookup_table_items [i], _default_font_desc);
-                gtk_widget_modify_base (_lookup_table_items [i], GTK_STATE_NORMAL, &_normal_bg);
-                gtk_widget_modify_base (_lookup_table_items [i], GTK_STATE_ACTIVE, &_active_bg);
-                gtk_widget_modify_text (_lookup_table_items [i], GTK_STATE_NORMAL, &_normal_text);
-                gtk_widget_modify_text (_lookup_table_items [i], GTK_STATE_ACTIVE, &_active_text);
-                scim_string_view_set_width_chars (SCIM_STRING_VIEW (_lookup_table_items [i]), 80);
-                scim_string_view_set_has_frame (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
-                scim_string_view_set_forward_event (SCIM_STRING_VIEW (_lookup_table_items [i]), TRUE);
-                scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_lookup_table_items [i]), TRUE);
-                scim_string_view_set_draw_cursor (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
-                scim_string_view_set_auto_move_cursor (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
-                g_signal_connect (G_OBJECT (_lookup_table_items [i]), "button-press-event",
-                                  G_CALLBACK (ui_lookup_table_vertical_click_cb),
-                                  GINT_TO_POINTER (i));
-                gtk_box_pack_start (GTK_BOX (vbox), _lookup_table_items [i], TRUE, TRUE, 0);
-            }
-
-            separator = gtk_hseparator_new ();
-            gtk_box_pack_start (GTK_BOX (vbox), separator, FALSE, FALSE, 0);
-
             hbox = gtk_hbox_new (FALSE, 0);
             gtk_box_pack_start (GTK_BOX (vbox), hbox, TRUE, TRUE, 0);
 
@@ -776,29 +764,33 @@ ui_initialize (void)
             g_signal_connect (G_OBJECT (_lookup_table_up_button), "clicked",
                                 G_CALLBACK (ui_lookup_table_up_button_click_cb),
                                 image);
+
+            separator = gtk_hseparator_new ();
+            gtk_box_pack_start (GTK_BOX (vbox), separator, FALSE, FALSE, 0);
+
+            //New table items
+            for (int i=0; i<SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++i) {
+                _lookup_table_items [i] = scim_string_view_new ();
+                if (_default_font_desc)
+                    gtk_widget_modify_font (_lookup_table_items [i], _default_font_desc);
+                gtk_widget_modify_base (_lookup_table_items [i], GTK_STATE_NORMAL, &_normal_bg);
+                gtk_widget_modify_base (_lookup_table_items [i], GTK_STATE_ACTIVE, &_active_bg);
+                gtk_widget_modify_text (_lookup_table_items [i], GTK_STATE_NORMAL, &_normal_text);
+                gtk_widget_modify_text (_lookup_table_items [i], GTK_STATE_ACTIVE, &_active_text);
+                scim_string_view_set_width_chars (SCIM_STRING_VIEW (_lookup_table_items [i]), 80);
+                scim_string_view_set_has_frame (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
+                scim_string_view_set_forward_event (SCIM_STRING_VIEW (_lookup_table_items [i]), TRUE);
+                scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_lookup_table_items [i]), TRUE);
+                scim_string_view_set_draw_cursor (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
+                scim_string_view_set_auto_move_cursor (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
+                g_signal_connect (G_OBJECT (_lookup_table_items [i]), "button-press-event",
+                                  G_CALLBACK (ui_lookup_table_vertical_click_cb),
+                                  GINT_TO_POINTER (i));
+                gtk_box_pack_start (GTK_BOX (vbox), _lookup_table_items [i], TRUE, TRUE, 0);
+            }
         } else {
             hbox = gtk_hbox_new (FALSE, 0);
             gtk_container_add (GTK_CONTAINER (lookup_table_parent), hbox);
-
-            _lookup_table_items [0] = scim_string_view_new ();
-            if (_default_font_desc)
-                gtk_widget_modify_font (_lookup_table_items [0], _default_font_desc);
-            gtk_widget_modify_base (_lookup_table_items [0], GTK_STATE_NORMAL, &_normal_bg);
-            gtk_widget_modify_base (_lookup_table_items [0], GTK_STATE_ACTIVE, &_active_bg);
-            gtk_widget_modify_text (_lookup_table_items [0], GTK_STATE_NORMAL, &_normal_text);
-            gtk_widget_modify_text (_lookup_table_items [0], GTK_STATE_ACTIVE, &_active_text);
-            scim_string_view_set_forward_event (SCIM_STRING_VIEW (_lookup_table_items [0]), TRUE);
-            scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_lookup_table_items [0]), TRUE);
-            scim_string_view_set_has_frame (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
-            scim_string_view_set_draw_cursor (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
-            scim_string_view_set_auto_move_cursor (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
-            g_signal_connect (G_OBJECT (_lookup_table_items [0]), "move_cursor",
-                            G_CALLBACK (ui_lookup_table_horizontal_click_cb),
-                            0);
-            gtk_box_pack_start (GTK_BOX (hbox), _lookup_table_items [0], TRUE, TRUE, 0);
-
-            separator = gtk_vseparator_new ();
-            gtk_box_pack_start (GTK_BOX (hbox), separator, FALSE, FALSE, 0);
 
             //New left button
             image = ui_create_left_icon ();
@@ -824,6 +816,26 @@ ui_initialize (void)
             g_signal_connect (G_OBJECT (_lookup_table_down_button), "clicked",
                                 G_CALLBACK (ui_lookup_table_down_button_click_cb),
                                 image);
+
+            separator = gtk_vseparator_new ();
+            gtk_box_pack_start (GTK_BOX (hbox), separator, FALSE, FALSE, 0);
+
+            _lookup_table_items [0] = scim_string_view_new ();
+            if (_default_font_desc)
+                gtk_widget_modify_font (_lookup_table_items [0], _default_font_desc);
+            gtk_widget_modify_base (_lookup_table_items [0], GTK_STATE_NORMAL, &_normal_bg);
+            gtk_widget_modify_base (_lookup_table_items [0], GTK_STATE_ACTIVE, &_active_bg);
+            gtk_widget_modify_text (_lookup_table_items [0], GTK_STATE_NORMAL, &_normal_text);
+            gtk_widget_modify_text (_lookup_table_items [0], GTK_STATE_ACTIVE, &_active_text);
+            scim_string_view_set_forward_event (SCIM_STRING_VIEW (_lookup_table_items [0]), TRUE);
+            scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_lookup_table_items [0]), TRUE);
+            scim_string_view_set_has_frame (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
+            scim_string_view_set_draw_cursor (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
+            scim_string_view_set_auto_move_cursor (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
+            g_signal_connect (G_OBJECT (_lookup_table_items [0]), "move_cursor",
+                            G_CALLBACK (ui_lookup_table_horizontal_click_cb),
+                            0);
+            gtk_box_pack_start (GTK_BOX (hbox), _lookup_table_items [0], TRUE, TRUE, 0);
         }
 
         gtk_button_set_relief (GTK_BUTTON (_lookup_table_up_button), GTK_RELIEF_NONE);
@@ -2012,6 +2024,21 @@ ui_command_menu_stick_activate_cb (GtkMenuItem *item,
 }
 
 static void
+ui_command_menu_hide_toolbar_toggled_cb (GtkMenuItem *item,
+                                         gpointer     user_data)
+{
+    _toolbar_always_hidden = ! _toolbar_always_hidden;
+
+    if (_toolbar_always_hidden && !_toolbar_hidden) {
+        gtk_widget_hide (_toolbar_window);
+        _toolbar_hidden = true;
+    } else if (!_toolbar_always_hidden && _panel_is_on) {
+        gtk_widget_show (_toolbar_window);
+        _toolbar_hidden = false;
+    }
+}
+
+static void
 ui_command_menu_help_activate_cb (GtkMenuItem *item,
                                   gpointer     user_data)
 {
@@ -2197,6 +2224,15 @@ action_show_command_menu (void)
                       0);
     gtk_widget_show_all (menu_item);
 
+    //Toolbar
+    menu_item = gtk_check_menu_item_new_with_label (_("Hide Toolbar"));
+    gtk_check_menu_item_set_active (GTK_CHECK_MENU_ITEM (menu_item), _toolbar_always_hidden);
+    gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
+    g_signal_connect (G_OBJECT (menu_item), "toggled",
+                      G_CALLBACK (ui_command_menu_hide_toolbar_toggled_cb),
+                      0);
+    gtk_widget_show_all (menu_item);
+
     //Help
     menu_item = gtk_image_menu_item_new_with_label (_("Help ..."));
     gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item),
@@ -2347,6 +2383,9 @@ slot_turn_on (void)
     gtk_widget_hide (_preedit_area);
     gtk_widget_hide (_aux_area);
 
+    if (_toolbar_always_hidden)
+        return;
+
     if (_frontend_properties_area)
         gtk_widget_hide (_frontend_properties_area);
 
@@ -2365,7 +2404,8 @@ slot_turn_on (void)
     if (_help_button)
         gtk_widget_show (_help_button);
 
-    gtk_widget_show (_toolbar_window);
+    if (!_toolbar_always_hidden)
+        gtk_widget_show (_toolbar_window);
 
     ui_settle_toolbar_window (true);
 }
@@ -2424,8 +2464,8 @@ slot_update_screen (int num)
             _current_screen = screen;
             ui_switch_screen (screen);
         }
-#endif
     }
+#endif
 }
 
 static void
@@ -2710,7 +2750,7 @@ slot_update_lookup_table (const LookupTable &table)
                 if (label.length ()) {
                     label += utf8_mbstowcs (". ");
                 } else {
-                    label = utf8_mbstowcs ("   ");
+                    label = utf8_mbstowcs (" ");
                 }
 
                 mbs = utf8_wcstombs (label+wcs);
@@ -2945,6 +2985,7 @@ create_properties_node (PropertyRepository           &repository,
     if (it != end) {
         GtkWidget * submenu = gtk_menu_new ();
         GtkWidget * child;
+        int menu_item_idx = 0;
 
         // Create all leafs of the first child.
         while (it != end) {
@@ -2953,8 +2994,11 @@ create_properties_node (PropertyRepository           &repository,
                 if (!next->is_a_leaf_of (*it)) break;
 
             child = create_properties_node (repository, it, next, client, level + 1);
-            if (child)
+            if (child) {
                 gtk_menu_shell_append (GTK_MENU_SHELL (submenu), child);
+                g_object_set_data (G_OBJECT (child), "menu_item_idx", GINT_TO_POINTER (menu_item_idx));
+                ++ menu_item_idx;
+            }
 
             it = next;
         }
@@ -2997,6 +3041,8 @@ create_properties (GtkWidget *container,
 
     GtkWidget *root;
 
+    int menu_item_idx = 0;
+
     if (begin == end) return;
 
     root = gtk_hbox_new (FALSE, 0);
@@ -3013,8 +3059,11 @@ create_properties (GtkWidget *container,
                 if (!level)
                     gtk_box_pack_start (GTK_BOX (container), node, TRUE, TRUE, 0);
                 // The container is a menu.
-                else
+                else {
                     gtk_menu_shell_append (GTK_MENU_SHELL (container), node);
+                    g_object_set_data (G_OBJECT (node), "menu_item_idx", GINT_TO_POINTER (menu_item_idx));
+                    ++ menu_item_idx;
+                }
             }
             it = next;
         }
@@ -3146,6 +3195,9 @@ update_property (PropertyRepository &repository,
                     gint width, height;
                     gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
 
+                    GtkWidget * menu = gtk_widget_get_parent (it->widget);
+                    int menu_item_idx = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (it->widget), "menu_item_idx"));
+
                     GtkWidget * icon = ui_create_icon (property.get_icon (), NULL, width, height, false);
                     GtkWidget * new_item = gtk_image_menu_item_new_with_label (property.get_label ().c_str ());
 
@@ -3156,10 +3208,12 @@ update_property (PropertyRepository &repository,
                     gtk_menu_item_set_submenu (GTK_MENU_ITEM (new_item), submenu);
 
                     g_object_set_data_full (G_OBJECT (new_item), "property_key", g_strdup (property.get_key ().c_str ()), g_free);
+                    g_object_set_data (G_OBJECT (new_item), "menu_item_idx", GINT_TO_POINTER (menu_item_idx));
 
                     gtk_widget_destroy (it->widget);
 
                     it->widget = new_item;
+                    gtk_menu_shell_insert (GTK_MENU_SHELL (menu), new_item, menu_item_idx);
                 }
             }
 
@@ -3419,13 +3473,15 @@ int main (int argc, char *argv [])
 
     ui_initialize ();
 
-#if GDK_MULTIHEAD_SAFE
     // get current display.
-    display_name = String (gdk_display_get_name (gdk_display_get_default ()));
+    {
+#if GDK_MULTIHEAD_SAFE
+        const char *p = gdk_display_get_name (gdk_display_get_default ());
 #else
-    char *p = getenv ("DISPLAY");
-    if (p) display_name = String (p);
+        const char *p = getenv ("DISPLAY");
 #endif
+        if (p) display_name = String (p);
+    }
 
     if (!initialize_panel_agent (config_name, display_name, should_resident)) {
         std::cerr << "Failed to initialize Panel Agent!\n";

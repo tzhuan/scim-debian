@@ -19,12 +19,13 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_global_config.cpp,v 1.6 2005/01/10 08:30:54 suzhe Exp $
+ * $Id: scim_global_config.cpp,v 1.7 2005/09/29 10:51:25 suzhe Exp $
  */
 
 #define Uses_SCIM_UTILITY
 #define Uses_SCIM_GLOBAL_CONFIG
 #define Uses_C_STDLIB
+#define Uses_C_STDIO
 #define Uses_C_STRING
 #define Uses_STL_FSTREAM
 

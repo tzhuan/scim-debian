@@ -32,4 +32,4 @@
 /Panel/Gtk/ToolBar/ShowFactoryName = true
 /Panel/Gtk/ToolBar/ShowSetupIcon = true
 /Panel/Gtk/ToolBar/ShowStickIcon = true
-/IMEngine/RawCode/Languages = default
+/IMEngine/RawCode/Locales = default

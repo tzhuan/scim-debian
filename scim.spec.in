@@ -100,7 +100,7 @@ CFLAGS="-O3" CXXFLAGS="-O3" \
 %if ! %{build_scim_setup}
   -disable-setup-ui \
 %endif
-  --disable-schemas-install
+
 
 make 
 
