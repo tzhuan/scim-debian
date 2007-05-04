@@ -10,5 +10,5 @@ Name: scim-x11utils
 Description: X11 Utilities for Smart Common Input Method platform
 Version: @SCIM_VERSION@
 Requires: scim 
-Libs: -L${libdir} -lscim-x11utils-1.0 @X_LIBS@
-Cflags: -I${includedir}/scim-1.0 @X_CFLAGS@
+Libs: -L${libdir} -lscim-x11utils@SCIM_EPOCH@ @X_LIBS@
+Cflags: -I${includedir}/scim@SCIM_EPOCH@ @X_CFLAGS@

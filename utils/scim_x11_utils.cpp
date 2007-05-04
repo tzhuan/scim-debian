@@ -143,6 +143,17 @@ scim_x11_keyevent_x11_to_scim (Display *display, const XKeyEvent &xkey)
 
     if (key.type == KeyRelease) scimkey.mask |= SCIM_KEY_ReleaseMask;
 
+    if (scimkey.code == SCIM_KEY_backslash) {
+        int keysym_size = 0;
+        KeySym *keysyms = XGetKeyboardMapping (display, xkey.keycode, 1, &keysym_size);
+        if (keysyms != NULL) {
+            if (keysyms[0] == XK_backslash &&
+		(keysym_size > 1 && keysyms[1] == XK_underscore))
+                scimkey.mask |= SCIM_KEY_QuirkKanaRoMask;
+            XFree (keysyms);
+        }
+    }
+
     return scimkey;
 }
 

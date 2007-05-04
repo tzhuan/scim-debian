@@ -51,16 +51,17 @@ am__aclocal_m4_deps = $(top_srcdir)/m4/codeset.m4 \
 	$(top_srcdir)/m4/iconv.m4 $(top_srcdir)/m4/intdiv0.m4 \
 	$(top_srcdir)/m4/intltool.m4 $(top_srcdir)/m4/intmax.m4 \
 	$(top_srcdir)/m4/inttypes-pri.m4 $(top_srcdir)/m4/inttypes.m4 \
-	$(top_srcdir)/m4/inttypes_h.m4 $(top_srcdir)/m4/lcmessage.m4 \
-	$(top_srcdir)/m4/lib-ld.m4 $(top_srcdir)/m4/lib-link.m4 \
-	$(top_srcdir)/m4/lib-prefix.m4 $(top_srcdir)/m4/longdouble.m4 \
-	$(top_srcdir)/m4/longlong.m4 $(top_srcdir)/m4/nls.m4 \
-	$(top_srcdir)/m4/po.m4 $(top_srcdir)/m4/printf-posix.m4 \
-	$(top_srcdir)/m4/progtest.m4 $(top_srcdir)/m4/signed.m4 \
-	$(top_srcdir)/m4/size_max.m4 $(top_srcdir)/m4/stdint_h.m4 \
-	$(top_srcdir)/m4/uintmax_t.m4 $(top_srcdir)/m4/ulonglong.m4 \
-	$(top_srcdir)/m4/wchar_t.m4 $(top_srcdir)/m4/wint_t.m4 \
-	$(top_srcdir)/m4/xsize.m4 $(top_srcdir)/configure.ac
+	$(top_srcdir)/m4/inttypes_h.m4 $(top_srcdir)/m4/isc-posix.m4 \
+	$(top_srcdir)/m4/lcmessage.m4 $(top_srcdir)/m4/lib-ld.m4 \
+	$(top_srcdir)/m4/lib-link.m4 $(top_srcdir)/m4/lib-prefix.m4 \
+	$(top_srcdir)/m4/longdouble.m4 $(top_srcdir)/m4/longlong.m4 \
+	$(top_srcdir)/m4/nls.m4 $(top_srcdir)/m4/po.m4 \
+	$(top_srcdir)/m4/printf-posix.m4 $(top_srcdir)/m4/progtest.m4 \
+	$(top_srcdir)/m4/signed.m4 $(top_srcdir)/m4/size_max.m4 \
+	$(top_srcdir)/m4/stdint_h.m4 $(top_srcdir)/m4/uintmax_t.m4 \
+	$(top_srcdir)/m4/ulonglong.m4 $(top_srcdir)/m4/wchar_t.m4 \
+	$(top_srcdir)/m4/wint_t.m4 $(top_srcdir)/m4/xsize.m4 \
+	$(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
@@ -80,8 +81,8 @@ am__DEPENDENCIES_1 =
 libltdlc_la_DEPENDENCIES = $(am__DEPENDENCIES_1)
 am_libltdlc_la_OBJECTS = ltdl.lo
 libltdlc_la_OBJECTS = $(am_libltdlc_la_OBJECTS)
-libscim_1_0_la_DEPENDENCIES = libltdlc.la
-am_libscim_1_0_la_OBJECTS = scim_backend.lo scim_chartraits.lo \
+libscim@SCIM_EPOCH@_la_DEPENDENCIES = libltdlc.la
+am_libscim@SCIM_EPOCH@_la_OBJECTS = scim_backend.lo scim_chartraits.lo \
 	scim_compose_key.lo scim_config_base.lo scim_config_module.lo \
 	scim_connection.lo scim_debug.lo scim_event.lo scim_filter.lo \
 	scim_filter_module.lo scim_filter_manager.lo scim_frontend.lo \
@@ -92,25 +93,25 @@ am_libscim_1_0_la_OBJECTS = scim_backend.lo scim_chartraits.lo \
 	scim_panel_agent.lo scim_panel_client.lo scim_private.lo \
 	scim_signals.lo scim_slot.lo scim_socket.lo \
 	scim_transaction.lo scim_utility.lo
-libscim_1_0_la_OBJECTS = $(am_libscim_1_0_la_OBJECTS)
+libscim@SCIM_EPOCH@_la_OBJECTS = $(am_libscim@SCIM_EPOCH@_la_OBJECTS)
 binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
 libexecPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
 PROGRAMS = $(bin_PROGRAMS) $(libexec_PROGRAMS)
 am_scim_OBJECTS = scim.$(OBJEXT)
 scim_OBJECTS = $(am_scim_OBJECTS)
-scim_DEPENDENCIES = libscim-1.0.la
+scim_DEPENDENCIES = libscim@SCIM_EPOCH@.la
 am_scim_config_agent_OBJECTS = scim_config_agent.$(OBJEXT)
 scim_config_agent_OBJECTS = $(am_scim_config_agent_OBJECTS)
-scim_config_agent_DEPENDENCIES = libscim-1.0.la
+scim_config_agent_DEPENDENCIES = libscim@SCIM_EPOCH@.la
 am_scim_helper_launcher_OBJECTS = scim_helper_launcher.$(OBJEXT)
 scim_helper_launcher_OBJECTS = $(am_scim_helper_launcher_OBJECTS)
-scim_helper_launcher_DEPENDENCIES = libscim-1.0.la
+scim_helper_launcher_DEPENDENCIES = libscim@SCIM_EPOCH@.la
 am_scim_helper_manager_OBJECTS = scim_helper_manager_server.$(OBJEXT)
 scim_helper_manager_OBJECTS = $(am_scim_helper_manager_OBJECTS)
-scim_helper_manager_DEPENDENCIES = libscim-1.0.la
+scim_helper_manager_DEPENDENCIES = libscim@SCIM_EPOCH@.la
 am_scim_launcher_OBJECTS = scim_launcher.$(OBJEXT)
 scim_launcher_OBJECTS = $(am_scim_launcher_OBJECTS)
-scim_launcher_DEPENDENCIES = libscim-1.0.la
+scim_launcher_DEPENDENCIES = libscim@SCIM_EPOCH@.la
 DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__depfiles_maybe = depfiles
@@ -122,14 +123,14 @@ LTCXXCOMPILE = $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) \
 CXXLD = $(CXX)
 CXXLINK = $(LIBTOOL) --tag=CXX --mode=link $(CXXLD) $(AM_CXXFLAGS) \
 	$(CXXFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
-SOURCES = $(libltdlc_la_SOURCES) $(libscim_1_0_la_SOURCES) \
+SOURCES = $(libltdlc_la_SOURCES) $(libscim@SCIM_EPOCH@_la_SOURCES) \
 	$(scim_SOURCES) $(scim_config_agent_SOURCES) \
 	$(scim_helper_launcher_SOURCES) $(scim_helper_manager_SOURCES) \
 	$(scim_launcher_SOURCES)
-DIST_SOURCES = $(libltdlc_la_SOURCES) $(libscim_1_0_la_SOURCES) \
-	$(scim_SOURCES) $(scim_config_agent_SOURCES) \
-	$(scim_helper_launcher_SOURCES) $(scim_helper_manager_SOURCES) \
-	$(scim_launcher_SOURCES)
+DIST_SOURCES = $(libltdlc_la_SOURCES) \
+	$(libscim@SCIM_EPOCH@_la_SOURCES) $(scim_SOURCES) \
+	$(scim_config_agent_SOURCES) $(scim_helper_launcher_SOURCES) \
+	$(scim_helper_manager_SOURCES) $(scim_launcher_SOURCES)
 libscimincludeHEADERS_INSTALL = $(INSTALL_HEADER)
 HEADERS = $(libsciminclude_HEADERS) $(noinst_HEADERS)
 ETAGS = etags
@@ -179,6 +180,7 @@ GENCAT = @GENCAT@
 GETTEXT_PACKAGE = @GETTEXT_PACKAGE@
 GLIBC21 = @GLIBC21@
 GMSGFMT = @GMSGFMT@
+GREP = @GREP@
 GTHREAD2_CFLAGS = @GTHREAD2_CFLAGS@
 GTHREAD2_LIBS = @GTHREAD2_LIBS@
 GTK2_CFLAGS = @GTK2_CFLAGS@
@@ -309,6 +311,7 @@ SCIM_BUILD_X11_UTILS_FALSE = @SCIM_BUILD_X11_UTILS_FALSE@
 SCIM_BUILD_X11_UTILS_TRUE = @SCIM_BUILD_X11_UTILS_TRUE@
 SCIM_CURRENT = @SCIM_CURRENT@
 SCIM_DATADIR = @SCIM_DATADIR@
+SCIM_EPOCH = @SCIM_EPOCH@
 SCIM_ICONDIR = @SCIM_ICONDIR@
 SCIM_LD_VERSION_SCRIPT_FALSE = @SCIM_LD_VERSION_SCRIPT_FALSE@
 SCIM_LD_VERSION_SCRIPT_TRUE = @SCIM_LD_VERSION_SCRIPT_TRUE@
@@ -332,19 +335,16 @@ USE_INCLUDED_LIBINTL = @USE_INCLUDED_LIBINTL@
 USE_NLS = @USE_NLS@
 VERSION = @VERSION@
 XGETTEXT = @XGETTEXT@
+XMKMF = @XMKMF@
 XSLTPROC = @XSLTPROC@
 X_CFLAGS = @X_CFLAGS@
 X_EXTRA_LIBS = @X_EXTRA_LIBS@
 X_LIBS = @X_LIBS@
 X_PRE_LIBS = @X_PRE_LIBS@
 ac_aux_dir = @ac_aux_dir@
-ac_ct_AR = @ac_ct_AR@
 ac_ct_CC = @ac_ct_CC@
 ac_ct_CXX = @ac_ct_CXX@
 ac_ct_F77 = @ac_ct_F77@
-ac_ct_RANLIB = @ac_ct_RANLIB@
-ac_ct_STRIP = @ac_ct_STRIP@
-ac_pt_PKG_CONFIG = @ac_pt_PKG_CONFIG@
 am__fastdepCC_FALSE = @am__fastdepCC_FALSE@
 am__fastdepCC_TRUE = @am__fastdepCC_TRUE@
 am__fastdepCXX_FALSE = @am__fastdepCXX_FALSE@
@@ -361,23 +361,30 @@ build_cpu = @build_cpu@
 build_os = @build_os@
 build_vendor = @build_vendor@
 datadir = @datadir@
+datarootdir = @datarootdir@
+docdir = @docdir@
+dvidir = @dvidir@
 exec_prefix = @exec_prefix@
 host = @host@
 host_alias = @host_alias@
 host_cpu = @host_cpu@
 host_os = @host_os@
 host_vendor = @host_vendor@
+htmldir = @htmldir@
 includedir = @includedir@
 infodir = @infodir@
 install_sh = @install_sh@
 libdir = @libdir@
-libexecdir = $(libdir)/scim-1.0
+libexecdir = $(libdir)/scim@SCIM_EPOCH@
+localedir = @localedir@
 localstatedir = @localstatedir@
 mandir = @mandir@
 mkdir_p = @mkdir_p@
 oldincludedir = @oldincludedir@
+pdfdir = @pdfdir@
 prefix = @prefix@
 program_transform_name = @program_transform_name@
+psdir = @psdir@
 sbindir = @sbindir@
 sharedstatedir = @sharedstatedir@
 sysconfdir = @sysconfdir@
@@ -405,7 +412,7 @@ noinst_HEADERS = ltdl.h \
 			  scim_keyevent_data.h \
 			  scim_stl_map.h
 
-libscimincludedir = $(includedir)/scim-1.0
+libscimincludedir = $(includedir)/scim@SCIM_EPOCH@
 libsciminclude_HEADERS = scim.h \
 			  scim_attribute.h \
 			  scim_backend.h \
@@ -451,8 +458,8 @@ noinst_LTLIBRARIES = libltdlc.la
 libltdlc_la_SOURCES = ltdl.cpp
 libltdlc_la_LIBADD = $(LIBADD_DL)
 @SCIM_LD_VERSION_SCRIPT_TRUE@LD_VERSION_SCRIPT_OPTION = "-Wl,--version-script=$(srcdir)/libscim.version-script"
-lib_LTLIBRARIES = libscim-1.0.la
-libscim_1_0_la_SOURCES = scim_backend.cpp \
+lib_LTLIBRARIES = libscim@SCIM_EPOCH@.la
+libscim@SCIM_EPOCH@_la_SOURCES = scim_backend.cpp \
 		      	  scim_chartraits.cpp \
 			  scim_compose_key.cpp \
 			  scim_config_base.cpp \
@@ -485,7 +492,7 @@ libscim_1_0_la_SOURCES = scim_backend.cpp \
 			  scim_transaction.cpp \
 			  scim_utility.cpp
 
-libscim_1_0_la_LDFLAGS = -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+libscim@SCIM_EPOCH@_la_LDFLAGS = -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
 			  -export-dynamic \
 			  -rpath $(libdir) \
 			  $(LD_VERSION_SCRIPT_OPTION) \
@@ -494,21 +501,21 @@ libscim_1_0_la_LDFLAGS = -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_A
 			  @LTLIBINTL@ \
 			  -lstdc++
 
-libscim_1_0_la_LIBADD = libltdlc.la
+libscim@SCIM_EPOCH@_la_LIBADD = libltdlc.la
 scim_SOURCES = scim.cpp 
-scim_LDADD = libscim-1.0.la
+scim_LDADD = libscim@SCIM_EPOCH@.la
 scim_LDFLAGS = @LTLIBINTL@
 scim_config_agent_SOURCES = scim_config_agent.cpp
-scim_config_agent_LDADD = libscim-1.0.la
+scim_config_agent_LDADD = libscim@SCIM_EPOCH@.la
 scim_config_agent_LDFLAGS = @LTLIBINTL@
 scim_launcher_SOURCES = scim_launcher.cpp 
-scim_launcher_LDADD = libscim-1.0.la
+scim_launcher_LDADD = libscim@SCIM_EPOCH@.la
 scim_launcher_LDFLAGS = @LTLIBINTL@
 scim_helper_launcher_SOURCES = scim_helper_launcher.cpp 
-scim_helper_launcher_LDADD = libscim-1.0.la
+scim_helper_launcher_LDADD = libscim@SCIM_EPOCH@.la
 scim_helper_launcher_LDFLAGS = @LTLIBINTL@
 scim_helper_manager_SOURCES = scim_helper_manager_server.cpp 
-scim_helper_manager_LDADD = libscim-1.0.la
+scim_helper_manager_LDADD = libscim@SCIM_EPOCH@.la
 scim_helper_manager_LDFLAGS = @LTLIBINTL@
 all: all-am
 
@@ -583,8 +590,8 @@ clean-noinstLTLIBRARIES:
 	done
 libltdlc.la: $(libltdlc_la_OBJECTS) $(libltdlc_la_DEPENDENCIES) 
 	$(CXXLINK)  $(libltdlc_la_LDFLAGS) $(libltdlc_la_OBJECTS) $(libltdlc_la_LIBADD) $(LIBS)
-libscim-1.0.la: $(libscim_1_0_la_OBJECTS) $(libscim_1_0_la_DEPENDENCIES) 
-	$(CXXLINK) -rpath $(libdir) $(libscim_1_0_la_LDFLAGS) $(libscim_1_0_la_OBJECTS) $(libscim_1_0_la_LIBADD) $(LIBS)
+libscim@SCIM_EPOCH@.la: $(libscim@SCIM_EPOCH@_la_OBJECTS) $(libscim@SCIM_EPOCH@_la_DEPENDENCIES) 
+	$(CXXLINK) -rpath $(libdir) $(libscim@SCIM_EPOCH@_la_LDFLAGS) $(libscim@SCIM_EPOCH@_la_OBJECTS) $(libscim@SCIM_EPOCH@_la_LIBADD) $(LIBS)
 install-binPROGRAMS: $(bin_PROGRAMS)
 	@$(NORMAL_INSTALL)
 	test -z "$(bindir)" || $(mkdir_p) "$(DESTDIR)$(bindir)"

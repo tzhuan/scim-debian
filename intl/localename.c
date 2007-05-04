@@ -125,7 +125,7 @@
    0x58 LANG_MANIPURI
    0x59 LANG_SINDHI
    0x5a LANG_SYRIAC
-   0x5b LANG_SINHALESE
+   0x5b LANG_SINHALA
    0x5c LANG_CHEROKEE
    0x5d LANG_INUKTITUT
    0x5e LANG_AMHARIC
@@ -339,8 +339,8 @@
 # ifndef LANG_SINDHI
 # define LANG_SINDHI 0x59
 # endif
-# ifndef LANG_SINHALESE
-# define LANG_SINHALESE 0x5b
+# ifndef LANG_SINHALA
+# define LANG_SINHALA 0x5b
 # endif
 # ifndef LANG_SLOVAK
 # define LANG_SLOVAK 0x1b
@@ -1042,7 +1042,7 @@ _nl_locale_name (int category, const char *categoryname)
 	case SUBLANG_SINDHI_PAKISTAN: return "sd_PK";
 	}
       return "sd";
-    case LANG_SINHALESE: return "si_LK";
+    case LANG_SINHALA: return "si_LK";
     case LANG_SLOVAK: return "sk_SK";
     case LANG_SLOVENIAN: return "sl_SI";
     case LANG_SOMALI: return "so_SO";

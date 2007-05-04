@@ -46,7 +46,7 @@ noinst_HEADERS		= scim_x11_ic.h \
 		  	  scim_x11_frontend.h \
 			  scim_socket_frontend.h
 
-moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/FrontEnd
+moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/FrontEnd
 
 module_LTLIBRARIES	= $(CONFIG_FRONTEND_X11_MODULE) \
 		     	  $(CONFIG_FRONTEND_SOCKET_MODULE)
@@ -66,8 +66,8 @@ x11_la_LDFLAGS		= -avoid-version \
 			  @LTLIBINTL@
 
 x11_la_LIBADD		= IMdkit/libXimd.la \
-			  $(top_builddir)/src/libscim-1.0.la \
-			  $(top_builddir)/utils/libscim-x11utils-1.0.la
+			  $(top_builddir)/src/libscim@SCIM_EPOCH@.la \
+			  $(top_builddir)/utils/libscim-x11utils@SCIM_EPOCH@.la
 
 socket_la_SOURCES 	= scim_socket_frontend.cpp
 
@@ -76,5 +76,5 @@ socket_la_LDFLAGS	= -avoid-version \
 			  -module \
 			  @LIBTOOL_EXPORT_OPTIONS@
 
-socket_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+socket_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 

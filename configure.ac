@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script
-AC_INIT(scim, 1.4.4, suzhe@tsinghua.org.cn)
+AC_INIT(scim, 1.4.6, suzhe@tsinghua.org.cn)
 AC_CONFIG_SRCDIR([src/scim.h])
 
 ###########################################################
@@ -8,7 +8,7 @@ AC_CONFIG_SRCDIR([src/scim.h])
 
 SCIM_MAJOR_VERSION=1
 SCIM_MINOR_VERSION=4
-SCIM_MICRO_VERSION=4
+SCIM_MICRO_VERSION=6
 
 SCIM_VERSION=$SCIM_MAJOR_VERSION.$SCIM_MINOR_VERSION.$SCIM_MICRO_VERSION
 
@@ -20,19 +20,25 @@ AC_SUBST(SCIM_VERSION)
 # libtool versioning for SCIM
 
 # increment if the interface has additions, changes, removals.
-SCIM_CURRENT=9
+SCIM_CURRENT=10
 
 # increment any time the source changes; set to 0 if you increment CURRENT
-SCIM_REVISION=0
+SCIM_REVISION=2
 
 # increment if any interfaces have been added; set to 0
 # if any interfaces have been removed. removal has 
 # precedence over adding, so set to 0 if both happened.
-SCIM_AGE=1
+SCIM_AGE=2
 
 AC_SUBST(SCIM_CURRENT)
 AC_SUBST(SCIM_REVISION)
 AC_SUBST(SCIM_AGE)
+
+# Define a string for the earliest version that this release cannot
+# coexist with. This is used for directory hierarchies.
+#
+SCIM_EPOCH=-1.0
+AC_SUBST(SCIM_EPOCH)
 
 # Define a string for the earliest version that this release has
 # binary compatibility with. This is used for module locations.
@@ -59,7 +65,7 @@ AM_INIT_AUTOMAKE
 AM_CONFIG_HEADER([config.h])
 
 # Init gettext
-ALL_LINGUAS="zh_CN zh_TW ja ko de fr it cs pa"
+ALL_LINGUAS="zh_CN zh_TW ja ko de fr it cs pa fi sv nl"
 AM_GNU_GETTEXT
 
 # Init libtool
@@ -81,7 +87,14 @@ AC_LANG(C++)
 
 # Checks if doxygen is avaiable
 
-AC_PATH_PROG(DOXYGEN, doxygen, no)
+AC_ARG_WITH([doxygen],
+  AS_HELP_STRING([--without-doxygen], [Don't build API documentation]) )
+ 
+DOXYGEN=no
+if test "x$with_doxygen" != "xno"; then
+  AC_PATH_PROG(DOXYGEN, doxygen, no)
+fi
+ 
 AM_CONDITIONAL(HAVE_DOXYGEN, test x$DOXYGEN != xno)
 AC_SUBST(DOXYGEN)
 
@@ -495,8 +508,8 @@ AC_SUBST(SCIM_BUILD_X11_UTILS)
 SCIM_DATADIR="$datadir/scim"
 SCIM_SYSCONFDIR="$sysconfdir"
 SCIM_ICONDIR="$datadir/scim/icons"
-SCIM_MODULE_PATH="$libdir/scim-1.0"
-SCIM_LIBEXECDIR="$libdir/scim-1.0"
+SCIM_MODULE_PATH="$libdir/scim$SCIM_EPOCH"
+SCIM_LIBEXECDIR="$libdir/scim$SCIM_EPOCH"
 SCIM_LOCALEDIR="$datadir/locale"
 SCIM_TEMPDIR="/tmp"
 

@@ -48,7 +48,7 @@ endif
 noinst_HEADERS		= scim_rawcode_imengine.h \
 			  scim_socket_imengine.h
 
-moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/IMEngine
+moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/IMEngine
 module_LTLIBRARIES	= $(CONFIG_IMENGINE_RAWCODE_MODULE) \
 		     	  $(CONFIG_IMENGINE_SOCKET_MODULE)
 
@@ -61,7 +61,7 @@ rawcode_la_LDFLAGS	= -avoid-version \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 			  
-rawcode_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+rawcode_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 
 socket_la_SOURCES 	= scim_socket_imengine.cpp
 
@@ -72,5 +72,5 @@ socket_la_LDFLAGS	= -avoid-version \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 			  
-socket_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+socket_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 

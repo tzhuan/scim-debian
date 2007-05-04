@@ -42,7 +42,7 @@ endif
 
 bin_SCRIPTS		= $(CONFIG_SCIM_SETUP)
 
-moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/Helper
+moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/Helper
 
 module_LTLIBRARIES	= $(CONFIG_SCIM_SETUP_HELPER)
 
@@ -60,7 +60,7 @@ setup_la_LDFLAGS	= -avoid-version \
 			  @GTK2_LIBS@ \
 			  @LTLIBINTL@
 
-setup_la_LIBADD		= $(top_builddir)/src/libscim-1.0.la
+setup_la_LIBADD		= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 
 if SCIM_BUILD_SCIM_SETUP
 @INTLTOOL_DESKTOP_RULE@

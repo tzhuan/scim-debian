@@ -24,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_event.h,v 1.26 2005/10/06 18:02:06 liuspider Exp $
+ * $Id: scim_event.h,v 1.26.2.1 2007/04/11 15:24:10 suzhe Exp $
  */
 
 #ifndef __SCIM_EVENT_H
@@ -67,8 +67,10 @@ enum KeyMask
     SCIM_KEY_Mod5Mask       = SCIM_KEY_NumLockMask,  /**< For backward API compatibility, do not use it in new code */ 
     SCIM_KEY_ScrollLockMask = 0,                     /**< For backward API compatibility, do not use it in new code */ 
 
+    SCIM_KEY_QuirkKanaRoMask= (1<<14),      /**< Special mask to distinguish two backslash keys on jp106 keyboard */
+
     SCIM_KEY_ReleaseMask    = (1<<15),      /**< It's a key release event */
-    SCIM_KEY_AllMasks       = 0x80FF        /**< All valid Masks */
+    SCIM_KEY_AllMasks       = 0xC0FF        /**< All valid Masks */
 };
 
 /**

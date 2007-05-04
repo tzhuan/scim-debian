@@ -1,3 +1,32 @@
+scim (1.4.6-1) unstable; urgency=low
+
+  The "Oh, shiny!" release.
+
+  * New upstream release.  (Closes: #399736)
+    - Include <climits> header in src/scim_iconv.cpp, fixing FTBFS with GCC
+      4.3.  Thanks to Martin Michlmayr for testing and the patch.
+      (Closes: #417686)
+    - The "Exit" item in the menu of notification area icon is built by
+      default now, so that users can quit scim from the graphical interface.
+      (Closes: #417950)
+    - ABI changed, bump shlibs version to libscim8c2a (>= 1.4.6).
+    - Add debian/libscim-dev.NEWS file to alert the changes of module
+      installation path (will be installed as the NEWS.Debian file for
+      libscim-dev package).  Also rename debian/NEWS file to debian/scim.NEWS.
+  * For the install directory of GTK IM module, use GTK binary version from
+    pkg-config results instead of hardcoded value.  Thanks to Loïc Minier for
+    the patch.  (Closes: #420497)
+  * Rename 11_relibtoolize.dpatch to 90_relibtoolize.dpatch and regenerate it.
+  * Correct a typo in the package description of scim.
+  * Add XS-Vcs-Svn and XS-Vcs-Browser fields.
+  * Use ${source:Version} and ${binary:Version} for versioned dependencies
+    instead of deprecated ${Source-Version}.  Add dpkg-dev (>= 1.13.19) to
+    Build-Depends to support this format.
+  * Add "Enhances: scim" relationship for scim-gtk2-immodules and
+    scim-modules-socket.
+
+ -- Ming Hua <minghua@rice.edu>  Fri, 04 May 2007 01:01:47 -0500
+
 scim (1.4.4-8) unstable; urgency=low
 
   The "etch is released, welcome lenny" release.

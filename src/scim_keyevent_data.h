@@ -3466,6 +3466,7 @@ static __KeyName __scim_key_mask_names [] =
     {SCIM_KEY_SuperMask,        "Super"},
     {SCIM_KEY_HyperMask,        "Hyper"},
     {SCIM_KEY_NumLockMask,      "NumLock"},
+    {SCIM_KEY_QuirkKanaRoMask,  "QuirkKanaRo"},
     {SCIM_KEY_ReleaseMask,      "KeyRelease"}
 };
 

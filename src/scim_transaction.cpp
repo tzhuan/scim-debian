@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_transaction.cpp,v 1.13 2005/05/24 12:22:51 suzhe Exp $
+ * $Id: scim_transaction.cpp,v 1.13.2.1 2006/06/07 09:27:57 suzhe Exp $
  *
  */
 
@@ -1037,7 +1037,7 @@ TransactionReader::get_data (CommonLookupTable &table)
         m_impl->m_read_pos ++;
 
         if (page_size > SCIM_LOOKUP_TABLE_MAX_PAGESIZE ||
-            cursor_pos >= page_size) {
+            (cursor_pos >= page_size && page_size > 0)) {
             m_impl->m_read_pos = old_read_pos;
             return false;
         }

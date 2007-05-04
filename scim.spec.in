@@ -109,9 +109,9 @@ make
 
 make DESTDIR=${RPM_BUILD_ROOT} install
 
-mkdir -p ${RPM_BUILD_ROOT}/%{_libdir}/scim-1.0/{Config,FrontEnd,IMEngine,SetupUI,Helper,Filter}
+mkdir -p ${RPM_BUILD_ROOT}/%{_libdir}/scim@SCIM_EPOCH@/{Config,FrontEnd,IMEngine,SetupUI,Helper,Filter}
 
-rm -f ${RPM_BUILD_ROOT}/%{_libdir}/scim-1.0/*/*/*.{a,la}
+rm -f ${RPM_BUILD_ROOT}/%{_libdir}/scim@SCIM_EPOCH@/*/*/*.{a,la}
 rm -f ${RPM_BUILD_ROOT}/@GTK_LIBDIR@/gtk-2.0/immodules/im-scim.{a,la}
 
 # install user manual
@@ -143,27 +143,27 @@ gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
 %doc AUTHORS COPYING NEWS README ChangeLog TODO
 %doc docs/dist/manual/zh_CN
 %dir %{_sysconfdir}/scim
-%dir %{_libdir}/scim-1.0/*/FrontEnd
-%dir %{_libdir}/scim-1.0/*/IMEngine
-%dir %{_libdir}/scim-1.0/*/Config
-%dir %{_libdir}/scim-1.0/*/SetupUI
-%dir %{_libdir}/scim-1.0/*/Helper
-%dir %{_libdir}/scim-1.0/*/Filter
-%dir %{_libdir}/scim-1.0/Config
-%dir %{_libdir}/scim-1.0/FrontEnd
-%dir %{_libdir}/scim-1.0/IMEngine
-%dir %{_libdir}/scim-1.0/SetupUI
-%dir %{_libdir}/scim-1.0/Helper
-%dir %{_libdir}/scim-1.0/Filter
+%dir %{_libdir}/scim@SCIM_EPOCH@/*/FrontEnd
+%dir %{_libdir}/scim@SCIM_EPOCH@/*/IMEngine
+%dir %{_libdir}/scim@SCIM_EPOCH@/*/Config
+%dir %{_libdir}/scim@SCIM_EPOCH@/*/SetupUI
+%dir %{_libdir}/scim@SCIM_EPOCH@/*/Helper
+%dir %{_libdir}/scim@SCIM_EPOCH@/*/Filter
+%dir %{_libdir}/scim@SCIM_EPOCH@/Config
+%dir %{_libdir}/scim@SCIM_EPOCH@/FrontEnd
+%dir %{_libdir}/scim@SCIM_EPOCH@/IMEngine
+%dir %{_libdir}/scim@SCIM_EPOCH@/SetupUI
+%dir %{_libdir}/scim@SCIM_EPOCH@/Helper
+%dir %{_libdir}/scim@SCIM_EPOCH@/Filter
 %dir %{_datadir}/scim
 %dir %{_datadir}/scim/icons
 %config %{_sysconfdir}/scim/global
 %{_bindir}/scim
 %{_bindir}/scim-config-agent
 %{_libdir}/libscim*.so.*
-%{_libdir}/scim-1.0/scim-launcher
-%{_libdir}/scim-1.0/scim-helper-launcher
-%{_libdir}/scim-1.0/scim-helper-manager
+%{_libdir}/scim@SCIM_EPOCH@/scim-launcher
+%{_libdir}/scim@SCIM_EPOCH@/scim-helper-launcher
+%{_libdir}/scim@SCIM_EPOCH@/scim-helper-manager
 %{_datadir}/locale/*/LC_MESSAGES/scim.mo
 %{_datadir}/scim/icons/keyboard.png
 %{_datadir}/scim/icons/up.png
@@ -185,41 +185,41 @@ gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
 %{_datadir}/applications/scim-setup.desktop
 %{_datadir}/control-center-2.0/capplets/scim-setup.desktop
 %{_datadir}/pixmaps/scim-setup.png
-%{_libdir}/scim-1.0/*/Helper/setup.so
-%{_libdir}/scim-1.0/*/SetupUI/aaa-frontend-setup.so
-%{_libdir}/scim-1.0/*/SetupUI/aaa-imengine-setup.so
+%{_libdir}/scim@SCIM_EPOCH@/*/Helper/setup.so
+%{_libdir}/scim@SCIM_EPOCH@/*/SetupUI/aaa-frontend-setup.so
+%{_libdir}/scim@SCIM_EPOCH@/*/SetupUI/aaa-imengine-setup.so
 %endif
 %if %{build_panel_gtk}
-%{_libdir}/scim-1.0/scim-panel-gtk
+%{_libdir}/scim@SCIM_EPOCH@/scim-panel-gtk
 %if %{build_scim_setup}
-%{_libdir}/scim-1.0/*/SetupUI/panel-gtk-setup.so
+%{_libdir}/scim@SCIM_EPOCH@/*/SetupUI/panel-gtk-setup.so
 %endif
 %endif
 %if %{build_frontend_x11}
-%{_libdir}/scim-1.0/*/FrontEnd/x11.so
+%{_libdir}/scim@SCIM_EPOCH@/*/FrontEnd/x11.so
 %endif
 %if %{build_imengine_rawcode}
-%{_libdir}/scim-1.0/*/IMEngine/rawcode.so
+%{_libdir}/scim@SCIM_EPOCH@/*/IMEngine/rawcode.so
 %{_datadir}/scim/icons/rawcode.png
 %endif
 %if %{build_filter_sctc}
-%{_libdir}/scim-1.0/*/Filter/sctc.so
+%{_libdir}/scim@SCIM_EPOCH@/*/Filter/sctc.so
 %{_datadir}/scim/icons/sctc.png
 %{_datadir}/scim/icons/sctc-sc-to-tc.png
 %{_datadir}/scim/icons/sctc-tc-to-sc.png
 %endif
 %if %{build_config_simple}
 %config %{_sysconfdir}/scim/config
-%{_libdir}/scim-1.0/*/Config/simple.so
+%{_libdir}/scim@SCIM_EPOCH@/*/Config/simple.so
 %endif
 %if %{build_imengine_socket}
-%{_libdir}/scim-1.0/*/IMEngine/socket.so
+%{_libdir}/scim@SCIM_EPOCH@/*/IMEngine/socket.so
 %endif
 %if %{build_frontend_socket}
-%{_libdir}/scim-1.0/*/FrontEnd/socket.so
+%{_libdir}/scim@SCIM_EPOCH@/*/FrontEnd/socket.so
 %endif
 %if %{build_config_socket}
-%{_libdir}/scim-1.0/*/Config/socket.so
+%{_libdir}/scim@SCIM_EPOCH@/*/Config/socket.so
 %endif
 %if %{build_gtk2_immodule}
 @GTK_LIBDIR@/gtk-2.0/immodules/im-scim.so
@@ -233,7 +233,7 @@ gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
 %{_libdir}/lib*.a
 %{_libdir}/lib*.la
 %{_libdir}/pkgconfig/*.pc
-%{_includedir}/scim-1.0
+%{_includedir}/scim@SCIM_EPOCH@
 
 #--------------------------------------------------
 

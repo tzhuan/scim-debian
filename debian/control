@@ -3,13 +3,15 @@ Section: utils
 Priority: optional
 Maintainer: Ming Hua <minghua@rice.edu>
 Uploaders: Osamu Aoki <osamu@debian.org>
-Build-Depends: debhelper (>= 4.0.0), dpatch, autotools-dev, intltool, x11proto-core-dev, libx11-dev, libgtk2.0-dev (>= 2.10.1-1)
+Build-Depends: dpkg-dev (>= 1.13.19), debhelper (>= 4.0.0), dpatch, autotools-dev, intltool, x11proto-core-dev, libx11-dev, libgtk2.0-dev (>= 2.10.1-1)
 Standards-Version: 3.7.2
+XS-Vcs-Svn: svn://svn.debian.org/pkg-ime/scim/trunk/
+XS-Vcs-Browser: http://svn.debian.org/wsvn/pkg-ime/scim/trunk/
 
 Package: scim
 Architecture: any
 Depends: ${shlibs:Depends}
-Recommends: scim-gtk2-immodule (= ${Source-Version}), im-switch
+Recommends: scim-gtk2-immodule (= ${binary:Version}), im-switch
 Suggests: scim-uim, scim-pinyin, scim-hangul, scim-chewing, scim-m17n, scim-prime, scim-anthy, scim-skk, scim-canna, scim-tables-additional, scim-tables-ja, scim-tables-ko, scim-tables-zh
 Conflicts: scim-tables-zh (<< 0.4.2), scim-tables-ja (<< 0.4.2), scim-tables-ko (<< 0.4.2), scim-tables-additional (<< 0.4.2), scim-gtk2-immodule (<< 1.2.0), scim-server-socket (<< 1.2.0), scim-frontend-socket (<< 1.2.0), scim-config-socket (<< 1.2.0), scim-config-gconf (<< 1.2.0), scim-chinese (<< 0.5.0), scim-uim (<= 0.1.3-2), scim-m17n (<= 0.1.3-1), scim-hangul (<= 0.1.2-1), scim-chewing (<= 0.2.0-2.1)
 Description: smart common input method platform
@@ -35,7 +37,7 @@ Description: smart common input method platform
  .
  SCIM is a well accepted platform and features various input method engines
  for many languages.  In Debian you can find the following separately packaged
- IMs useful: scim-table-{additional,ja,po,zh}, scim-pinyin, scim-uim,
+ IMs useful: scim-tables-{additional,ja,ko,zh}, scim-pinyin, scim-uim,
  scim-m17n, scim-chewing, scim-anthy, scim-canna, scim-prime, and scim-skk.
  GTK+ users would also find package scim-gtk2-immodule useful for GTK+ IM
  module support.
@@ -61,7 +63,7 @@ Description: library for SCIM platform
 Package: libscim-dev
 Section: libdevel
 Architecture: any
-Depends: libscim8c2a (= ${Source-Version}), libgtk2.0-dev, libpango1.0-dev
+Depends: libscim8c2a (= ${binary:Version}), libgtk2.0-dev, libpango1.0-dev
 Conflicts: scim-dev (<< 1.2.0)
 Replaces: scim-dev (<< 1.2.0)
 Description: development library for SCIM platform
@@ -84,7 +86,8 @@ Description: development library for SCIM platform
 
 Package: scim-gtk2-immodule
 Architecture: any
-Depends: scim, scim-modules-socket (= ${Source-Version}), ${shlibs:Depends}, ${misc:Depends}
+Depends: scim, scim-modules-socket (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Enhances: scim
 Description: GTK+2 input method module with SCIM as backend
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -104,6 +107,7 @@ Depends: ${shlibs:Depends}
 Conflicts: scim-config-socket, scim-frontend-socket, scim-server-socket
 Replaces: scim-config-socket, scim-frontend-socket, scim-server-socket
 Provides: scim-config-socket, scim-frontend-socket, scim-server-socket
+Enhances: scim
 Description: socket modules for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -118,7 +122,7 @@ Description: socket modules for SCIM platform
 Package: scim-dev
 Section: devel
 Architecture: all
-Depends: libscim-dev (>= ${Source-Version}), scim-dev-doc (= ${Source-Version})
+Depends: libscim-dev (>= ${source:Version}), scim-dev-doc (= ${source:Version})
 Description: development files for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .

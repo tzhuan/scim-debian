@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-12-16 19:15+0800\n"
+"POT-Creation-Date: 2007-04-10 17:36+0800\n"
 "PO-Revision-Date: 2005-12-11 13:54+0800\n"
 "Last-Translator: Damien Menanteau <MengDaming@nerdshack.com>\n"
 "Language-Team: French\n"
@@ -22,362 +22,382 @@ msgid "English/European"
 msgstr "Français/Européen"
 
 #. Append an entry for forward mode.
-#: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:692
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1895
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1227
-#: ../extras/panel/scim_panel_gtk.cpp:2591
+#: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:693
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1906
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1258
+#: ../extras/panel/scim_panel_gtk.cpp:2778
 msgid "English/Keyboard"
 msgstr "Français/Clavier"
 
-#: ../src/scim_utility.cpp:693
+#: ../src/scim_utility.cpp:694
 msgid "Amharic"
 msgstr "Amharique"
 
-#: ../src/scim_utility.cpp:694
+#: ../src/scim_utility.cpp:695
 msgid "Arabic"
 msgstr "Arabe"
 
-#: ../src/scim_utility.cpp:695
+#: ../src/scim_utility.cpp:696
 msgid "Arabic (Egypt)"
 msgstr "Arabe (Egypte)"
 
-#: ../src/scim_utility.cpp:696
+#: ../src/scim_utility.cpp:697
 msgid "Arabic (Lebanon)"
 msgstr "Arabe (Liban)"
 
-#: ../src/scim_utility.cpp:697
+#: ../src/scim_utility.cpp:698
 msgid "Assamese"
 msgstr "Assamais"
 
-#: ../src/scim_utility.cpp:698
+#: ../src/scim_utility.cpp:699
 msgid "Azerbaijani"
 msgstr "Azerbaïdjanais"
 
-#: ../src/scim_utility.cpp:699
+#: ../src/scim_utility.cpp:700
 msgid "Belarusian"
 msgstr "Biélorusse"
 
-#: ../src/scim_utility.cpp:700
+#: ../src/scim_utility.cpp:701
 msgid "Bulgarian"
 msgstr "Bulgare"
 
-#: ../src/scim_utility.cpp:701 ../src/scim_utility.cpp:702
+#: ../src/scim_utility.cpp:702 ../src/scim_utility.cpp:703
 msgid "Bengali"
 msgstr "Bengali"
 
-#: ../src/scim_utility.cpp:703
+#: ../src/scim_utility.cpp:704
 msgid "Bengali (India)"
 msgstr "Bengali (Inde)"
 
-#: ../src/scim_utility.cpp:704
+#: ../src/scim_utility.cpp:705
 msgid "Tibetan"
 msgstr "Tibétain"
 
-#: ../src/scim_utility.cpp:705
+#: ../src/scim_utility.cpp:706
 msgid "Bosnian"
 msgstr "Bosniaque"
 
-#: ../src/scim_utility.cpp:706
+#: ../src/scim_utility.cpp:707
 msgid "Catalan"
 msgstr "Catalan"
 
-#: ../src/scim_utility.cpp:707 ../src/scim_keyboard_layout_data.h:4595
+#: ../src/scim_utility.cpp:708 ../src/scim_keyboard_layout_data.h:4595
 msgid "Czech"
 msgstr "Tchèque"
 
-#: ../src/scim_utility.cpp:708
+#: ../src/scim_utility.cpp:709
 msgid "Welsh"
 msgstr "Gallois"
 
-#: ../src/scim_utility.cpp:709 ../src/scim_keyboard_layout_data.h:4597
+#: ../src/scim_utility.cpp:710 ../src/scim_keyboard_layout_data.h:4597
 msgid "Danish"
 msgstr "Danois"
 
-#: ../src/scim_utility.cpp:710 ../src/scim_keyboard_layout_data.h:4605
+#: ../src/scim_utility.cpp:711 ../src/scim_keyboard_layout_data.h:4605
 msgid "German"
 msgstr "Allemand"
 
-#: ../src/scim_utility.cpp:711 ../src/scim_keyboard_layout_data.h:4608
+#: ../src/scim_utility.cpp:712
+msgid "Divehi"
+msgstr "Maldivien"
+
+#: ../src/scim_utility.cpp:713 ../src/scim_keyboard_layout_data.h:4608
 msgid "Greek"
 msgstr "Grec"
 
-#: ../src/scim_utility.cpp:712
+#: ../src/scim_utility.cpp:714
 msgid "English"
 msgstr "Anglais"
 
-#: ../src/scim_utility.cpp:713
+#: ../src/scim_utility.cpp:715
 msgid "English (Australian)"
 msgstr "Anglais (Australie)"
 
-#: ../src/scim_utility.cpp:714
+#: ../src/scim_utility.cpp:716
 msgid "English (Canadian)"
 msgstr "Anglais (Canada)"
 
-#: ../src/scim_utility.cpp:715
+#: ../src/scim_utility.cpp:717
 msgid "English (British)"
 msgstr "Anglais (Royaume Uni)"
 
-#: ../src/scim_utility.cpp:716
+#: ../src/scim_utility.cpp:718
 msgid "English (Ireland)"
 msgstr "Anglais (Irlande)"
 
-#: ../src/scim_utility.cpp:717
+#: ../src/scim_utility.cpp:719
 msgid "English (American)"
 msgstr "Anglais (Etats-Unis)"
 
-#: ../src/scim_utility.cpp:718 ../src/scim_utility.cpp:719
+#: ../src/scim_utility.cpp:720 ../src/scim_utility.cpp:721
 #: ../src/scim_keyboard_layout_data.h:4621
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: ../src/scim_utility.cpp:720
+#: ../src/scim_utility.cpp:722
 msgid "Spanish (Mexico)"
 msgstr "Espagnol (Mexique)"
 
-#: ../src/scim_utility.cpp:721 ../src/scim_keyboard_layout_data.h:4600
+#: ../src/scim_utility.cpp:723 ../src/scim_keyboard_layout_data.h:4600
 msgid "Estonian"
 msgstr "Estonien"
 
-#: ../src/scim_utility.cpp:722
+#: ../src/scim_utility.cpp:724
 msgid "Basque"
 msgstr "Basque"
 
-#: ../src/scim_utility.cpp:723
+#: ../src/scim_utility.cpp:725
 msgid "Persian"
 msgstr "Perse"
 
-#: ../src/scim_utility.cpp:724 ../src/scim_keyboard_layout_data.h:4601
+#: ../src/scim_utility.cpp:726 ../src/scim_keyboard_layout_data.h:4601
 msgid "Finnish"
 msgstr "Finnois"
 
-#: ../src/scim_utility.cpp:725 ../src/scim_keyboard_layout_data.h:4602
+#: ../src/scim_utility.cpp:727 ../src/scim_keyboard_layout_data.h:4602
 msgid "French"
 msgstr "Français"
 
-#: ../src/scim_utility.cpp:726
+#: ../src/scim_utility.cpp:728
 msgid "Irish"
 msgstr "Irlandais"
 
-#: ../src/scim_utility.cpp:727
+#: ../src/scim_utility.cpp:729
 msgid "Galician"
 msgstr "Galicien"
 
-#: ../src/scim_utility.cpp:728
+#: ../src/scim_utility.cpp:730
 msgid "Gujarati"
 msgstr "Gujarati"
 
-#: ../src/scim_utility.cpp:729 ../src/scim_utility.cpp:737
+#: ../src/scim_utility.cpp:731 ../src/scim_utility.cpp:740
 msgid "Hebrew"
 msgstr "Hébreu"
 
-#: ../src/scim_utility.cpp:730
+#: ../src/scim_utility.cpp:732
 msgid "Hindi"
 msgstr "Hindou"
 
-#: ../src/scim_utility.cpp:731 ../src/scim_keyboard_layout_data.h:4594
+#: ../src/scim_utility.cpp:733 ../src/scim_keyboard_layout_data.h:4594
 msgid "Croatian"
 msgstr "Croate"
 
-#: ../src/scim_utility.cpp:732 ../src/scim_keyboard_layout_data.h:4609
+#: ../src/scim_utility.cpp:734 ../src/scim_keyboard_layout_data.h:4609
 msgid "Hungarian"
 msgstr "Hongrois"
 
-#: ../src/scim_utility.cpp:733
+#: ../src/scim_utility.cpp:735
+msgid "Armenian"
+msgstr "Arménien"
+
+#: ../src/scim_utility.cpp:736
 msgid "Interlingua"
 msgstr "Interlingua"
 
-#: ../src/scim_utility.cpp:734
+#: ../src/scim_utility.cpp:737
 msgid "Indonesian"
 msgstr "Indonésien"
 
-#: ../src/scim_utility.cpp:735 ../src/scim_keyboard_layout_data.h:4627
+#: ../src/scim_utility.cpp:738 ../src/scim_keyboard_layout_data.h:4627
 msgid "Icelandic"
 msgstr "Islandais"
 
-#: ../src/scim_utility.cpp:736 ../src/scim_keyboard_layout_data.h:4610
+#: ../src/scim_utility.cpp:739 ../src/scim_keyboard_layout_data.h:4610
 msgid "Italian"
 msgstr "Italien"
 
-#: ../src/scim_utility.cpp:738 ../src/scim_keyboard_layout_data.h:4611
+#: ../src/scim_utility.cpp:741 ../src/scim_keyboard_layout_data.h:4611
 msgid "Japanese"
 msgstr "Japonais"
 
-#: ../src/scim_utility.cpp:739
+#: ../src/scim_utility.cpp:742
+msgid "Georgian"
+msgstr "Géorgien"
+
+#: ../src/scim_utility.cpp:743
 msgid "Kazakh"
 msgstr "Kazakh"
 
-#: ../src/scim_utility.cpp:740
+#: ../src/scim_utility.cpp:744
 msgid "Cambodian"
 msgstr "Khmer"
 
-#: ../src/scim_utility.cpp:741
+#: ../src/scim_utility.cpp:745
 msgid "Kannada"
 msgstr "Kannara"
 
-#: ../src/scim_utility.cpp:742
+#: ../src/scim_utility.cpp:746
 msgid "Korean"
 msgstr "Coréen"
 
-#: ../src/scim_utility.cpp:743
+#: ../src/scim_utility.cpp:747
 msgid "Laothian"
 msgstr "Laotien"
 
-#: ../src/scim_utility.cpp:744 ../src/scim_keyboard_layout_data.h:4628
+#: ../src/scim_utility.cpp:748 ../src/scim_keyboard_layout_data.h:4628
 msgid "Lithuanian"
 msgstr "Lituanien"
 
-#: ../src/scim_utility.cpp:745
+#: ../src/scim_utility.cpp:749
 msgid "Latvian"
 msgstr "Letton"
 
-#: ../src/scim_utility.cpp:746
+#: ../src/scim_utility.cpp:750
 msgid "Macedonian"
 msgstr "Macédonien"
 
-#: ../src/scim_utility.cpp:747
+#: ../src/scim_utility.cpp:751
 msgid "Malayalam"
 msgstr "Malayalam"
 
-#: ../src/scim_utility.cpp:748
+#: ../src/scim_utility.cpp:752
 msgid "Mongolian"
 msgstr "Mongol"
 
-#: ../src/scim_utility.cpp:749
+#: ../src/scim_utility.cpp:753
 msgid "Marathi"
 msgstr "Marathi"
 
-#: ../src/scim_utility.cpp:750
+#: ../src/scim_utility.cpp:754
 msgid "Malay"
 msgstr "Malais"
 
-#: ../src/scim_utility.cpp:751
+#: ../src/scim_utility.cpp:755
+msgid "Burmese"
+msgstr "Birman"
+
+#: ../src/scim_utility.cpp:756
 msgid "Nepali"
 msgstr "Népalais"
 
-#: ../src/scim_utility.cpp:752 ../src/scim_keyboard_layout_data.h:4598
+#: ../src/scim_utility.cpp:757 ../src/scim_keyboard_layout_data.h:4598
 msgid "Dutch"
 msgstr "Néerlandais"
 
-#: ../src/scim_utility.cpp:753
+#: ../src/scim_utility.cpp:758
 msgid "Norwegian (nynorsk)"
 msgstr "Norvégien (Nynorsk)"
 
-#: ../src/scim_utility.cpp:754
+#: ../src/scim_utility.cpp:759
 msgid "Norwegian (bokmal)"
 msgstr "Norvégien (Bokmal)"
 
-#: ../src/scim_utility.cpp:755
+#: ../src/scim_utility.cpp:760
 msgid "Oriya"
 msgstr "Oriya"
 
-#: ../src/scim_utility.cpp:756
-msgid "Panjabi"
-msgstr "Panjabi"
+#: ../src/scim_utility.cpp:761
+msgid "Punjabi"
+msgstr "Punjabi"
 
-#: ../src/scim_utility.cpp:757 ../src/scim_keyboard_layout_data.h:4613
+#: ../src/scim_utility.cpp:762 ../src/scim_keyboard_layout_data.h:4613
 msgid "Polish"
 msgstr "Polonais"
 
-#: ../src/scim_utility.cpp:758 ../src/scim_utility.cpp:760
+#: ../src/scim_utility.cpp:763 ../src/scim_utility.cpp:765
 #: ../src/scim_keyboard_layout_data.h:4614
 msgid "Portuguese"
 msgstr "Portugais"
 
-#: ../src/scim_utility.cpp:759 ../src/scim_keyboard_layout_data.h:4615
+#: ../src/scim_utility.cpp:764 ../src/scim_keyboard_layout_data.h:4615
 msgid "Portuguese (Brazil)"
 msgstr "Portugais (Brésil)"
 
-#: ../src/scim_utility.cpp:761
+#: ../src/scim_utility.cpp:766
 msgid "Romanian"
 msgstr "Roumain"
 
-#: ../src/scim_utility.cpp:762 ../src/scim_keyboard_layout_data.h:4617
+#: ../src/scim_utility.cpp:767 ../src/scim_keyboard_layout_data.h:4617
 msgid "Russian"
 msgstr "Russe"
 
-#: ../src/scim_utility.cpp:763 ../src/scim_keyboard_layout_data.h:4618
+#: ../src/scim_utility.cpp:768
+msgid "Sinhala"
+msgstr "Singhalais"
+
+#: ../src/scim_utility.cpp:769 ../src/scim_keyboard_layout_data.h:4618
 msgid "Slovak"
 msgstr "Slovaque"
 
-#: ../src/scim_utility.cpp:764 ../src/scim_keyboard_layout_data.h:4620
+#: ../src/scim_utility.cpp:770 ../src/scim_keyboard_layout_data.h:4620
 msgid "Slovenian"
 msgstr "Slovène"
 
-#: ../src/scim_utility.cpp:765
+#: ../src/scim_utility.cpp:771
 msgid "Albanian"
 msgstr "Albanais"
 
-#: ../src/scim_utility.cpp:766 ../src/scim_utility.cpp:767
-#: ../src/scim_utility.cpp:768
+#: ../src/scim_utility.cpp:772 ../src/scim_utility.cpp:773
+#: ../src/scim_utility.cpp:774
 msgid "Serbian"
 msgstr "Serbe"
 
-#: ../src/scim_utility.cpp:769 ../src/scim_utility.cpp:771
+#: ../src/scim_utility.cpp:775 ../src/scim_utility.cpp:777
 #: ../src/scim_keyboard_layout_data.h:4624
 msgid "Swedish"
 msgstr "Suédois"
 
-#: ../src/scim_utility.cpp:770
+#: ../src/scim_utility.cpp:776
 msgid "Swedish (Finland)"
 msgstr "Suédois (Finlande)"
 
-#: ../src/scim_utility.cpp:772
+#: ../src/scim_utility.cpp:778
 msgid "Tamil"
 msgstr "Tamoul"
 
-#: ../src/scim_utility.cpp:773
+#: ../src/scim_utility.cpp:779
 msgid "Telugu"
 msgstr "Telugu"
 
-#: ../src/scim_utility.cpp:774
+#: ../src/scim_utility.cpp:780
 msgid "Thai"
 msgstr "Thaï"
 
-#: ../src/scim_utility.cpp:775 ../src/scim_keyboard_layout_data.h:4625
+#: ../src/scim_utility.cpp:781 ../src/scim_keyboard_layout_data.h:4625
 msgid "Turkish"
 msgstr "Turc"
 
-#: ../src/scim_utility.cpp:776
+#: ../src/scim_utility.cpp:782
 msgid "Uighur"
 msgstr "Uighur"
 
-#: ../src/scim_utility.cpp:777 ../src/scim_keyboard_layout_data.h:4629
+#: ../src/scim_utility.cpp:783 ../src/scim_keyboard_layout_data.h:4629
 msgid "Ukrainian"
 msgstr "Ukrainien"
 
-#: ../src/scim_utility.cpp:778
+#: ../src/scim_utility.cpp:784
 msgid "Urdu"
 msgstr "Ourdou"
 
-#: ../src/scim_utility.cpp:779
+#: ../src/scim_utility.cpp:785
 msgid "Uzbek"
 msgstr "Ouzbèque"
 
-#: ../src/scim_utility.cpp:780
+#: ../src/scim_utility.cpp:786
 msgid "Vietnamese"
 msgstr "Vietnamien"
 
-#: ../src/scim_utility.cpp:781
+#: ../src/scim_utility.cpp:787
 msgid "Walloon"
 msgstr "Wallon"
 
-#: ../src/scim_utility.cpp:782 ../src/scim_utility.cpp:783
+#: ../src/scim_utility.cpp:788 ../src/scim_utility.cpp:789
 msgid "Yiddish"
 msgstr "Yiddish"
 
-#: ../src/scim_utility.cpp:784
+#: ../src/scim_utility.cpp:790
 msgid "Chinese"
 msgstr "Chinois"
 
-#: ../src/scim_utility.cpp:785 ../src/scim_utility.cpp:787
+#: ../src/scim_utility.cpp:791 ../src/scim_utility.cpp:793
 msgid "Chinese (simplified)"
 msgstr "Chinois (simplifié)"
 
-#: ../src/scim_utility.cpp:786 ../src/scim_utility.cpp:788
+#: ../src/scim_utility.cpp:792 ../src/scim_utility.cpp:794
 msgid "Chinese (traditional)"
 msgstr "Chinois (traditionnel)"
 
-#: ../src/scim_utility.cpp:855
+#: ../src/scim_utility.cpp:876
 msgid "Other"
 msgstr "Autre"
 
@@ -483,30 +503,30 @@ msgstr "Traditionnel vers Simplifié"
 msgid "Convert Traditional Chinese to Simplified Chinese"
 msgstr "Conversion du chinois traditionnel en chinois simplifié"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:320
+#: ../modules/Filter/scim_sctc_filter.cpp:300
 msgid "James Su <suzhe@tsinghua.org.cn>"
 msgstr "James Su <suzhe@tsinghua.org.cn>"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:445
-#: ../modules/Filter/scim_sctc_filter.cpp:575
-#: ../modules/Filter/scim_sctc_filter.cpp:591
+#: ../modules/Filter/scim_sctc_filter.cpp:425
+#: ../modules/Filter/scim_sctc_filter.cpp:555
+#: ../modules/Filter/scim_sctc_filter.cpp:571
 msgid "SC->TC"
 msgstr "CS->CT"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:451
-#: ../modules/Filter/scim_sctc_filter.cpp:579
-#: ../modules/Filter/scim_sctc_filter.cpp:595
+#: ../modules/Filter/scim_sctc_filter.cpp:431
+#: ../modules/Filter/scim_sctc_filter.cpp:559
+#: ../modules/Filter/scim_sctc_filter.cpp:575
 msgid "TC->SC"
 msgstr "CT->CS"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1843
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
-#: ../extras/panel/scim_panel_gtk.cpp:2128
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1854
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1208
+#: ../extras/panel/scim_panel_gtk.cpp:2275
 msgid "Smart Common Input Method platform "
 msgstr "Plateforme Smart Common Input Method"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1845
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1179
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1856
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1210
 msgid ""
 "\n"
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
@@ -516,8 +536,8 @@ msgstr ""
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1849
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1184
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1860
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1215
 msgid ""
 ":\n"
 "\n"
@@ -525,10 +545,10 @@ msgstr ""
 " :\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1852
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1855
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1187
-#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1190
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1863
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1866
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1218
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1221
 msgid ""
 "\n"
 "\n"
@@ -536,20 +556,15 @@ msgstr ""
 "\n"
 "\n"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:55
-msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
-msgstr "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
-
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:90
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:99
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:120
 msgid "RAW CODE"
 msgstr "CODE BRUT"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:132
-msgid "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
-msgstr "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:127
+msgid "(C) 2002-2006 James Su <suzhe@tsinghua.org.cn>"
+msgstr "(C) 2002-2006 James Su <suzhe@tsinghua.org.cn>"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:145
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:140
 msgid ""
 "Hot Keys:\n"
 "\n"
@@ -567,18 +582,14 @@ msgstr ""
 "  Echap :\n"
 "    réinitialise la méthode de saisie.\n"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:195
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:434
-msgid "Unicode"
-msgstr "Unicode"
-
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:195
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:407
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:423
 msgid "The status of the current input method. Click to change it."
 msgstr "Etat de la méthode de saisie courante. Cliquer pour la modifier."
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:432
-msgid "En"
-msgstr "Fr"
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:409
+msgid "Unicode"
+msgstr "Unicode"
 
 #: ../modules/SetupUI/scim_frontend_setup.cpp:82
 #: ../modules/SetupUI/scim_imengine_setup.cpp:88
@@ -752,7 +763,7 @@ msgstr ""
 "chaque application utilise sa propre méthode de saisie."
 
 #: ../modules/SetupUI/scim_frontend_setup.cpp:373
-#: ../modules/SetupUI/scim_imengine_setup.cpp:450
+#: ../modules/SetupUI/scim_imengine_setup.cpp:453
 msgid "Hotkeys"
 msgstr "Raccourcis"
 
@@ -767,91 +778,93 @@ msgstr ""
 msgid "The installed input method services:"
 msgstr "Services de méthode de saisie installés :"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:321
+#. Create hotkey and filter button before factory list view, because
+#. factory_list_selection_changed_callback may access these two buttons.
+#: ../modules/SetupUI/scim_imengine_setup.cpp:311
 msgid "Edit _Hotkeys"
 msgstr "Editer les _Raccourcis"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:331
+#: ../modules/SetupUI/scim_imengine_setup.cpp:320
 msgid "Edit Hotkeys associated with the selected input method."
 msgstr "Editer les raccourcis associés à la méthode de saisie sélectionnée."
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:333
+#: ../modules/SetupUI/scim_imengine_setup.cpp:322
 msgid "Select _Filters"
 msgstr "Sélectionner les _Filtres"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:343
+#: ../modules/SetupUI/scim_imengine_setup.cpp:331
 msgid "Select the Filters which will be attached to this input method."
 msgstr "Sélectionner les Filtres à associer à cette méthode de saisie."
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:345
+#: ../modules/SetupUI/scim_imengine_setup.cpp:348
 msgid "_Expand"
 msgstr "_Ouvrir"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:354
+#: ../modules/SetupUI/scim_imengine_setup.cpp:357
 msgid "Expand all language categories."
 msgstr "Ouvrir toutes les catégories de langage."
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:356
+#: ../modules/SetupUI/scim_imengine_setup.cpp:359
 msgid "_Collapse"
 msgstr "_Refermer"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:365
+#: ../modules/SetupUI/scim_imengine_setup.cpp:368
 msgid "Collapse all language categories."
 msgstr "Fermer toutes les catégories de langage."
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:367
+#: ../modules/SetupUI/scim_imengine_setup.cpp:370
 msgid "E_nable All"
 msgstr "Tout Activer"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:376
+#: ../modules/SetupUI/scim_imengine_setup.cpp:379
 msgid "Enable all input methods."
 msgstr "Activer toutes les méthodes de saisie."
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:378
+#: ../modules/SetupUI/scim_imengine_setup.cpp:381
 msgid "_Disable All"
 msgstr "Tout Désactiver"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:387
+#: ../modules/SetupUI/scim_imengine_setup.cpp:390
 msgid "Disable all input methods."
 msgstr "Désactiver toutes les méthodes de saisie."
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:411
-#: ../modules/SetupUI/scim_imengine_setup.cpp:538
+#: ../modules/SetupUI/scim_imengine_setup.cpp:414
+#: ../modules/SetupUI/scim_imengine_setup.cpp:541
 msgid "Name"
 msgstr "Nom"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:429
-#: ../modules/SetupUI/scim_imengine_setup.cpp:519
+#: ../modules/SetupUI/scim_imengine_setup.cpp:432
+#: ../modules/SetupUI/scim_imengine_setup.cpp:522
 msgid "Enable"
 msgstr "Activer"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:464
+#: ../modules/SetupUI/scim_imengine_setup.cpp:467
 msgid "Filters"
 msgstr "Filtres"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:557
+#: ../modules/SetupUI/scim_imengine_setup.cpp:560
 msgid "Languages"
 msgstr "Langues"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:571
+#: ../modules/SetupUI/scim_imengine_setup.cpp:574
 msgid "Description"
 msgstr "Description"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1187
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1190
 #, c-format
 msgid "Edit Hotkeys for %s"
 msgstr "Editer les raccourcis pour %s"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1412
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1417
 #, c-format
 msgid "Select Filters for %s"
 msgstr "Sélectionner les filtres pour %s"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1445
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1450
 msgid "Move _Up"
 msgstr "_Monter"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1452
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1457
 msgid "Move _Down"
 msgstr "_Descendre"
 
@@ -1136,27 +1149,27 @@ msgid "Setup utility for Smart Common Input Method platform"
 msgstr ""
 "Utilitaire de configuration de la plateforme \"Smart Common Input Method\""
 
-#: ../extras/panel/scim_panel_gtk.cpp:962
+#: ../extras/panel/scim_panel_gtk.cpp:971
 msgid "SCIM Help"
 msgstr "Aide SCIM"
 
-#: ../extras/panel/scim_panel_gtk.cpp:979
+#: ../extras/panel/scim_panel_gtk.cpp:988
 msgid "Smart Common Input Method"
 msgstr "Smart Common Input Method"
 
-#: ../extras/panel/scim_panel_gtk.cpp:1038
+#: ../extras/panel/scim_panel_gtk.cpp:1047
 msgid "Stick/unstick the input window and the toolbar."
 msgstr "Epingle la fenêtre de saisie et la barre d'outils."
 
-#: ../extras/panel/scim_panel_gtk.cpp:1043
+#: ../extras/panel/scim_panel_gtk.cpp:1052
 msgid "Show a brief help about SCIM and the current input method."
 msgstr "Affiche une aide succincte sur SCIM et la méthode de saisie courante."
 
-#: ../extras/panel/scim_panel_gtk.cpp:1048
+#: ../extras/panel/scim_panel_gtk.cpp:1057
 msgid "Show command menu."
 msgstr "Afficher le menu des commandes."
 
-#: ../extras/panel/scim_panel_gtk.cpp:2130
+#: ../extras/panel/scim_panel_gtk.cpp:2277
 msgid ""
 "\n"
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
@@ -1165,27 +1178,27 @@ msgstr ""
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
 
 #. Reload Configuration.
-#: ../extras/panel/scim_panel_gtk.cpp:2209
+#: ../extras/panel/scim_panel_gtk.cpp:2356
 msgid "Reload Configuration"
 msgstr "Recharger la Configuration"
 
 #. Stick
-#: ../extras/panel/scim_panel_gtk.cpp:2219
+#: ../extras/panel/scim_panel_gtk.cpp:2366
 msgid "Stick Windows"
 msgstr "Epingler les Fenêtres"
 
 #. Toolbar
-#: ../extras/panel/scim_panel_gtk.cpp:2228
+#: ../extras/panel/scim_panel_gtk.cpp:2375
 msgid "Hide Toolbar"
 msgstr "Masquer la Barre d'Outils"
 
 #. Help
-#: ../extras/panel/scim_panel_gtk.cpp:2237
+#: ../extras/panel/scim_panel_gtk.cpp:2384
 msgid "Help ..."
 msgstr "Aide ..."
 
 #. Clients exit.
-#: ../extras/panel/scim_panel_gtk.cpp:2256
+#: ../extras/panel/scim_panel_gtk.cpp:2402
 msgid "Exit"
 msgstr "Quitter"
 
@@ -1355,3 +1368,9 @@ msgstr "Orientation"
 #: ../utils/scimtrayicon.c:109
 msgid "The orientation of the tray."
 msgstr "Orientation du tiroir."
+
+#~ msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
+#~ msgstr "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
+
+#~ msgid "En"
+#~ msgstr "Fr"
