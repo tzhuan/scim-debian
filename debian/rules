@@ -6,7 +6,7 @@
 # This file is distributed under the same license as SCIM.
 
 # uncomment this to turn on verbose mode
-#export DH_VERBOSE=1
+#export DH_VERBOSE = 1
 
 # set the platform for configure script, especially useful for cross-compiling
 DEB_HOST_GNU_TYPE ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
@@ -18,6 +18,9 @@ else
 endif
 # for more information, see /usr/share/doc/autotools-dev/README.Debian.gz
 
+# set compiler flags, enable warning and debug
+CFLAGS += -W -g
+CXXFLAGS += -W -g
 # set optimization level
 ifeq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
 	CFLAGS += -O
@@ -32,7 +35,7 @@ clean: clean-patched unpatch
 clean-patched:
 	dh_testdir
 	dh_testroot
-	rm -f configure-stamp build-stamp
+	rm -f build-stamp
 	# only run "make distclean" if a Makefile exists
 	[ ! -f Makefile ] || $(MAKE) distclean
 	# remove existent config.{guess,sub} as we use the ones from
@@ -46,7 +49,7 @@ patch-stamp:
 	dpatch apply-all
 	# fix timestamp skews, note this is still quite hackish and depends on
 	# which files the 90_relibtoolize patch touches
-	touch -r Makefile.in aclocal.m4
+	touch -r config.h.in aclocal.m4 configure.ac
 	# put information about applied patches in the stamp file
 	dpatch cat-all -nd >$@
 
@@ -56,11 +59,11 @@ unpatch:
 	rm -rf debian/patched
 	rm -f patch-stamp
 
-configure-stamp: patch-stamp
+config.status: patch-stamp
 	dh_testdir
 	# link config.{guess,sub} from autotools-dev package
-	ln -s /usr/share/misc/config.guess config.guess
-	ln -s /usr/share/misc/config.sub config.sub
+	ln -sf /usr/share/misc/config.guess config.guess
+	ln -sf /usr/share/misc/config.sub config.sub
 	rm -f config.cache
 	# run configure with all necessary definitions and options
 	./configure \
@@ -70,10 +73,9 @@ configure-stamp: patch-stamp
 		--prefix=/usr \
 		--mandir=/usr/share/man \
 		--sysconfdir=/etc
-	touch $@
 
 build: build-stamp
-build-stamp: configure-stamp
+build-stamp: config.status
 	dh_testdir
 	dh_clean
 	$(MAKE)
@@ -98,7 +100,7 @@ build-stamp: configure-stamp
 
 binary: binary-arch binary-indep
 
-binary-arch: build-stamp
+binary-arch: build
 	dh_testdir
 	dh_testroot
 	dh_installchangelogs -a ChangeLog
@@ -116,7 +118,7 @@ binary-arch: build-stamp
 	dh_md5sums -a
 	dh_builddeb -a
 
-binary-indep: build-stamp
+binary-indep: build
 	dh_testdir
 	dh_testroot
 	dh_installchangelogs -i ChangeLog
@@ -129,6 +131,6 @@ binary-indep: build-stamp
 	dh_builddeb -i
 
 .SUFFIXES:
-.PHONY: clean build install binary binary-arch binary-indep clean-patched patch unpatch
+.PHONY: clean build binary binary-arch binary-indep clean-patched patch unpatch
 
 # vim:textwidth=0:

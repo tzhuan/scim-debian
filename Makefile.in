@@ -154,6 +154,7 @@ GTHREAD2_LIBS = @GTHREAD2_LIBS@
 GTK2_CFLAGS = @GTK2_CFLAGS@
 GTK2_LIBS = @GTK2_LIBS@
 GTK_BINARY_VERSION = @GTK_BINARY_VERSION@
+GTK_IM_MODULEDIR = @GTK_IM_MODULEDIR@
 GTK_LIBDIR = @GTK_LIBDIR@
 GTK_VERSION = @GTK_VERSION@
 HAVE_ASPRINTF = @HAVE_ASPRINTF@
@@ -873,7 +874,7 @@ uninstall-info: uninstall-info-recursive
 .PHONY: update-ChangeLog
 
 update-ChangeLog:
-	/bin/sh $(top_srcdir)/cvs2cl.pl --gmt -P -r -b -T -S -U $(top_srcdir)/developers -f $(top_srcdir)/ChangeLog
+	/bin/sh $(top_srcdir)/svn2cl.sh --authors=$(top_srcdir)/developers -f $(top_srcdir)/ChangeLog
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
 .NOEXPORT:

@@ -1,3 +1,32 @@
+scim (1.4.7-1) unstable; urgency=low
+
+  The "keeping up with upstream" release.
+
+  * New upstream release.
+    - Include missing header, this time <cstring>, for a few files, to make
+      scim buildable with (the constantly evolving) GCC 4.3.
+      (Closes: #417686, again)
+    - Remove an infinite loop with 0.1 second timeout in the X11 frontend to
+      avoid waking up CPU constantly, therefore preserve power consumption and
+      extend laptop battery life.  (Fixes LP: #122445)
+    - Change 10_gtk-immodule-install-dir dpatch to patch configure.ac instead
+      of extras/gtk2_immodule/Makefile.am, to adapt to the upstream change.
+    - Regenerate 90_relibtoolize dpatch.  Also adjust the timestamp touching
+      in debian/rules accordingly.
+  * Clarify build dependency.
+    - Remove intltool as upstream tarball ships its own 0.33 version.
+    - Add libpango1.0-dev, libglib2.0-dev, and pkg-config explicitly (used to
+      be pulled in by libgtk2.0-dev).
+  * Add libx11-dev as a dependency of libscim-dev explicitly, it used to be
+    pulled in by libgtk2.0-dev.
+  * Add scim-thai to scim's "Suggests:" list.
+  * Add "-W -g" compiler flags back.  The warnings are somehow useful when
+    reading the build logs, and the debug information will be useful for
+    manually built packages with DEB_BUILD_OPTIONS=nostrip.
+  * Change maintainer's email address.
+
+ -- Ming Hua <minghua-guest@users.alioth.debian.org>  Sat, 30 Jun 2007 21:41:52 -0500
+
 scim (1.4.6-1) unstable; urgency=low
 
   The "Oh, shiny!" release.
