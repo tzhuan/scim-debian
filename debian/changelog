@@ -1,3 +1,26 @@
+scim (1.4.7-2) unstable; urgency=low
+
+  The "late documentation is still better than no documentation" release.
+
+  * Enable SCIM's Qt 3 IM module setting in the im-switch configuration file
+    /etc/X11/xinit/Xinput.d/scim-immodule.  The module is provided by the
+    scim-qtimm package.
+  * Don't install desktop entry scim-setup.desktop in deprecated location
+    /usr/share/control-center-2.0/capplets/ anymore.
+    - Add 10_remove-deprecated-desktop-entry dpatch to remove relevant part in
+      extras/setup/Makefile.am.
+    - Regenerate 90_relibtoolize dpatch.
+    - Remove the "usr/share/control-center-2.0/capplets/scim-setup.desktop"
+      line in debian/scim.install.
+  * Update scim package's README.Qt notes to reflect the changes related to
+    Qt 3 IM module since etch release.
+  * Add an entry in scim package's NEWS.Debian.gz notes to explain the
+    /FrontEnd/X11/Dynamic setting change, the problem it can cause, and the
+    workarounds.
+  * Print the value of environment variable $QT_IM_MODULE in reportbug script.
+
+ -- Ming Hua <minghua-guest@users.alioth.debian.org>  Sat, 13 Oct 2007 22:17:59 -0500
+
 scim (1.4.7-1) unstable; urgency=low
 
   The "keeping up with upstream" release.
