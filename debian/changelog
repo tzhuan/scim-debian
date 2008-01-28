@@ -1,3 +1,33 @@
+scim (1.4.7-3) unstable; urgency=low
+
+  The "give credit where credit is due" release.
+
+  * Update debian/copyright.
+    - Update information about current package maintainers.
+    - Specify upstream release tarball download URL.
+    - Clarify the copyright and licensing information of the files in
+      modules/FrontEnd/IMdkit/ which are under MIT/BSD like licenses.  Thanks
+      ZhengPeng Hou for reporting this issue.  (Closes: #438639)
+    - Clarify copyright and licensing of Debian packaging.
+    - Refer to /usr/share/common-licenses/LGPL-2.1 for the text of LGPL,
+      instead of the symbolic link.
+  * Define $XIM_PROGRAM_SETS_ITSELF_AS_DAEMON variable in both "scim" and
+    "scim-immodule" im-switch settings, to avoid leaving a zombie process when
+    im-switch is used to start scim.  (Closes: #431294)
+  * Add 50_validate-desktop-entry dpatch, to fix a few issues in
+    scim-setup.desktop revealed by desktop-file-validate tool.
+    - Use absolute path for the icon.
+    - Remove deprecated "Applications" category.
+    - Remove deprecated key "Encoding".
+  * Change XS-Vcs-* fields in debian/control to Vcs-*, now that they are
+    supported by dpkg.  Bump the dpkg-dev version in build dependency to
+    1.14.6, to guarantee that we have a dpkg that supports this feature.
+  * Use the official "Homepage" field in debian/control instead of putting the
+    upstream homepage in package's long description.
+  * Update to policy version 3.7.3.
+
+ -- Ming Hua <minghua-guest@users.alioth.debian.org>  Mon, 28 Jan 2008 10:01:04 -0600
+
 scim (1.4.7-2) unstable; urgency=low
 
   The "late documentation is still better than no documentation" release.
