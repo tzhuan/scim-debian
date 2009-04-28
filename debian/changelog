@@ -1,3 +1,31 @@
+scim (1.4.9-1) unstable; urgency=low
+
+  [ Rolf Leggewie ]
+  * new upstream release (Closes: #525289)
+  * fix spelling mistake in im-switch files.  (Closes: #494189)
+  * update to standard 3.8.1 and make lintian clean
+  * drop 90_relibtoolize.dpatch, looks like the retooling was done upstream
+
+  [ LI Daobing ]
+  * debian/control: 
+    - add me to uploaders. 
+    - bump debhelper version to >= 7.
+    - fix typo in description: GTK -> GTK+.
+    - fix typo in description: meta package -> metapackage.
+  * debian/compat:
+    - bump debhelper version to 7.
+  * debian/scim-dev-doc.doc-base: change section to Text. 
+  * debian/rules: 
+    - bump shlib version to 1.4.9.
+    - change "rm" to "rm -f".
+    - remove deprecated desktop entry
+    - fix gtk immodule install dir
+  * debian/patches/00list:
+    - disable 10_remove-deprecated-desktop-entry.dpatch and
+      10_gtk-immodule-install-dir.dpatch.
+
+ -- LI Daobing <lidaobing@debian.org>  Tue, 28 Apr 2009 20:58:08 +0800
+
 scim (1.4.7-3) unstable; urgency=low
 
   The "give credit where credit is due" release.

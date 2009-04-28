@@ -1,15 +1,13 @@
 # translation of nl.po to Nederlands
+# Ronald Stroethoff <stroet43@zonnet.nl>, 2007, 2008.
+# Copyright (C) Ronald Stroethoffi <stroet43@zonnet.nl>, 2007.
 # This file is distributed under the same license as the scim package.
-# Copyright (C) 2004 THE scim'S COPYRIGHT HOLDER.
-#
-#
-# Ronald Stroethoff <stroet43@zonnet.nl>, 2007.
 msgid ""
 msgstr ""
 "Project-Id-Version: nl\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2007-06-22 11:40-0700\n"
-"PO-Revision-Date: 2007-03-17 18:54+0100\n"
+"PO-Revision-Date: 2008-11-01 06:17+0100\n"
 "Last-Translator: Ronald Stroethoff <stroet43@zonnet.nl>\n"
 "Language-Team: Nederlands\n"
 "MIME-Version: 1.0\n"
@@ -588,8 +586,7 @@ msgstr ""
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:407
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:423
 msgid "The status of the current input method. Click to change it."
-msgstr ""
-"De status van de huidige invoer-methode. Klik op deze om het te veranderen."
+msgstr "De status van de huidige invoer-methode. Klik op deze om het te veranderen."
 
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:409
 msgid "Unicode"
@@ -773,8 +770,7 @@ msgid "Hotkeys"
 msgstr "Sneltoetsen"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:93
-msgid ""
-"You can enable/disable input methods and set hotkeys for input methods here."
+msgid "You can enable/disable input methods and set hotkeys for input methods here."
 msgstr ""
 "Hier kunnen de geïnstalleerde invoer-methoden IN- en UIT-geschakeld worden "
 "en hiervoor sneltoetsen gekozen worden."
@@ -975,8 +971,7 @@ msgstr ""
 "nooit getoond."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
-msgid ""
-"If this option is checked, the toolbar will be snapped to the screen border."
+msgid "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr ""
 "Wanneer deze optie is gekozen, wordt de werkbalk aan de rand van het "
 "beeldscherm vastgeklikt"
@@ -1008,10 +1003,8 @@ msgstr ""
 "in de werkbalk getoond."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:446
-msgid ""
-"If this option is checked, the stick icon will be showed on the toolbar."
-msgstr ""
-"Wanneer deze optie is gekozen, wordt het sticky-icoon op de werkbalk getoond."
+msgid "If this option is checked, the stick icon will be showed on the toolbar."
+msgstr "Wanneer deze optie is gekozen, wordt het sticky-icoon op de werkbalk getoond."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
 msgid "If this option is checked, the menu icon will be showed on the toolbar."
@@ -1019,8 +1012,7 @@ msgstr "Wanneer deze optie is gekozen, wordt het menu in de werkbalk getoond."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:454
 msgid "If this option is checked, the help icon will be showed on the toolbar."
-msgstr ""
-"Wanneer deze optie is gekozen, wordt het hulp-icoon in de werkbalk getoond."
+msgstr "Wanneer deze optie is gekozen, wordt het hulp-icoon in de werkbalk getoond."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:458
 msgid ""
@@ -1039,8 +1031,7 @@ msgstr ""
 "getoond"
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:467
-msgid ""
-"If this option is checked, the lookup table will be displayed vertically."
+msgid "If this option is checked, the lookup table will be displayed vertically."
 msgstr "Wanneer deze optie is gekozen wordt de opzoek-tabel vertikaal getoond."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:472
@@ -1362,3 +1353,4 @@ msgstr "Oriëntatie"
 #: ../utils/scimtrayicon.c:109
 msgid "The orientation of the tray."
 msgstr "De richting van de werkbalk."
+

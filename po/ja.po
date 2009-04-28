@@ -1,19 +1,21 @@
+# translation of ja.po to Japanese
 # Japanese translation for SCIM
-# Copyright (C) 2004 Free Software Foundation, Inc.
-# James Su <suzhe@tsinghua.org.cn>, 2004.
+# Copyright (C) 2004, 2008 Free Software Foundation, Inc.
 #
+# James Su <suzhe@tsinghua.org.cn>, 2004.
+# Kiyoto Hashida <khashida@redhat.com>, 2008.
 msgid ""
 msgstr ""
 "Project-Id-Version: ja\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-06-22 11:40-0700\n"
-"PO-Revision-Date: 2005-12-11 11:00+0900\n"
-"Last-Translator: Yukiko Bando <ybando@k6.dion.ne.jp>\n"
-"Language-Team: Japanese <ja@li.org>\n"
+"POT-Creation-Date: 2007-07-20 09:50+0800\n"
+"PO-Revision-Date: 2008-03-26 09:55+1000\n"
+"Last-Translator: Kiyoto Hashida <khashida@redhat.com>\n"
+"Language-Team: Japanese <jp@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.3.1\n"
+"X-Generator: KBabel 1.11.4\n"
 
 #: ../src/scim_compose_key.cpp:126
 msgid "English/European"
@@ -97,7 +99,7 @@ msgstr "ドイツ語"
 
 #: ../src/scim_utility.cpp:712
 msgid "Divehi"
-msgstr ""
+msgstr "ディベヒ語"
 
 #: ../src/scim_utility.cpp:713 ../src/scim_keyboard_layout_data.h:4608
 msgid "Greek"
@@ -185,9 +187,8 @@ msgid "Hungarian"
 msgstr "ハンガリー語"
 
 #: ../src/scim_utility.cpp:735
-#, fuzzy
 msgid "Armenian"
-msgstr "ルーマニア語"
+msgstr "アルメニア語"
 
 #: ../src/scim_utility.cpp:736
 msgid "Interlingua"
@@ -210,9 +211,8 @@ msgid "Japanese"
 msgstr "日本語"
 
 #: ../src/scim_utility.cpp:742
-#, fuzzy
 msgid "Georgian"
-msgstr "ドイツ語"
+msgstr "グルジア語"
 
 #: ../src/scim_utility.cpp:743
 msgid "Kazakh"
@@ -263,9 +263,8 @@ msgid "Malay"
 msgstr "マレー語"
 
 #: ../src/scim_utility.cpp:755
-#, fuzzy
 msgid "Burmese"
-msgstr "ブラウズ"
+msgstr "ビルマ語"
 
 #: ../src/scim_utility.cpp:756
 msgid "Nepali"
@@ -314,7 +313,7 @@ msgstr "ロシア語"
 
 #: ../src/scim_utility.cpp:768
 msgid "Sinhala"
-msgstr ""
+msgstr "シンハラ語"
 
 #: ../src/scim_utility.cpp:769 ../src/scim_keyboard_layout_data.h:4618
 msgid "Slovak"
@@ -769,8 +768,7 @@ msgid "Hotkeys"
 msgstr "ホットキー"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:93
-msgid ""
-"You can enable/disable input methods and set hotkeys for input methods here."
+msgid "You can enable/disable input methods and set hotkeys for input methods here."
 msgstr "入力メソッドの有効/無効とホットキーの設定を行います。"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:296
@@ -968,8 +966,7 @@ msgstr ""
 "SCIMがアクティブな時もツールバーは表示されません。"
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
-msgid ""
-"If this option is checked, the toolbar will be snapped to the screen border."
+msgid "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr ""
 "このオプションを有効にするとツールバーが\n"
 "自動的にスクリーンの端に移動します。"
@@ -1001,8 +998,7 @@ msgstr ""
 "名称がツールバーに表示されます。"
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:446
-msgid ""
-"If this option is checked, the stick icon will be showed on the toolbar."
+msgid "If this option is checked, the stick icon will be showed on the toolbar."
 msgstr ""
 "このオプションを有効にするとスティックアイコンが\n"
 "ツールバーに表示されます。"
@@ -1036,8 +1032,7 @@ msgstr ""
 "入力ウィンドウの中に表示されます。"
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:467
-msgid ""
-"If this option is checked, the lookup table will be displayed vertically."
+msgid "If this option is checked, the lookup table will be displayed vertically."
 msgstr ""
 "このオプションを有効にすると候補ウィンドウが\n"
 "縦に表示されます。"
@@ -1119,11 +1114,10 @@ msgstr ""
 msgid "<span size=\"x-large\">The Setup for %s modules.</span>"
 msgstr "<span size=\"x-large\">%s モジュールの設定</span>"
 
-#: ../extras/setup/scim_setup_ui.cpp:456
-msgid "Are you sure you want to quit SCIM Setup?"
-msgstr "SCIMの設定を終了しますか？"
+#msgid "Are you sure you want to quit SCIM Setup?"
+#msgstr "SCIMの設定を終了しますか？"
 
-#: ../extras/setup/scim_setup_ui.cpp:685
+#: ../extras/setup/scim_setup_ui.cpp:661
 msgid ""
 "Not all configuration can be reloaded on the fly. Don't forget to restart "
 "SCIM in order to let all of the new configuration take effect."
@@ -1210,8 +1204,7 @@ msgstr "最大の長さ"
 
 #: ../utils/scimstringview.c:207
 msgid "Maximum number of characters for this string view. Zero if no maximum."
-msgstr ""
-"String viewウィジェットの最大表示文字数。無制限の場合は0を指定して下さい。"
+msgstr "String viewウィジェットの最大表示文字数。無制限の場合は0を指定して下さい。"
 
 #: ../utils/scimstringview.c:216
 msgid "Maximum width"
@@ -1356,6 +1349,9 @@ msgstr "方向"
 #: ../utils/scimtrayicon.c:109
 msgid "The orientation of the tray."
 msgstr "トレイの方向"
+
+#~ msgid "Are you sure you want to quit SCIM Setup?"
+#~ msgstr "SCIMの設定を終了しますか？"
 
 #~ msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
 #~ msgstr "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"

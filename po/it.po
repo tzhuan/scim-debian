@@ -1,22 +1,20 @@
 # translation of it.po to Italian
-# translation of scim.po to Italian
-# translation of scim_1_0-it.po to Italian
 # This file is distributed under the same license as the PACKAGE package.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 # Federico Zenith <zenith@chemeng.ntnu.no>, 2004, 2005.
-#
+# Francesco Valente <fvalen@redhat.com>, 2008.
 msgid ""
 msgstr ""
 "Project-Id-Version: it\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-06-22 11:40-0700\n"
-"PO-Revision-Date: 2005-12-13 00:36+0100\n"
-"Last-Translator: Federico Zenith <zenith@chemeng.ntnu.no>\n"
-"Language-Team: Italian <kde-i18n-it@kde.org>\n"
+"POT-Creation-Date: 2007-07-20 09:50+0800\n"
+"PO-Revision-Date: 2008-03-26 10:50+1000\n"
+"Last-Translator: Francesco Valente <fvalen@redhat.com>\n"
+"Language-Team:  <it@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.10.2\n"
+"X-Generator: KBabel 1.11.4\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
 #: ../src/scim_compose_key.cpp:126
@@ -101,7 +99,7 @@ msgstr "Tedesco"
 
 #: ../src/scim_utility.cpp:712
 msgid "Divehi"
-msgstr ""
+msgstr "Divehi"
 
 #: ../src/scim_utility.cpp:713 ../src/scim_keyboard_layout_data.h:4608
 msgid "Greek"
@@ -189,9 +187,8 @@ msgid "Hungarian"
 msgstr "Ungherese"
 
 #: ../src/scim_utility.cpp:735
-#, fuzzy
 msgid "Armenian"
-msgstr "Romeno"
+msgstr "Armeno"
 
 #: ../src/scim_utility.cpp:736
 msgid "Interlingua"
@@ -214,9 +211,8 @@ msgid "Japanese"
 msgstr "Giapponese"
 
 #: ../src/scim_utility.cpp:742
-#, fuzzy
 msgid "Georgian"
-msgstr "Tedesco"
+msgstr "Georgiano"
 
 #: ../src/scim_utility.cpp:743
 msgid "Kazakh"
@@ -267,9 +263,8 @@ msgid "Malay"
 msgstr "Malese"
 
 #: ../src/scim_utility.cpp:755
-#, fuzzy
 msgid "Burmese"
-msgstr "Sfoglia"
+msgstr "Burmese"
 
 #: ../src/scim_utility.cpp:756
 msgid "Nepali"
@@ -318,7 +313,7 @@ msgstr "Russo"
 
 #: ../src/scim_utility.cpp:768
 msgid "Sinhala"
-msgstr ""
+msgstr "Sinhala"
 
 #: ../src/scim_utility.cpp:769 ../src/scim_keyboard_layout_data.h:4618
 msgid "Slovak"
@@ -774,8 +769,7 @@ msgid "Hotkeys"
 msgstr "Tasti rapidi"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:93
-msgid ""
-"You can enable/disable input methods and set hotkeys for input methods here."
+msgid "You can enable/disable input methods and set hotkeys for input methods here."
 msgstr ""
 "Qui puoi abilitare o disabilitare i metodi di inserimento e impostare i loro "
 "tasti rapidi."
@@ -792,8 +786,7 @@ msgstr "Modi_fica tasti rapidi"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:320
 msgid "Edit Hotkeys associated with the selected input method."
-msgstr ""
-"Modifica i tasti rapidi associati con il metodo di inserimento selezionato."
+msgstr "Modifica i tasti rapidi associati con il metodo di inserimento selezionato."
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:322
 msgid "Select _Filters"
@@ -801,8 +794,7 @@ msgstr "Seleziona _filtri"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:331
 msgid "Select the Filters which will be attached to this input method."
-msgstr ""
-"Seleziona i filtri che saranno allegati a questo metodo di inserimento."
+msgstr "Seleziona i filtri che saranno allegati a questo metodo di inserimento."
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:348
 msgid "_Expand"
@@ -978,8 +970,7 @@ msgstr ""
 "non sarà mai mostrata."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
-msgid ""
-"If this option is checked, the toolbar will be snapped to the screen border."
+msgid "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr ""
 "Se questa opzione è segnata, la barra degli strumenti sarà agganciata al "
 "bordo dello schermo."
@@ -1011,8 +1002,7 @@ msgstr ""
 "nella barra degli strumenti."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:446
-msgid ""
-"If this option is checked, the stick icon will be showed on the toolbar."
+msgid "If this option is checked, the stick icon will be showed on the toolbar."
 msgstr ""
 "Se questa opzione è segnata, l'icona dell'agganciamento sarà mostrata sulla "
 "barra degli strumenti."
@@ -1046,8 +1036,7 @@ msgstr ""
 "nella finestra di inserimento."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:467
-msgid ""
-"If this option is checked, the lookup table will be displayed vertically."
+msgid "If this option is checked, the lookup table will be displayed vertically."
 msgstr ""
 "Se questa opzione è segnata, la tabella di riferimento sarà mostrata "
 "verticalmente."
@@ -1134,11 +1123,10 @@ msgstr ""
 msgid "<span size=\"x-large\">The Setup for %s modules.</span>"
 msgstr "<span size=\"x-large\">La configurazione per %s moduli.</span>"
 
-#: ../extras/setup/scim_setup_ui.cpp:456
-msgid "Are you sure you want to quit SCIM Setup?"
-msgstr "Sei sicuro di uscire dalla configurazione di SCIM?"
+#msgid "Are you sure you want to quit SCIM Setup?"
+#msgstr "Sei sicuro di uscire dalla configurazione di SCIM?"
 
-#: ../extras/setup/scim_setup_ui.cpp:685
+#: ../extras/setup/scim_setup_ui.cpp:661
 msgid ""
 "Not all configuration can be reloaded on the fly. Don't forget to restart "
 "SCIM in order to let all of the new configuration take effect."
@@ -1153,13 +1141,11 @@ msgstr "Configurazione di SCIM"
 
 #: ../extras/setup/scim_setup_helper.cpp:51
 msgid "Integrated Setup Utility based on GTK Widget library."
-msgstr ""
-"Strumento di configurazione integrato basato sulla libreria di oggetti GTK."
+msgstr "Strumento di configurazione integrato basato sulla libreria di oggetti GTK."
 
 #: ../extras/setup/scim-setup.desktop.in.h:2
 msgid "Setup utility for Smart Common Input Method platform"
-msgstr ""
-"Programma di configurazione per il metodo inserimento comune intelligente"
+msgstr "Programma di configurazione per il metodo inserimento comune intelligente"
 
 #: ../extras/panel/scim_panel_gtk.cpp:982
 msgid "SCIM Help"
@@ -1171,8 +1157,7 @@ msgstr "Metodo inserimento comune intelligente"
 
 #: ../extras/panel/scim_panel_gtk.cpp:1058
 msgid "Stick/unstick the input window and the toolbar."
-msgstr ""
-"Aggancia o sgancia la finestra di inserimento e la barra degli strumenti."
+msgstr "Aggancia o sgancia la finestra di inserimento e la barra degli strumenti."
 
 #: ../extras/panel/scim_panel_gtk.cpp:1063
 msgid "Show a brief help about SCIM and the current input method."
@@ -1229,8 +1214,7 @@ msgstr "Lunghezza massima"
 
 #: ../utils/scimstringview.c:207
 msgid "Maximum number of characters for this string view. Zero if no maximum."
-msgstr ""
-"Il numero massimo di caratteri per questa vista stringhe. Zero se non ce n'è."
+msgstr "Il numero massimo di caratteri per questa vista stringhe. Zero se non ce n'è."
 
 #: ../utils/scimstringview.c:216
 msgid "Maximum width"
@@ -1377,6 +1361,9 @@ msgstr "Orientazione"
 #: ../utils/scimtrayicon.c:109
 msgid "The orientation of the tray."
 msgstr "L'orientazione del vassoio."
+
+#~ msgid "Are you sure you want to quit SCIM Setup?"
+#~ msgstr "Sei sicuro di uscire dalla configurazione di SCIM?"
 
 #~ msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
 #~ msgstr "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
