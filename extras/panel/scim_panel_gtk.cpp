@@ -1,9 +1,9 @@
 /** @file scim_panel_gtk.cpp
  */
 
-/* 
+/*
  * Smart Common Input Method
- * 
+ *
  * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
@@ -60,7 +60,7 @@
 #include "scimstringview.h"
 
 #if ENABLE_TRAY_ICON
-  #include "scimtrayicon.h"
+//  #include "scimtrayicon.h"
 #endif
 
 using namespace scim;
@@ -110,8 +110,8 @@ using namespace scim;
 #define SCIM_PIN_UP_ICON_FILE       (SCIM_ICONDIR "/pin-up.png")
 #define SCIM_PIN_DOWN_ICON_FILE     (SCIM_ICONDIR "/pin-down.png")
 
-#define TOOLBAR_ICON_SIZE                     16 
-#define TRAY_ICON_SIZE                        18
+#define TOOLBAR_ICON_SIZE                     16
+#define TRAY_ICON_SIZE                        11
 #define LOOKUP_ICON_SIZE                      12
 
 /////////////////////////////////////////////////////////////////////////////
@@ -156,6 +156,9 @@ static void       ui_settle_input_window               (bool            relative
 static void       ui_settle_lookup_table_window        (bool            force    = false);
 static void       ui_settle_toolbar_window             (bool            force    = false);
 
+static bool       ui_get_screen_rect                   (GdkRectangle &rect);
+static int        ui_multi_monitor_width               (void);
+static int        ui_multi_monitor_height              (void);
 static int        ui_screen_width                      (void);
 static int        ui_screen_height                     (void);
 static void       ui_get_workarea                      (int            &x,
@@ -167,7 +170,7 @@ static void       ui_get_workarea                      (int            &x,
 static gboolean   ui_create_tray_icon_when_idle        (gpointer        data);
 #endif
 
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
 static void       ui_switch_screen                     (GdkScreen      *screen);
 #endif
 
@@ -274,7 +277,18 @@ static void       ui_command_menu_deactivate_cb        (GtkWidget      *item,
                                                         gpointer        user_data);
 
 #if ENABLE_TRAY_ICON
+#if GTK_CHECK_VERSION(3, 0, 0)
+static void       ui_tray_icon_destroy_cb              (GtkWidget      *object,
+#else
 static void       ui_tray_icon_destroy_cb              (GtkObject      *object,
+#endif
+                                                        gpointer        user_data);
+static void       ui_tray_icon_popup_menu_cb           (GtkStatusIcon  *status_icon,
+                                                        guint           button,
+                                                        guint           activate_time,
+                                                        gpointer        user_data);
+
+static void       ui_tray_icon_activate_cb             (GtkStatusIcon  *status_icon,
                                                         gpointer        user_data);
 #endif
 
@@ -304,7 +318,7 @@ static bool       initialize_panel_agent               (const String &config, co
 static bool       run_panel_agent                      (void);
 static gpointer   panel_agent_thread_func              (gpointer data);
 static void       start_auto_start_helpers             (void);
-                  
+
 static void       slot_transaction_start               (void);
 static void       slot_transaction_end                 (void);
 static void       slot_reload_config                   (void);
@@ -315,7 +329,7 @@ static void       slot_update_spot_location            (int x, int y);
 static void       slot_update_factory_info             (const PanelFactoryInfo &info);
 static void       slot_show_help                       (const String &help);
 static void       slot_show_factory_menu               (const std::vector <PanelFactoryInfo> &menu);
-                  
+
 static void       slot_show_preedit_string             (void);
 static void       slot_show_aux_string                 (void);
 static void       slot_show_lookup_table               (void);
@@ -328,7 +342,7 @@ static void       slot_update_aux_string               (const String &str, const
 static void       slot_update_lookup_table             (const LookupTable &table);
 static void       slot_register_properties             (const PropertyList &props);
 static void       slot_update_property                 (const Property &prop);
-                  
+
 static void       slot_register_helper_properties      (int id, const PropertyList &props);
 static void       slot_update_helper_property          (int id, const Property &prop);
 static void       slot_register_helper                 (int id, const HelperInfo &helper);
@@ -367,7 +381,7 @@ static gboolean   check_exit_timeout_cb                (gpointer data);
 /////////////////////////////////////////////////////////////////////////////
 // Declaration of internal variables.
 /////////////////////////////////////////////////////////////////////////////
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
 static GdkScreen         *_current_screen              = 0;
 #endif
 
@@ -394,14 +408,19 @@ static GtkWidget         *_help_scroll                 = 0;
 static GtkWidget         *_help_area                   = 0;
 static GtkWidget         *_command_menu                = 0;
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+#else
 static GtkTooltips       *_tooltips                    = 0;
+#endif
 
 static PangoFontDescription *_default_font_desc        = 0;
 
 #if ENABLE_TRAY_ICON
-static ScimTrayIcon      *_tray_icon                   = 0;
-static GtkWidget         *_tray_icon_factory_button    = 0;
-static gulong             _tray_icon_destroy_signal_id = 0;
+static GtkStatusIcon     *_tray_icon                   = 0;
+// static GtkWidget         *_tray_icon_factory_button    = 0;
+// static gulong             _tray_icon_destroy_signal_id = 0;
+static bool              _tray_icon_clicked            = false;
+static guint             _tray_icon_clicked_time       = 0;
 #endif
 
 static gboolean           _input_window_draging        = FALSE;
@@ -458,10 +477,17 @@ static bool               _ui_initialized              = false;
 
 static int                _lookup_table_index [SCIM_LOOKUP_TABLE_MAX_PAGESIZE+1];
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+static GdkRGBA           _normal_bg;
+static GdkRGBA           _normal_text;
+static GdkRGBA           _active_bg;
+static GdkRGBA           _active_text;
+#else
 static GdkColor           _normal_bg;
 static GdkColor           _normal_text;
 static GdkColor           _active_bg;
 static GdkColor           _active_text;
+#endif
 
 static ConfigModule      *_config_module               = 0;
 static ConfigPointer      _config;
@@ -481,6 +507,8 @@ static std::vector<String> _factory_menu_uuids;
 static std::list<String>  _recent_factory_uuids;
 
 static struct timeval     _last_menu_deactivate_time = {0, 0};
+
+static bool               _multi_monitors              = false;
 
 // client repository
 static PropertyRepository            _frontend_property_repository;
@@ -508,10 +536,17 @@ ui_load_config (void)
     String str;
 
     // Read configurations.
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gdk_rgba_parse (&_normal_bg,   "gray92");
+    gdk_rgba_parse (&_normal_text, "black");
+    gdk_rgba_parse (&_active_bg,   "light blue");
+    gdk_rgba_parse (&_active_text, "black");
+#else
     gdk_color_parse ("gray92",     &_normal_bg);
     gdk_color_parse ("black",      &_normal_text);
     gdk_color_parse ("light blue", &_active_bg);
     gdk_color_parse ("black",      &_active_text);
+#endif
 
     if (_default_font_desc) {
         pango_font_description_free (_default_font_desc);
@@ -527,19 +562,35 @@ ui_load_config (void)
 
         str = _config->read (String (SCIM_CONFIG_PANEL_GTK_COLOR_NORMAL_BG),
                              String ("gray92"));
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_rgba_parse (&_normal_bg, str.c_str ());
+#else
         gdk_color_parse (str.c_str (), &_normal_bg);
+#endif
 
         str = _config->read (String (SCIM_CONFIG_PANEL_GTK_COLOR_NORMAL_TEXT),
                              String ("black"));
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_rgba_parse (&_normal_text, str.c_str ());
+#else
         gdk_color_parse (str.c_str (), &_normal_text);
+#endif
 
         str = _config->read (String (SCIM_CONFIG_PANEL_GTK_COLOR_ACTIVE_BG),
                              String ("light blue"));
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_rgba_parse (&_active_bg, str.c_str ());
+#else
         gdk_color_parse (str.c_str (), &_active_bg);
+#endif
 
         str = _config->read (String (SCIM_CONFIG_PANEL_GTK_COLOR_ACTIVE_TEXT),
                              String ("black"));
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_rgba_parse (&_active_text, str.c_str ());
+#else
         gdk_color_parse (str.c_str (), &_active_text);
+#endif
 
         _toolbar_window_x = _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_POS_X),
                                            _toolbar_window_x);
@@ -638,18 +689,22 @@ ui_initialize (void)
     GtkWidget *input_window_vbox;
 
     ui_load_config ();
+    _toolbar_hidden = false;
 
     if (_lookup_table_window) gtk_widget_destroy (_lookup_table_window);
     if (_input_window) gtk_widget_destroy (_input_window);
     if (_toolbar_window) gtk_widget_destroy (_toolbar_window);
     if (_help_dialog) gtk_widget_destroy (_help_dialog);
+#if GTK_CHECK_VERSION(2, 12, 0)
+#else
     if (_tooltips) gtk_object_destroy (GTK_OBJECT (_tooltips));
+#endif
 
 #if ENABLE_TRAY_ICON
     if (_tray_icon) {
-        g_signal_handler_disconnect (G_OBJECT (_tray_icon),
-                                     _tray_icon_destroy_signal_id);
-        gtk_widget_destroy (GTK_WIDGET (_tray_icon));
+        // g_signal_handler_disconnect (G_OBJECT (_tray_icon),
+        //                             _tray_icon_destroy_signal_id);
+        g_object_unref (_tray_icon);
     }
     _tray_icon = 0;
 #endif
@@ -658,9 +713,12 @@ ui_initialize (void)
     _input_window = 0;
     _toolbar_window = 0;
     _help_dialog = 0;
+#if GTK_CHECK_VERSION(2, 12, 0)
+#else
     _tooltips = 0;
+#endif
 
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
     // Initialize the Display and Screen.
     _current_screen  = gdk_screen_get_default ();
 #endif
@@ -672,8 +730,11 @@ ui_initialize (void)
         GtkWidget *frame;
 
         _input_window = gtk_window_new (GTK_WINDOW_POPUP);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_widget_override_background_color (_input_window, GTK_STATE_FLAG_NORMAL, &_normal_bg);
+#else
         gtk_widget_modify_bg (_input_window, GTK_STATE_NORMAL, &_normal_bg);
-        gtk_window_set_policy (GTK_WINDOW (_input_window), TRUE, TRUE, FALSE);
+#endif
         gtk_window_set_resizable (GTK_WINDOW (_input_window), FALSE);
         gtk_widget_add_events (_input_window,GDK_BUTTON_PRESS_MASK);
         gtk_widget_add_events (_input_window,GDK_BUTTON_RELEASE_MASK);
@@ -689,21 +750,41 @@ ui_initialize (void)
         gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_ETCHED_OUT);
         gtk_container_add (GTK_CONTAINER (_input_window), frame);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+        hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
         hbox = gtk_hbox_new (FALSE, 0);
+#endif
         gtk_container_add (GTK_CONTAINER (frame), hbox);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+        vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+#else
         vbox = gtk_vbox_new (FALSE, 0);
+#endif
         gtk_box_pack_start (GTK_BOX (hbox), vbox, TRUE, TRUE, 0);
         input_window_vbox = vbox;
 
         //Create preedit area
         _preedit_area = scim_string_view_new ();
         if (_default_font_desc)
+#if GTK_CHECK_VERSION(3, 0, 0)
+            gtk_widget_override_font (_preedit_area, _default_font_desc);
+#else
             gtk_widget_modify_font (_preedit_area, _default_font_desc);
+#endif
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_widget_override_background_color (_preedit_area, GTK_STATE_FLAG_NORMAL, &_normal_bg);
+        gtk_widget_override_background_color (_preedit_area, GTK_STATE_FLAG_ACTIVE, &_active_bg);
+        gtk_widget_override_color (_preedit_area, GTK_STATE_FLAG_NORMAL, &_normal_text);
+        gtk_widget_override_color (_preedit_area, GTK_STATE_FLAG_ACTIVE, &_active_text);
+#else
         gtk_widget_modify_base (_preedit_area, GTK_STATE_NORMAL, &_normal_bg);
         gtk_widget_modify_base (_preedit_area, GTK_STATE_ACTIVE, &_active_bg);
         gtk_widget_modify_text (_preedit_area, GTK_STATE_NORMAL, &_normal_text);
         gtk_widget_modify_text (_preedit_area, GTK_STATE_ACTIVE, &_active_text);
+#endif
         scim_string_view_set_width_chars (SCIM_STRING_VIEW (_preedit_area), 24);
         scim_string_view_set_forward_event (SCIM_STRING_VIEW (_preedit_area), TRUE);
         scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_preedit_area), TRUE);
@@ -716,11 +797,23 @@ ui_initialize (void)
         //Create aux area
         _aux_area = scim_string_view_new ();
         if (_default_font_desc)
+#if GTK_CHECK_VERSION(3, 0, 0)
+            gtk_widget_override_font (_aux_area, _default_font_desc);
+#else
             gtk_widget_modify_font (_aux_area, _default_font_desc);
+#endif
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_widget_override_background_color (_aux_area, GTK_STATE_FLAG_NORMAL, &_normal_bg);
+        gtk_widget_override_background_color (_aux_area, GTK_STATE_FLAG_ACTIVE, &_active_bg);
+        gtk_widget_override_color (_aux_area, GTK_STATE_FLAG_NORMAL, &_normal_text);
+        gtk_widget_override_color (_aux_area, GTK_STATE_FLAG_ACTIVE, &_active_text);
+#else
         gtk_widget_modify_base (_aux_area, GTK_STATE_NORMAL, &_normal_bg);
         gtk_widget_modify_base (_aux_area, GTK_STATE_ACTIVE, &_active_bg);
         gtk_widget_modify_text (_aux_area, GTK_STATE_NORMAL, &_normal_text);
         gtk_widget_modify_text (_aux_area, GTK_STATE_ACTIVE, &_active_text);
+#endif
         scim_string_view_set_width_chars (SCIM_STRING_VIEW (_aux_area), 24);
         scim_string_view_set_draw_cursor (SCIM_STRING_VIEW (_aux_area), FALSE);
         scim_string_view_set_forward_event (SCIM_STRING_VIEW (_aux_area), TRUE);
@@ -742,18 +835,28 @@ ui_initialize (void)
         GtkWidget *lookup_table_parent;
         GtkWidget *image;
         GtkWidget *separator;
-        GtkRequisition size;
 
         if (_lookup_table_embedded) {
+#if GTK_CHECK_VERSION(3, 2, 0)
+            _lookup_table_window = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+#else
             _lookup_table_window = gtk_vbox_new (FALSE, 0);
+#endif
             gtk_box_pack_start (GTK_BOX (input_window_vbox), _lookup_table_window, TRUE, TRUE, 0);
             lookup_table_parent = _lookup_table_window;
+#if GTK_CHECK_VERSION(3, 2, 0)
+            separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+#else
             separator = gtk_hseparator_new ();
+#endif
             gtk_box_pack_start (GTK_BOX (lookup_table_parent), separator, FALSE, FALSE, 0);
         } else {
             _lookup_table_window = gtk_window_new (GTK_WINDOW_POPUP);
+#if GTK_CHECK_VERSION(3, 0, 0)
+            gtk_widget_override_background_color (_lookup_table_window, GTK_STATE_FLAG_NORMAL, &_normal_bg);
+#else
             gtk_widget_modify_bg (_lookup_table_window, GTK_STATE_NORMAL, &_normal_bg);
-            gtk_window_set_policy (GTK_WINDOW (_lookup_table_window), TRUE, TRUE, FALSE);
+#endif
             gtk_window_set_resizable (GTK_WINDOW (_lookup_table_window), FALSE);
             gtk_widget_add_events (_lookup_table_window,GDK_BUTTON_PRESS_MASK);
             gtk_widget_add_events (_lookup_table_window,GDK_BUTTON_RELEASE_MASK);
@@ -774,18 +877,34 @@ ui_initialize (void)
 
         //Vertical lookup table
         if (_lookup_table_vertical) {
+#if GTK_CHECK_VERSION(3, 2, 0)
+            vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+#else
             vbox = gtk_vbox_new (FALSE, 0);
+#endif
             gtk_container_add (GTK_CONTAINER (lookup_table_parent), vbox);
 
             //New table items
             for (int i=0; i<SCIM_LOOKUP_TABLE_MAX_PAGESIZE; ++i) {
                 _lookup_table_items [i] = scim_string_view_new ();
                 if (_default_font_desc)
+#if GTK_CHECK_VERSION(3, 0, 0)
+                    gtk_widget_override_font (_lookup_table_items [i], _default_font_desc);
+#else
                     gtk_widget_modify_font (_lookup_table_items [i], _default_font_desc);
+#endif
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+                gtk_widget_override_background_color (_lookup_table_items [i], GTK_STATE_FLAG_NORMAL, &_normal_bg);
+                gtk_widget_override_background_color (_lookup_table_items [i], GTK_STATE_FLAG_ACTIVE, &_active_bg);
+                gtk_widget_override_color (_lookup_table_items [i], GTK_STATE_FLAG_NORMAL, &_normal_text);
+                gtk_widget_override_color (_lookup_table_items [i], GTK_STATE_FLAG_ACTIVE, &_active_text);
+#else
                 gtk_widget_modify_base (_lookup_table_items [i], GTK_STATE_NORMAL, &_normal_bg);
                 gtk_widget_modify_base (_lookup_table_items [i], GTK_STATE_ACTIVE, &_active_bg);
                 gtk_widget_modify_text (_lookup_table_items [i], GTK_STATE_NORMAL, &_normal_text);
                 gtk_widget_modify_text (_lookup_table_items [i], GTK_STATE_ACTIVE, &_active_text);
+#endif
                 scim_string_view_set_width_chars (SCIM_STRING_VIEW (_lookup_table_items [i]), 80);
                 scim_string_view_set_has_frame (SCIM_STRING_VIEW (_lookup_table_items [i]), FALSE);
                 scim_string_view_set_forward_event (SCIM_STRING_VIEW (_lookup_table_items [i]), TRUE);
@@ -798,10 +917,18 @@ ui_initialize (void)
                 gtk_box_pack_start (GTK_BOX (vbox), _lookup_table_items [i], TRUE, TRUE, 0);
             }
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+            separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+#else
             separator = gtk_hseparator_new ();
+#endif
             gtk_box_pack_start (GTK_BOX (vbox), separator, FALSE, FALSE, 0);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+            hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
             hbox = gtk_hbox_new (FALSE, 0);
+#endif
             gtk_box_pack_start (GTK_BOX (vbox), hbox, TRUE, TRUE, 0);
 
             //New down button
@@ -823,16 +950,32 @@ ui_initialize (void)
                                 image);
 
         } else {
+#if GTK_CHECK_VERSION(3, 2, 0)
+            hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
             hbox = gtk_hbox_new (FALSE, 0);
+#endif
             gtk_container_add (GTK_CONTAINER (lookup_table_parent), hbox);
 
             _lookup_table_items [0] = scim_string_view_new ();
             if (_default_font_desc)
+#if GTK_CHECK_VERSION(3, 0, 0)
+                gtk_widget_override_font (_lookup_table_items [0], _default_font_desc);
+#else
                 gtk_widget_modify_font (_lookup_table_items [0], _default_font_desc);
+#endif
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+            gtk_widget_override_background_color (_lookup_table_items [0], GTK_STATE_FLAG_NORMAL, &_normal_bg);
+            gtk_widget_override_background_color (_lookup_table_items [0], GTK_STATE_FLAG_ACTIVE, &_active_bg);
+            gtk_widget_override_color (_lookup_table_items [0], GTK_STATE_FLAG_NORMAL, &_normal_text);
+            gtk_widget_override_color (_lookup_table_items [0], GTK_STATE_FLAG_ACTIVE, &_active_text);
+#else
             gtk_widget_modify_base (_lookup_table_items [0], GTK_STATE_NORMAL, &_normal_bg);
             gtk_widget_modify_base (_lookup_table_items [0], GTK_STATE_ACTIVE, &_active_bg);
             gtk_widget_modify_text (_lookup_table_items [0], GTK_STATE_NORMAL, &_normal_text);
             gtk_widget_modify_text (_lookup_table_items [0], GTK_STATE_ACTIVE, &_active_text);
+#endif
             scim_string_view_set_forward_event (SCIM_STRING_VIEW (_lookup_table_items [0]), TRUE);
             scim_string_view_set_auto_resize (SCIM_STRING_VIEW (_lookup_table_items [0]), TRUE);
             scim_string_view_set_has_frame (SCIM_STRING_VIEW (_lookup_table_items [0]), FALSE);
@@ -843,7 +986,11 @@ ui_initialize (void)
                             0);
             gtk_box_pack_start (GTK_BOX (hbox), _lookup_table_items [0], TRUE, TRUE, 0);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+            separator = gtk_separator_new (GTK_ORIENTATION_VERTICAL);
+#else
             separator = gtk_vseparator_new ();
+#endif
             gtk_box_pack_start (GTK_BOX (hbox), separator, FALSE, FALSE, 0);
 
             //New left button
@@ -869,14 +1016,26 @@ ui_initialize (void)
         }
 
         gtk_button_set_relief (GTK_BUTTON (_lookup_table_up_button), GTK_RELIEF_NONE);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_widget_override_background_color (_lookup_table_up_button, GTK_STATE_FLAG_ACTIVE, &_normal_bg);
+        gtk_widget_override_background_color (_lookup_table_up_button, GTK_STATE_FLAG_INSENSITIVE, &_normal_bg);
+        gtk_widget_override_background_color (_lookup_table_up_button, GTK_STATE_FLAG_PRELIGHT, &_normal_bg);
+#else
         gtk_widget_modify_bg (_lookup_table_up_button, GTK_STATE_ACTIVE, &_normal_bg);
         gtk_widget_modify_bg (_lookup_table_up_button, GTK_STATE_INSENSITIVE, &_normal_bg);
         gtk_widget_modify_bg (_lookup_table_up_button, GTK_STATE_PRELIGHT, &_normal_bg);
+#endif
 
         gtk_button_set_relief (GTK_BUTTON (_lookup_table_down_button), GTK_RELIEF_NONE);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_widget_override_background_color (_lookup_table_down_button, GTK_STATE_FLAG_ACTIVE, &_normal_bg);
+        gtk_widget_override_background_color (_lookup_table_down_button, GTK_STATE_FLAG_INSENSITIVE, &_normal_bg);
+        gtk_widget_override_background_color (_lookup_table_down_button, GTK_STATE_FLAG_PRELIGHT, &_normal_bg);
+#else
         gtk_widget_modify_bg (_lookup_table_down_button, GTK_STATE_ACTIVE, &_normal_bg);
         gtk_widget_modify_bg (_lookup_table_down_button, GTK_STATE_INSENSITIVE, &_normal_bg);
         gtk_widget_modify_bg (_lookup_table_down_button, GTK_STATE_PRELIGHT, &_normal_bg);
+#endif
 
         if (!_lookup_table_embedded)
             gtk_window_move (GTK_WINDOW (_lookup_table_window), ui_screen_width (), ui_screen_height ());
@@ -892,7 +1051,6 @@ ui_initialize (void)
         GtkWidget *image;
 
         _toolbar_window = gtk_window_new (GTK_WINDOW_POPUP);
-        gtk_window_set_policy (GTK_WINDOW (_toolbar_window), TRUE, TRUE, FALSE);
         gtk_window_set_resizable (GTK_WINDOW (_toolbar_window), FALSE);
         gtk_widget_add_events (_toolbar_window,GDK_BUTTON_PRESS_MASK);
         gtk_widget_add_events (_toolbar_window,GDK_BUTTON_RELEASE_MASK);
@@ -908,7 +1066,11 @@ ui_initialize (void)
         gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_ETCHED_OUT);
         gtk_container_add (GTK_CONTAINER (_toolbar_window), frame);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+        hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
         hbox = gtk_hbox_new (FALSE, 0);
+#endif
         gtk_container_add (GTK_CONTAINER (frame), hbox);
 
         //New trademark pixmap
@@ -938,7 +1100,11 @@ ui_initialize (void)
         }
 
         // Put all properties here
+#if GTK_CHECK_VERSION(3, 2, 0)
+        _client_properties_area = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
         _client_properties_area = gtk_hbox_new (FALSE, 0);
+#endif
         gtk_box_pack_start (GTK_BOX (hbox), _client_properties_area, TRUE, TRUE, 0);
         gtk_widget_show (_client_properties_area);
 
@@ -976,43 +1142,49 @@ ui_initialize (void)
 
     // Create help window
     {
-        GtkWidget *frame;
-        GtkWidget *vbox;
-
         _help_dialog = gtk_dialog_new_with_buttons (_("SCIM Help"),
                                 NULL,
                                 GtkDialogFlags (0),
-                                GTK_STOCK_OK,
+                                _("_OK"),
                                 GTK_RESPONSE_OK,
                                 NULL);
 
-        g_signal_connect_swapped (GTK_OBJECT (_help_dialog), 
-                                  "response", 
+#if GTK_CHECK_VERSION(3, 0, 0)
+        g_signal_connect_swapped (GTK_WIDGET (_help_dialog),
+                                  "response",
+                                  G_CALLBACK (gtk_widget_hide),
+                                  GTK_WIDGET (_help_dialog));
+#else
+        g_signal_connect_swapped (GTK_OBJECT (_help_dialog),
+                                  "response",
                                   G_CALLBACK (gtk_widget_hide),
                                   GTK_OBJECT (_help_dialog));
+#endif
 
-        g_signal_connect_swapped (GTK_OBJECT (_help_dialog), 
-                                  "delete_event", 
+#if GTK_CHECK_VERSION(3, 0, 0)
+        g_signal_connect_swapped (GTK_WIDGET (_help_dialog),
+                                  "delete_event",
+                                  G_CALLBACK (gtk_widget_hide_on_delete),
+                                  GTK_WIDGET (_help_dialog));
+#else
+        g_signal_connect_swapped (GTK_OBJECT (_help_dialog),
+                                  "delete_event",
                                   G_CALLBACK (gtk_widget_hide_on_delete),
                                   GTK_OBJECT (_help_dialog));
-
-        frame = gtk_frame_new (_("Smart Common Input Method"));
-
-        gtk_box_pack_start (GTK_BOX (GTK_DIALOG (_help_dialog)->vbox), frame, TRUE, TRUE, 0);
-        gtk_widget_show (frame);
-
-        vbox = gtk_vbox_new (FALSE, 8);
-        gtk_container_add (GTK_CONTAINER (frame), vbox);
-        gtk_widget_show (vbox);
+#endif
 
         _help_scroll = gtk_scrolled_window_new (NULL, NULL);
         gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (_help_scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
-        gtk_box_pack_start (GTK_BOX (vbox), _help_scroll, TRUE, TRUE, 0);
+        gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (_help_dialog))), _help_scroll, TRUE, TRUE, 0);
         gtk_widget_show (_help_scroll);
 
         _help_area = gtk_label_new ("");
         gtk_label_set_justify (GTK_LABEL (_help_area), GTK_JUSTIFY_LEFT);
+#if GTK_CHECK_VERSION(3, 8, 0)
+        gtk_container_add (GTK_CONTAINER (_help_scroll), _help_area);
+#else
         gtk_scrolled_window_add_with_viewport (GTK_SCROLLED_WINDOW (_help_scroll), _help_area);
+#endif
         gtk_widget_show (_help_area);
     }
 
@@ -1037,8 +1209,19 @@ ui_initialize (void)
     }
 
     //Init timeout callback
+    if (_toolbar_hide_timeout != 0) {
+        g_source_remove (_toolbar_hide_timeout);
+        _toolbar_hide_timeout = 0;
+
+    }
     if (_toolbar_always_show && _toolbar_hide_timeout_max > 0) {
-        _toolbar_hide_timeout = gtk_timeout_add (1000, ui_hide_window_timeout_cb, NULL);
+        _toolbar_hide_timeout =
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gdk_threads_add_timeout
+#else
+        g_timeout_add
+#endif
+            (1000, ui_hide_window_timeout_cb, NULL);
         g_signal_connect (G_OBJECT (_toolbar_window), "enter-notify-event",
                           G_CALLBACK (ui_toolbar_window_crossing_cb),
                           GINT_TO_POINTER (0));
@@ -1049,34 +1232,53 @@ ui_initialize (void)
 
     // Init the tooltips
     {
+#if GTK_CHECK_VERSION(2, 12, 0)
+#else
         _tooltips = gtk_tooltips_new ();
 
         gtk_tooltips_set_delay (_tooltips, 1000);
+#endif
 
         if (_window_stick_button)
+#if GTK_CHECK_VERSION(2, 12, 0)
+            gtk_widget_set_tooltip_text (_window_stick_button,
+                                  _("Stick/unstick the input window and the toolbar."));
+#else
             gtk_tooltips_set_tip (_tooltips, _window_stick_button,
                                   _("Stick/unstick the input window and the toolbar."),
                                   NULL);
+#endif
 
         if (_help_button)
+#if GTK_CHECK_VERSION(2, 12, 0)
+            gtk_widget_set_tooltip_text (_help_button,
+                                  _("Show a brief help about SCIM and the current input method."));
+#else
             gtk_tooltips_set_tip (_tooltips, _help_button,
                                   _("Show a brief help about SCIM and the current input method."),
-                                  NULL);
+#endif
 
         if (_menu_button)
+#if GTK_CHECK_VERSION(2, 12, 0)
+            gtk_widget_set_tooltip_text (_menu_button,
+                                  _("Show command menu."));
+#else
             gtk_tooltips_set_tip (_tooltips, _menu_button,
                                   _("Show command menu."),
                                   NULL);
+#endif
     }
 
 #ifdef GDK_WINDOWING_X11
     // Add an event filter function to observe X root window's properties.
     GdkWindow *root_window = gdk_get_default_root_window ();
-#if GDK_MULTIHEAD_SAFE
+    GdkEventMask event_mask;
+#if GTK_CHECK_VERSION(2, 2, 0)
     if (_current_screen)
         root_window = gdk_screen_get_root_window (_current_screen);
 #endif
-    gdk_window_set_events (root_window, (GdkEventMask)GDK_PROPERTY_NOTIFY);
+    event_mask = (GdkEventMask) (gdk_window_get_events (root_window) | GDK_PROPERTY_NOTIFY);
+    gdk_window_set_events (root_window, event_mask);
     gdk_window_add_filter (root_window, ui_event_filter, NULL);
 #endif
 
@@ -1097,13 +1299,17 @@ ui_settle_input_window (bool relative, bool force)
     GtkRequisition ws;
     gint spot_x, spot_y;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_widget_get_preferred_size (_input_window, &ws, NULL);
+#else
     gtk_widget_size_request (_input_window, &ws);
+#endif
 
     if (!relative) {
-        spot_x = _spot_location_x; 
-        spot_y = _spot_location_y; 
+        spot_x = _spot_location_x;
+        spot_y = _spot_location_y;
     } else {
-        spot_x = _input_window_x; 
+        spot_x = _input_window_x;
         spot_y = _input_window_y;
     }
 
@@ -1141,8 +1347,13 @@ ui_settle_lookup_table_window(bool force)
     GtkRequisition iws;
     GtkRequisition ws;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_widget_get_preferred_size (_input_window, &iws, NULL);
+    gtk_widget_get_preferred_size (_lookup_table_window, &ws, NULL);
+#else
     gtk_widget_size_request (_input_window, &iws);
     gtk_widget_size_request (_lookup_table_window, &ws);
+#endif
 
     pos_x = _input_window_x;
     pos_y = _input_window_y + iws.height + 8;
@@ -1184,12 +1395,20 @@ ui_settle_toolbar_window (bool force)
     GtkRequisition ws;
     gint pos_x, pos_y;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_widget_get_preferred_size (_toolbar_window, &ws, NULL);
+#else
     gtk_widget_size_request (_toolbar_window, &ws);
+#endif
 
     pos_x = _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_POS_X),
                            workarea_x + workarea_width - ws.width);
     pos_y = _config->read (String (SCIM_CONFIG_PANEL_GTK_TOOLBAR_POS_Y),
                            workarea_y + workarea_height - ws.height);
+    if (_multi_monitors) {
+       pos_x = -1;
+       pos_y = -1;
+    }
     if (pos_x == -1 && pos_y == -1) {
         pos_x = workarea_x + workarea_width  - ws.width;
         pos_y = workarea_y + workarea_height - ws.height;
@@ -1218,12 +1437,72 @@ ui_settle_toolbar_window (bool force)
     }
 }
 
+static bool
+ui_get_screen_rect (GdkRectangle &rect)
+{
+#if GTK_CHECK_VERSION(2, 2, 0)
+	GdkWindow * active_window;
+    int index;
+
+    if (_current_screen)
+    {
+        if ( gdk_screen_get_n_monitors (_current_screen) > 1)
+        {
+            _multi_monitors = true;
+            active_window = gdk_screen_get_active_window(_current_screen);
+            index = gdk_screen_get_monitor_at_window(_current_screen, active_window);
+            gdk_screen_get_monitor_geometry(_current_screen, index, &rect);
+            return TRUE;
+        }
+    }
+#endif
+    return FALSE;
+}
+
+static int
+ui_multi_monitor_width ()
+{
+#if GTK_CHECK_VERSION(2, 2, 0)
+	GdkRectangle rect;
+
+    if (_current_screen)
+    {
+        if ( ui_get_screen_rect (rect) )
+        {
+            return rect.x + rect.width;
+        }
+
+        return gdk_screen_get_width (_current_screen);
+    }
+#endif
+    return 0;
+}
+
+static int
+ui_multi_monitor_height ()
+{
+#if GTK_CHECK_VERSION(2, 2, 0)
+	GdkRectangle rect;
+
+    if (_current_screen)
+    {
+        if ( ui_get_screen_rect (rect) )
+        {
+            return rect.y + rect.height;
+        }
+
+        return gdk_screen_get_height (_current_screen);
+    }
+#endif
+    return 0;
+}
+
 static int
 ui_screen_width (void)
 {
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
     if (_current_screen)
-        return gdk_screen_get_width (_current_screen);
+        return ui_multi_monitor_width ();
 #endif
     return gdk_screen_width ();
 }
@@ -1231,9 +1510,9 @@ ui_screen_width (void)
 static int
 ui_screen_height (void)
 {
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
     if (_current_screen)
-        return gdk_screen_get_height (_current_screen);
+        return ui_multi_monitor_height ();
 #endif
     return gdk_screen_height ();
 }
@@ -1248,7 +1527,7 @@ ui_get_workarea (int &x, int &y, int &width, int &height)
     gint format, length, current_desktop = 0;
     guchar *data;
 
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
     if (_current_screen)
         root_window = gdk_screen_get_root_window (_current_screen);
 #endif
@@ -1283,7 +1562,7 @@ ui_get_workarea (int &x, int &y, int &width, int &height)
     }
 }
 
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
 static void
 ui_switch_screen (GdkScreen *screen)
 {
@@ -1312,9 +1591,9 @@ ui_switch_screen (GdkScreen *screen)
         }
 
 #if ENABLE_TRAY_ICON
-        if (_tray_icon) {
-            gtk_window_set_screen (GTK_WINDOW (_tray_icon), screen);
-        }
+        // if (_tray_icon) {
+        //     gtk_window_set_screen (GTK_WINDOW (_tray_icon), screen);
+        // }
 #endif
 
         if (_help_dialog) {
@@ -1323,9 +1602,11 @@ ui_switch_screen (GdkScreen *screen)
 
 #ifdef GDK_WINDOWING_X11
         GdkWindow *root_window = gdk_get_default_root_window ();
+        GdkEventMask event_mask;
         if (_current_screen)
             root_window = gdk_screen_get_root_window (_current_screen);
-        gdk_window_set_events (root_window, (GdkEventMask)GDK_PROPERTY_NOTIFY);
+        event_mask = (GdkEventMask) (gdk_window_get_events (root_window) | GDK_PROPERTY_NOTIFY);
+        gdk_window_set_events (root_window, event_mask);
         gdk_window_add_filter (root_window, ui_event_filter, NULL);
 #endif
 
@@ -1337,65 +1618,84 @@ ui_switch_screen (GdkScreen *screen)
 #endif
 
 #if ENABLE_TRAY_ICON
-static gboolean
-ui_tray_icon_expose_event_cb (GtkWidget *widget, GdkEventExpose *event)
-{
-    gdk_window_clear_area (widget->window, event->area.x, event->area.y,
-                           event->area.width, event->area.height);
-    return FALSE;
-}
-
-static void
-ui_tray_icon_style_set_cb (GtkWidget *widget, GtkStyle *previous_style)
-{
-    gdk_window_set_back_pixmap (widget->window, NULL, TRUE);
-}
-
-static void
-ui_tray_icon_realize_cb (GtkWidget *widget)
-{
-    if (GTK_WIDGET_NO_WINDOW (widget) || GTK_WIDGET_APP_PAINTABLE (widget))
-        return;
-
-    gtk_widget_set_app_paintable (widget, TRUE);
-    gtk_widget_set_double_buffered (widget, FALSE);
-    gdk_window_set_back_pixmap (widget->window, NULL, TRUE);
-    g_signal_connect (widget, "expose_event",
-                      G_CALLBACK (ui_tray_icon_expose_event_cb), NULL);
-    g_signal_connect_after (widget, "style_set",
-                            G_CALLBACK (ui_tray_icon_style_set_cb), NULL);
-}
+// static gboolean
+// ui_tray_icon_expose_event_cb (GtkWidget *widget, GdkEventExpose *event)
+// {
+//     gdk_window_clear_area (widget->window, event->area.x, event->area.y,
+//                            event->area.width, event->area.height);
+//     return FALSE;
+// }
+//
+// static void
+// ui_tray_icon_style_set_cb (GtkWidget *widget, GtkStyle *previous_style)
+// {
+//     gdk_window_set_back_pixmap (widget->window, NULL, TRUE);
+// }
+//
+// static void
+// ui_tray_icon_realize_cb (GtkWidget *widget)
+// {
+// #if GTK_CHECK_VERSION(2, 18, 0)
+//     if (!gtk_widget_get_has_window (widget) || gtk_widget_get_app_paintable (widget))
+// #else
+//     if (GTK_WIDGET_NO_WINDOW (widget) || GTK_WIDGET_APP_PAINTABLE (widget))
+// #endif
+//         return;
+//
+//     gtk_widget_set_app_paintable (widget, TRUE);
+//     gtk_widget_set_double_buffered (widget, FALSE);
+//     gdk_window_set_back_pixmap (widget->window, NULL, TRUE);
+//     g_signal_connect (widget, "expose_event",
+//                       G_CALLBACK (ui_tray_icon_expose_event_cb), NULL);
+//     g_signal_connect_after (widget, "style_set",
+//                             G_CALLBACK (ui_tray_icon_style_set_cb), NULL);
+// }
 
 static gboolean
 ui_create_tray_icon_when_idle (gpointer data)
 {
     GtkWidget *image;
 
-    _tray_icon = scim_tray_icon_new ("SCIM Tray Icon");
-    g_signal_connect (G_OBJECT (_tray_icon), "realize",
-                      G_CALLBACK (ui_tray_icon_realize_cb), NULL);
+    // TODO use GtkNotification?
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    _tray_icon = gtk_status_icon_new_from_file (SCIM_KEYBOARD_ICON_FILE);
+    G_GNUC_END_IGNORE_DEPRECATIONS
+    // g_signal_connect (G_OBJECT (_tray_icon), "realize",
+    //                   G_CALLBACK (ui_tray_icon_realize_cb), NULL);
 
-    _tray_icon_destroy_signal_id = 
-    g_signal_connect (G_OBJECT (_tray_icon), "destroy",
-                      G_CALLBACK (ui_tray_icon_destroy_cb),
+    // _tray_icon_destroy_signal_id =
+    // g_signal_connect (G_OBJECT (_tray_icon), "destroy",
+    //                   G_CALLBACK (ui_tray_icon_destroy_cb),
+    //                   0);
+
+    // image = ui_create_icon (SCIM_KEYBOARD_ICON_FILE,
+    //                         NULL,
+    //                         TRAY_ICON_SIZE,
+    //                         TRAY_ICON_SIZE,
+    //                         true);
+
+    // _tray_icon_factory_button = gtk_event_box_new ();
+    // g_signal_connect (G_OBJECT (_tray_icon_factory_button), "realize",
+    //                   G_CALLBACK (ui_tray_icon_realize_cb), NULL);
+    // gtk_container_add (GTK_CONTAINER (_tray_icon_factory_button), image);
+    // gtk_container_add (GTK_CONTAINER (_tray_icon), _tray_icon_factory_button);
+
+
+    // g_signal_connect (G_OBJECT (_tray_icon_factory_button), "button-release-event",
+    //                   G_CALLBACK (ui_factory_button_click_cb),
+    //                   0);
+
+    g_signal_connect (G_OBJECT (_tray_icon), "popup-menu",
+                      G_CALLBACK (ui_tray_icon_popup_menu_cb),
                       0);
 
-    image = ui_create_icon (SCIM_KEYBOARD_ICON_FILE,
-                            NULL,
-                            TRAY_ICON_SIZE,
-                            TRAY_ICON_SIZE,
-                            true);
-
-    _tray_icon_factory_button = gtk_event_box_new ();
-    g_signal_connect (G_OBJECT (_tray_icon_factory_button), "realize",
-                      G_CALLBACK (ui_tray_icon_realize_cb), NULL);
-    gtk_container_add (GTK_CONTAINER (_tray_icon_factory_button), image);
-    gtk_container_add (GTK_CONTAINER (_tray_icon), _tray_icon_factory_button);
-    g_signal_connect (G_OBJECT (_tray_icon_factory_button), "button-release-event",
-                      G_CALLBACK (ui_factory_button_click_cb),
+    g_signal_connect (G_OBJECT (_tray_icon), "activate",
+                      G_CALLBACK (ui_tray_icon_activate_cb),
                       0);
 
-    gtk_widget_show_all (GTK_WIDGET (_tray_icon));
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    gtk_status_icon_set_visible (_tray_icon, TRUE);
+    G_GNUC_END_IGNORE_DEPRECATIONS
 
     return FALSE;
 }
@@ -1424,13 +1724,21 @@ ui_create_label (const String   &name,
                  bool            show_icon_only,
                  bool            force_icon)
 {
+#if GTK_CHECK_VERSION(3, 2, 0)
+    GtkWidget * hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
     GtkWidget * hbox = gtk_hbox_new (FALSE, 0);
+#endif
     GtkWidget * label = gtk_label_new (name.c_str ());
 
     gint width, height;
 
     if (_default_font_desc)
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_widget_override_font (label, _default_font_desc);
+#else
         gtk_widget_modify_font (label, _default_font_desc);
+#endif
 
     gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
 
@@ -1499,7 +1807,7 @@ ui_create_icon (const String  &iconfile,
         GtkWidget *icon = gtk_image_new_from_pixbuf (pixbuf);
         gtk_widget_show (icon);
 
-        gdk_pixbuf_unref (pixbuf);
+        g_object_unref (pixbuf);
 
         return icon;
     }
@@ -1590,22 +1898,30 @@ ui_create_factory_menu_entry (const PanelFactoryInfo &info,
     GtkWidget *icon_image;
     String text, tooltip;
 
-    if (show_lang && !show_name) {
-        text = scim_get_language_name (info.lang);
-        tooltip = info.name;
-    } else if (!show_lang && show_name) {
+    if ((!show_lang && show_name) || (show_lang && !show_name && (info.lang == "C" || info.lang == "~other"))) {
         text = info.name;
         tooltip = "";
+    } else if (show_lang && !show_name) {
+        text = scim_get_language_name (info.lang);
+        tooltip = info.name;
     } else {
         text = scim_get_language_name (info.lang) + " - " + info.name;
         tooltip = "";
     }
 
-    menu_item = gtk_image_menu_item_new_with_label (text.c_str ());
+    menu_item =
+#if GTK_CHECK_VERSION(3, 10, 0)
+        gtk_menu_item_new_with_label
+#else
+        gtk_image_menu_item_new_with_label
+#endif
+            (text.c_str ());
     gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
+#if !GTK_CHECK_VERSION(3, 10, 0)
     icon_image = ui_create_icon (info.icon, NULL, width, height, false);
     if (icon_image)
         gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item), icon_image);
+#endif
 
     g_signal_connect (G_OBJECT (menu_item), "activate",
                       G_CALLBACK (ui_factory_menu_activate_cb),
@@ -1615,7 +1931,11 @@ ui_create_factory_menu_entry (const PanelFactoryInfo &info,
     gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
 
     if (tooltip != "")
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (menu_item, tooltip.c_str ());
+#else
         gtk_tooltips_set_tip (_tooltips, menu_item, tooltip.c_str (), NULL);
+#endif
 
     return menu_item;
 }
@@ -1636,7 +1956,11 @@ ui_help_button_click_cb (GtkButton *button,
 {
     SCIM_DEBUG_MAIN (3) << "  ui_help_button_click_cb...\n";
 
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (gtk_widget_get_visible (_help_dialog)) {
+#else
     if (GTK_WIDGET_VISIBLE (_help_dialog)) {
+#endif
         gtk_widget_hide (_help_dialog);
     } else {
         action_request_help ();
@@ -1683,6 +2007,23 @@ ui_factory_button_click_cb (GtkWidget *button,
         action_show_command_menu ();
 
     return FALSE;
+}
+
+static void
+ui_tray_icon_popup_menu_cb (GtkStatusIcon *status_icon, guint button,
+    guint activate_time, gpointer user_data)
+{
+    _tray_icon_clicked = true;
+    _tray_icon_clicked_time = activate_time;
+    action_show_command_menu ();
+}
+
+static void
+ui_tray_icon_activate_cb (GtkStatusIcon *status_icon, gpointer user_data)
+{
+    _tray_icon_clicked = true;
+    _tray_icon_clicked_time = gtk_get_current_event_time ();
+    _panel_agent->request_factory_menu ();
 }
 
 static void
@@ -1769,7 +2110,7 @@ ui_input_window_motion_cb (GtkWidget *window,
     if ((event->state & (GDK_BUTTON1_MASK | GDK_BUTTON2_MASK | GDK_BUTTON3_MASK)) != 0 &&
         _input_window_draging) {
         gtk_window_get_position (GTK_WINDOW (window), &pos_x, &pos_y);
-        gtk_window_move (GTK_WINDOW (window), 
+        gtk_window_move (GTK_WINDOW (window),
             pos_x + ((gint) event->x_root - _input_window_drag_x),
             pos_y + ((gint) event->y_root - _input_window_drag_y));
 
@@ -1790,6 +2131,15 @@ ui_input_window_click_cb (GtkWidget *window,
     static gulong motion_handler;
     GdkCursor *cursor;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    GdkDisplay    *display;
+    GdkDevice     *pointer;
+    GdkDeviceManager *device_manager;
+    display = gdk_window_get_display (gtk_widget_get_window (window));
+    device_manager = gdk_display_get_device_manager (display);
+    pointer = gdk_device_manager_get_client_pointer (device_manager);
+#endif
+
     if (click_type == 0) {
         if (_input_window_draging)
             return FALSE;
@@ -1804,19 +2154,34 @@ ui_input_window_click_cb (GtkWidget *window,
         _input_window_drag_y = (gint) event->y_root;
 
         cursor = gdk_cursor_new (GDK_TOP_LEFT_ARROW);
-    
+
         // Grab the cursor to prevent losing events.
+#if GTK_CHECK_VERSION(3, 0, 0)
+
+        /* FIXME Not sure if report to GDK_OWNERSHIP_WINDOW
+           or GDK_OWNERSHIP_APPLICATION */
+        gdk_device_grab (pointer, gtk_widget_get_window (window),
+                         GDK_OWNERSHIP_WINDOW, TRUE,
+                         GdkEventMask (GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK),
+                         cursor, event->time);
+        g_object_unref (cursor);
+#else
         gdk_pointer_grab (window->window, TRUE,
                           (GdkEventMask) (GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK),
                           NULL, cursor, event->time);
         gdk_cursor_unref (cursor);
+#endif
         return TRUE;
     } else if (click_type == 1) {
         if (!_input_window_draging)
             return FALSE;
 
         g_signal_handler_disconnect (G_OBJECT (window), motion_handler);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_device_ungrab (pointer, event->time);
+#else
         gdk_pointer_ungrab (event->time);
+#endif
         _input_window_draging = FALSE;
 
         gtk_window_get_position (GTK_WINDOW (window), &_input_window_x, &_input_window_y);
@@ -1837,7 +2202,7 @@ ui_toolbar_window_crossing_cb (GtkWidget        *window,
 
     int crossing_type = GPOINTER_TO_INT (user_data);
 
-    // 0 == enter, otherwise leave 
+    // 0 == enter, otherwise leave
     if (crossing_type == 0) {
         if (_toolbar_hidden) {
             if (_window_stick_button)
@@ -1875,7 +2240,7 @@ ui_toolbar_window_motion_cb (GtkWidget *window,
     if ((event->state & (GDK_BUTTON1_MASK | GDK_BUTTON2_MASK | GDK_BUTTON3_MASK)) != 0 &&
         _toolbar_window_draging) {
         gtk_window_get_position (GTK_WINDOW (window), &pos_x, &pos_y);
-        gtk_window_move (GTK_WINDOW (window), 
+        gtk_window_move (GTK_WINDOW (window),
             pos_x + ((gint) event->x_root - _toolbar_window_drag_x),
             pos_y + ((gint) event->y_root - _toolbar_window_drag_y));
 
@@ -1896,6 +2261,15 @@ ui_toolbar_window_click_cb (GtkWidget *window,
     static gulong motion_handler;
     GdkCursor *cursor;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    GdkDisplay    *display;
+    GdkDevice     *pointer;
+    GdkDeviceManager *device_manager;
+    display = gdk_window_get_display (gtk_widget_get_window (window));
+    device_manager = gdk_display_get_device_manager (display);
+    pointer = gdk_device_manager_get_client_pointer (device_manager);
+#endif
+
     if (click_type == 0 && event->button <= 1) {
         if (_toolbar_window_draging)
             return FALSE;
@@ -1912,17 +2286,32 @@ ui_toolbar_window_click_cb (GtkWidget *window,
         cursor = gdk_cursor_new (GDK_TOP_LEFT_ARROW);
 
         // Grab the cursor to prevent losing events.
+#if GTK_CHECK_VERSION(3, 0, 0)
+
+        /* FIXME Not sure if report to GDK_OWNERSHIP_WINDOW
+           or GDK_OWNERSHIP_APPLICATION */
+        gdk_device_grab (pointer, gtk_widget_get_window (window),
+                         GDK_OWNERSHIP_WINDOW, TRUE,
+                         GdkEventMask (GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK),
+                         cursor, event->time);
+        g_object_unref (cursor);
+#else
         gdk_pointer_grab (window->window, TRUE,
                           (GdkEventMask) (GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK),
                           NULL, cursor, event->time);
         gdk_cursor_unref (cursor);
+#endif
         return TRUE;
     } else if (click_type == 1 && event->button <= 1) {
         if (!_toolbar_window_draging)
             return FALSE;
 
         g_signal_handler_disconnect (G_OBJECT (window), motion_handler);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_device_ungrab (pointer, event->time);
+#else
         gdk_pointer_ungrab (event->time);
+#endif
         _toolbar_window_draging = FALSE;
 
         gint pos_x, pos_y;
@@ -1931,6 +2320,10 @@ ui_toolbar_window_click_cb (GtkWidget *window,
 
         if (!_config.null () &&
             (_toolbar_window_x != pos_x || _toolbar_window_y != pos_y)) {
+            if (_multi_monitors) {
+               pos_x = -1;
+               pos_y = -1;
+            }
             _config->write (
                 SCIM_CONFIG_PANEL_GTK_TOOLBAR_POS_X, pos_x);
             _config->write (
@@ -1957,7 +2350,7 @@ ui_lookup_table_window_motion_cb (GtkWidget      *window,
     if ((event->state & (GDK_BUTTON1_MASK | GDK_BUTTON2_MASK | GDK_BUTTON3_MASK)) != 0 &&
         _lookup_table_window_draging) {
         gtk_window_get_position (GTK_WINDOW (window), &pos_x, &pos_y);
-        gtk_window_move (GTK_WINDOW (window), 
+        gtk_window_move (GTK_WINDOW (window),
             pos_x + ((gint) event->x_root - _lookup_table_window_drag_x),
             pos_y + ((gint) event->y_root - _lookup_table_window_drag_y));
 
@@ -1978,6 +2371,15 @@ ui_lookup_table_window_click_cb (GtkWidget *window,
     static gulong motion_handler;
     GdkCursor *cursor;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    GdkDisplay    *display;
+    GdkDevice     *pointer;
+    GdkDeviceManager *device_manager;
+    display = gdk_window_get_display (gtk_widget_get_window (window));
+    device_manager = gdk_display_get_device_manager (display);
+    pointer = gdk_device_manager_get_client_pointer (device_manager);
+#endif
+
     if (click_type == 0) {
         if (_lookup_table_window_draging)
             return FALSE;
@@ -1992,19 +2394,34 @@ ui_lookup_table_window_click_cb (GtkWidget *window,
         _lookup_table_window_drag_y = (gint) event->y_root;
 
         cursor = gdk_cursor_new (GDK_TOP_LEFT_ARROW);
-    
+
         // Grab the cursor to prevent losing events.
+#if GTK_CHECK_VERSION(3, 0, 0)
+
+        /* FIXME Not sure if report to GDK_OWNERSHIP_WINDOW
+           or GDK_OWNERSHIP_APPLICATION */
+        gdk_device_grab (pointer, gtk_widget_get_window (window),
+                         GDK_OWNERSHIP_WINDOW, TRUE,
+                         GdkEventMask (GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK),
+                         cursor, event->time);
+        g_object_unref (cursor);
+#else
         gdk_pointer_grab (window->window, TRUE,
                           (GdkEventMask) (GDK_BUTTON_RELEASE_MASK | GDK_POINTER_MOTION_MASK),
                           NULL, cursor, event->time);
         gdk_cursor_unref (cursor);
+#endif
         return TRUE;
     } else if (click_type == 1) {
         if (!_lookup_table_window_draging)
             return FALSE;
 
         g_signal_handler_disconnect (G_OBJECT (window), motion_handler);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdk_device_ungrab (pointer, event->time);
+#else
         gdk_pointer_ungrab (event->time);
+#endif
         _lookup_table_window_draging = FALSE;
 
         gtk_window_get_position (GTK_WINDOW (window), &_lookup_table_window_x, &_lookup_table_window_y);
@@ -2018,10 +2435,14 @@ ui_lookup_table_window_click_cb (GtkWidget *window,
 static gboolean
 ui_hide_window_timeout_cb (gpointer data)
 {
+#if !GTK_CHECK_VERSION(2, 12, 0)
     gdk_threads_enter ();
+#endif
 
     if (!_toolbar_always_show) {
+#if !GTK_CHECK_VERSION(2, 12, 0)
         gdk_threads_leave ();
+#endif
         return TRUE;
     }
 
@@ -2029,7 +2450,9 @@ ui_hide_window_timeout_cb (gpointer data)
         _toolbar_window_draging || _toolbar_hidden ||
         ui_any_menu_activated ()) {
         _toolbar_hide_timeout_count = 0;
+#if !GTK_CHECK_VERSION(2, 12, 0)
         gdk_threads_leave ();
+#endif
         return TRUE;
     }
 
@@ -2057,7 +2480,9 @@ ui_hide_window_timeout_cb (gpointer data)
         ui_settle_toolbar_window ();
     }
 
+#if !GTK_CHECK_VERSION(2, 12, 0)
     gdk_threads_leave ();
+#endif
     return TRUE;
 }
 
@@ -2066,9 +2491,15 @@ ui_can_hide_input_window (void)
 {
     if (!_panel_is_on) return true;
 
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (gtk_widget_get_visible (_preedit_area) ||
+        gtk_widget_get_visible (_aux_area) ||
+        (_lookup_table_embedded && gtk_widget_get_visible (_lookup_table_window)))
+#else
     if (GTK_WIDGET_VISIBLE (_preedit_area) ||
         GTK_WIDGET_VISIBLE (_aux_area) ||
         (_lookup_table_embedded && GTK_WIDGET_VISIBLE (_lookup_table_window)))
+#endif
         return false;
     return true;
 }
@@ -2091,7 +2522,11 @@ ui_show_help (const String &help)
 
     gtk_label_set_text (GTK_LABEL (_help_area), help.c_str ());
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+    gtk_widget_get_preferred_size (_help_area, &size, NULL);
+#else
     gtk_widget_size_request (_help_area, &size);
+#endif
 
     if (size.width > ui_screen_width ()/2) {
         size.width = ui_screen_width ()/2;
@@ -2150,7 +2585,11 @@ create_pango_attrlist (const String        &mbs,
                     attr->end_index = end_index;
                     pango_attr_list_insert (attrlist, attr);
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+                    attr = pango_attr_background_new (65536*_active_bg.red, 65536*_active_bg.green, 65536*_active_bg.blue);
+#else
                     attr = pango_attr_background_new (_active_bg.red, _active_bg.green, _active_bg.blue);
+#endif
                     attr->start_index = start_index;
                     attr->end_index = end_index;
                     pango_attr_list_insert (attrlist, attr);
@@ -2217,7 +2656,11 @@ static void
 ui_command_menu_help_activate_cb (GtkMenuItem *item,
                                   gpointer     user_data)
 {
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (gtk_widget_get_visible (_help_dialog)) {
+#else
     if (GTK_WIDGET_VISIBLE (_help_dialog)) {
+#endif
         gtk_widget_hide (_help_dialog);
     } else {
         action_request_help ();
@@ -2243,19 +2686,19 @@ ui_command_menu_deactivate_cb (GtkWidget   *item,
 }
 
 #if ENABLE_TRAY_ICON
-static void
-ui_tray_icon_destroy_cb (GtkObject      *object,
-                         gpointer        user_data)
-{
-    SCIM_DEBUG_MAIN (1) << "Tray Icon destroyed!\n";
-
-    gtk_widget_destroy (GTK_WIDGET (object));
-
-    _tray_icon = 0;
-    _tray_icon_factory_button = 0;
-
-    g_idle_add (ui_create_tray_icon_when_idle, NULL);
-}
+// static void
+// ui_tray_icon_destroy_cb (GtkObject      *object,
+//                          gpointer        user_data)
+// {
+//     SCIM_DEBUG_MAIN (1) << "Tray Icon destroyed!\n";
+//
+//     gtk_widget_destroy (GTK_WIDGET (object));
+//
+//     _tray_icon = 0;
+//     _tray_icon_factory_button = 0;
+//
+//     g_idle_add (ui_create_tray_icon_when_idle, NULL);
+// }
 #endif
 
 static void
@@ -2265,7 +2708,7 @@ ui_property_activate_cb (GtkWidget      *widget,
     GtkWidget *submenu = (GtkWidget *) g_object_get_data (G_OBJECT (widget), "property_submenu");
 
     if (submenu) {
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
         if (_current_screen)
             gtk_menu_set_screen (GTK_MENU (submenu), _current_screen);
 #endif
@@ -2342,7 +2785,7 @@ action_show_command_menu (void)
 
     _command_menu = gtk_menu_new ();
 
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
     if (_current_screen)
         gtk_menu_set_screen (GTK_MENU (_command_menu), _current_screen);
 #endif
@@ -2358,12 +2801,24 @@ action_show_command_menu (void)
     for (size_t i = 0; i < _helper_list.size (); ++i) {
         if ((_helper_list [i].option & SCIM_HELPER_STAND_ALONE) != 0 &&
             (_helper_list [i].option & SCIM_HELPER_AUTO_START) == 0) {
-            menu_item = gtk_image_menu_item_new_with_label (_helper_list [i].name.c_str ());
+            menu_item =
+#if GTK_CHECK_VERSION(3, 10, 0)
+                gtk_menu_item_new_with_label
+#else
+                gtk_image_menu_item_new_with_label
+#endif
+                    (_helper_list [i].name.c_str ());
+#if GTK_CHECK_VERSION(2, 12, 0)
+            gtk_widget_set_tooltip_text (menu_item, _helper_list [i].description.c_str ());
+#else
             gtk_tooltips_set_tip (_tooltips, menu_item, _helper_list [i].description.c_str (), NULL);
-            icon = ui_create_icon (_helper_list [i].icon, NULL, width, height, false);
+#endif
 
+#if !GTK_CHECK_VERSION(3, 10, 0)
+            icon = ui_create_icon (_helper_list [i].icon, NULL, width, height, false);
             if (icon)
                 gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item), icon);
+#endif
 
             gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
 
@@ -2382,9 +2837,18 @@ action_show_command_menu (void)
     }
 
     //Reload Configuration.
-    menu_item = gtk_image_menu_item_new_with_label (_("Reload Configuration"));
+    menu_item =
+#if GTK_CHECK_VERSION(3, 10, 0)
+        gtk_menu_item_new_with_label
+#else
+        gtk_image_menu_item_new_with_label
+#endif
+            (_("Reload Configuration"));
+
+#if !GTK_CHECK_VERSION(3, 10, 0)
     gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item),
                                    gtk_image_new_from_stock (GTK_STOCK_REFRESH, GTK_ICON_SIZE_MENU));
+#endif
     gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
     g_signal_connect (G_OBJECT (menu_item), "activate",
                       G_CALLBACK (ui_command_menu_reload_activate_cb),
@@ -2410,9 +2874,18 @@ action_show_command_menu (void)
     gtk_widget_show_all (menu_item);
 
     //Help
-    menu_item = gtk_image_menu_item_new_with_label (_("Help ..."));
+    menu_item =
+#if GTK_CHECK_VERSION(3, 10, 0)
+        gtk_menu_item_new_with_label
+#else
+        gtk_image_menu_item_new_with_label
+#endif
+             (_("Help ..."));
+
+#if !GTK_CHECK_VERSION(3, 10, 0)
     gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item),
                                    gtk_image_new_from_stock (GTK_STOCK_HELP, GTK_ICON_SIZE_MENU));
+#endif
     gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
     g_signal_connect (G_OBJECT (menu_item), "activate",
                       G_CALLBACK (ui_command_menu_help_activate_cb),
@@ -2428,16 +2901,31 @@ action_show_command_menu (void)
     gtk_widget_show (menu_item);
 
     //Clients exit.
-    menu_item = gtk_image_menu_item_new_with_label (_("Exit"));
+    menu_item =
+#if GTK_CHECK_VERSION(3, 10, 0)
+        gtk_menu_item_new_with_label
+#else
+        gtk_image_menu_item_new_with_label
+#endif
+             (_("Exit"));
+
+#if !GTK_CHECK_VERSION(3, 10, 0)
     gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (menu_item),
                                    gtk_image_new_from_stock (GTK_STOCK_QUIT, GTK_ICON_SIZE_MENU));
+#endif
     gtk_menu_shell_append (GTK_MENU_SHELL (_command_menu), menu_item);
     g_signal_connect (G_OBJECT (menu_item), "activate",
                       G_CALLBACK (ui_command_menu_exit_activate_cb),
                       0);
     gtk_widget_show_all (menu_item);
-
-    gtk_menu_popup (GTK_MENU (_command_menu), 0, 0, 0, 0, 2, activate_time);
+    if (_tray_icon_clicked && _tray_icon) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        gtk_menu_popup (GTK_MENU (_command_menu), 0, 0, gtk_status_icon_position_menu, _tray_icon, 2, _tray_icon_clicked_time);
+        G_GNUC_END_IGNORE_DEPRECATIONS
+    }
+    else
+        gtk_menu_popup (GTK_MENU (_command_menu), 0, 0, 0, 0, 2, activate_time);
+    _tray_icon_clicked = false;
 }
 
 //////////////////////////////////////////////////////////////////////
@@ -2492,8 +2980,13 @@ run_panel_agent (void)
 
     _panel_agent_thread = NULL;
 
-    if (_panel_agent && _panel_agent->valid ())
+    if (_panel_agent && _panel_agent->valid ()) {
+#if GTK_CHECK_VERSION(2, 32, 0)
+        _panel_agent_thread = g_thread_new ("panel_agent", panel_agent_thread_func, NULL);
+#else
         _panel_agent_thread = g_thread_create (panel_agent_thread_func, NULL, TRUE, NULL);
+#endif
+    }
 
     return (_panel_agent_thread != NULL);
 }
@@ -2505,12 +2998,19 @@ panel_agent_thread_func (gpointer data)
 
     if (!_panel_agent->run ())
         std::cerr << "Failed to run Panel.\n";
-
+/*
     G_LOCK (_global_resource_lock);
     _should_exit = true;
     G_UNLOCK (_global_resource_lock);
-
+*/
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    gdk_threads_enter ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
+    gtk_main_quit ();
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    gdk_threads_leave ();
     g_thread_exit (NULL);
+    G_GNUC_END_IGNORE_DEPRECATIONS
     return ((gpointer) NULL);
 }
 
@@ -2530,13 +3030,17 @@ start_auto_start_helpers (void)
 static void
 slot_transaction_start (void)
 {
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gdk_threads_enter ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void
 slot_transaction_end (void)
 {
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gdk_threads_leave ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void
@@ -2629,8 +3133,15 @@ slot_turn_off (void)
 static void
 slot_update_screen (int num)
 {
-#if GDK_MULTIHEAD_SAFE
-    if (gdk_display_get_n_screens (gdk_display_get_default ()) > num) {
+#if GTK_CHECK_VERSION(2, 2, 0)
+    gint n_screens =
+#if GTK_CHECK_VERSION(3, 10, 0)
+        1
+#else
+        gdk_display_get_n_screens (gdk_display_get_default ())
+#endif
+        ;
+    if (n_screens > num) {
 
         GdkScreen *screen = gdk_display_get_screen (gdk_display_get_default (), num);
 
@@ -2664,7 +3175,11 @@ slot_update_factory_info (const PanelFactoryInfo &info)
         } else {
             newlabel = gtk_label_new (info.name.c_str ());
             if (_default_font_desc)
+#if GTK_CHECK_VERSION(3, 0, 0)
+                gtk_widget_override_font (newlabel, _default_font_desc);
+#else
                 gtk_widget_modify_font (newlabel, _default_font_desc);
+#endif
             gtk_widget_show (newlabel);
         }
 
@@ -2675,28 +3190,40 @@ slot_update_factory_info (const PanelFactoryInfo &info)
             gtk_container_add (GTK_CONTAINER (_factory_button), newlabel);
         }
 
+#if GTK_CHECK_VERSION(2, 18, 0)
+        if (!gtk_widget_get_visible (_factory_button) && !_toolbar_hidden)
+#else
         if (!GTK_WIDGET_VISIBLE (_factory_button) && !_toolbar_hidden)
+#endif
             gtk_widget_show (_factory_button);
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (_factory_button, info.name.c_str ());
+#else
         if (_tooltips)
             gtk_tooltips_set_tip (_tooltips, _factory_button, info.name.c_str (), NULL);
+#endif
 
         ui_settle_toolbar_window ();
     }
 
 #if ENABLE_TRAY_ICON
-    if (_tray_icon_factory_button) {
-        GtkWidget *icon = gtk_bin_get_child (GTK_BIN (_tray_icon_factory_button));
+    // if (_tray_icon_factory_button) {
+    //     GtkWidget *icon = gtk_bin_get_child (GTK_BIN (_tray_icon_factory_button));
 
-        if (icon)
-            gtk_container_remove (GTK_CONTAINER (_tray_icon_factory_button), icon);
+    //     if (icon)
+    //         gtk_container_remove (GTK_CONTAINER (_tray_icon_factory_button), icon);
 
-        icon = ui_create_icon (info.icon, NULL, TRAY_ICON_SIZE, TRAY_ICON_SIZE, true);
+    //     icon = ui_create_icon (info.icon, NULL, TRAY_ICON_SIZE, TRAY_ICON_SIZE, true);
 
-        gtk_container_add (GTK_CONTAINER (_tray_icon_factory_button), icon);
+    //     gtk_container_add (GTK_CONTAINER (_tray_icon_factory_button), icon);
 
-        if (_tooltips)
-            gtk_tooltips_set_tip (_tooltips, _tray_icon_factory_button, info.name.c_str (), NULL);
+    //     gtk_widget_set_tooltip_text (_tray_icon_factory_button, info.name.c_str ());
+    // }
+    if (_tray_icon) {
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        gtk_status_icon_set_from_file (_tray_icon, info.icon.c_str());
+    G_GNUC_END_IGNORE_DEPRECATIONS
     }
 #endif
 
@@ -2721,9 +3248,8 @@ slot_show_factory_menu (const std::vector <PanelFactoryInfo> &factories)
         size_t i;
 
         MapStringVectorSizeT groups;
-        std::map<String,size_t> recents;
+        std::map<String,size_t> langs, recents;
 
-        guint32 activate_time = gtk_get_current_event_time ();
 
         _factory_menu_uuids.clear ();
         _factory_menu_activated = true;
@@ -2733,6 +3259,7 @@ slot_show_factory_menu (const std::vector <PanelFactoryInfo> &factories)
 
         for (i = 0; i < factories.size (); ++i) {
             _factory_menu_uuids.push_back (factories [i].uuid);
+            langs [factories [i].lang]++;
 
             if (show_recent &&
                 std::find (_recent_factory_uuids.begin (), _recent_factory_uuids.end (),
@@ -2754,7 +3281,7 @@ slot_show_factory_menu (const std::vector <PanelFactoryInfo> &factories)
 
         _factory_menu = gtk_menu_new ();
 
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
     if (_current_screen)
         gtk_menu_set_screen (GTK_MENU (_factory_menu), _current_screen);
 #endif
@@ -2767,16 +3294,16 @@ slot_show_factory_menu (const std::vector <PanelFactoryInfo> &factories)
         // recently used factories
         if (show_recent && recents.size ()) {
             for (std::list<String>::iterator it = _recent_factory_uuids.begin (); it != _recent_factory_uuids.end (); ++it) {
+
                 id = recents [*it];
                 info = factories [id];
 
-                ui_create_factory_menu_entry (info, id, GTK_MENU_SHELL (_factory_menu), true, true);
+                ui_create_factory_menu_entry (info, id, GTK_MENU_SHELL (_factory_menu), true, (langs [info.lang] > 1));
 
                 if (use_submenus) {
                     MapStringVectorSizeT::iterator g = groups.find (info.lang);
                     if (g != groups.end () && g->second.size () >= 1) {
                         g->second.push_back (id);
-                        use_submenus = true;
                     }
                 }
             }
@@ -2799,7 +3326,7 @@ slot_show_factory_menu (const std::vector <PanelFactoryInfo> &factories)
             for (i = 0; i < it->second.size (); ++i) {
                 id = it->second [i];
                 info = factories [id];
-                ui_create_factory_menu_entry (info, id, GTK_MENU_SHELL (submenu ? submenu : _factory_menu), !submenu, submenu || !use_submenus);
+                ui_create_factory_menu_entry (info, id, GTK_MENU_SHELL (submenu ? submenu : _factory_menu), !submenu, (langs [info.lang] > 1));
             }
 
             if (menu_item && submenu) {
@@ -2817,7 +3344,19 @@ slot_show_factory_menu (const std::vector <PanelFactoryInfo> &factories)
         g_signal_connect (G_OBJECT (_factory_menu), "deactivate",
                           G_CALLBACK (ui_factory_menu_deactivate_cb),
                           NULL);
-        gtk_menu_popup (GTK_MENU (_factory_menu), 0, 0, 0, 0, 1, activate_time);
+
+        if (_tray_icon_clicked && _tray_icon) {
+            while (gtk_main_iteration_do (FALSE));
+            G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+            gtk_menu_popup (GTK_MENU (_factory_menu), 0, 0, gtk_status_icon_position_menu, _tray_icon, 1, _tray_icon_clicked_time);
+            G_GNUC_END_IGNORE_DEPRECATIONS
+        }
+        else {
+            gtk_menu_popup (GTK_MENU (_factory_menu), 0, 0, 0, 0, 1, gtk_get_current_event_time ());
+        }
+
+        _tray_icon_clicked = false;
+
     }
 }
 
@@ -2838,7 +3377,11 @@ slot_show_preedit_string (void)
 {
     gtk_widget_show (_preedit_area);
 
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (_panel_is_on && !gtk_widget_get_visible (_input_window))
+#else
     if (_panel_is_on && !GTK_WIDGET_VISIBLE (_input_window))
+#endif
         gtk_widget_show (_input_window);
 
     ui_settle_input_window (true, true);
@@ -2850,7 +3393,11 @@ slot_show_aux_string (void)
 {
     gtk_widget_show (_aux_area);
 
-    if (_panel_is_on && !GTK_WIDGET_VISIBLE (_input_window))
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (_panel_is_on && !gtk_widget_get_visible (_input_window))
+#else
+    if (_panel_is_on && !gtk_widget_get_visible (_input_window))
+#endif
         gtk_widget_show (_input_window);
 
     ui_settle_input_window (true, true);
@@ -2862,7 +3409,11 @@ slot_show_lookup_table (void)
 {
     gtk_widget_show (_lookup_table_window);
 
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (_panel_is_on && _lookup_table_embedded && !gtk_widget_get_visible (_input_window)) {
+#else
     if (_panel_is_on && _lookup_table_embedded && !GTK_WIDGET_VISIBLE (_input_window)) {
+#endif
         gtk_widget_show (_input_window);
         ui_settle_input_window (true, true);
     }
@@ -3029,7 +3580,11 @@ slot_update_lookup_table (const LookupTable &table)
                 scim_string_view_set_text (SCIM_STRING_VIEW (_lookup_table_items [0]),
                                            mbs.c_str ());
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+                gtk_widget_get_preferred_size (_lookup_table_window, &size, NULL);
+#else
                 gtk_widget_size_request (_lookup_table_window, &size);
+#endif
 
                 if (size.width >= ui_screen_width () / 3 && !table.is_page_size_fixed ()) {
                     item_num = i+1;
@@ -3169,12 +3724,20 @@ create_properties_node (PropertyRepository           &repository,
         gtk_container_add (GTK_CONTAINER (node), label);
         gtk_button_set_relief (GTK_BUTTON (node), GTK_RELIEF_NONE);
     } else {
+        node =
+#if GTK_CHECK_VERSION(3, 10, 0)
+            gtk_menu_item_new_with_label
+#else
+            gtk_image_menu_item_new_with_label
+#endif
+                (begin->get_label ().c_str ());
+#if !GTK_CHECK_VERSION(3, 10, 0)
         gint width, height;
         gtk_icon_size_lookup (GTK_ICON_SIZE_MENU, &width, &height);
         GtkWidget * icon = ui_create_icon (begin->get_icon (), NULL, width, height, false);
-        node = gtk_image_menu_item_new_with_label (begin->get_label ().c_str ());
         if (icon)
             gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (node), icon);
+#endif
     }
 
     if (begin->visible ())
@@ -3184,8 +3747,13 @@ create_properties_node (PropertyRepository           &repository,
 
     gtk_widget_set_sensitive (node, begin->active ());
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+    if (begin->get_tip ().length ())
+        gtk_widget_set_tooltip_text (node, begin->get_tip ().c_str ());
+#else
     if (_tooltips && begin->get_tip ().length ())
         gtk_tooltips_set_tip (_tooltips, node, begin->get_tip ().c_str (), NULL);
+#endif
 
     g_object_set_data_full (G_OBJECT (node), "property_key", g_strdup (begin->get_key ().c_str ()), g_free);
 
@@ -3259,7 +3827,11 @@ create_properties (GtkWidget *container,
 
     if (begin == end) return;
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+    root = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
     root = gtk_hbox_new (FALSE, 0);
+#endif
 
     it = begin;
     next = begin + 1;
@@ -3323,7 +3895,11 @@ register_frontend_properties (const PropertyList &properties)
         _frontend_property_repository.clear ();
 
         if (properties.size ()) {
+#if GTK_CHECK_VERSION(3, 2, 0)
+            _frontend_properties_area = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
             _frontend_properties_area = gtk_hbox_new (FALSE, 0);
+#endif
 
             create_properties (_frontend_properties_area,
                                _frontend_property_repository,
@@ -3362,7 +3938,11 @@ register_helper_properties (int client, const PropertyList &properties)
     it->second.holder = 0;
 
     if (properties.size ()) {
+#if GTK_CHECK_VERSION(3, 2, 0)
+        it->second.holder = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
         it->second.holder = gtk_hbox_new (FALSE, 0);
+#endif
 
         create_properties (it->second.holder,
                            it->second.repository,
@@ -3413,9 +3993,17 @@ update_property (PropertyRepository &repository,
                     int menu_item_idx = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (it->widget), "menu_item_idx"));
 
                     GtkWidget * icon = ui_create_icon (property.get_icon (), NULL, width, height, false);
-                    GtkWidget * new_item = gtk_image_menu_item_new_with_label (property.get_label ().c_str ());
+                    GtkWidget * new_item =
+#if GTK_CHECK_VERSION(3, 10, 0)
+                        gtk_menu_item_new_with_label
+#else
+                        gtk_image_menu_item_new_with_label
+#endif
+                            (property.get_label ().c_str ());
 
+#if !GTK_CHECK_VERSION(3, 10, 0)
                     gtk_image_menu_item_set_image (GTK_IMAGE_MENU_ITEM (new_item), icon);
+#endif
 
                     GtkWidget * submenu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (it->widget));
 
@@ -3438,8 +4026,13 @@ update_property (PropertyRepository &repository,
 
             gtk_widget_set_sensitive (it->widget, property.active ());
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+            if (property.get_tip ().length ())
+                gtk_widget_set_tooltip_text (it->widget, property.get_tip ().c_str ());
+#else
             if (_tooltips && property.get_tip ().length ())
                 gtk_tooltips_set_tip (_tooltips, it->widget, property.get_tip ().c_str (), NULL);
+#endif
 
             it->property = property;
             break;
@@ -3487,9 +4080,13 @@ check_exit_timeout_cb (gpointer data)
 {
     G_LOCK (_global_resource_lock);
     if (_should_exit) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
         gdk_threads_enter ();
+        G_GNUC_END_IGNORE_DEPRECATIONS
         gtk_main_quit ();
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
         gdk_threads_leave ();
+        G_GNUC_END_IGNORE_DEPRECATIONS
     }
     G_UNLOCK (_global_resource_lock);
 
@@ -3621,7 +4218,7 @@ int main (int argc, char *argv [])
                 std::cerr << "No argument for option " << argv [i-1] << "\n";
                 return -1;
             }
-            display_name = argv [i]; 
+            display_name = argv [i];
             continue;
         }
 
@@ -3675,9 +4272,13 @@ int main (int argc, char *argv [])
         return -1;
     }
 
+#if !GTK_CHECK_VERSION(2, 32, 0)
     /* init threads */
     g_thread_init (NULL);
+#endif
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gdk_threads_init ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
 
     signal(SIGQUIT, signalhandler);
     signal(SIGTERM, signalhandler);
@@ -3690,7 +4291,7 @@ int main (int argc, char *argv [])
 
     // get current display.
     {
-#if GDK_MULTIHEAD_SAFE
+#if GTK_CHECK_VERSION(2, 2, 0)
         const char *p = gdk_display_get_name (gdk_display_get_default ());
 #else
         const char *p = getenv ("DISPLAY");
@@ -3702,7 +4303,7 @@ int main (int argc, char *argv [])
         std::cerr << "Failed to initialize Panel Agent!\n";
         return -1;
     }
- 
+
     if (daemon)
         scim_daemon ();
 
@@ -3716,11 +4317,15 @@ int main (int argc, char *argv [])
 
     start_auto_start_helpers ();
 
-    _check_exit_timeout = gtk_timeout_add (500, check_exit_timeout_cb, NULL);
+    // _check_exit_timeout = g_timeout_add (500, check_exit_timeout_cb, NULL);
 
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gdk_threads_enter ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
     gtk_main ();
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gdk_threads_leave ();
+    G_GNUC_END_IGNORE_DEPRECATIONS
 
     // Exiting...
     g_thread_join (_panel_agent_thread);

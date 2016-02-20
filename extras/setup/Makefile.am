@@ -19,9 +19,9 @@
 MAINTAINERCLEANFILES	= Makefile.in
 CLEANFILES		= *.bak scim-setup.desktop scim-setup
 
-INCLUDES		= -I$(top_builddir) \
+AM_CPPFLAGS	= -I$(top_builddir) \
 			  -I$(top_builddir)/src \
-	    		  -I$(top_srcdir) \
+	    	  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
 			  -I$(top_srcdir)/intl \
 			  -DSCIM_DATADIR=\"@SCIM_DATADIR@\" \
@@ -50,14 +50,13 @@ setup_la_SOURCES	= scim_setup_ui.cpp \
 			  scim_setup_module.cpp \
 			  scim_setup_helper.cpp
 
-setup_la_CXXFLAGS	= @GTK2_CFLAGS@
+setup_la_CXXFLAGS	= @GTK_CFLAGS@
 
 setup_la_LDFLAGS	= -avoid-version \
 		     	  -rpath $(moduledir) \
 			  -module \
-			  -lstdc++ \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
-			  @GTK2_LIBS@ \
+			  @GTK_LIBS@ \
 			  @LTLIBINTL@
 
 setup_la_LIBADD		= $(top_builddir)/src/libscim@SCIM_EPOCH@.la

@@ -4,12 +4,16 @@
 #include <pango/pango.h>
 
 #include <glib.h>
+#include <gtk/gtk.h>
+#if GTK_CHECK_VERSION(2, 22, 0)
+#else
 #include <gtk/gtkmain.h>
 #include <gtk/gtksettings.h>
 #include <gtk/gtksignal.h>
 #include <gtk/gtkwindow.h>
 #include <gtk/gtkgc.h>
 #include <gtk/gtkstyle.h>
+#endif
 
 #include "scim_private.h"
 #include "scimstringview.h"
@@ -65,11 +69,26 @@ static void   scim_string_view_realize         (GtkWidget        *widget);
 static void   scim_string_view_unrealize       (GtkWidget        *widget);
 static void   scim_string_view_size_request    (GtkWidget        *widget,
                                                 GtkRequisition   *requisition);
+#if GTK_CHECK_VERSION(3, 0, 0)
+static void   scim_widget_get_preferred_width  (GtkWidget        *widget,
+                                                gint             *minimal_width,
+                                                gint             *natural_width);
+static void   scim_widget_get_preferred_height (GtkWidget        *widget,
+                                                gint             *minimal_height,
+                                                gint             *natural_height);
+#endif
 static void   scim_string_view_size_allocate   (GtkWidget        *widget,
                                                 GtkAllocation    *allocation);
+#if GTK_CHECK_VERSION(3, 0, 0)
+static void   scim_string_view_draw_frame      (GtkWidget        *widget,
+                                                cairo_t          *cr);
+static gint   scim_string_view_draw            (GtkWidget        *widget,
+                                                cairo_t          *cr);
+#else
 static void   scim_string_view_draw_frame      (GtkWidget        *widget);
 static gint   scim_string_view_expose          (GtkWidget        *widget,
                                                 GdkEventExpose   *event);
+#endif
 static gint   scim_string_view_button_press    (GtkWidget        *widget,
                                                 GdkEventButton   *event);
 static gint   scim_string_view_focus_in        (GtkWidget        *widget,
@@ -92,7 +111,7 @@ static void         scim_string_view_queue_draw               (ScimStringView   
 static void         scim_string_view_recompute                (ScimStringView       *view);
 static gint         scim_string_view_find_position            (ScimStringView       *view,
                                                                gint                  x);
-static void         scim_string_view_get_cursor_locations     (ScimStringView       *view,
+static gint         scim_string_view_get_cursor_locations     (ScimStringView       *view,
                                                                gint                 *strong_x,
                                                                gint                 *weak_x);
 static void         scim_string_view_adjust_scroll            (ScimStringView       *view);
@@ -134,6 +153,7 @@ scim_string_view_register_type (GTypeModule *type_module)
     sizeof (ScimStringView),
     0,
     (GInstanceInitFunc) scim_string_view_init,
+    0
   };
 
   if (!string_view_type)
@@ -148,7 +168,7 @@ scim_string_view_register_type (GTypeModule *type_module)
         string_view_type = g_type_register_static (GTK_TYPE_WIDGET,
                                                    "SCIM_ScimStringView",
                                                    &string_view_info,
-                                                   (GTypeFlags) 0); 
+                                                   (GTypeFlags) 0);
     }
 }
 
@@ -165,12 +185,19 @@ static void
 scim_string_view_class_init (ScimStringViewClass *class)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (class);
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+#else
   GtkObjectClass *object_class;
+#endif
   GtkWidgetClass *widget_class;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+#else
   object_class = (GtkObjectClass*) class;
+#endif
   widget_class = (GtkWidgetClass*) class;
-  parent_class = gtk_type_class (GTK_TYPE_WIDGET);
+  parent_class = g_type_class_ref (GTK_TYPE_WIDGET);
 
   gobject_class->finalize = scim_string_view_finalize;
   gobject_class->set_property = scim_string_view_set_property;
@@ -178,9 +205,18 @@ scim_string_view_class_init (ScimStringViewClass *class)
 
   widget_class->realize = scim_string_view_realize;
   widget_class->unrealize = scim_string_view_unrealize;
+#if GTK_CHECK_VERSION(3, 0, 0)
+  widget_class->get_preferred_width = scim_widget_get_preferred_width;
+  widget_class->get_preferred_height = scim_widget_get_preferred_height;
+#else
   widget_class->size_request = scim_string_view_size_request;
+#endif
   widget_class->size_allocate = scim_string_view_size_allocate;
+#if GTK_CHECK_VERSION(3, 0, 0)
+  widget_class->draw = scim_string_view_draw;
+#else
   widget_class->expose_event = scim_string_view_expose;
+#endif
   widget_class->button_press_event = scim_string_view_button_press;
   widget_class->focus_in_event = scim_string_view_focus_in;
   widget_class->focus_out_event = scim_string_view_focus_out;
@@ -199,7 +235,7 @@ scim_string_view_class_init (ScimStringViewClass *class)
                                                      MAX_SIZE,
                                                      0,
                                                      G_PARAM_READABLE));
-  
+
   g_object_class_install_property (gobject_class,
                                    PROP_MAX_LENGTH,
                                    g_param_spec_int ("max_length",
@@ -287,9 +323,13 @@ scim_string_view_class_init (ScimStringViewClass *class)
                                                         _("The contents of the string view"),
                                                         "",
                                                         G_PARAM_READABLE | G_PARAM_WRITABLE));
-  
+
   string_view_signals[MOVE_CURSOR] = g_signal_new ("move_cursor",
+#if GTK_CHECK_VERSION(3, 0, 0)
+                                        G_TYPE_FROM_CLASS (gobject_class),
+#else
                                         G_TYPE_FROM_CLASS (object_class),
+#endif
                                         G_SIGNAL_RUN_FIRST,
                                         G_STRUCT_OFFSET (ScimStringViewClass, move_cursor),
                                         NULL,
@@ -312,11 +352,11 @@ scim_string_view_set_property (GObject         *object,
     case PROP_MAX_LENGTH:
       scim_string_view_set_max_length (view, g_value_get_int (value));
       break;
-      
+
     case PROP_MAX_WIDTH:
       scim_string_view_set_max_width (view, g_value_get_int (value));
       break;
-      
+
     case PROP_HAS_FRAME:
       scim_string_view_set_has_frame (view, g_value_get_boolean (value));
       break;
@@ -367,10 +407,10 @@ scim_string_view_get_property (GObject         *object,
       g_value_set_int (value, view->current_pos);
       break;
     case PROP_MAX_LENGTH:
-      g_value_set_int (value, view->text_max_length); 
+      g_value_set_int (value, view->text_max_length);
       break;
     case PROP_MAX_WIDTH:
-      g_value_set_int (value, view->max_width); 
+      g_value_set_int (value, view->max_width);
       break;
     case PROP_HAS_FRAME:
       g_value_set_boolean (value, view->has_frame);
@@ -396,7 +436,7 @@ scim_string_view_get_property (GObject         *object,
     case PROP_TEXT:
       g_value_set_string (value, scim_string_view_get_text (view));
       break;
-      
+
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
       break;
@@ -406,7 +446,11 @@ scim_string_view_get_property (GObject         *object,
 static void
 scim_string_view_init (ScimStringView *string_view)
 {
+#if GTK_CHECK_VERSION(2, 18, 0)
+  gtk_widget_set_can_focus (GTK_WIDGET (string_view), TRUE);
+#else
   GTK_WIDGET_SET_FLAGS (string_view, GTK_CAN_FOCUS);
+#endif
 
   string_view->text_size = MIN_SIZE;
   string_view->text = g_malloc (string_view->text_size);
@@ -456,40 +500,80 @@ scim_string_view_realize (GtkWidget *widget)
   GdkWindowAttr attributes;
   gint attributes_mask;
 
+#if GTK_CHECK_VERSION(2, 20, 0)
+  gtk_widget_set_realized (widget, TRUE);
+#else
   GTK_WIDGET_SET_FLAGS (widget, GTK_REALIZED);
+#endif
   string_view = SCIM_STRING_VIEW (widget);
 
   attributes.window_type = GDK_WINDOW_CHILD;
-  
+
   get_widget_window_size (string_view, &attributes.x, &attributes.y, &attributes.width, &attributes.height);
 
   attributes.wclass = GDK_INPUT_OUTPUT;
   attributes.visual = gtk_widget_get_visual (widget);
+#if GTK_CHECK_VERSION(3, 0, 0)
+#else
   attributes.colormap = gtk_widget_get_colormap (widget);
+#endif
   attributes.event_mask = gtk_widget_get_events (widget);
   attributes.event_mask |= (GDK_EXPOSURE_MASK |
                             GDK_BUTTON_PRESS_MASK |
-                            GDK_BUTTON_RELEASE_MASK); 
-                            
-  attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL | GDK_WA_COLORMAP;
+                            GDK_BUTTON_RELEASE_MASK);
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+  attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL;
+#else
+  attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL | GDK_WA_COLORMAP;
+#endif
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+  gtk_widget_set_window (widget, gdk_window_new (gtk_widget_get_parent_window (widget), &attributes, attributes_mask));
+#else
   widget->window = gdk_window_new (gtk_widget_get_parent_window (widget), &attributes, attributes_mask);
+#endif
+#if GTK_CHECK_VERSION(2, 14, 0)
+  gdk_window_set_user_data (gtk_widget_get_window (widget), string_view);
+#else
   gdk_window_set_user_data (widget->window, string_view);
+#endif
 
   get_text_area_size (string_view, &attributes.x, &attributes.y, &attributes.width, &attributes.height);
 
   attributes.cursor = gdk_cursor_new (GDK_XTERM);
   attributes_mask |= GDK_WA_CURSOR;
 
+#if GTK_CHECK_VERSION(2, 14, 0)
+  string_view->text_area = gdk_window_new (gtk_widget_get_window (widget), &attributes, attributes_mask);
+#else
   string_view->text_area = gdk_window_new (widget->window, &attributes, attributes_mask);
+#endif
   gdk_window_set_user_data (string_view->text_area, string_view);
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+  g_object_unref (attributes.cursor);
+#else
   gdk_cursor_unref (attributes.cursor);
+#endif
 
-  widget->style = gtk_style_attach (widget->style, widget->window);
+#if GTK_CHECK_VERSION(3, 0, 0)
+  GtkStyleContext *style = gtk_widget_get_style_context (widget);
+  GdkRGBA bg_color;
+  gtk_style_context_get_background_color (style, gtk_widget_get_state_flags (widget), &bg_color);
+  gdk_window_set_background_rgba (gtk_widget_get_window (widget), &bg_color);
+  gdk_window_set_background_rgba (string_view->text_area, &bg_color);
+#else
+  widget->style = gtk_style_attach (widget->style, gtk_widget_get_window (widget));
 
+#if GTK_CHECK_VERSION(2, 14, 0)
+  gdk_window_set_background (gtk_widget_get_window (widget), &widget->style->base[gtk_widget_get_state (widget)]);
+  gdk_window_set_background (string_view->text_area, &widget->style->base[gtk_widget_get_state (widget)]);
+#else
   gdk_window_set_background (widget->window, &widget->style->base[GTK_WIDGET_STATE (widget)]);
   gdk_window_set_background (string_view->text_area, &widget->style->base[GTK_WIDGET_STATE (widget)]);
+#endif
+#endif
 
   gdk_window_show (string_view->text_area);
 
@@ -528,8 +612,16 @@ get_borders (ScimStringView *string_view,
 
   if (string_view->has_frame)
     {
+#if GTK_CHECK_VERSION(3, 0, 0)
+      GtkStyleContext *style_context = gtk_widget_get_style_context (widget);
+      GtkBorder border;
+      gtk_style_context_get_border (style_context, gtk_widget_get_state_flags (widget), &border);
+      *xborder = border.left;
+      *yborder = border.top;
+#else
       *xborder = widget->style->xthickness;
       *yborder = widget->style->ythickness;
+#endif
     }
   else
     {
@@ -554,20 +646,24 @@ scim_string_view_size_request (GtkWidget      *widget,
   PangoContext *context;
   PangoLayout *layout;
   int width, height;
- 
+
   context = gtk_widget_get_pango_context (widget);
   metrics = pango_context_get_metrics (context,
+#if GTK_CHECK_VERSION(3, 0, 0)
+                                       pango_context_get_font_description (context),
+#else
                                        widget->style->font_desc,
+#endif
                                        pango_context_get_language (context));
 
   string_view->ascent = pango_font_metrics_get_ascent (metrics);
   string_view->descent = pango_font_metrics_get_descent (metrics);
 
   get_borders (string_view, &xborder, &yborder);
-  
+
   xborder += INNER_BORDER;
   yborder += INNER_BORDER;
-  
+
   if (string_view->auto_resize) {
     layout = scim_string_view_ensure_layout (string_view);
     pango_layout_get_pixel_size (layout, &width, &height);
@@ -591,6 +687,28 @@ scim_string_view_size_request (GtkWidget      *widget,
   pango_font_metrics_unref (metrics);
 }
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+static void
+scim_widget_get_preferred_width (GtkWidget *widget,
+                                 gint      *minimal_width,
+                                 gint      *natural_width)
+{
+    GtkRequisition requisition;
+    scim_string_view_size_request (widget, &requisition);
+    *minimal_width = *natural_width = requisition.width;
+}
+
+static void
+scim_widget_get_preferred_height (GtkWidget *widget,
+                                  gint      *minimal_height,
+                                  gint      *natural_height)
+{
+    GtkRequisition requisition;
+    scim_string_view_size_request (widget, &requisition);
+    *minimal_height = *natural_height = requisition.height;
+}
+#endif
+
 static void
 get_text_area_size (ScimStringView *string_view,
                     gint     *x,
@@ -602,7 +720,11 @@ get_text_area_size (ScimStringView *string_view,
   GtkRequisition requisition;
   GtkWidget *widget = GTK_WIDGET (string_view);
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+  gtk_widget_get_preferred_size (widget, &requisition, NULL);
+#else
   gtk_widget_get_child_requisition (widget, &requisition);
+#endif
 
   get_borders (string_view, &xborder, &yborder);
 
@@ -611,9 +733,17 @@ get_text_area_size (ScimStringView *string_view,
 
   if (y)
     *y = yborder;
-  
+
   if (width)
-    *width = GTK_WIDGET (string_view)->allocation.width - xborder * 2;
+    {
+#if GTK_CHECK_VERSION(3, 0, 0)
+      GtkAllocation allocation;
+      gtk_widget_get_allocation (widget, &allocation);
+      *width = allocation.width - xborder * 2;
+#else
+      *width = GTK_WIDGET (string_view)->allocation.width - xborder * 2;
+#endif
+    }
 
   if (height)
     *height = requisition.height - yborder * 2;
@@ -628,17 +758,44 @@ get_widget_window_size (ScimStringView *string_view,
 {
   GtkRequisition requisition;
   GtkWidget *widget = GTK_WIDGET (string_view);
-      
+
+  // FIXME
+#if GTK_CHECK_VERSION(3, 0, 0)
+  gtk_widget_get_preferred_size (widget, &requisition, NULL);
+#else
   gtk_widget_get_child_requisition (widget, &requisition);
+#endif
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+  GtkAllocation allocation;
+  gtk_widget_get_allocation (widget, &allocation);
+#else
+#endif
 
   if (x)
-    *x = widget->allocation.x;
+    {
+#if GTK_CHECK_VERSION(3, 0, 0)
+      *x = allocation.x;
+#else
+      *x = widget->allocation.x;
+#endif
+    }
 
   if (y)
-    *y = widget->allocation.y + (widget->allocation.height - requisition.height) / 2;
+    {
+#if GTK_CHECK_VERSION(3, 0, 0)
+        *y = allocation.y + (allocation.height - requisition.height) / 2;
+#else
+        *y = widget->allocation.y + (widget->allocation.height - requisition.height) / 2;
+#endif
+    }
 
   if (width)
+#if GTK_CHECK_VERSION(3, 0, 0)
+    *width = allocation.width;
+#else
     *width = widget->allocation.width;
+#endif
 
   if (height)
     *height = requisition.height;
@@ -649,10 +806,18 @@ scim_string_view_size_allocate (GtkWidget     *widget,
                          GtkAllocation *allocation)
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
-  
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+  gtk_widget_set_allocation (widget, allocation);
+#else
   widget->allocation = *allocation;
-  
+#endif
+
+#if GTK_CHECK_VERSION(2, 20, 0)
+  if (gtk_widget_get_realized (widget))
+#else
   if (GTK_WIDGET_REALIZED (widget))
+#endif
     {
       /* We call gtk_widget_get_child_requisition, since we want (for
        * backwards compatibility reasons) the realization here to
@@ -661,12 +826,16 @@ scim_string_view_size_allocate (GtkWidget     *widget,
       gint x, y, width, height;
 
       get_widget_window_size (string_view, &x, &y, &width, &height);
-      
+
+#if GTK_CHECK_VERSION(2, 14, 0)
+      gdk_window_move_resize (gtk_widget_get_window (widget),
+#else
       gdk_window_move_resize (widget->window,
-                              x, y, width, height);   
+#endif
+                              x, y, width, height);
 
       get_text_area_size (string_view, &x, &y, &width, &height);
-      
+
       gdk_window_move_resize (string_view->text_area,
                               x, y, width, height);
 
@@ -675,21 +844,36 @@ scim_string_view_size_allocate (GtkWidget     *widget,
 }
 
 static void
+#if GTK_CHECK_VERSION(3, 0, 0)
+scim_string_view_draw_frame (GtkWidget *widget, cairo_t *cr)
+#else
 scim_string_view_draw_frame (GtkWidget *widget)
+#endif
 {
   gint x = 0, y = 0;
   gint width, height;
   gboolean interior_focus;
   gint focus_width;
-  
+
   gtk_widget_style_get (widget,
                         "interior-focus", &interior_focus,
                         "focus-line-width", &focus_width,
                         NULL);
-  
+
+#if GTK_CHECK_VERSION(2, 24, 0)
+  width = gdk_window_get_width(gtk_widget_get_window (widget));
+  height = gdk_window_get_height(gtk_widget_get_window (widget));
+#elif GTK_CHECK_VERSION(2, 14, 0)
+  gdk_window_get_size (gtk_widget_get_window (widget), &width, &height);
+#else
   gdk_window_get_size (widget->window, &width, &height);
-  
+#endif
+
+#if GTK_CHECK_VERSION(2, 18, 0)
+  if (gtk_widget_has_focus (widget) && !interior_focus)
+#else
   if (GTK_WIDGET_HAS_FOCUS (widget) && !interior_focus)
+#endif
     {
       x += focus_width;
       y += focus_width;
@@ -697,43 +881,97 @@ scim_string_view_draw_frame (GtkWidget *widget)
       height -= 2 * focus_width;
     }
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+  GtkStyleContext *style = gtk_widget_get_style_context(widget);
+  gtk_style_context_save (style);
+  gtk_style_context_set_state (style, GTK_STATE_FLAG_NORMAL);
+  gtk_render_frame (style, cr, x, y, width, height);
+#else
+#if GTK_CHECK_VERSION(2, 14, 0)
+  gtk_paint_shadow (widget->style, gtk_widget_get_window (widget),
+#else
   gtk_paint_shadow (widget->style, widget->window,
+#endif
                     GTK_STATE_NORMAL, GTK_SHADOW_IN,
                     NULL, widget, "entry",
                     x, y, width, height);
+#endif
 
+#if GTK_CHECK_VERSION(2, 18, 0)
+  if (gtk_widget_has_focus (widget) && !interior_focus)
+#else
   if (GTK_WIDGET_HAS_FOCUS (widget) && !interior_focus)
+#endif
     {
       x -= focus_width;
       y -= focus_width;
       width += 2 * focus_width;
       height += 2 * focus_width;
-      
-      gtk_paint_focus (widget->style, widget->window, GTK_WIDGET_STATE (widget), 
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+      GtkStyleContext *style = gtk_widget_get_style_context(widget);
+      gtk_style_context_save (style);
+      gtk_style_context_set_state (style, gtk_widget_get_state_flags (widget));
+      gtk_render_focus (style, cr, 0, 0, width, height);
+#else
+#if GTK_CHECK_VERSION(2, 18, 0)
+      gtk_paint_focus (widget->style, gtk_widget_get_window (widget), gtk_widget_get_state (widget),
+#elif GTK_CHECK_VERSION(2, 14, 0)
+      gtk_paint_focus (widget->style, gtk_widget_get_window (widget), GTK_WIDGET_STATE (widget),
+#else
+      gtk_paint_focus (widget->style, widget->window, GTK_WIDGET_STATE (widget),
+#endif
                        NULL, widget, "entry",
                        0, 0, width, height);
+#endif
     }
 }
 
 static gint
+#if GTK_CHECK_VERSION(3, 0, 0)
+scim_string_view_draw (GtkWidget      *widget,
+                       cairo_t        *cr)
+#else
 scim_string_view_expose (GtkWidget      *widget,
-                  GdkEventExpose *event)
+                         GdkEventExpose *event)
+#endif
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+  if (gtk_cairo_should_draw_window (cr, gtk_widget_get_window (widget)))
+    scim_string_view_draw_frame (widget, cr);
+  else if (gtk_cairo_should_draw_window (cr, string_view->text_area))
+#else
+#if GTK_CHECK_VERSION(2, 14, 0)
+  if (gtk_widget_get_window (widget) == event->window)
+#else
   if (widget->window == event->window)
+#endif
     scim_string_view_draw_frame (widget);
   else if (string_view->text_area == event->window)
+#endif
     {
       gint area_width, area_height;
 
       get_text_area_size (string_view, NULL, NULL, &area_width, &area_height);
 
-      gtk_paint_flat_box (widget->style, string_view->text_area, 
+#if GTK_CHECK_VERSION(3, 0, 0)
+      GtkStyleContext *style = gtk_widget_get_style_context(widget);
+      gtk_style_context_save (style);
+      gtk_style_context_set_state (style, gtk_widget_get_state_flags (widget));
+      gtk_render_frame (style, cr, 0, 0, area_width, area_height);
+#else
+      gtk_paint_flat_box (widget->style, string_view->text_area,
+#if GTK_CHECK_VERSION(2, 18, 0)
+                          gtk_widget_get_state (widget), GTK_SHADOW_NONE,
+#else
                           GTK_WIDGET_STATE(widget), GTK_SHADOW_NONE,
-                          NULL, widget, "entry_bg", 
+#endif
+                          NULL, widget, "entry_bg",
                           0, 0, area_width, area_height);
-      
+#endif
+
       scim_string_view_draw_text (SCIM_STRING_VIEW (widget));
 
       if (string_view->cursor_visible && string_view->draw_cursor)
@@ -756,7 +994,7 @@ scim_string_view_button_press (GtkWidget      *widget,
     return FALSE;
 
   tmp_pos = scim_string_view_find_position (string_view, event->x + string_view->scroll_offset);
-    
+
   if (event->button == 1)
     {
       g_signal_emit (G_OBJECT (widget),
@@ -774,9 +1012,9 @@ scim_string_view_focus_in (GtkWidget     *widget,
                     GdkEventFocus *event)
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
-  
+
   gtk_widget_queue_draw (widget);
-  
+
   g_signal_connect (gdk_keymap_get_default (),
                     "direction_changed",
                     G_CALLBACK (scim_string_view_keymap_direction_changed), string_view);
@@ -791,7 +1029,7 @@ scim_string_view_focus_out (GtkWidget     *widget,
                      GdkEventFocus *event)
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
-  
+
   gtk_widget_queue_draw (widget);
 
   scim_string_view_check_cursor_blink (string_view);
@@ -799,18 +1037,18 @@ scim_string_view_focus_out (GtkWidget     *widget,
   g_signal_handlers_disconnect_by_func (gdk_keymap_get_default (),
                                         (gpointer) scim_string_view_keymap_direction_changed,
                                         string_view);
-  
+
   return FALSE;
 }
 
-static void 
+static void
 scim_string_view_direction_changed (GtkWidget        *widget,
                              GtkTextDirection  previous_dir)
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
 
   scim_string_view_recompute (string_view);
-      
+
   GTK_WIDGET_CLASS (parent_class)->direction_changed (widget, previous_dir);
 }
 
@@ -819,29 +1057,63 @@ scim_string_view_state_changed (GtkWidget      *widget,
                          GtkStateType    previous_state)
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
-  
+
+#if GTK_CHECK_VERSION(2, 20, 0)
+  if (gtk_widget_get_realized (widget))
+#else
   if (GTK_WIDGET_REALIZED (widget))
+#endif
     {
+#if GTK_CHECK_VERSION(3, 0, 0)
+      GtkStyleContext *style = gtk_widget_get_style_context (widget);
+      GdkRGBA bg_color;
+      gtk_style_context_get_background_color (style, gtk_widget_get_state_flags (widget), &bg_color);
+      gdk_window_set_background_rgba (gtk_widget_get_window (widget), &bg_color);
+      gdk_window_set_background_rgba (string_view->text_area, &bg_color);
+#else
+#if GTK_CHECK_VERSION(2, 18, 0)
+      gdk_window_set_background (gtk_widget_get_window (widget), &widget->style->base[gtk_widget_get_state (widget)]);
+      gdk_window_set_background (string_view->text_area, &widget->style->base[gtk_widget_get_state (widget)]);
+#else
       gdk_window_set_background (widget->window, &widget->style->base[GTK_WIDGET_STATE (widget)]);
       gdk_window_set_background (string_view->text_area, &widget->style->base[GTK_WIDGET_STATE (widget)]);
+#endif
+#endif
     }
 
   gtk_widget_queue_draw (widget);
 }
 
 
-static void 
+static void
 scim_string_view_style_set        (GtkWidget      *widget,
                          GtkStyle       *previous_style)
 {
   ScimStringView *string_view = SCIM_STRING_VIEW (widget);
 
+#if GTK_CHECK_VERSION(2, 20, 0)
+  if (previous_style && gtk_widget_get_realized (widget))
+#else
   if (previous_style && GTK_WIDGET_REALIZED (widget))
+#endif
     {
       scim_string_view_recompute (string_view);
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+      GtkStyleContext *style = gtk_widget_get_style_context (widget);
+      GdkRGBA bg_color;
+      gtk_style_context_get_background_color (style, gtk_widget_get_state_flags (widget), &bg_color);
+      gdk_window_set_background_rgba (gtk_widget_get_window (widget), &bg_color);
+      gdk_window_set_background_rgba (string_view->text_area, &bg_color);
+#else
+#if GTK_CHECK_VERSION(2, 18, 0)
+      gdk_window_set_background (gtk_widget_get_window (widget), &widget->style->base[gtk_widget_get_state (widget)]);
+      gdk_window_set_background (string_view->text_area, &widget->style->base[gtk_widget_get_state (widget)]);
+#else
       gdk_window_set_background (widget->window, &widget->style->base[GTK_WIDGET_STATE (widget)]);
       gdk_window_set_background (string_view->text_area, &widget->style->base[GTK_WIDGET_STATE (widget)]);
+#endif
+#endif
     }
 }
 
@@ -876,7 +1148,9 @@ recompute_idle_func (gpointer data)
 {
   ScimStringView *string_view;
 
+#if !GTK_CHECK_VERSION(2, 12, 0)
   GDK_THREADS_ENTER ();
+#endif
 
   string_view = SCIM_STRING_VIEW (data);
 
@@ -884,8 +1158,10 @@ recompute_idle_func (gpointer data)
   scim_string_view_queue_draw (string_view);
 
   string_view->recompute_idle = 0;
-  
+
+#if !GTK_CHECK_VERSION(2, 12, 0)
   GDK_THREADS_LEAVE ();
+#endif
 
   return FALSE;
 }
@@ -895,11 +1171,17 @@ scim_string_view_recompute (ScimStringView *string_view)
 {
   scim_string_view_reset_layout (string_view);
   scim_string_view_check_cursor_blink (string_view);
-  
+
   if (!string_view->recompute_idle)
     {
-      string_view->recompute_idle = g_idle_add_full (G_PRIORITY_HIGH_IDLE + 15, /* between resize and redraw */
-                                               recompute_idle_func, string_view, NULL); 
+      string_view->recompute_idle =
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gdk_threads_add_idle_full
+#else
+        g_idle_add_full
+#endif
+          (G_PRIORITY_HIGH_IDLE + 15, /* between resize and redraw */
+          recompute_idle_func, string_view, NULL);
     }
 }
 
@@ -927,7 +1209,7 @@ scim_string_view_ensure_layout (ScimStringView *string_view)
     {
       string_view->cached_layout = scim_string_view_create_layout (string_view);
     }
-  
+
   return string_view->cached_layout;
 }
 
@@ -941,20 +1223,20 @@ get_layout_position (ScimStringView *string_view,
   gint area_width, area_height;
   gint y_pos;
   PangoLayoutLine *line;
-  
+
   layout = scim_string_view_ensure_layout (string_view);
 
-  get_text_area_size (string_view, NULL, NULL, &area_width, &area_height);      
-      
+  get_text_area_size (string_view, NULL, NULL, &area_width, &area_height);
+
   area_height = PANGO_SCALE * (area_height - 2 * INNER_BORDER);
-  
+
   line = pango_layout_get_lines (layout)->data;
   pango_layout_line_get_extents (line, NULL, &logical_rect);
-  
+
   /* Align primarily for locale's ascent/descent */
-  y_pos = ((area_height - string_view->ascent - string_view->descent) / 2 + 
+  y_pos = ((area_height - string_view->ascent - string_view->descent) / 2 +
            string_view->ascent + logical_rect.y);
-  
+
   /* Now see if we need to adjust to fit in actual drawn string */
   if (logical_rect.height > area_height)
     y_pos = (area_height - logical_rect.height) / 2;
@@ -962,7 +1244,7 @@ get_layout_position (ScimStringView *string_view,
     y_pos = 0;
   else if (y_pos + logical_rect.height > area_height)
     y_pos = area_height - logical_rect.height;
-  
+
   y_pos = INNER_BORDER + y_pos / PANGO_SCALE;
 
   if (x)
@@ -976,20 +1258,36 @@ static void
 scim_string_view_draw_text (ScimStringView *string_view)
 {
   GtkWidget *widget;
-  
+
+#if GTK_CHECK_VERSION(2, 18, 0)
+  if (gtk_widget_is_drawable (GTK_WIDGET (string_view)))
+#else
   if (GTK_WIDGET_DRAWABLE (string_view))
+#endif
     {
       PangoLayout *layout = scim_string_view_ensure_layout (string_view);
       gint x, y;
-      
+
       widget = GTK_WIDGET (string_view);
-      
+
       get_layout_position (string_view, &x, &y);
 
-      gdk_draw_layout (string_view->text_area, widget->style->text_gc [widget->state],       
+#if GTK_CHECK_VERSION(3, 0, 0)
+      cairo_t *cr = gdk_cairo_create (string_view->text_area);
+      GdkRGBA rgba;
+      gtk_style_context_get_color (gtk_widget_get_style_context (widget),
+                                   gtk_widget_get_state_flags (widget),
+                                   &rgba);
+      gdk_cairo_set_source_rgba (cr, &rgba);
+      cairo_move_to (cr, x, y);
+      pango_cairo_show_layout (cr, layout);
+      cairo_destroy (cr);
+#else
+      gdk_draw_layout (string_view->text_area, widget->style->text_gc [widget->state],
                        x, y,
                        layout);
-      
+#endif
+
       if (string_view->highlight_start >=0 &&
           string_view->highlight_start < string_view->highlight_end &&
           string_view->highlight_start < string_view->text_length)
@@ -1002,48 +1300,91 @@ scim_string_view_draw_text (ScimStringView *string_view)
           const gchar *text = pango_layout_get_text (layout);
           gint start_index = g_utf8_offset_to_pointer (text, start_pos) - text;
           gint end_index = g_utf8_offset_to_pointer (text, end_pos) - text;
+#if GTK_CHECK_VERSION(3, 0, 0)
+          cairo_region_t *clip_region = cairo_region_create ();
+          GdkRGBA selection_rgba;
+          GdkRGBA text_rgba;
+#else
           GdkRegion *clip_region = gdk_region_new ();
           GdkGC *text_gc;
           GdkGC *selection_gc;
+#endif
           PangoLayoutLine *line;
 
           line = pango_layout_get_lines (layout)->data;
-          
+
           pango_layout_line_get_x_ranges (line, start_index, end_index, &ranges, &n_ranges);
 
           pango_layout_get_extents (layout, NULL, &logical_rect);
-          
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+          gtk_style_context_get_background_color (
+              gtk_widget_get_style_context (widget),
+              GTK_STATE_FLAG_ACTIVE,
+              &selection_rgba);
+          gtk_style_context_get_color (
+              gtk_widget_get_style_context (widget),
+              GTK_STATE_ACTIVE,
+              &text_rgba);
+#else
           selection_gc = widget->style->base_gc [GTK_STATE_ACTIVE];
           text_gc = widget->style->text_gc [GTK_STATE_ACTIVE];
-          
+#endif
+
           for (i=0; i < n_ranges; ++i)
             {
+#if GTK_CHECK_VERSION(3, 0, 0)
+              cairo_rectangle_int_t rect;
+#else
               GdkRectangle rect;
+#endif
 
               rect.x = INNER_BORDER - string_view->scroll_offset + ranges[2*i] / PANGO_SCALE;
               rect.y = y;
               rect.width = (ranges[2*i + 1] - ranges[2*i]) / PANGO_SCALE;
               rect.height = logical_rect.height / PANGO_SCALE;
-                
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+              cairo_t *cr = gdk_cairo_create (string_view->text_area);
+              cairo_set_source_surface (cr, cairo_get_target (cr), 0, 0);
+              cairo_pattern_set_extend (cairo_get_source (cr), CAIRO_EXTEND_REPEAT);
+              gdk_cairo_set_source_rgba (cr, &selection_rgba);
+              cairo_rectangle (cr, rect.x, rect.y, rect.width, rect.height);
+              cairo_fill (cr);
+              cairo_destroy (cr);
+              cairo_region_union_rectangle (clip_region, &rect);
+#else
               gdk_draw_rectangle (string_view->text_area, selection_gc, TRUE,
                                   rect.x, rect.y, rect.width, rect.height);
-
               gdk_region_union_with_rect (clip_region, &rect);
+#endif
+
             }
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+          cairo_t *cr = gdk_cairo_create (string_view->text_area);
+          gdk_cairo_region (cr, clip_region);
+          cairo_clip (cr);
+          gdk_cairo_set_source_rgba (cr, &text_rgba);
+          cairo_move_to (cr, x, y);
+          pango_cairo_show_layout (cr, layout);
+          cairo_destroy (cr);
+          cairo_region_destroy (clip_region);
+#else
           gdk_gc_set_clip_region (text_gc, clip_region);
-          gdk_draw_layout (string_view->text_area, text_gc, 
+          gdk_draw_layout (string_view->text_area, text_gc,
                            x, y,
                            layout);
           gdk_gc_set_clip_region (text_gc, NULL);
-          
           gdk_region_destroy (clip_region);
+#endif
+
           g_free (ranges);
         }
     }
 }
 
-#ifndef HAVE_GTK_DRAW_INSERTION_CURSOR
+#if !GTK_CHECK_VERSION(2, 3, 5)
 typedef struct _CursorInfo CursorInfo;
 
 struct _CursorInfo
@@ -1063,7 +1404,7 @@ make_cursor_gc (GtkWidget      *widget,
   GdkColor *cursor_color;
 
   gtk_widget_style_get (widget, property_name, &cursor_color, NULL);
-  
+
   gc_values_mask = GDK_GC_FOREGROUND;
   if (cursor_color)
     {
@@ -1072,7 +1413,7 @@ make_cursor_gc (GtkWidget      *widget,
     }
   else
     gc_values.foreground = *fallback;
-  
+
   gdk_rgb_find_color (widget->style->colormap, &gc_values.foreground);
   return gtk_gc_get (widget->style->depth, widget->style->colormap, &gc_values, gc_values_mask);
 }
@@ -1120,18 +1461,18 @@ get_insertion_cursor_gc (GtkWidget *widget,
         cursor_info->primary_gc = make_cursor_gc (widget,
                                                   "cursor-color",
                                                   &widget->style->black);
-        
+
       return cursor_info->primary_gc;
     }
   else
     {
       static const GdkColor gray = { 0, 0x8888, 0x8888, 0x8888 };
-      
+
       if (!cursor_info->secondary_gc)
         cursor_info->secondary_gc = make_cursor_gc (widget,
                                                     "secondary-cursor-color",
                                                     &gray);
-        
+
       return cursor_info->secondary_gc;
     }
 }
@@ -1150,11 +1491,11 @@ draw_insertion_cursor (GtkWidget        *widget,
   gint i;
   gfloat cursor_aspect_ratio;
   gint offset;
-  
+
   g_return_if_fail (direction != GTK_TEXT_DIR_NONE);
-  
+
   gtk_widget_style_get (widget, "cursor-aspect-ratio", &cursor_aspect_ratio, NULL);
-  
+
   stem_width = location->height * cursor_aspect_ratio + 1;
   arrow_width = stem_width + 1;
 
@@ -1163,7 +1504,7 @@ draw_insertion_cursor (GtkWidget        *widget,
     offset = stem_width / 2;
   else
     offset = stem_width - stem_width / 2;
-  
+
   for (i = 0; i < stem_width; i++)
     gdk_draw_line (drawable, gc,
                    location->x + i - offset, location->y,
@@ -1175,7 +1516,7 @@ draw_insertion_cursor (GtkWidget        *widget,
         {
           x = location->x - offset - 1;
           y = location->y + location->height - arrow_width * 2 - arrow_width + 1;
-  
+
           for (i = 0; i < arrow_width; i++)
             {
               gdk_draw_line (drawable, gc,
@@ -1188,8 +1529,8 @@ draw_insertion_cursor (GtkWidget        *widget,
         {
           x = location->x + stem_width - offset;
           y = location->y + location->height - arrow_width * 2 - arrow_width + 1;
-  
-          for (i = 0; i < arrow_width; i++) 
+
+          for (i = 0; i < arrow_width; i++)
             {
               gdk_draw_line (drawable, gc,
                              x, y + i + 1,
@@ -1203,11 +1544,13 @@ draw_insertion_cursor (GtkWidget        *widget,
 static void
 scim_string_view_draw_insertion_cursor (GtkWidget        *widget,
                                         GdkDrawable      *drawable,
+                                        PangoLayout      *layout,
                                         GdkRectangle     *area,
                                         GdkRectangle     *location,
                                         gboolean          is_primary,
                                         GtkTextDirection  direction,
-                                        gboolean          draw_arrow)
+                                        gboolean          draw_arrow,
+                                        gint              index)
 {
   GdkGC *gc;
 
@@ -1219,24 +1562,53 @@ scim_string_view_draw_insertion_cursor (GtkWidget        *widget,
   gc = get_insertion_cursor_gc (widget, is_primary);
   if (area)
     gdk_gc_set_clip_rectangle (gc, area);
-  
+
   draw_insertion_cursor (widget, drawable, gc,
                          location, direction, draw_arrow);
-  
+
   if (area)
     gdk_gc_set_clip_rectangle (gc, NULL);
 }
 #else
 static void
 scim_string_view_draw_insertion_cursor (GtkWidget        *widget,
+#if GTK_CHECK_VERSION(3, 0, 0)
+                                        GdkWindow        *drawable,
+#else
                                         GdkDrawable      *drawable,
+#endif
+                                        PangoLayout      *layout,
                                         GdkRectangle     *area,
                                         GdkRectangle     *location,
                                         gboolean          is_primary,
                                         GtkTextDirection  direction,
-                                        gboolean          draw_arrow)
+                                        gboolean          draw_arrow,
+                                        gint              index)
 {
+#if GTK_CHECK_VERSION(3, 0, 0)
+    cairo_t *cr = gdk_cairo_create (drawable);
+/*
+#if GTK_CHECK_VERSION(3, 4, 0)
+    GtkStyleContext *context = gtk_widget_get_style_context (widget);
+    gtk_render_insertion_cursor (
+        context, cr,
+        (gdouble)location->x, (gdouble)location->y,
+        layout,
+        index,
+        direction == GTK_TEXT_DIR_LTR ? PANGO_DIRECTION_LTR : PANGO_DIRECTION_RTL
+    );
+#else
+*/
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    gtk_draw_insertion_cursor (widget, cr, location, is_primary, direction, draw_arrow);
+    G_GNUC_END_IGNORE_DEPRECATIONS
+/*
+#endif
+*/
+    cairo_destroy (cr);
+#else
     gtk_draw_insertion_cursor (widget, drawable, area, location, is_primary, direction, draw_arrow);
+#endif
 }
 #endif
 
@@ -1247,8 +1619,12 @@ scim_string_view_draw_cursor (ScimStringView  *string_view)
     (gdk_keymap_get_direction (gdk_keymap_get_default ()) == PANGO_DIRECTION_LTR) ?
     GTK_TEXT_DIR_LTR : GTK_TEXT_DIR_RTL;
   GtkTextDirection widget_direction = gtk_widget_get_direction (GTK_WIDGET (string_view));
-  
+
+#if GTK_CHECK_VERSION(2, 18, 0)
+  if (gtk_widget_is_drawable (GTK_WIDGET (string_view)))
+#else
   if (GTK_WIDGET_DRAWABLE (string_view))
+#endif
     {
       GtkWidget *widget = GTK_WIDGET (string_view);
       GdkRectangle cursor_location;
@@ -1264,16 +1640,21 @@ scim_string_view_draw_cursor (ScimStringView  *string_view)
       gint x1 = 0;
       gint x2 = 0;
 
+#if GTK_CHECK_VERSION(2, 24, 0)
+      text_area_width = gdk_window_get_width (string_view->text_area);
+      text_area_height = gdk_window_get_height (string_view->text_area);
+#else
       gdk_window_get_size (string_view->text_area, &text_area_width, &text_area_height);
+#endif
 
-      scim_string_view_get_cursor_locations (string_view, &strong_x, &weak_x);
+      gint index = scim_string_view_get_cursor_locations (string_view, &strong_x, &weak_x);
 
       g_object_get (gtk_widget_get_settings (widget),
                     "gtk-split-cursor", &split_cursor,
                     NULL);
 
       dir1 = widget_direction;
-      
+
       if (split_cursor)
         {
           x1 = strong_x;
@@ -1304,22 +1685,26 @@ scim_string_view_draw_cursor (ScimStringView  *string_view)
 
       scim_string_view_draw_insertion_cursor (widget,
                                               string_view->text_area,
+                                              scim_string_view_ensure_layout (string_view),
                                               &clip_area,
                                               &cursor_location,
                                               TRUE,
                                               dir1,
-                                              dir2 != GTK_TEXT_DIR_NONE);
+                                              dir2 != GTK_TEXT_DIR_NONE,
+                                              index);
 
       if (dir2 != GTK_TEXT_DIR_NONE)
         {
           cursor_location.x = xoffset + x2;
           scim_string_view_draw_insertion_cursor (widget,
                                                   string_view->text_area,
+                                                  scim_string_view_ensure_layout (string_view),
                                                   &clip_area,
                                                   &cursor_location,
                                                   FALSE,
                                                   dir2,
-                                                  TRUE);
+                                                  TRUE,
+                                                  index);
         }
     }
 }
@@ -1327,22 +1712,25 @@ scim_string_view_draw_cursor (ScimStringView  *string_view)
 static void
 scim_string_view_queue_draw (ScimStringView *string_view)
 {
+#if GTK_CHECK_VERSION(2, 20, 0)
+  if (gtk_widget_get_realized (GTK_WIDGET (string_view)))
+#else
   if (GTK_WIDGET_REALIZED (string_view))
+#endif
     gdk_window_invalidate_rect (string_view->text_area, NULL, FALSE);
 }
 
 static gint
-scim_string_view_find_position (ScimStringView *string_view,
-                         gint      x)
+scim_string_view_find_position (ScimStringView *string_view, gint x)
 {
   PangoLayout *layout;
   PangoLayoutLine *line;
   gint index;
   gint pos;
   gboolean trailing;
-  
+
   layout = scim_string_view_ensure_layout (string_view);
-  
+
   line = pango_layout_get_lines (layout)->data;
   pango_layout_line_x_to_index (line, x * PANGO_SCALE, &index, &trailing);
 
@@ -1352,7 +1740,7 @@ scim_string_view_find_position (ScimStringView *string_view,
   return pos;
 }
 
-static void
+static gint
 scim_string_view_get_cursor_locations (ScimStringView   *string_view,
                                 gint       *strong_x,
                                 gint       *weak_x)
@@ -1361,7 +1749,7 @@ scim_string_view_get_cursor_locations (ScimStringView   *string_view,
   const gchar *text;
   PangoRectangle strong_pos, weak_pos;
   gint index;
-  
+
   text = pango_layout_get_text (layout);
   index = g_utf8_offset_to_pointer (text, string_view->current_pos) - text;
 
@@ -1372,6 +1760,8 @@ scim_string_view_get_cursor_locations (ScimStringView   *string_view,
 
   if (weak_x)
     *weak_x = weak_pos.x / PANGO_SCALE;
+
+  return index;
 }
 
 static void
@@ -1385,10 +1775,18 @@ scim_string_view_adjust_scroll (ScimStringView *string_view)
   PangoLayoutLine *line;
   PangoRectangle logical_rect;
 
+#if GTK_CHECK_VERSION(2, 20, 0)
+  if (!gtk_widget_get_realized (GTK_WIDGET (string_view)))
+#else
   if (!GTK_WIDGET_REALIZED (string_view))
+#endif
     return;
-  
+
+#if GTK_CHECK_VERSION(2, 24, 0)
+  text_area_width = gdk_window_get_width(string_view->text_area);
+#else
   gdk_window_get_size (string_view->text_area, &text_area_width, NULL);
+#endif
   text_area_width -= 2 * INNER_BORDER;
 
   layout = scim_string_view_ensure_layout (string_view);
@@ -1426,7 +1824,7 @@ scim_string_view_adjust_scroll (ScimStringView *string_view)
    */
 
   scim_string_view_get_cursor_locations (string_view, &strong_x, &weak_x);
-  
+
   strong_xoffset = strong_x - string_view->scroll_offset;
 
   if (strong_xoffset < 0)
@@ -1469,7 +1867,7 @@ scim_string_view_move_cursor (ScimStringView *string_view,
 GtkWidget*
 scim_string_view_new (void)
 {
-  return GTK_WIDGET (gtk_type_new (SCIM_TYPE_STRING_VIEW));
+  return GTK_WIDGET (g_object_new (SCIM_TYPE_STRING_VIEW, NULL));
 }
 
 void
@@ -1481,7 +1879,7 @@ scim_string_view_set_position (ScimStringView *string_view,
   g_return_if_fail (SCIM_IS_STRING_VIEW (string_view));
 
   g_object_freeze_notify (G_OBJECT (string_view));
-  
+
   if (position != -1 &&
       string_view->current_pos != position)
     {
@@ -1515,7 +1913,7 @@ scim_string_view_set_max_width (ScimStringView *string_view,
 
   if (string_view->max_width == width)
     return;
-  
+
   if (width > 0 && width < MIN_STRING_VIEW_WIDTH) width = MIN_STRING_VIEW_WIDTH;
 
   string_view->max_width = width;
@@ -1631,7 +2029,7 @@ scim_string_view_get_forward_event (ScimStringView *string_view)
 }
 
 
-G_CONST_RETURN gchar*
+const gchar*
 scim_string_view_get_text (ScimStringView *string_view)
 {
   g_return_val_if_fail (SCIM_IS_STRING_VIEW (string_view), NULL);
@@ -1678,10 +2076,10 @@ scim_string_view_set_text (ScimStringView    *string_view,
 
   /* NUL terminate for safety and convenience */
   string_view->text[string_view->n_bytes] = '\0';
-  
+
   if (string_view->current_pos > string_view->text_length)
     string_view->current_pos = string_view->text_length;
-  
+
   if (string_view->auto_resize)
       gtk_widget_queue_resize (GTK_WIDGET (string_view));
 
@@ -1696,7 +2094,7 @@ scim_string_view_set_text (ScimStringView    *string_view,
  * @max: the maximum length of the string_view, or 0 for no maximum.
  *   (other than the maximum length of entries.) The value passed in will
  *   be clamped to the range 0-65536.
- * 
+ *
  * Sets the maximum allowed length of the contents of the widget. If
  * the current contents are longer than the given length, then they
  * will be truncated to fit.
@@ -1723,7 +2121,7 @@ scim_string_view_set_max_length (ScimStringView     *string_view,
 
     if (string_view->current_pos > string_view->text_length)
       string_view->current_pos = string_view->text_length;
-  
+
     if (string_view->auto_resize)
       gtk_widget_queue_resize (GTK_WIDGET (string_view));
 
@@ -1763,7 +2161,7 @@ scim_string_view_get_max_length (ScimStringView *string_view)
  * <emphasis>request</emphasis>, the size can still be affected by
  * how you pack the widget into containers. If @n_chars is -1, the
  * size reverts to the default string_view size.
- * 
+ *
  **/
 void
 scim_string_view_set_width_chars (ScimStringView *string_view,
@@ -1782,9 +2180,9 @@ scim_string_view_set_width_chars (ScimStringView *string_view,
 /**
  * scim_string_view_get_width_chars:
  * @string_view: a #ScimStringView
- * 
+ *
  * Gets the value set by scim_string_view_set_width_chars().
- * 
+ *
  * Return value: number of chars to request space for, or negative if unset
  **/
 gint
@@ -1799,7 +2197,7 @@ scim_string_view_get_width_chars (ScimStringView *string_view)
  * scim_string_view_set_has_frame:
  * @string_view: a #ScimStringView
  * @setting: new value
- * 
+ *
  * Sets whether the string_view has a beveled frame around it.
  **/
 void
@@ -1821,9 +2219,9 @@ scim_string_view_set_has_frame (ScimStringView *string_view,
 /**
  * scim_string_view_get_has_frame:
  * @string_view: a #ScimStringView
- * 
+ *
  * Gets the value set by scim_string_view_set_has_frame().
- * 
+ *
  * Return value: whether the string_view has a beveled frame
  **/
 gboolean
@@ -1838,7 +2236,7 @@ scim_string_view_get_has_frame (ScimStringView *string_view)
 /**
  * scim_string_view_get_layout:
  * @string_view: a #ScimStringView
- * 
+ *
  * Gets the #PangoLayout used to display the string_view.
  * The layout is useful to e.g. convert text positions to
  * pixel positions, in combination with scim_string_view_get_layout_offsets().
@@ -1849,14 +2247,14 @@ scim_string_view_get_has_frame (ScimStringView *string_view)
  * scim_string_view_layout_index_to_text_index() and
  * scim_string_view_text_index_to_layout_index() are needed to convert byte
  * indices in the layout to byte indices in the string_view contents.
- * 
+ *
  * Return value: the #PangoLayout for this string_view
  **/
 PangoLayout*
 scim_string_view_get_layout (ScimStringView *string_view)
 {
   PangoLayout *layout;
-  
+
   g_return_val_if_fail (SCIM_IS_STRING_VIEW (string_view), NULL);
 
   layout = scim_string_view_ensure_layout (string_view);
@@ -1880,7 +2278,7 @@ scim_string_view_get_layout (ScimStringView *string_view)
  * Also useful to convert mouse events into coordinates inside the
  * #PangoLayout, e.g. to take some action if some part of the string_view text
  * is clicked.
- * 
+ *
  * Note that as the user scrolls around in the string_view the offsets will
  * change; you'll need to connect to the "notify::scroll_offset"
  * signal to track this. Remember when using the #PangoLayout
@@ -1891,7 +2289,7 @@ scim_string_view_get_layout (ScimStringView *string_view)
  * scim_string_view_layout_index_to_text_index() and
  * scim_string_view_text_index_to_layout_index() are needed to convert byte
  * indices in the layout to byte indices in the string_view contents.
- * 
+ *
  **/
 void
 scim_string_view_get_layout_offsets (ScimStringView *string_view,
@@ -1899,7 +2297,7 @@ scim_string_view_get_layout_offsets (ScimStringView *string_view,
                               gint     *y)
 {
   gint text_area_x, text_area_y;
-  
+
   g_return_if_fail (SCIM_IS_STRING_VIEW (string_view));
 
   /* this gets coords relative to text area */
@@ -1907,7 +2305,7 @@ scim_string_view_get_layout_offsets (ScimStringView *string_view,
 
   /* convert to widget coords */
   get_text_area_size (string_view, &text_area_x, &text_area_y, NULL, NULL);
-  
+
   if (x)
     *x += text_area_x;
 
@@ -2017,26 +2415,30 @@ blink_cb (gpointer data)
 {
   ScimStringView *string_view;
 
+#if !GTK_CHECK_VERSION(2, 12, 0)
   GDK_THREADS_ENTER ();
+#endif
 
   string_view = SCIM_STRING_VIEW (data);
-  
+
   if (string_view->cursor_visible)
     {
       hide_cursor (string_view);
-      string_view->blink_timeout = gtk_timeout_add (get_cursor_time (string_view) * CURSOR_OFF_MULTIPLIER,
+      string_view->blink_timeout = g_timeout_add (get_cursor_time (string_view) * CURSOR_OFF_MULTIPLIER,
                                                     blink_cb,
                                                     string_view);
     }
   else
     {
       show_cursor (string_view);
-      string_view->blink_timeout = gtk_timeout_add (get_cursor_time (string_view) * CURSOR_ON_MULTIPLIER,
+      string_view->blink_timeout = g_timeout_add (get_cursor_time (string_view) * CURSOR_ON_MULTIPLIER,
                                                     blink_cb,
                                                     string_view);
     }
 
+#if !GTK_CHECK_VERSION(2, 12, 0)
   GDK_THREADS_LEAVE ();
+#endif
 
   /* Remove ourselves */
   return FALSE;
@@ -2049,7 +2451,7 @@ scim_string_view_check_cursor_blink (ScimStringView *string_view)
     {
       if (!string_view->blink_timeout)
         {
-          string_view->blink_timeout = gtk_timeout_add (get_cursor_time (string_view) * CURSOR_ON_MULTIPLIER,
+          string_view->blink_timeout = g_timeout_add (get_cursor_time (string_view) * CURSOR_ON_MULTIPLIER,
                                                   blink_cb,
                                                   string_view);
           show_cursor (string_view);
@@ -2057,12 +2459,12 @@ scim_string_view_check_cursor_blink (ScimStringView *string_view)
     }
   else
     {
-      if (string_view->blink_timeout)  
-        { 
-          gtk_timeout_remove (string_view->blink_timeout);
+      if (string_view->blink_timeout)
+        {
+          g_source_remove (string_view->blink_timeout);
           string_view->blink_timeout = 0;
         }
-      
+
       string_view->cursor_visible = TRUE;
     }
 }
