@@ -1,9 +1,103 @@
-scim (1.4.15-5.1) unstable; urgency=medium
+scim (1.4.18-2.1) unstable; urgency=medium
 
   * Non-maintainer upload.
-  * Prevent prerm from bailing out with valid arguments. (Closes: #813260)
+  * debian/changelog:
+    - Remove trailing whitespace.
+  * debian/control:
+    - Use a recommended URI format in the Vcs-Git field.
+    - Update the package description of scim-gtk-immodule.
+    - Mark scim-dev-doc Multi-Arch: foreign (Closes: #901051).
+  * debian/patches:
+    - Add a patch to detect whether certain xsl files exist on the build
+      machine, instead of the host machine. Thanks to Helmut Grohne for
+      supplying the patch (Closes: #876162).
+    - Add a patch fixing several spelling errors.
+  * debian/rules:
+    - Add 'hardening=+all' to DEB_BUILD_MAINT_OPTIONS.
+    - Drop obsolete call to dh_gtkmodules (Closes: #897987).
 
- -- Chris Boot <bootc@debian.org>  Sat, 20 Feb 2016 23:54:24 +0000
+ -- Hugh McMaster <hugh.mcmaster@outlook.com>  Tue, 19 Jun 2018 23:15:00 +1000
+
+scim (1.4.18-2) unstable; urgency=medium
+
+  * copyright: update to 2018
+  * control:
+    - update VCS URIs
+    - update to Debian Standard 4.1.4
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Sun, 15 Apr 2018 20:08:23 +0800
+
+scim (1.4.18-1) unstable; urgency=medium
+
+  * new upstream version 1.4.18
+    - compiles fine with gcc7. Closes: #853654
+  * update watch file to point to github
+  * copyright: update my copyright to 2017
+  * control: update to Debian Standard 4.1.0
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Tue, 29 Aug 2017 10:37:28 +0800
+
+scim (1.4.17-1) unstable; urgency=medium
+
+  [ Tz-Huan Huang ]
+  * new upstream release 1.4.17
+    - fixes "scim breaks compose key". Closes: #618763, LP: #610979.
+    - fixes "Backspace and delete keys dysfunctional in gedit".
+      Closes: #747154, LP: #1315579, LP: #343708, LP: #157289.
+    - fixes "problem in 'quick find/search' of generic file manager".
+      Closes: #821869, LP: #287719.
+  * drop two patches that were upstreamed
+
+  [ Rolf Leggewie ]
+  * control: switch homepage for scim from sf.net to github
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Tue, 31 May 2016 15:15:06 +0800
+
+scim (1.4.16-3) unstable; urgency=medium
+
+  [ Santiago Vila ]
+  * scimplify build process and make it more robust. Closes: #806105
+    - Drop unnecessary use of "set -e" in debian/rules.
+    - Drop unnecessary use of debian/*.install.in files.
+    - Rename override_dh_install to override_dh_install-arch
+      for dpkg-buildpackage -A to work
+
+  [ Rolf Leggewie ]
+  * control:
+    - add Benda to Debian Scim Maintainers
+      a warm welcome to the team!
+    - update to latest Debian standard 3.9.8. No further changes.
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Mon, 23 May 2016 15:25:27 +0800
+
+scim (1.4.16-2) unstable; urgency=medium
+
+  [ Tz-Huan Huang ]
+  * patches
+    - backport 790a0d15be15 to fix the black boxes issue. Closes: #675715
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Mon, 16 May 2016 09:24:27 +0800
+
+scim (1.4.16-1) unstable; urgency=medium
+
+  [ Tz-Huan Huang ]
+  * new Upstream release 1.4.16
+  * patches:
+    - drop disable-subdir-objects after pushing it upstream
+    - rebase 01_scim_config.patch to newest upstream code
+    - backport 6ac4af3bfd36 to fix text drawing bug for gtk >= 3.20. Closes: #820746
+
+  [ Rolf Leggewie ]
+  * control: update to Debian Standard 3.9.7. No further changes.
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Sat, 23 Apr 2016 21:31:14 +0200
+
+scim (1.4.15-6) unstable; urgency=medium
+
+  [ Chris Boot ]
+  * scim.prerm: stop failing on two valid arguments. Closes: #813260
+
+ -- Rolf Leggewie <foss@rolf.leggewie.biz>  Sun, 21 Feb 2016 20:33:29 +0800
 
 scim (1.4.15-5) unstable; urgency=medium
 
@@ -255,12 +349,12 @@ scim (1.4.9-2) unstable; urgency=low
   [ Rolf Leggewie ]
   * debian/README*: fix some spelling mistakes and bitrot
   * debian/rules: remove obsolete Chinese manual (Closes: #427520)
-  * debian/control: 
+  * debian/control:
     - let scim-bridge pull in clients packages by default
     - let libscim8c2a conflict with older versions of scim-gtk2-immodule
       to offer Ubuntu a safe way out of earlier packaging mistakes
   * debian/scim.postinst: improve handling of update-alternatives
-  * debian/patches: 
+  * debian/patches:
     - push back and update a number of patches from Ubuntu
     - drop AltGr as trigger key from 20_scim_config.dpatch
   * add a lintian override for libscim8c2a package
@@ -279,15 +373,15 @@ scim (1.4.9-1) unstable; urgency=low
   * drop 90_relibtoolize.dpatch, looks like the retooling was done upstream
 
   [ LI Daobing ]
-  * debian/control: 
-    - add me to uploaders. 
+  * debian/control:
+    - add me to uploaders.
     - bump debhelper version to >= 7.
     - fix typo in description: GTK -> GTK+.
     - fix typo in description: meta package -> metapackage.
   * debian/compat:
     - bump debhelper version to 7.
-  * debian/scim-dev-doc.doc-base: change section to Text. 
-  * debian/rules: 
+  * debian/scim-dev-doc.doc-base: change section to Text.
+  * debian/rules:
     - bump shlib version to 1.4.9.
     - change "rm" to "rm -f".
     - remove deprecated desktop entry
@@ -629,7 +723,7 @@ scim (1.0.1-3) unstable; urgency=high
 
 scim (1.0.1-2) unstable; urgency=high
 
-  * Patch to redirects the messages to standard error per Aaron M. Ucko. 
+  * Patch to redirects the messages to standard error per Aaron M. Ucko.
     (Closes: #280374)
 
  -- Osamu Aoki <osamu@debian.org>  Tue, 09 Nov 2004 07:31:17 +0100
