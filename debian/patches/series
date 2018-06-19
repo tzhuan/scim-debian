@@ -1,1 +1,3 @@
 01_scim_config.patch
+02_replace_AC_CHECK_FILE.patch
+03_scim_spelling_fixes.patch

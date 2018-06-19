@@ -98,16 +98,16 @@ Provides: scim-gtk2-immodule, scim-gtk-immodule
 Conflicts: scim-gtk2-immodule, scim-gtk-immodule
 Replaces: scim-gtk2-immodule
 Enhances: scim
-Description: GTK+ input method module with SCIM as backend
+Description: GTK+ input method module, with SCIM as the input backend
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
  This package is the GTK+ native input method module for SCIM.  It provides
- a GTK+ IM module for version 2 and 3 of GTK with SCIM as the input backend.
+ a GTK+ IM module for versions 2 and 3 of GTK+, with SCIM as the input backend.
  This input method module should work within all GTK+ platforms, including
  gtk-x11, gtk-linuxfb and gtk-directfb.
  .
- The GTK+ IM module communicates with SCIM backend through the IM agent
- provided by scim-im-agent package.
+ The GTK+ IM module communicates with the SCIM backend through the IM agent
+ provided by the scim-im-agent package.
  .
  For more information about SCIM, please see the description of scim package.
 
@@ -197,6 +197,7 @@ Package: scim-dev-doc
 Section: doc
 Depends: ${misc:Depends}, libjs-jquery
 Architecture: all
+Multi-Arch: foreign
 Description: development documentation for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
