@@ -1,3 +1,14 @@
+scim (1.4.18-2.2) unstable; urgency=medium
+
+  * Non-maintainer upload. I took just one part of Tz-Hua's merge request
+    because there was already an NMU in the archive. See #875250 for more
+    details.
+
+  [ Tz-Huan Huang ]
+  * Disable qt-immodules build. Closes: #875258, Closes: #875250
+
+ -- Lisandro Damián Nicanor Pérez Meyer <lisandro@debian.org>  Sat, 28 Dec 2019 20:45:08 -0300
+
 scim (1.4.18-2.1) unstable; urgency=medium
 
   * Non-maintainer upload.
