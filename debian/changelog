@@ -1,3 +1,13 @@
+scim (1.4.18+git20211204-0.2) unstable; urgency=medium
+
+  [ tzhuan ]
+  * Disable clutter-immodule build. Closes: #1018138
+
+  [ Boyuan Yang ]
+  * Bump Standards-Version to 4.6.2.
+
+ -- Boyuan Yang <byang@debian.org>  Sun, 11 Jun 2023 17:01:00 -0400
+
 scim (1.4.18+git20211204-0.1) unstable; urgency=medium
 
   * Non-maintainer upload.
