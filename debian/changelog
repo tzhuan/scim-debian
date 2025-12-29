@@ -1,3 +1,12 @@
+scim (1.4.18+git20211204-0.3) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * add d/patches/071bf29d5125343d1f4fb7d024b22342171a5174.patch to fix FTBFS
+    with GCC 15 (Closes: #1097855)
+  * d/control: s#pkg-config#pkgconf# while I'm at it
+
+ -- Florian Ernst <florian@debian.org>  Mon, 29 Dec 2025 18:10:04 +0100
+
 scim (1.4.18+git20211204-0.2) unstable; urgency=medium
 
   [ tzhuan ]
