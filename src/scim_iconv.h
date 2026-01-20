@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_iconv.h,v 1.17 2005/01/10 08:30:54 suzhe Exp $
+ * $Id: scim_iconv.h,v 1.18 2005/08/15 12:45:46 suzhe Exp $
  */
 
 #ifndef __SCIM_ICONVERT_H
@@ -69,8 +69,15 @@ public:
     /**
      * @brief Set the working local encoding.
      * @param encoding the local encoding to be used.
+     * @return whether the encoding is ok or not.
      */
     bool set_encoding (const String& encoding);
+
+    /**
+     * @brief Get the current working local encoding. 
+     * @return The name of the local encoding, like "UTF-8", "GB2312" etc.
+     */
+    String get_encoding () const;
 
     /**
      * @brief Convert a UCS-4 encoded WideString into a local encoded String.

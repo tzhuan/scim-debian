@@ -1,3 +1,59 @@
+2005-08-16	07:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	configure.ac (1.145) (+4 -4)
+		extras/gtk2_immodule/gtkimcontextscim.cpp (1.170) (+5 -2)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.179) (+7 -2)
+		src/scim_compose_key.cpp (1.7) (+2 -2)
+		src/scim_compose_key.h (1.5) (+3 -1)
+
+	Only use ComposeKeyFactory as fallback in FrontEnds when ComposeKey input method
+	is enabled.
+
+2005-08-16	02:1	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	po/cs.po (1.15) (+60 -72)
+		po/de.po (1.35) (+60 -73)
+		po/fr.po (1.28) (+60 -72)
+		po/it.po (1.18) (+60 -72)
+		po/ja.po (1.47) (+60 -72)
+		po/ko.po (1.38) (+60 -72)
+		po/pa.po (1.2) (+130 -165)
+		po/scim.pot (1.106) (+21 -27)
+		po/zh_CN.po (1.154) (+61 -73)
+		po/zh_TW.po (1.153) (+60 -72)
+
+	Updated po files.
+
+2005-08-15	14:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/IMEngine/scim_rawcode_imengine.cpp (1.7) (+41 -20)
+
+	* Enhanced RawCode IMEngine to support UCS-4.
+
+2005-08-15	12:4	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	extras/gtk2_immodule/gtkimcontextscim.cpp (1.169) (+11 -4)
+		modules/FrontEnd/scim_x11_frontend.cpp (1.178) (+4 -2)
+		src/scim_iconv.cpp (1.18) (+7 -1)
+		src/scim_iconv.h (1.18) (+8 -1)
+		src/scim_imengine.h (1.19) (+7 -1)
+		src/scim_panel_agent.cpp (1.8) (+11 -8)
+
+	* Added IConvert::get_encoding () method.
+	* Fixed a bug of focused ic handling in gtkimmodule, x11 FrontEnd and PanelAgent.
+
+2005-08-15	06:3	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	modules/SetupUI/scim_imengine_setup.cpp (1.9) (+1 -8)
+
+	Always load all IMEngine modules, otherwise the disabled modules won't be displayed.
+
+2005-08-10	06:2	James Su <suzhe@tsinghua.org.cn>
+
+	Files:	ChangeLog (1.62) (+63 -0)
+
+	Updated ChangeLog.
+
 2005-08-10	06:2	James Su <suzhe@tsinghua.org.cn>
 
 	Files:	configure.ac (1.144) (+2 -2)

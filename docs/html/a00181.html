@@ -1277,7 +1277,8 @@ Reimplemented in <a class="el" href="a00142.html#a7">scim::ComposeKeyInstance</a
 <p>
 Reset this engine instance. 
 <p>
-All status of this engine instance should be reset, including the working encoding. 
+All status of this engine instance should be reset, including the working encoding.<p>
+The client encoding may have been changed before calling this method, so if the IMEngine makes use of the client's encoding information, it should check whether the encoding has been changed. IMEngineInstance could call the get_encoding () method of base class to get the client encoding. 
 <p>
 Reimplemented in <a class="el" href="a00142.html#a8">scim::ComposeKeyInstance</a>, and <a class="el" href="a00157.html#z9_6">scim::FilterInstanceBase</a>.    </td>
   </tr>
@@ -1466,7 +1467,7 @@ This method will be called to inform this IMEngineInstance object which capabili
     <tr><td valign="top"></td><td valign="top"><em>cap</em>&nbsp;</td><td>A bitmask to indicate which client capabilities are supported by the client application.</td></tr>
   </table>
 </dl>
-<dl compact><dt><b>See also:</b></dt><dd><a class="el" href="a00289.html#ga23">scim::ClientCapability</a> </dd></dl>
+<dl compact><dt><b>See also:</b></dt><dd><a class="el" href="a00289.html#ga24">scim::ClientCapability</a> </dd></dl>
 
 <p>
 Reimplemented in <a class="el" href="a00157.html#z9_11">scim::FilterInstanceBase</a>.    </td>
@@ -2206,7 +2207,7 @@ In order to use this function, you should first call get_surrounding_text () to 
 </table>
 <hr>The documentation for this class was generated from the following file:<ul>
 <li><a class="el" href="a00265.html">scim_imengine.h</a></ul>
-<hr size="1"><address style="align: right;"><small>Generated on Wed Aug 10 14:28:07 2005 for scim by&nbsp;
+<hr size="1"><address style="align: right;"><small>Generated on Tue Aug 16 15:53:38 2005 for scim by&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.4.1 </small></address>
 </body>

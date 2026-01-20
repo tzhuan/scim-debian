@@ -371,7 +371,8 @@ Reimplemented from <a class="el" href="a00181.html#z15_5">scim::IMEngineInstance
 <p>
 Reset this engine instance. 
 <p>
-All status of this engine instance should be reset, including the working encoding. 
+All status of this engine instance should be reset, including the working encoding.<p>
+The client encoding may have been changed before calling this method, so if the IMEngine makes use of the client's encoding information, it should check whether the encoding has been changed. IMEngineInstance could call the get_encoding () method of base class to get the client encoding. 
 <p>
 Reimplemented from <a class="el" href="a00181.html#z15_6">scim::IMEngineInstanceBase</a>.    </td>
   </tr>
@@ -478,7 +479,7 @@ Reimplemented from <a class="el" href="a00181.html#z15_9">scim::IMEngineInstance
 </table>
 <hr>The documentation for this class was generated from the following file:<ul>
 <li><a class="el" href="a00245.html">scim_compose_key.h</a></ul>
-<hr size="1"><address style="align: right;"><small>Generated on Wed Aug 10 14:27:35 2005 for scim by&nbsp;
+<hr size="1"><address style="align: right;"><small>Generated on Tue Aug 16 15:52:57 2005 for scim by&nbsp;
 <a href="http://www.doxygen.org/index.html">
 <img src="doxygen.png" alt="doxygen" align="middle" border="0"></a> 1.4.1 </small></address>
 </body>

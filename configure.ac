@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script
-AC_INIT(scim, 1.4.1, suzhe@tsinghua.org.cn)
+AC_INIT(scim, 1.4.2, suzhe@tsinghua.org.cn)
 AC_CONFIG_SRCDIR([src/scim.h])
 
 ###########################################################
@@ -8,7 +8,7 @@ AC_CONFIG_SRCDIR([src/scim.h])
 
 SCIM_MAJOR_VERSION=1
 SCIM_MINOR_VERSION=4
-SCIM_MICRO_VERSION=1
+SCIM_MICRO_VERSION=2
 
 SCIM_VERSION=$SCIM_MAJOR_VERSION.$SCIM_MINOR_VERSION.$SCIM_MICRO_VERSION
 
@@ -20,7 +20,7 @@ AC_SUBST(SCIM_VERSION)
 # libtool versioning for SCIM
 
 # increment if the interface has additions, changes, removals.
-SCIM_CURRENT=8
+SCIM_CURRENT=9
 
 # increment any time the source changes; set to 0 if you increment CURRENT
 SCIM_REVISION=0
@@ -28,7 +28,7 @@ SCIM_REVISION=0
 # increment if any interfaces have been added; set to 0
 # if any interfaces have been removed. removal has 
 # precedence over adding, so set to 0 if both happened.
-SCIM_AGE=0
+SCIM_AGE=1
 
 AC_SUBST(SCIM_CURRENT)
 AC_SUBST(SCIM_REVISION)
