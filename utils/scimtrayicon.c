@@ -72,7 +72,8 @@ scim_tray_icon_get_type (void)
             NULL, /* class_data */
             sizeof (ScimTrayIcon),
             0,    /* n_preallocs */
-            (GInstanceInitFunc) scim_tray_icon_init
+            (GInstanceInitFunc) scim_tray_icon_init,
+            0
         };
         our_type = g_type_register_static (GTK_TYPE_PLUG, "ScimTrayIcon", &our_info, 0);
     }
@@ -212,7 +213,11 @@ scim_tray_icon_unrealize (GtkWidget *widget)
     if (icon->manager_window != None) {
         GdkWindow *gdkwin;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdkwin = gdk_x11_window_lookup_for_display (gtk_widget_get_display (widget),
+#else
         gdkwin = gdk_window_lookup_for_display (gtk_widget_get_display (widget),
+#endif
                                                 icon->manager_window);
 
         gdk_window_remove_filter (gdkwin, scim_tray_icon_manager_filter, icon);
@@ -241,7 +246,11 @@ scim_tray_icon_send_manager_message (ScimTrayIcon *icon,
     ev.window = window;
     ev.message_type = icon->system_tray_opcode_atom;
     ev.format = 32;
+#if GTK_CHECK_VERSION(2, 14, 0)
+    ev.data.l[0] = gdk_x11_get_server_time (gtk_widget_get_window (GTK_WIDGET (icon)));
+#else
     ev.data.l[0] = gdk_x11_get_server_time (GTK_WIDGET (icon)->window);
+#endif
     ev.data.l[1] = message;
     ev.data.l[2] = data1;
     ev.data.l[3] = data2;
@@ -252,7 +261,7 @@ scim_tray_icon_send_manager_message (ScimTrayIcon *icon,
     gdk_error_trap_push ();
     XSendEvent (display, icon->manager_window, False, NoEventMask, (XEvent *)&ev);
     XSync (display, False);
-    gdk_error_trap_pop ();
+    gint error_code = gdk_error_trap_pop ();
 }
 
 static void
@@ -275,7 +284,11 @@ scim_tray_icon_update_manager_window (ScimTrayIcon *icon)
     if (icon->manager_window != None) {
         GdkWindow *gdkwin;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdkwin = gdk_x11_window_lookup_for_display (
+#else
         gdkwin = gdk_window_lookup_for_display (
+#endif
                             gtk_widget_get_display (GTK_WIDGET (icon)),
                             icon->manager_window);
 
@@ -297,7 +310,11 @@ scim_tray_icon_update_manager_window (ScimTrayIcon *icon)
     if (icon->manager_window != None) {
         GdkWindow *gdkwin;
 
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gdkwin = gdk_x11_window_lookup_for_display (
+#else
         gdkwin = gdk_window_lookup_for_display (
+#endif
                             gtk_widget_get_display (GTK_WIDGET (icon)),
                             icon->manager_window);
         
@@ -313,8 +330,15 @@ scim_tray_icon_update_manager_window (ScimTrayIcon *icon)
 static gboolean
 transparent_expose_event (GtkWidget *widget, GdkEventExpose *event, gpointer user_data)
 {
+#if GTK_CHECK_VERSION(3, 0, 0)
+#else
+#if GTK_CHECK_VERSION(2, 14, 0)
+    gdk_window_clear_area (gtk_widget_get_window (widget), event->area.x, event->area.y,
+#else
     gdk_window_clear_area (widget->window, event->area.x, event->area.y,
+#endif
                            event->area.width, event->area.height);
+#endif
     return FALSE;
 }
 
@@ -322,18 +346,34 @@ static void
 make_transparent_again (GtkWidget *widget, GtkStyle *previous_style,
                         gpointer user_data)
 {
+#if GTK_CHECK_VERSION(3, 0, 0)
+#elif GTK_CHECK_VERSION(2, 14, 0)
+    gdk_window_set_back_pixmap (gtk_widget_get_window (widget), NULL, TRUE);
+#else
     gdk_window_set_back_pixmap (widget->window, NULL, TRUE);
+#endif
 }
 
 static void
 make_transparent (GtkWidget *widget, gpointer user_data)
 {
+#if GTK_CHECK_VERSION(2, 18, 0)
+    if (!gtk_widget_get_has_window (widget) || gtk_widget_get_app_paintable (widget))
+#else
     if (GTK_WIDGET_NO_WINDOW (widget) || GTK_WIDGET_APP_PAINTABLE (widget))
+#endif
         return;
 
     gtk_widget_set_app_paintable (widget, TRUE);
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gtk_widget_set_double_buffered (widget, FALSE);
+    G_GNUC_END_IGNORE_DEPRECATIONS
+#if GTK_CHECK_VERSION(3, 0, 0)
+#elif GTK_CHECK_VERSION(2, 14, 0)
+    gdk_window_set_back_pixmap (gtk_widget_get_window (widget), NULL, TRUE);
+#else
     gdk_window_set_back_pixmap (widget->window, NULL, TRUE);
+#endif
     g_signal_connect (widget, "expose_event",
                       G_CALLBACK (transparent_expose_event), NULL);
     g_signal_connect_after (widget, "style_set",
@@ -463,7 +503,7 @@ scim_tray_icon_send_message (ScimTrayIcon *icon,
 
         XSync (xdisplay, False);
     }
-    gdk_error_trap_pop ();
+    gint error_code = gdk_error_trap_pop ();
  
     return stamp;
 }

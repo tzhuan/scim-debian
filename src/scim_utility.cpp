@@ -547,9 +547,14 @@ scim_get_home_dir ()
 
     struct passwd *pw;
 
-    setpwent ();
+    home_dir = getenv ("SCIM_HOME");
+    if (home_dir && *home_dir) {
+        return String (home_dir);
+    }
+
+    // setpwent ();
     pw = getpwuid (getuid ());
-    endpwent ();
+    // endpwent ();
 
     if (pw) {
         home_dir = pw->pw_dir;
@@ -568,9 +573,14 @@ scim_get_user_name ()
     struct passwd *pw;
     const char *user_name;
 
-    setpwent ();
+    user_name = getenv ("SCIM_USER");
+    if (user_name && *user_name) {
+        return String (user_name);
+    }
+
+    // setpwent ();
     pw = getpwuid (getuid ());
-    endpwent ();
+    // endpwent ();
 
     if (pw && pw->pw_name)
         return String (pw->pw_name);
@@ -595,7 +605,7 @@ scim_get_user_data_dir ()
 String
 scim_get_current_locale ()
 {
-    char *locale = setlocale (LC_CTYPE, 0);
+    char *locale = setlocale (LC_MESSAGES, 0);
 
     if (locale) return String (locale);
     return String ();
@@ -682,11 +692,11 @@ scim_make_dir (const String &dir)
 }
 
 struct __Language {
-    char *code;
-    char *normalized;
-    char *name;
-    char *untranslated;
-    char *locale_suffix;
+    const char *code;
+    const char *normalized;
+    const char *name;
+    const char *untranslated;
+    const char *locale_suffix;
 };
 
 static __Language __languages [] = {
@@ -717,6 +727,7 @@ static __Language __languages [] = {
     { "en_GB",    NULL, N_("English (British)"), "British English", ".iso885915" },
     { "en_IE",    NULL, N_("English (Ireland)"), "Irish English", NULL },
     { "en_US",    NULL, N_("English (American)"), "American English", ".iso885915" },
+    { "eo",       NULL, N_("Esperanto"), "Esperanto", NULL },
     { "es",    "es_ES", N_("Spanish"), "Español", NULL },
     { "es_ES",    NULL, N_("Spanish"), "Español", "@euro" },
     { "es_MX",    NULL, N_("Spanish (Mexico)"), "Español (Mexico)", NULL },
@@ -765,6 +776,8 @@ static __Language __languages [] = {
     { "pt_PT",    NULL, N_("Portuguese"), "Português", "@euro" },
     { "ro_RO",    NULL, N_("Romanian"), "Română", NULL },
     { "ru_RU",    NULL, N_("Russian"), "русский", ".koi8r" },
+    { "sd",    "sd_IN", N_("Sindhi"), "ﺲﻧڌﻱ", NULL },
+    { "sd_IN",    NULL, N_("Sindhi"), "सिन्धी", "@devanagari" },
     { "si_LK",    NULL, N_("Sinhala"), "සිංහල", NULL },
     { "sk_SK",    NULL, N_("Slovak"), "Slovenský", NULL },
     { "sl_SI",    NULL, N_("Slovenian"), "Slovenščina", NULL },

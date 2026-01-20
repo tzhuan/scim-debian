@@ -4,7 +4,7 @@
 
 /*
  * Smart Common Input Method
- * 
+ *
  * Copyright (c) 2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
@@ -56,7 +56,7 @@ using namespace scim;
 #define scim_setup_module_save_config     aaa_imengine_setup_LTX_scim_setup_module_save_config
 #define scim_setup_module_query_changed   aaa_imengine_setup_LTX_scim_setup_module_query_changed
 
-#define LIST_ICON_SIZE 20 
+#define LIST_ICON_SIZE 20
 
 static GtkWidget * create_setup_window ();
 static void        load_config (const ConfigPointer &config);
@@ -151,7 +151,10 @@ typedef std::map <String, std::vector <FilterInfo> >                            
 // Internal data declaration.
 static bool           __have_changed         = false;
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+#else
 static GtkTooltips   *__widget_tooltips      = 0;
+#endif
 static GtkTreeStore  *__factory_list_model   = 0;
 static GtkWidget     *__hotkey_button        = 0;
 static GtkWidget     *__filter_button        = 0;
@@ -198,7 +201,7 @@ load_filter_settings (const ConfigPointer &config);
 static void
 save_filter_settings (const ConfigPointer &config);
 
-static void 
+static void
 factory_list_update_inconsistent(void);
 
 static void
@@ -287,14 +290,26 @@ create_setup_window ()
         GtkWidget *scrolledwindow;
         GtkWidget *button;
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+#else
         __widget_tooltips = gtk_tooltips_new ();
+#endif
 
         // Create the toplevel box.
+#if GTK_CHECK_VERSION(3, 2, 0)
+        window = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+#else
         window = gtk_vbox_new (FALSE, 0);
+#endif
         gtk_widget_show (window);
 
         label = gtk_label_new (_("The installed input method services:"));
+#if GTK_CHECK_VERSION(3, 14, 0)
+        gtk_widget_set_halign (label, GTK_ALIGN_START);
+        gtk_widget_set_valign (label, GTK_ALIGN_CENTER);
+#else
         gtk_misc_set_alignment (GTK_MISC (label), 0, 0.5);
+#endif
         gtk_widget_show (label);
         gtk_box_pack_start (GTK_BOX (window), label, FALSE, FALSE, 0);
 
@@ -303,9 +318,9 @@ create_setup_window ()
         gtk_box_pack_start (GTK_BOX (window), scrolledwindow, TRUE, TRUE, 4);
         gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolledwindow),
                                         GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-        gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolledwindow), 
+        gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolledwindow),
                                              GTK_SHADOW_NONE);
- 
+
         // Create hotkey and filter button before factory list view, because
         // factory_list_selection_changed_callback may access these two buttons.
         __hotkey_button = gtk_button_new_with_mnemonic (_("Edit _Hotkeys"));
@@ -316,8 +331,13 @@ create_setup_window ()
                           G_CALLBACK (on_hotkey_button_clicked),
                           NULL);
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (__hotkey_button,
+                              _("Edit Hotkeys associated with the selected input method."));
+#else
         gtk_tooltips_set_tip (__widget_tooltips, __hotkey_button,
                               _("Edit Hotkeys associated with the selected input method."), NULL);
+#endif
 
         __filter_button = gtk_button_new_with_mnemonic (_("Select _Filters"));
         gtk_widget_show (__filter_button);
@@ -327,67 +347,100 @@ create_setup_window ()
                           G_CALLBACK (on_filter_button_clicked),
                           NULL);
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (__filter_button,
+                              _("Select the Filters which will be attached to this input method."));
+#else
         gtk_tooltips_set_tip (__widget_tooltips, __filter_button,
                               _("Select the Filters which will be attached to this input method."), NULL);
+#endif
 
         view = create_factory_list_view ();
         gtk_widget_show (view);
         gtk_container_add (GTK_CONTAINER (scrolledwindow), view);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+        sep = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+#else
         sep = gtk_hseparator_new ();
+#endif
         gtk_widget_show (sep);
         gtk_box_pack_start (GTK_BOX (window), sep, FALSE, FALSE, 2);
 
+#if GTK_CHECK_VERSION(3, 2, 0)
+        hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+#else
         hbox = gtk_hbox_new (FALSE, 0);
+#endif
         gtk_widget_show (hbox);
         gtk_box_pack_start (GTK_BOX (window), hbox, FALSE, FALSE, 2);
 
         gtk_box_pack_end (GTK_BOX (hbox), __hotkey_button, FALSE, FALSE, 4);
         gtk_box_pack_end (GTK_BOX (hbox), __filter_button, FALSE, FALSE, 4);
- 
+
         button = gtk_button_new_with_mnemonic (_("_Expand"));
         gtk_widget_show (button);
         gtk_box_pack_start (GTK_BOX (hbox), button, FALSE, FALSE, 4);
- 
+
         g_signal_connect ((gpointer) button, "clicked",
                           G_CALLBACK (on_expand_button_clicked),
                           (gpointer) view);
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (button,
+                              _("Expand all language categories."));
+#else
         gtk_tooltips_set_tip (__widget_tooltips, button,
                               _("Expand all language categories."), NULL);
+#endif
 
         button = gtk_button_new_with_mnemonic (_("_Collapse"));
         gtk_widget_show (button);
         gtk_box_pack_start (GTK_BOX (hbox), button, FALSE, FALSE, 4);
- 
+
         g_signal_connect ((gpointer) button, "clicked",
                           G_CALLBACK (on_collapse_button_clicked),
                           (gpointer) view);
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (button,
+                              _("Collapse all language categories."));
+#else
         gtk_tooltips_set_tip (__widget_tooltips, button,
                               _("Collapse all language categories."), NULL);
+#endif
 
         button = gtk_button_new_with_mnemonic (_("E_nable All"));
         gtk_widget_show (button);
         gtk_box_pack_start (GTK_BOX (hbox), button, FALSE, FALSE, 4);
- 
+
         g_signal_connect ((gpointer) button, "clicked",
                           G_CALLBACK (on_toggle_all_button_clicked),
                           (gpointer) (1));
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (button,
+                              _("Enable all input methods."));
+#else
         gtk_tooltips_set_tip (__widget_tooltips, button,
                               _("Enable all input methods."), NULL);
+#endif
 
         button = gtk_button_new_with_mnemonic (_("_Disable All"));
         gtk_widget_show (button);
         gtk_box_pack_start (GTK_BOX (hbox), button, FALSE, FALSE, 4);
- 
+
         g_signal_connect ((gpointer) button, "clicked",
                           G_CALLBACK (on_toggle_all_button_clicked),
                           (gpointer) (0));
 
+#if GTK_CHECK_VERSION(2, 12, 0)
+        gtk_widget_set_tooltip_text (button,
+                              _("Disable all input methods."));
+#else
         gtk_tooltips_set_tip (__widget_tooltips, button,
                               _("Disable all input methods."), NULL);
+#endif
     }
     return window;
 }
@@ -404,7 +457,9 @@ create_factory_list_view ()
     view = gtk_tree_view_new ();
     gtk_widget_show (view);
     gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (view), TRUE);
+#if !GTK_CHECK_VERSION(3, 14, 0)
     gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (view), TRUE);
+#endif
 
     // Name column
     column = gtk_tree_view_column_new ();
@@ -513,7 +568,9 @@ create_filter_list_view ()
     view = gtk_tree_view_new ();
     gtk_widget_show (view);
     gtk_tree_view_set_headers_visible (GTK_TREE_VIEW (view), TRUE);
+#if !GTK_CHECK_VERSION(3, 14, 0)
     gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (view), TRUE);
+#endif
 
     // Enable column
     column = gtk_tree_view_column_new ();
@@ -601,7 +658,7 @@ scale_pixbuf (GdkPixbuf **pixbuf, int width, int height)
         if (gdk_pixbuf_get_width (*pixbuf) != width ||
             gdk_pixbuf_get_height (*pixbuf) != height) {
             GdkPixbuf *dest = gdk_pixbuf_scale_simple (*pixbuf, width, height, GDK_INTERP_BILINEAR);
-            gdk_pixbuf_unref (*pixbuf);
+            g_object_unref (*pixbuf);
             *pixbuf = dest;
         }
         return *pixbuf;
@@ -1077,7 +1134,7 @@ query_changed ()
     return __have_changed;
 }
 
-static void 
+static void
 factory_list_update_inconsistent(void)
 {
     GtkTreeIter iter;
@@ -1147,7 +1204,7 @@ on_factory_enable_box_clicked (GtkCellRendererToggle *cell, gchar *arg1, gpointe
         }
     }
     gtk_tree_path_free (path);
- 
+
     __have_changed = true;
 }
 
@@ -1407,7 +1464,7 @@ on_filter_button_clicked (GtkButton *button, gpointer user_data)
         GtkWidget *separator;
         GtkWidget *hbox;
         GtkWidget *button;
- 
+
         std::vector <String> enabled_filters;
 
         if (filter_uuids)
@@ -1415,37 +1472,60 @@ on_filter_button_clicked (GtkButton *button, gpointer user_data)
 
         char buf [256];
         snprintf (buf, 256, _("Select Filters for %s"), name);
- 
+
         dialog = gtk_dialog_new_with_buttons (buf,
                                               NULL,
                                               GTK_DIALOG_MODAL,
-                                              GTK_STOCK_OK,GTK_RESPONSE_OK,
-                                              GTK_STOCK_CANCEL,GTK_RESPONSE_CANCEL,
+                                              _("_OK"), GTK_RESPONSE_OK,
+                                              _("_Cancel"), GTK_RESPONSE_CANCEL,
                                               NULL);
- 
+
+#if GTK_CHECK_VERSION(2, 22, 0)
+#else
         gtk_dialog_set_has_separator (GTK_DIALOG (dialog), TRUE);
+#endif
 
         scrolledwindow = gtk_scrolled_window_new (NULL, NULL);
         gtk_widget_show (scrolledwindow);
         gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolledwindow),
                                         GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-        gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolledwindow), 
+        gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolledwindow),
                                              GTK_SHADOW_NONE);
-  
+
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), scrolledwindow, TRUE, TRUE, 2);
+#else
         gtk_box_pack_start (GTK_BOX (GTK_DIALOG(dialog)->vbox), scrolledwindow, TRUE, TRUE, 2);
+#endif
 
         view = create_filter_list_view ();
         set_filter_list_view_content (GTK_TREE_VIEW (view), __filter_infos, enabled_filters);
- 
-        gtk_container_add (GTK_CONTAINER (scrolledwindow), view);
- 
-        separator = gtk_hseparator_new ();
-        gtk_widget_show (separator);
-        gtk_box_pack_start (GTK_BOX (GTK_DIALOG(dialog)->vbox), separator, FALSE, FALSE, 2);
 
+        gtk_container_add (GTK_CONTAINER (scrolledwindow), view);
+
+#if GTK_CHECK_VERSION(3, 2, 0)
+        separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+#else
+        separator = gtk_hseparator_new ();
+#endif
+        gtk_widget_show (separator);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), separator, FALSE, FALSE, 2);
+#else
+        gtk_box_pack_start (GTK_BOX (GTK_DIALOG(dialog)->vbox), separator, FALSE, FALSE, 2);
+#endif
+
+#if GTK_CHECK_VERSION(3, 2, 0)
+        hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
+#else
         hbox = gtk_hbox_new (FALSE, 4);
+#endif
         gtk_widget_show (hbox);
+#if GTK_CHECK_VERSION(3, 0, 0)
+        gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), hbox, FALSE, FALSE, 2);
+#else
         gtk_box_pack_start (GTK_BOX (GTK_DIALOG(dialog)->vbox), hbox, FALSE, FALSE, 2);
+#endif
 
         button = gtk_button_new_with_mnemonic (_("Move _Up"));
         gtk_widget_show (button);
@@ -1462,7 +1542,7 @@ on_filter_button_clicked (GtkButton *button, gpointer user_data)
                           (gpointer) view);
 
         gtk_window_set_default_size (GTK_WINDOW (dialog), 320, 240);
- 
+
         gint result = gtk_dialog_run (GTK_DIALOG (dialog));
 
         if (result == GTK_RESPONSE_OK) {
@@ -1480,7 +1560,7 @@ on_filter_button_clicked (GtkButton *button, gpointer user_data)
                 __have_changed = true;
             }
         }
- 
+
         gtk_widget_destroy (dialog);
     }
 
