@@ -9,7 +9,9 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -27,7 +29,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_debug.h,v 1.18 2005/08/05 01:54:24 suzhe Exp $
+ * $Id: scim_debug.h,v 1.13 2004/06/09 15:13:40 suzhe Exp $
  */
 
 #ifndef __SCIM_DEBUG_H
@@ -41,7 +43,7 @@ namespace scim {
  * @name The mask for debug messages filtering.
  * @{
  */
-#define SCIM_DEBUG_AllMask          ((uint32)~0) /**< Show all messages. */
+#define SCIM_DEBUG_AllMask          (~0) /**< Show all messages. */
 #define SCIM_DEBUG_MainMask         1    /**< Show messages of main application. */
 #define SCIM_DEBUG_ConfigMask       2    /**< Show messages of Config objects */
 #define SCIM_DEBUG_IMEngineMask     4    /**< Show messages of IMEngine objects */
@@ -64,7 +66,7 @@ namespace scim {
  *
  * @{
  */
-#define SCIM_DEBUG(mask,level)        (scim::DebugOutput(mask,level) << scim::DebugOutput::serial_number () << __FILE__ << ":" << __LINE__ << " > ")
+#define SCIM_DEBUG(mask,level)        (scim::DebugOutput(mask,level) << __FILE__ << ":" << __LINE__ << " > ")
 #define SCIM_DEBUG_MAIN(level)        SCIM_DEBUG(SCIM_DEBUG_MainMask,level)
 #define SCIM_DEBUG_CONFIG(level)      SCIM_DEBUG(SCIM_DEBUG_ConfigMask,level)
 #define SCIM_DEBUG_IMENGINE(level)    SCIM_DEBUG(SCIM_DEBUG_IMEngineMask,level)
@@ -82,12 +84,13 @@ namespace scim {
 /**
  * @brief The class to filter and redirect the debug messages.
  */
+#if ENABLE_DEBUG
 class DebugOutput
 {
-private:
-    static uint32          current_verbose;
-    static uint32          current_mask;
+    uint32 m_mask;
+    uint32 m_verbose;
 
+private:
     static uint32          verbose_level;
     static uint32          output_mask;
     static std::ostream   *output_stream;
@@ -98,7 +101,8 @@ public:
      * @param mask - the debug filter mask.
      * @param verbose - the verbose level of the debug message.
      */
-    DebugOutput (uint32 mask = SCIM_DEBUG_AllMask, uint32 verbose = 1);
+    DebugOutput (uint32 mask = SCIM_DEBUG_AllMask, uint32 verbose = 1)
+        : m_mask (mask), m_verbose (verbose) { }
 
     /**
      * @brief A template stream output operator.
@@ -106,19 +110,13 @@ public:
      * All kinds of data and variables can be output via DebugOutput by
      * this operator.
      */
-#if ENABLE_DEBUG
     template <typename T>
     const DebugOutput& operator << (const T& t) const {
-        if (output_stream && (current_mask & output_mask) && (current_verbose <= verbose_level))
+        if (output_stream && (m_mask & output_mask)
+            && (m_verbose <= verbose_level))
             (*output_stream) << t;
         return *this;
     }
-#else
-    template <typename T>
-    const DebugOutput& operator << (const T&) const {
-        return *this;
-    }
-#endif
 
 public:
     /** 
@@ -164,9 +162,34 @@ public:
      *               output will be set to std::cout.
      */
     static void set_output (const String &file);
-
-    static String serial_number ();
 };
+#else
+class DebugOutput
+{
+private:
+    static uint32          verbose_level;
+    static uint32          output_mask;
+    static std::ostream   *output_stream;
+
+public:
+    DebugOutput (uint32 mask = SCIM_DEBUG_AllMask, uint32 verbose = 1){ }
+
+    template <typename T>
+    const DebugOutput& operator << (const T& t) const {
+        return *this;
+    }
+
+public:
+    static void enable_debug (uint32 debug);
+    static void enable_debug_by_name (const String &debug);
+
+    static void disable_debug (uint32 debug);
+    static void disable_debug_by_name (const String &debug);
+
+    static void set_verbose_level (uint32 verbose);
+    static void set_output (const String &file);
+};
+#endif
 
 } // namespace scim
 

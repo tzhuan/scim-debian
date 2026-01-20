@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,13 +19,12 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: testiconvert.cpp,v 1.2 2005/01/05 13:41:13 suzhe Exp $
+ * $Id: testiconvert.cpp,v 1.1 2003/11/15 09:11:38 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_ICONV
 
-#include <cstring>
 #include "scim.h"
 
 static const char * utf8_strings [] = 
@@ -53,7 +52,7 @@ int main ()
 	while (*ptr) {
 		std::cout << "Convert: " << *ptr << "\n";
 
-		if (to_utf8.convert (wcs, *ptr, std::strlen (*ptr))) {
+		if (to_utf8.convert (wcs, *ptr, strlen (*ptr))) {
 			std::cout << "--> UTF-8 OK! ";
 			if (to_gb18030.convert (mbs, wcs) && to_gb18030.convert (wcs, mbs)) {
 				std::cout << "--> GB18030 OK!\n";
@@ -76,7 +75,7 @@ int main ()
 		} else {
 			std::cout << "--> UTF-8 Failed!\n";
 		}
-		if (to_utf8.test_convert (*ptr, std::strlen (*ptr))) {
+		if (to_utf8.test_convert (*ptr, strlen (*ptr))) {
 			std::cout << "Test UTF-8 OK!\n";
 		} else {
 			std::cout << "Test UTF-8 Failed!\n";

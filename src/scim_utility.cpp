@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_utility.cpp,v 1.48.2.5 2006/11/02 04:11:51 suzhe Exp $
+ * $Id: scim_utility.cpp,v 1.37.2.1 2004/12/01 14:48:13 suzhe Exp $
  */
 
 #define Uses_SCIM_UTILITY
@@ -32,7 +32,6 @@
 #include <langinfo.h>
 #include <pwd.h>
 #include <dirent.h>
-#include <ctype.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
@@ -434,7 +433,7 @@ scim_if_wchar_ucs4_equal ()
     return false;
 }
 
-static struct {
+struct {
     ucs4_t half;
     ucs4_t full;
     ucs4_t size;
@@ -547,14 +546,9 @@ scim_get_home_dir ()
 
     struct passwd *pw;
 
-    home_dir = getenv ("SCIM_HOME");
-    if (home_dir && *home_dir) {
-        return String (home_dir);
-    }
-
-    // setpwent ();
+    setpwent ();
     pw = getpwuid (getuid ());
-    // endpwent ();
+    endpwent ();
 
     if (pw) {
         home_dir = pw->pw_dir;
@@ -573,14 +567,9 @@ scim_get_user_name ()
     struct passwd *pw;
     const char *user_name;
 
-    user_name = getenv ("SCIM_USER");
-    if (user_name && *user_name) {
-        return String (user_name);
-    }
-
-    // setpwent ();
+    setpwent ();
     pw = getpwuid (getuid ());
-    // endpwent ();
+    endpwent ();
 
     if (pw && pw->pw_name)
         return String (pw->pw_name);
@@ -595,25 +584,9 @@ scim_get_user_name ()
 }
 
 String
-scim_get_user_data_dir ()
-{
-    String dir = scim_get_home_dir () + String ("/.scim");
-    scim_make_dir (dir);
-    return dir;
-}
-
-String
 scim_get_current_locale ()
 {
-    char *locale = setlocale (LC_MESSAGES, 0);
-
-    if (locale) return String (locale);
-    return String ();
-}
-
-String scim_get_current_language ()
-{
-    return scim_get_locale_language (scim_get_current_locale ());
+    return String (setlocale (LC_CTYPE, 0));
 }
 
 bool
@@ -692,11 +665,11 @@ scim_make_dir (const String &dir)
 }
 
 struct __Language {
-    const char *code;
-    const char *normalized;
-    const char *name;
-    const char *untranslated;
-    const char *locale_suffix;
+    char *code;
+    char *normalized;
+    char *name;
+    char *untranslated;
+    char *locale_suffix;
 };
 
 static __Language __languages [] = {
@@ -705,7 +678,7 @@ static __Language __languages [] = {
     { "ar",    "ar_EG", N_("Arabic"), NULL, NULL },
     { "ar_EG",    NULL, N_("Arabic (Egypt)"), NULL, NULL },
     { "ar_LB",    NULL, N_("Arabic (Lebanon)"), NULL, NULL },
-    { "as_IN",    NULL, N_("Assamese"), NULL, NULL}, 
+    { "as",       NULL, N_("Assamese"), NULL, NULL}, 
     { "az_AZ",    NULL, N_("Azerbaijani"), NULL, NULL },
     { "be_BY",    NULL, N_("Belarusian"), "Беларуская мова", NULL },
     { "bg_BG",    NULL, N_("Bulgarian"), "Български", NULL },
@@ -719,7 +692,6 @@ static __Language __languages [] = {
     { "cy_GB",    NULL, N_("Welsh"), "Cymraeg", NULL },
     { "da_DK",    NULL, N_("Danish"), "dansk", "@euro" },
     { "de_DE",    NULL, N_("German"), "Deutsch", "@euro" },
-    { "dv_MV",    NULL, N_("Divehi"), "ދިވެހިބަސް", NULL },
     { "el_GR",    NULL, N_("Greek"), "ελληνικά", NULL },
     { "en"   , "en_US", N_("English"), "English", NULL },
     { "en_AU",    NULL, N_("English (Australian)"), "Australian English", NULL },
@@ -727,7 +699,6 @@ static __Language __languages [] = {
     { "en_GB",    NULL, N_("English (British)"), "British English", ".iso885915" },
     { "en_IE",    NULL, N_("English (Ireland)"), "Irish English", NULL },
     { "en_US",    NULL, N_("English (American)"), "American English", ".iso885915" },
-    { "eo",       NULL, N_("Esperanto"), "Esperanto", NULL },
     { "es",    "es_ES", N_("Spanish"), "Español", NULL },
     { "es_ES",    NULL, N_("Spanish"), "Español", "@euro" },
     { "es_MX",    NULL, N_("Spanish (Mexico)"), "Español (Mexico)", NULL },
@@ -743,14 +714,12 @@ static __Language __languages [] = {
     { "hi_IN",    NULL, N_("Hindi"), "हिंदी", NULL },
     { "hr_HR",    NULL, N_("Croatian"), "Hrvatski", NULL },
     { "hu_HU",    NULL, N_("Hungarian"), "Magyar", NULL },
-    { "hy_AM",    NULL, N_("Armenian"), "Հայերէն", NULL },
     { "ia"   ,    NULL, N_("Interlingua"), NULL },
     { "id_ID",    NULL, N_("Indonesian"), "Bahasa Indonesia", NULL },
     { "is_IS",    NULL, N_("Icelandic"), NULL, NULL },
     { "it_IT",    NULL, N_("Italian"), "Italiano", "@euro" },
     { "iw_IL",    NULL, N_("Hebrew"), "עברית", NULL },
     { "ja_JP",    NULL, N_("Japanese"), "日本語", ".EUC-JP,.SJIS,.eucJP" },
-    { "ka_GE",    NULL, N_("Georgian"), "ქართული", NULL },
     { "kk_KZ",    NULL, N_("Kazakh"), NULL, NULL },
     { "km",       NULL, N_("Cambodian"), NULL, NULL },
     { "kn_IN",    NULL, N_("Kannada"), "﻿ಕನ್ನಡ", NULL },
@@ -763,22 +732,18 @@ static __Language __languages [] = {
     { "mn_MN",    NULL, N_("Mongolian"), "Монгол", NULL },
     { "mr_IN",    NULL, N_("Marathi"), NULL, NULL },
     { "ms_MY",    NULL, N_("Malay"), "Bahasa Melayu", NULL },
-    { "my_MM",    NULL, N_("Burmese"), "", NULL },
     { "ne_NP",    NULL, N_("Nepali"), NULL, NULL },
     { "nl_NL",    NULL, N_("Dutch"), "Nederlands", "@euro" },
     { "nn_NO",    NULL, N_("Norwegian (nynorsk)"), "Norsk (nynorsk)", NULL },
     { "no_NO",    NULL, N_("Norwegian (bokmal)"), "Norsk (bokmål)", NULL },
     { "or_IN",    NULL, N_("Oriya"), NULL, NULL },
-    { "pa_IN",    NULL, N_("Punjabi"), NULL, NULL },
+    { "pa_IN",    NULL, N_("Panjabi"), NULL, NULL },
     { "pl_PL",    NULL, N_("Polish"), "Polski", NULL },
     { "pt",    "pt_PT", N_("Portuguese"), "Português", NULL },
-    { "pt_BR",    NULL, N_("Portuguese (Brazil)"), "Português do Brasil", NULL },
+    { "pt_BR",    NULL, N_("Portuguese (Brazilian)"), "Português do Brasil", NULL },
     { "pt_PT",    NULL, N_("Portuguese"), "Português", "@euro" },
     { "ro_RO",    NULL, N_("Romanian"), "Română", NULL },
     { "ru_RU",    NULL, N_("Russian"), "русский", ".koi8r" },
-    { "sd",    "sd_IN", N_("Sindhi"), "ﺲﻧڌﻱ", NULL },
-    { "sd_IN",    NULL, N_("Sindhi"), "सिन्धी", "@devanagari" },
-    { "si_LK",    NULL, N_("Sinhala"), "සිංහල", NULL },
     { "sk_SK",    NULL, N_("Slovak"), "Slovenský", NULL },
     { "sl_SI",    NULL, N_("Slovenian"), "Slovenščina", NULL },
     { "sq_AL",    NULL, N_("Albanian"), "Shqip", NULL },
@@ -830,27 +795,12 @@ __find_language (const String &lang)
     static __Language *langs_begin = __languages;
     static __Language *langs_end   = __languages + sizeof (__languages) / sizeof (__Language) - 1;
 
-    String nlang = lang;
-    bool contry_code = false;
-
-    // Normalize the language name.
-    for (String::iterator it = nlang.begin (); it != nlang.end (); ++it) {
-        if (*it == '-' || *it == '_') {
-            *it = '_';
-            contry_code = true;
-        } else if (contry_code) {
-            *it = toupper (*it);
-        } else {
-            *it = tolower (*it);
-        }
-    }
-
-    __Language *result = std::lower_bound (langs_begin, langs_end, nlang, __LanguageLess ());
+    __Language *result = std::lower_bound (langs_begin, langs_end, lang, __LanguageLess ());
 
     if (result != langs_end) {
-        if (strncmp (result->code, nlang.c_str (), strlen (result->code)) == 0 ||
-            (strncmp (result->code, nlang.c_str (), nlang.length ()) == 0 &&
-             strncmp (result->code, (result+1)->code, nlang.length ()) != 0))
+        if (strncmp (result->code, lang.c_str (), strlen (result->code)) == 0 ||
+            (strncmp (result->code, lang.c_str (), lang.length ()) == 0 &&
+             strncmp (result->code, (result+1)->code, lang.length ()) != 0))
             return result;
     }
 
@@ -927,10 +877,7 @@ scim_get_language_locales (const String &lang)
 String
 scim_get_locale_language (const String &locale)
 {
-    if (locale.length () == 0) return String ();
-
-    String str = locale.substr (0, locale.find ('.'));
-    return scim_validate_language (str.substr (0, str.find ('@')));
+    return scim_validate_language (locale.substr (0, locale.find ('.')));
 }
 
 String
@@ -963,33 +910,39 @@ scim_get_normalized_language (const String &lang)
  #define SCIM_LAUNCHER  (SCIM_LIBEXECDIR "/scim-launcher")
 #endif
 
+#define SCIM_LAUNCHER_DAEMON (SCIM_LAUNCHER "-daemon")
+
 int  scim_launch (bool          daemon,
                   const String &config,
                   const String &imengines,
                   const String &frontend,
-                  char  * const argv [])
+                  int           verbose,
+                  const String &debug_mask,
+                  const String &debug_output,
+                  char  *const argv [])
 {
-    if (!config.length () || !imengines.length () || !frontend.length ())
+    if (!config.length () || !imengines.length () || !frontend.length () || !debug_mask.length () || !debug_output.length ())
         return -1;
 
-    int   new_argc = 0;
-    char *new_argv [40];
+    int   new_argc = 7;
+    char * new_argv [80];
     char verbose_buf [10];
 
-    new_argv [new_argc ++] = strdup (SCIM_LAUNCHER);
+    if (daemon) new_argv [0] = strdup (SCIM_LAUNCHER_DAEMON);
+    else new_argv [0] = strdup (SCIM_LAUNCHER);
 
-    if (daemon)
-        new_argv [new_argc ++] = strdup ("-d");
+    new_argv [1] = strdup (config.c_str ());
+    new_argv [2] = strdup (imengines.c_str ());
+    new_argv [3] = strdup (frontend.c_str ());
 
-    new_argv [new_argc ++] = strdup ("-c");
-    new_argv [new_argc ++] = strdup (config.c_str ());
-    new_argv [new_argc ++] = strdup ("-e");
-    new_argv [new_argc ++] = strdup (imengines.c_str ());
-    new_argv [new_argc ++] = strdup ("-f");
-    new_argv [new_argc ++] = strdup (frontend.c_str ());
+    snprintf (verbose_buf, 10, "%d", verbose);
+
+    new_argv [4] = strdup (verbose_buf);
+    new_argv [5] = strdup (debug_mask.c_str ());
+    new_argv [6] = strdup (debug_output.c_str ());
 
     if (argv) {
-        for (int i = 0; argv [i] && new_argc < 40 ; ++i, ++new_argc)
+        for (int i = 0; argv [i] && i < 76; ++i, ++new_argc)
             new_argv [new_argc] = strdup (argv [i]);
     }
 
@@ -1029,7 +982,8 @@ int  scim_launch (bool          daemon,
 
 int scim_launch_panel (bool          daemon,
                        const String &config,
-                       const String &display,
+                       int           verbose,
+                       const String &debug_output,
                        char * const  argv [])
 {
     if (!config.length ())
@@ -1046,26 +1000,27 @@ int scim_launch_panel (bool          daemon,
                         panel_program;
     }
 
-    //if the file is not exist or is not executable, fallback to default
-    if (access (panel_program.c_str (), X_OK) != 0)
-            panel_program = String (SCIM_PANEL_PROGRAM);
-
-    int   new_argc = 0;
+    int   new_argc = 5;
     char *new_argv [80];
 
-    new_argv [new_argc ++] = strdup (panel_program.c_str ());
+    new_argv [0] = strdup (panel_program.c_str ());
+    new_argv [1] = strdup ("-c");
+    new_argv [2] = strdup (config.c_str ());
+    new_argv [3] = strdup ("-o");
 
-    new_argv [new_argc ++] = strdup ("--display");
-    new_argv [new_argc ++] = strdup (display.c_str ());
-
-    new_argv [new_argc ++] = strdup ("-c");
-    new_argv [new_argc ++] = strdup (config.c_str ());
+    if (debug_output.length ()) 
+        new_argv [4] = strdup (debug_output.c_str ());
+    else
+        new_argv [4] = strdup ("none");
 
     if (daemon)
         new_argv [new_argc ++] = strdup ("-d");
 
+    for (int i = 0; i < verbose && i < 10; ++ i) 
+        new_argv [new_argc ++] = strdup ("-v");
+
     if (argv) {
-        for (int i = 0; argv [i] && new_argc < 40; ++i, ++new_argc)
+        for (int i = 0; argv [i] && i < 50; ++i, ++new_argc)
             new_argv [new_argc] = strdup (argv [i]);
     }
 
@@ -1124,36 +1079,6 @@ scim_usleep (unsigned int usec)
     unsigned int sec = usec / 1000000;
 
     sleep (sec ? sec : 1);
-#endif
-}
-
-void scim_daemon ()
-{
-#if HAVE_DAEMON
-    if (daemon (0, 0) == -1)
-        std::cerr << "Error to make SCIM into a daemon!\n";
-
-    return;
-#else        
-    pid_t id;
- 
-    id = fork ();
-    if (id == -1) {
-        std::cerr << "Error to make SCIM into a daemon!\n";
-        return;
-    } else if (id > 0) {
-        _exit (0);
-    }
-
-    id = fork ();
-    if (id == -1) {
-        std::cerr << "Error to make SCIM into a daemon!\n";
-        return;
-    } else if (id > 0) {
-        _exit (0);
-    }
-
-    return;
 #endif
 }
 

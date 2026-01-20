@@ -18,4 +18,4 @@
 MAINTAINERCLEANFILES	= Makefile.in
 CLEANFILES		= *.bak
 
-SUBDIRS			= FrontEnd IMEngine Config SetupUI Filter
+SUBDIRS			= FrontEnd IMEngine Config SetupUI

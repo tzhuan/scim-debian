@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,13 +23,13 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_socket_config.cpp,v 1.23 2005/12/16 11:12:26 suzhe Exp $
+ * $Id: scim_socket_config.cpp,v 1.16 2004/06/20 07:35:51 suzhe Exp $
  */
 
 #define Uses_SCIM_CONFIG_BASE
 #define Uses_SCIM_CONFIG_PATH
 #define Uses_SCIM_SOCKET
-#define Uses_SCIM_TRANSACTION
+#define Uses_SCIM_SOCKET_TRANSACTION
 #define Uses_C_STDIO
 #define Uses_C_STDLIB
 
@@ -41,8 +41,6 @@
 #define scim_module_exit socket_LTX_scim_module_exit
 #define scim_config_module_init socket_LTX_scim_config_module_init
 #define scim_config_module_create_config socket_LTX_scim_config_module_create_config
-
-using namespace scim;
 
 extern "C" {
     void scim_module_init (void)
@@ -60,17 +58,16 @@ extern "C" {
         SCIM_DEBUG_CONFIG(1) << "Initializing Socket Config module (more)...\n";
     }
 
-    ConfigPointer scim_config_module_create_config ()
+    ConfigPointer scim_config_module_create_config (const String &app_name)
     {
         SCIM_DEBUG_CONFIG(1) << "Creating a Socket Config instance...\n";
-        return new SocketConfig ();
+        return new SocketConfig (app_name);
     }
 }
 
-namespace scim {
-
-SocketConfig::SocketConfig ()
-    : m_valid (false),
+SocketConfig::SocketConfig (const String& app_name)
+    : ConfigBase (app_name),
+      m_valid (false),
       m_socket_address (scim_get_default_socket_config_address ()),
       m_socket_timeout (scim_get_default_socket_timeout ()),
       m_connected (false)
@@ -82,19 +79,12 @@ SocketConfig::SocketConfig ()
 
 SocketConfig::~SocketConfig ()
 {
-    m_socket_client.close ();
 }
 
 bool
 SocketConfig::valid () const
 {
     return ConfigBase::valid() && m_valid;
-}
-
-String
-SocketConfig::get_name () const
-{
-    return "socket";
 }
 
 // String
@@ -104,8 +94,7 @@ SocketConfig::read (const String& key, String *pStr) const
     if (!valid () || !pStr || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
-
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -138,7 +127,7 @@ SocketConfig::read (const String& key, int *pl) const
     if (!valid () || !pl || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -174,7 +163,7 @@ SocketConfig::read (const String& key, double* val) const
     if (!valid () || !val || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -210,7 +199,7 @@ SocketConfig::read (const String& key, bool* val) const
     if (!valid () || !val || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
     
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -248,7 +237,7 @@ SocketConfig::read (const String& key, std::vector <String>* val) const
     
     val->clear ();
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -283,7 +272,7 @@ SocketConfig::read (const String& key, std::vector <int>* val) const
     
     val->clear();
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -319,7 +308,7 @@ SocketConfig::write (const String& key, const String& value)
     if (!valid () || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -350,7 +339,7 @@ SocketConfig::write (const String& key, int value)
     if (!valid () || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -384,7 +373,7 @@ SocketConfig::write (const String& key, double value)
     char buf [256];
     snprintf (buf, 255, "%lE", value);
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -415,7 +404,7 @@ SocketConfig::write (const String& key, bool value)
     if (!valid () || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -446,7 +435,7 @@ SocketConfig::write (const String& key, const std::vector <String>& value)
     if (!valid () || key.empty()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -482,7 +471,7 @@ SocketConfig::write (const String& key, const std::vector <int>& value)
     for (uint32 i=0; i<value.size (); ++i)
         vec.push_back ((uint32) value [i]);
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -514,7 +503,7 @@ SocketConfig::flush()
     if (!valid ()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -545,7 +534,7 @@ SocketConfig::erase (const String& key)
     if (!valid ()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -575,7 +564,7 @@ SocketConfig::reload ()
     if (!valid ()) return false;
     if (!m_connected && !open_connection ()) return false;
 
-    Transaction trans;
+    SocketTransaction trans;
     int cmd;
 
     for (int retry = 0; retry < 3; ++retry) {
@@ -615,7 +604,7 @@ SocketConfig::reload ()
 }
 
 void
-SocketConfig::init_transaction (Transaction &trans) const
+SocketConfig::init_transaction (SocketTransaction &trans) const
 {
     trans.clear ();
     trans.put_command (SCIM_TRANS_CMD_REQUEST);
@@ -636,11 +625,11 @@ SocketConfig::open_connection () const
     }
 
     // Init the connection,
-    if (!scim_socket_open_connection (m_socket_magic_key,
-                                      String ("SocketConfig"),
-                                      String ("SocketFrontEnd"),
-                                      m_socket_client,
-                                      m_socket_timeout)) {
+    if (!scim_socket_trans_open_connection (m_socket_magic_key,
+                                            String ("SocketConfig"),
+                                            String ("SocketFrontEnd"),
+                                            m_socket_client,
+                                            m_socket_timeout)) {
         m_socket_client.close ();
         return false;
     }
@@ -649,8 +638,6 @@ SocketConfig::open_connection () const
     gettimeofday (&m_update_timestamp, 0);
     return true;
 }
-
-} // namespace scim
 
 /*
 vi:ts=4:nowrap:ai:expandtab

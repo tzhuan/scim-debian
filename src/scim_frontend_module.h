@@ -5,7 +5,9 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +25,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_frontend_module.h,v 1.16 2005/01/10 08:30:54 suzhe Exp $
+ * $Id: scim_frontend_module.h,v 1.13.2.1 2004/09/28 05:18:32 liuspider Exp $
  */
 
 #ifndef __SCIM_FRONTEND_MODULE_H

@@ -1,7 +1,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -19,14 +19,12 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: testsocketclient.cpp,v 1.3 2005/01/05 13:41:13 suzhe Exp $
+ * $Id: testsocketclient.cpp,v 1.2 2003/11/15 09:11:38 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_SOCKET
 #define Uses_SCIM_SOCKET_TRANSACTION
-
-#include <cstring>
 
 #include "scim.h"
 #include <ctype.h>
@@ -84,10 +82,10 @@ int main (int argc, char *argv[])
 		while (*ptr) {
 			char tmp [4096];
 
-			if ((size = client.write (*ptr, std::strlen (*ptr))) > 0) {
+			if ((size = client.write (*ptr, strlen (*ptr))) > 0) {
 				std::cout << "Write " << size << " bytes to socket server ok!\n";
 				if (client.read_with_timeout (tmp, size, 1000) == size &&
-					std::strncmp (*ptr, tmp, size) == 0) {
+					strncmp (*ptr, tmp, size) == 0) {
 					std::cout << "Read back ok!\n";
 				} else {
 					std::cerr << "Read back failed!\n";

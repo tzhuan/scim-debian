@@ -5,7 +5,9 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +25,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_lookup_table.h,v 1.32 2005/05/13 04:21:29 suzhe Exp $
+ * $Id: scim_lookup_table.h,v 1.25 2004/06/15 03:25:38 suzhe Exp $
  */
 
 #ifndef __SCIM_LOOKUP_TABLE_H
@@ -31,7 +33,7 @@
 
 namespace scim {
 /**
- * @addtogroup Accessories
+ * @addtogroup Helper
  * @{
  */
 
@@ -114,12 +116,6 @@ public:
     bool is_cursor_visible () const;
 
     /**
-     * @brief Check if the page size is fixed, aka. couldn't reduced by FrontEnd.
-     * @return true if the page size shouldn't be reduced by FrontEnd.
-     */
-    bool is_page_size_fixed () const;
-
-    /**
      * @brief Get current cursor position.
      * @return the cursor position in the table, starting from 0.
      */
@@ -161,11 +157,6 @@ public:
      * @param show - true to show the cursor.
      */
     void show_cursor (bool show=true);
-
-    /**
-     * @brief Set the page size to be fixed, aka. prevent from being changed by FrontEnd.
-     */
-    void fix_page_size (bool fixed=true);
 
     /**
      * @brief Set the cursor position.
@@ -246,12 +237,11 @@ public:
  */
 class CommonLookupTable : public LookupTable
 {
-    class CommonLookupTableImpl;
+    std::vector <ucs4_t> m_buffer;
+    std::vector <uint32> m_index;
 
-    CommonLookupTableImpl *m_impl;
-
-    CommonLookupTable (const CommonLookupTable &);
-    const CommonLookupTable & operator= (const CommonLookupTable &);
+    AttributeList        m_attributes;
+    std::vector <uint32> m_attrs_index;
 
 public:
     CommonLookupTable (int page_size = 10);
@@ -264,8 +254,6 @@ public:
      */
     CommonLookupTable (int                            page_size,
                        const std::vector<WideString> &labels);
-
-    ~CommonLookupTable ();
 
     virtual WideString get_candidate (int index) const;
 

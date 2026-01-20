@@ -2,17 +2,17 @@
 %define ver             @VERSION@
 %define rel             1
 %define build_config_socket	@SCIM_BUILD_CONFIG_SOCKET@
+%define build_config_gconf	@SCIM_BUILD_CONFIG_GCONF@
 %define build_config_simple	@SCIM_BUILD_CONFIG_SIMPLE@
 %define build_frontend_x11	@SCIM_BUILD_FRONTEND_X11@
 %define build_frontend_socket	@SCIM_BUILD_FRONTEND_SOCKET@
 %define build_imengine_rawcode	@SCIM_BUILD_IMENGINE_RAWCODE@
+%define build_imengine_table	@SCIM_BUILD_IMENGINE_TABLE@
 %define build_imengine_socket	@SCIM_BUILD_IMENGINE_SOCKET@
 %define build_gtk2_immodule	@SCIM_BUILD_GTK2_IMMODULE@
 %define build_scim_setup        @SCIM_BUILD_SCIM_SETUP@
 %define build_panel_gtk         @SCIM_BUILD_PANEL_GTK@
 %define build_gtk_utils         @SCIM_BUILD_GTK_UTILS@
-%define build_x11_utils         @SCIM_BUILD_X11_UTILS@
-%define build_filter_sctc       @SCIM_BUILD_FILTER_SCTC@
 
 # Something's not quite right with libtool....
 %define __libtoolize    echo
@@ -40,9 +40,14 @@ Requires:       pango >= 1.0.0
 BuildRequires:  pango-devel >= 1.0.0
 %endif
 
-%if %{build_x11_utils}
+%if %{build_frontend_x11}
 Requires:       XFree86-libs >= 4.1.0
 BuildRequires:  XFree86-devel >= 4.1.0
+%endif
+
+%if %{build_config_gconf}
+Requires:	GConf2 >= 2.0.0
+BuildRequires:  GConf2-devel >= 2.0.0
 %endif
 
 BuildRequires:  pkgconfig >= 0.12
@@ -76,6 +81,9 @@ CFLAGS="-O3" CXXFLAGS="-O3" \
 %if ! %{build_config_socket}
   --disable-config-socket \
 %endif
+%if ! %{build_config_gconf}
+  --disable-config-gconf \
+%endif
 %if ! %{build_config_simple}
   --disable-config-simple \
 %endif
@@ -88,11 +96,11 @@ CFLAGS="-O3" CXXFLAGS="-O3" \
 %if ! %{build_imengine_rawcode}
   --disable-im-rawcode \
 %endif
+%if ! %{build_imengine_table}
+  --disable-im-table \
+%endif
 %if ! %{build_imengine_socket}
   --disable-im-socket \
-%endif
-%if ! %{build_filter_sctc}
-  --disable-filter-sctc \
 %endif
 %if ! %{build_gtk2_immodule}
   --disable-gtk2-immodule \
@@ -100,18 +108,18 @@ CFLAGS="-O3" CXXFLAGS="-O3" \
 %if ! %{build_scim_setup}
   -disable-setup-ui \
 %endif
-
+  --disable-schemas-install
 
 make 
 
 %install
 [ -n "$RPM_BUILD_ROOT" -a "$RPM_BUILD_ROOT" != / ] && rm -rf $RPM_BUILD_ROOT
 
-make DESTDIR=${RPM_BUILD_ROOT} install
+make DESTDIR=${RPM_BUILD_ROOT} install-strip
 
-mkdir -p ${RPM_BUILD_ROOT}/%{_libdir}/scim@SCIM_EPOCH@/{Config,FrontEnd,IMEngine,SetupUI,Helper,Filter}
+mkdir -p ${RPM_BUILD_ROOT}/%{_libdir}/scim-1.0/{Config,FrontEnd,IMEngine,SetupUI}
 
-rm -f ${RPM_BUILD_ROOT}/%{_libdir}/scim@SCIM_EPOCH@/*/*/*.{a,la}
+rm -f ${RPM_BUILD_ROOT}/%{_libdir}/scim-1.0/*/*/*.{a,la}
 rm -f ${RPM_BUILD_ROOT}/@GTK_LIBDIR@/gtk-2.0/immodules/im-scim.{a,la}
 
 # install user manual
@@ -125,6 +133,11 @@ cp -a docs/manual/zh_CN/figures/*.png docs/dist/manual/zh_CN/figures/
 
 %post
 /sbin/ldconfig
+
+%if %{build_config_gconf}
+GCONF_CONFIG_SOURCE=`@GCONFTOOL@ --get-default-source` \
+    @GCONFTOOL@ --makefile-install-rule %{_sysconfdir}/gconf/schemas/scim.schemas > /dev/null || exit 0
+%endif
 
 %if %{build_gtk2_immodule}
 gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
@@ -143,27 +156,21 @@ gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
 %doc AUTHORS COPYING NEWS README ChangeLog TODO
 %doc docs/dist/manual/zh_CN
 %dir %{_sysconfdir}/scim
-%dir %{_libdir}/scim@SCIM_EPOCH@/*/FrontEnd
-%dir %{_libdir}/scim@SCIM_EPOCH@/*/IMEngine
-%dir %{_libdir}/scim@SCIM_EPOCH@/*/Config
-%dir %{_libdir}/scim@SCIM_EPOCH@/*/SetupUI
-%dir %{_libdir}/scim@SCIM_EPOCH@/*/Helper
-%dir %{_libdir}/scim@SCIM_EPOCH@/*/Filter
-%dir %{_libdir}/scim@SCIM_EPOCH@/Config
-%dir %{_libdir}/scim@SCIM_EPOCH@/FrontEnd
-%dir %{_libdir}/scim@SCIM_EPOCH@/IMEngine
-%dir %{_libdir}/scim@SCIM_EPOCH@/SetupUI
-%dir %{_libdir}/scim@SCIM_EPOCH@/Helper
-%dir %{_libdir}/scim@SCIM_EPOCH@/Filter
+%dir %{_libdir}/scim-1.0/*/FrontEnd
+%dir %{_libdir}/scim-1.0/*/IMEngine
+%dir %{_libdir}/scim-1.0/*/Config
+%dir %{_libdir}/scim-1.0/*/SetupUI
+%dir %{_libdir}/scim-1.0/Config
+%dir %{_libdir}/scim-1.0/FrontEnd
+%dir %{_libdir}/scim-1.0/IMEngine
+%dir %{_libdir}/scim-1.0/SetupUI
 %dir %{_datadir}/scim
 %dir %{_datadir}/scim/icons
 %config %{_sysconfdir}/scim/global
 %{_bindir}/scim
 %{_bindir}/scim-config-agent
 %{_libdir}/libscim*.so.*
-%{_libdir}/scim@SCIM_EPOCH@/scim-launcher
-%{_libdir}/scim@SCIM_EPOCH@/scim-helper-launcher
-%{_libdir}/scim@SCIM_EPOCH@/scim-helper-manager
+%{_libdir}/scim-1.0/scim-launcher
 %{_datadir}/locale/*/LC_MESSAGES/scim.mo
 %{_datadir}/scim/icons/keyboard.png
 %{_datadir}/scim/icons/up.png
@@ -179,50 +186,55 @@ gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
 %{_datadir}/scim/icons/pin-down.png
 %{_datadir}/scim/icons/setup.png
 %{_datadir}/scim/icons/trademark.png
-%{_datadir}/scim/icons/menu.png
 %if %{build_scim_setup}
 %{_bindir}/scim-setup
 %{_datadir}/applications/scim-setup.desktop
 %{_datadir}/control-center-2.0/capplets/scim-setup.desktop
 %{_datadir}/pixmaps/scim-setup.png
-%{_libdir}/scim@SCIM_EPOCH@/*/Helper/setup.so
-%{_libdir}/scim@SCIM_EPOCH@/*/SetupUI/aaa-frontend-setup.so
-%{_libdir}/scim@SCIM_EPOCH@/*/SetupUI/aaa-imengine-setup.so
 %endif
 %if %{build_panel_gtk}
-%{_libdir}/scim@SCIM_EPOCH@/scim-panel-gtk
+%{_libdir}/scim-1.0/scim-panel-gtk
 %if %{build_scim_setup}
-%{_libdir}/scim@SCIM_EPOCH@/*/SetupUI/panel-gtk-setup.so
+%{_libdir}/scim-1.0/*/SetupUI/panel-gtk-setup.so
 %endif
 %endif
 %if %{build_frontend_x11}
-%{_libdir}/scim@SCIM_EPOCH@/*/FrontEnd/x11.so
+%{_libdir}/scim-1.0/*/FrontEnd/x11.so
+%if %{build_scim_setup}
+%{_libdir}/scim-1.0/*/SetupUI/x11-frontend-setup.so
+%endif
 %endif
 %if %{build_imengine_rawcode}
-%{_libdir}/scim@SCIM_EPOCH@/*/IMEngine/rawcode.so
+%{_libdir}/scim-1.0/*/IMEngine/rawcode.so
 %{_datadir}/scim/icons/rawcode.png
 %endif
-%if %{build_filter_sctc}
-%{_libdir}/scim@SCIM_EPOCH@/*/Filter/sctc.so
-%{_datadir}/scim/icons/sctc.png
-%{_datadir}/scim/icons/sctc-sc-to-tc.png
-%{_datadir}/scim/icons/sctc-tc-to-sc.png
+%if %{build_imengine_table}
+%{_bindir}/scim-make-table
+%{_libdir}/scim-1.0/*/IMEngine/table.so
+%{_datadir}/scim/icons/table.png
+%if %{build_scim_setup}
+%{_libdir}/scim-1.0/*/SetupUI/table-imengine-setup.so
+%endif
 %endif
 %if %{build_config_simple}
 %config %{_sysconfdir}/scim/config
-%{_libdir}/scim@SCIM_EPOCH@/*/Config/simple.so
+%{_libdir}/scim-1.0/*/Config/simple.so
 %endif
 %if %{build_imengine_socket}
-%{_libdir}/scim@SCIM_EPOCH@/*/IMEngine/socket.so
+%{_libdir}/scim-1.0/*/IMEngine/socket.so
 %endif
 %if %{build_frontend_socket}
-%{_libdir}/scim@SCIM_EPOCH@/*/FrontEnd/socket.so
+%{_libdir}/scim-1.0/*/FrontEnd/socket.so
 %endif
 %if %{build_config_socket}
-%{_libdir}/scim@SCIM_EPOCH@/*/Config/socket.so
+%{_libdir}/scim-1.0/*/Config/socket.so
 %endif
 %if %{build_gtk2_immodule}
 @GTK_LIBDIR@/gtk-2.0/immodules/im-scim.so
+%endif
+%if %{build_config_gconf}
+%config %{_sysconfdir}/gconf/schemas/*
+%{_libdir}/scim-1.0/*/Config/gconf.so
 %endif
 
 %files devel
@@ -233,17 +245,11 @@ gtk-query-immodules-2.0 > %{_sysconfdir}/gtk-2.0/gtk.immodules
 %{_libdir}/lib*.a
 %{_libdir}/lib*.la
 %{_libdir}/pkgconfig/*.pc
-%{_includedir}/scim@SCIM_EPOCH@
+%{_includedir}/scim-1.0
 
 #--------------------------------------------------
 
 %changelog
-* Sun Jan 9 2005 James Su <suzhe@tsinghua.org.cn>
-- Remove GConf Config module.
-
-* Wed Jan 5 2005 James Su <suzhe@tsinghua.org.cn>
-- Remove table IMEngine.
-
 * Fri Aug 6 2004 James Su <suzhe@tsinghua.org.cn>
 - Move scim-launcher and scim-panel-gtk to /usr/lib/scim-1.0.
 

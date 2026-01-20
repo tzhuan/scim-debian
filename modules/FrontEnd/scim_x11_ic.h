@@ -5,7 +5,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,13 +23,11 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_x11_ic.h,v 1.10 2005/06/26 16:35:12 suzhe Exp $
+ * $Id: scim_x11_ic.h,v 1.5 2003/08/13 10:06:53 suzhe Exp $
  */
 
 #if !defined (__SCIM_X11_IC_H)
 #define __SCIM_X11_IC_H
-
-#include "scim_stl_map.h"
 
 using namespace scim;
 
@@ -62,23 +60,20 @@ struct X11StatusAttributes
 
 struct X11IC
 {
-    int    siid;                    /* server instance id */
-    CARD16 icid;                    /* ic id */
-    CARD16 connect_id;              /* connect id */
-    INT32  input_style;             /* input style */
-    Window client_win;              /* client window */
-    Window focus_win;               /* focus window */
-    String encoding;                /* connection encoding */
-    String locale;                  /* connection locale */
-    X11PreeditAttributes pre_attr;  /* preedit attributes */
-    X11StatusAttributes  sts_attr;  /* status attributes */
-
-    bool shared_siid;
+    int si_id;                    /* server instance id */
+    CARD16 id;                    /* ic id */
+    CARD16 connect_id;            /* connect id */
+    INT32 input_style;            /* input style */
+    Window client_win;            /* client window */
+    Window focus_win;            /* focus window */
+    String encoding;            /* connection encoding */
+    String locale;                /* connection locale */
+    X11PreeditAttributes pre_attr;    /* preedit attributes */
+    X11StatusAttributes    sts_attr;    /* status attributes */
     bool xims_on;
     bool onspot_preedit_started; 
-    int  onspot_preedit_length;     /* preedit length of onspot mode */
-    int  onspot_caret;              /* caret position of onspot mode */
-
+    int onspot_preedit_length;  /* preedit length of onspot mode */
+    int onspot_caret;           /* caret position of onspot mode */
     X11IC *next;
 };
 
@@ -109,13 +104,7 @@ struct X11IC
 
 class X11ICManager
 {
-#if SCIM_USE_STL_EXT_HASH_MAP
-    typedef __gnu_cxx::hash_map <int, String, __gnu_cxx::hash <int> > ConnectionLocaleMap;
-#elif SCIM_USE_STL_HASH_MAP
-    typedef std::hash_map <int, String, std::hash <int> >             ConnectionLocaleMap;
-#else
-    typedef std::map <int, String>                                    ConnectionLocaleMap;
-#endif
+    typedef std::map<int, String> ConnectionLocaleMap;
 
     X11IC *m_ic_list;
     X11IC *m_free_list;
@@ -148,6 +137,7 @@ public:
     void delete_connection (IMCloseStruct *call_data);
 
     String get_connection_locale (CARD16 connect_id);
+    String get_connection_encoding (CARD16 connect_id);
 
     /**
      * Create a new X11IC struct and set its attributes.

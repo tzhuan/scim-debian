@@ -9,6 +9,6 @@ sysconfdir=@sysconfdir@
 Name: scim-gtkutils
 Description: GTK Utilities for Smart Common Input Method platform
 Version: @SCIM_VERSION@
-Requires: gtk+-@GTK_MAJOR_VERSION@.0 scim 
-Libs: -L${libdir} -lscim-gtkutils@SCIM_EPOCH@
-Cflags: -I${includedir}/scim@SCIM_EPOCH@
+Requires: gtk+-2.0 scim 
+Libs: -L${libdir} -lscim-gtkutils-1.0
+Cflags: -I${includedir}/scim-1.0

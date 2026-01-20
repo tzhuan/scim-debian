@@ -13,7 +13,9 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  * Copyright (c) 2002 The Inti Development Team.
  * Copyright (c) 2000 Red Hat, Inc.
  *
@@ -33,7 +35,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_bind.h,v 1.10 2005/01/10 08:30:52 suzhe Exp $
+ * $Id: scim_bind.h,v 1.8 2004/05/22 13:46:31 suzhe Exp $
  */
 
 

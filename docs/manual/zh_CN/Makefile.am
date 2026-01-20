@@ -21,25 +21,23 @@ CLEANFILES		= *.bak
 
 SUBDIRS			= figures
 
-if BUILD_MANUAL
-
 HTML_FILES		= user-manual.html
 XML_FILES		= user-manual.xml
 
+EXTRA_DIST		= $(XML_FILES)
+
+.PHONY:	html
+
+if BUILD_MANUAL
 .xml.html:
 	$(XSLTPROC) -o $@ $(DOCBOOK_XSL) $<
 
-html_zh_CN:	$(HTML_FILES)
+html:	$(HTML_FILES)
 
-dist-hook: html_zh_CN
+dist-hook: html
 	cp -Rp $(srcdir)/$(HTML_FILES) $(distdir)
-
 else
-
-HTML_FILES		=
-XML_FILES		=
-
-html_zh_CN:
+html:
 	echo "***"
 	echo "*** Warning: Manual not built"
 	echo "***"
@@ -50,7 +48,3 @@ dist-hook:
 	echo "*** DISTRIBUTION IS INCOMPLETE"
 	echo "***"
 endif
-
-EXTRA_DIST		= $(XML_FILES)
-
-.PHONY:	html_zh_CN

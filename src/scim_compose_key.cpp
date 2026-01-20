@@ -5,7 +5,8 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_compose_key.cpp,v 1.7 2005/08/16 07:26:54 suzhe Exp $
+ * $Id: scim_compose_key.cpp,v 1.4 2004/08/10 08:04:34 suzhe Exp $
  *
  */
 
@@ -92,8 +93,6 @@ static const ComposeSequence __scim_compose_seqs[] = {
 #define SCIM_NUM_COMPOSE_SEQS (sizeof (__scim_compose_seqs) / sizeof (__scim_compose_seqs [0]))
 
 static uint16 __scim_compose_ignores [] = {
-    SCIM_KEY_ISO_Level3_Shift,
-    SCIM_KEY_ISO_Group_Shift,
     SCIM_KEY_Mode_switch,
     SCIM_KEY_Shift_L,
     SCIM_KEY_Shift_R,
@@ -149,7 +148,7 @@ ComposeKeyFactory::get_help () const
 String
 ComposeKeyFactory::get_uuid () const
 {
-    return String (SCIM_COMPOSE_KEY_FACTORY_UUID);
+    return String ("c6bebc27-6324-4b77-8ad4-6d41dcaf2e08");
 }
 
 String

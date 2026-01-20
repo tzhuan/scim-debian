@@ -7,7 +7,9 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  * Copyright (c) 2002 The Inti Development Team.
  *
  *
@@ -26,7 +28,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_connection.h,v 1.10 2005/01/10 08:30:53 suzhe Exp $
+ * $Id: scim_connection.h,v 1.8 2004/05/21 15:18:29 suzhe Exp $
  */
 
 #ifndef __SCIM_CONNECTION_H
@@ -71,7 +73,7 @@ public:
     //!< Unblock the slot so signal emmissions can be received.
 
     virtual void disconnect() = 0;
-    //!< Disconnect the slot. The slot will no longer receive signal emissions.
+    //!< Disconnect the slot. The slot will no longer recieve signal emissions.
 };
 
 /**

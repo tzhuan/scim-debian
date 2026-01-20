@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,14 +23,14 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_socket_frontend.cpp,v 1.37 2005/07/03 08:36:42 suzhe Exp $
+ * $Id: scim_socket_frontend.cpp,v 1.26 2004/07/23 16:17:30 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_CONFIG_PATH
 #define Uses_SCIM_FRONTEND
 #define Uses_SCIM_SOCKET
-#define Uses_SCIM_TRANSACTION
+#define Uses_SCIM_SOCKET_TRANSACTION
 #define Uses_STL_UTILITY
 #define Uses_C_STDIO
 #define Uses_C_STDLIB
@@ -99,9 +99,7 @@ SocketFrontEnd::SocketFrontEnd (const BackEndPointer &backend,
       m_stay (true),
       m_config_readonly (false),
       m_socket_timeout (scim_get_default_socket_timeout ()),
-      m_current_instance (-1),
-      m_current_socket_client (-1),
-      m_current_socket_client_key (0)
+      m_current_instance (-1)
 {
     SCIM_DEBUG_FRONTEND (2) << " Constructing SocketFrontEnd object...\n";
 }
@@ -117,50 +115,50 @@ void
 SocketFrontEnd::show_preedit_string (int id)
 {
     if (m_current_instance == id)
-        m_send_trans.put_command (SCIM_TRANS_CMD_SHOW_PREEDIT_STRING);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_SHOW_PREEDIT_STRING);
 }
 
 void
 SocketFrontEnd::show_aux_string (int id)
 {
     if (m_current_instance == id)
-        m_send_trans.put_command (SCIM_TRANS_CMD_SHOW_AUX_STRING);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_SHOW_AUX_STRING);
 }
 
 void
 SocketFrontEnd::show_lookup_table (int id)
 {
     if (m_current_instance == id)
-        m_send_trans.put_command (SCIM_TRANS_CMD_SHOW_LOOKUP_TABLE);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_SHOW_LOOKUP_TABLE);
 }
 
 void
 SocketFrontEnd::hide_preedit_string (int id)
 {
     if (m_current_instance == id)
-        m_send_trans.put_command (SCIM_TRANS_CMD_HIDE_PREEDIT_STRING);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_HIDE_PREEDIT_STRING);
 }
 
 void
 SocketFrontEnd::hide_aux_string (int id)
 {
     if (m_current_instance == id)
-        m_send_trans.put_command (SCIM_TRANS_CMD_HIDE_AUX_STRING);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_HIDE_AUX_STRING);
 }
 
 void
 SocketFrontEnd::hide_lookup_table (int id)
 {
     if (m_current_instance == id)
-        m_send_trans.put_command (SCIM_TRANS_CMD_HIDE_LOOKUP_TABLE);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_HIDE_LOOKUP_TABLE);
 }
 
 void
 SocketFrontEnd::update_preedit_caret (int id, int caret)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_UPDATE_PREEDIT_CARET);
-        m_send_trans.put_data ((uint32) caret);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_PREEDIT_CARET);
+        m_send_transaction.put_data ((uint32) caret);
     }
 }
 
@@ -170,9 +168,9 @@ SocketFrontEnd::update_preedit_string (int id,
                                        const AttributeList & attrs)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_UPDATE_PREEDIT_STRING);
-        m_send_trans.put_data (str);
-        m_send_trans.put_data (attrs);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_PREEDIT_STRING);
+        m_send_transaction.put_data (str);
+        m_send_transaction.put_data (attrs);
     }
 }
 
@@ -182,9 +180,9 @@ SocketFrontEnd::update_aux_string (int id,
                                    const AttributeList & attrs)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_UPDATE_AUX_STRING);
-        m_send_trans.put_data (str);
-        m_send_trans.put_data (attrs);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_AUX_STRING);
+        m_send_transaction.put_data (str);
+        m_send_transaction.put_data (attrs);
     }
 }
 
@@ -192,8 +190,8 @@ void
 SocketFrontEnd::commit_string (int id, const WideString & str)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_COMMIT_STRING);
-        m_send_trans.put_data (str);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_COMMIT_STRING);
+        m_send_transaction.put_data (str);
     }
 }
 
@@ -201,8 +199,8 @@ void
 SocketFrontEnd::forward_key_event (int id, const KeyEvent & key)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_FORWARD_KEY_EVENT);
-        m_send_trans.put_data (key);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_FORWARD_KEY_EVENT);
+        m_send_transaction.put_data (key);
     }
 }
 
@@ -210,8 +208,8 @@ void
 SocketFrontEnd::update_lookup_table (int id, const LookupTable & table)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_UPDATE_LOOKUP_TABLE);
-        m_send_trans.put_data (table);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_LOOKUP_TABLE);
+        m_send_transaction.put_data (table);
     }
 }
 
@@ -219,8 +217,8 @@ void
 SocketFrontEnd::register_properties (int id, const PropertyList &properties)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_REGISTER_PROPERTIES);
-        m_send_trans.put_data (properties);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_REGISTER_PROPERTIES);
+        m_send_transaction.put_data (properties);
     }
 }
 
@@ -228,113 +226,9 @@ void
 SocketFrontEnd::update_property (int id, const Property &property)
 {
     if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_UPDATE_PROPERTY);
-        m_send_trans.put_data (property);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_UPDATE_PROPERTY);
+        m_send_transaction.put_data (property);
     }
-}
-
-void
-SocketFrontEnd::beep (int id)
-{
-    if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_BEEP);
-    }
-}
-
-void
-SocketFrontEnd::start_helper (int id, const String &helper_uuid)
-{
-    SCIM_DEBUG_FRONTEND (2) << "start_helper (" << helper_uuid << ")\n";
-    if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_START_HELPER);
-        m_send_trans.put_data (helper_uuid);
-    }
-}
-
-void
-SocketFrontEnd::stop_helper (int id, const String &helper_uuid)
-{
-    SCIM_DEBUG_FRONTEND (2) << "stop_helper (" << helper_uuid << ")\n";
-
-    if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_STOP_HELPER);
-        m_send_trans.put_data (helper_uuid);
-    }
-}
-
-void
-SocketFrontEnd::send_helper_event (int id, const String &helper_uuid, const Transaction &trans)
-{
-    if (m_current_instance == id) {
-        m_send_trans.put_command (SCIM_TRANS_CMD_SEND_HELPER_EVENT);
-        m_send_trans.put_data (helper_uuid);
-        m_send_trans.put_data (trans);
-    }
-}
-
-bool
-SocketFrontEnd::get_surrounding_text (int id, WideString &text, int &cursor, int maxlen_before, int maxlen_after)
-{
-    text.clear ();
-    cursor = 0;
-
-    if (m_current_instance == id && m_current_socket_client >= 0 && (maxlen_before != 0 || maxlen_after != 0)) {
-        if (maxlen_before < 0) maxlen_before = -1;
-        if (maxlen_after < 0) maxlen_after = -1;
-
-        m_temp_trans.clear ();
-        m_temp_trans.put_command (SCIM_TRANS_CMD_REPLY);
-        m_temp_trans.put_command (SCIM_TRANS_CMD_GET_SURROUNDING_TEXT);
-        m_temp_trans.put_data ((uint32) maxlen_before);
-        m_temp_trans.put_data ((uint32) maxlen_after);
-
-        Socket socket_client (m_current_socket_client);
-
-        if (m_temp_trans.write_to_socket (socket_client) &&
-            m_temp_trans.read_from_socket (socket_client, m_socket_timeout)) {
-
-            int cmd;
-            uint32 key;
-            uint32 cur;
-
-            if (m_temp_trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_REQUEST &&
-                m_temp_trans.get_data (key) && key == m_current_socket_client_key &&
-                m_temp_trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_GET_SURROUNDING_TEXT &&
-                m_temp_trans.get_data (text) && m_temp_trans.get_data (cur)) {
-                cursor = (int) cur;
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-bool
-SocketFrontEnd::delete_surrounding_text (int id, int offset, int len)
-{
-    if (m_current_instance == id && m_current_socket_client >= 0 && len > 0) {
-        m_temp_trans.clear ();
-        m_temp_trans.put_command (SCIM_TRANS_CMD_REPLY);
-        m_temp_trans.put_command (SCIM_TRANS_CMD_DELETE_SURROUNDING_TEXT);
-        m_temp_trans.put_data ((uint32) offset);
-        m_temp_trans.put_data ((uint32) len);
-
-        Socket socket_client (m_current_socket_client);
-
-        if (m_temp_trans.write_to_socket (socket_client) &&
-            m_temp_trans.read_from_socket (socket_client, m_socket_timeout)) {
-
-            int cmd;
-            uint32 key;
-
-            if (m_temp_trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_REQUEST &&
-                m_temp_trans.get_data (key) && key == m_current_socket_client_key &&
-                m_temp_trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_DELETE_SURROUNDING_TEXT &&
-                m_temp_trans.get_command (cmd) && cmd == SCIM_TRANS_CMD_OK)
-                return true;
-        }
-    }
-    return false;
 }
 
 void
@@ -454,21 +348,17 @@ SocketFrontEnd::socket_receive_callback (SocketServer *server, const Socket &cli
     // or the transaction is not started with SCIM_TRANS_CMD_REQUEST,
     // or the key is mismatch,
     // just return.
-    if (!m_receive_trans.read_from_socket (client, m_socket_timeout) ||
-        !m_receive_trans.get_command (cmd) || cmd != SCIM_TRANS_CMD_REQUEST ||
-        !m_receive_trans.get_data (key) || key != (uint32) client_info.key)
+    if (!m_receive_transaction.read_from_socket (client, m_socket_timeout) ||
+        !m_receive_transaction.get_command (cmd) || cmd != SCIM_TRANS_CMD_REQUEST ||
+        !m_receive_transaction.get_data (key) || key != (uint32) client_info.key)
         return;
 
-    m_current_socket_client     = id;
-    m_current_socket_client_key = key;
-
-    m_send_trans.clear ();
-    m_send_trans.put_command (SCIM_TRANS_CMD_REPLY);
-
+    m_send_transaction.clear ();
+    m_send_transaction.put_command (SCIM_TRANS_CMD_REPLY);
     // Move the read ptr to the end.
-    m_send_trans.get_command (cmd);
+    m_send_transaction.get_command (cmd);
 
-    while (m_receive_trans.get_command (cmd)) {
+    while (m_receive_transaction.get_command (cmd)) {
         if (cmd == SCIM_TRANS_CMD_PROCESS_KEY_EVENT)
             socket_process_key_event (id);
         else if (cmd == SCIM_TRANS_CMD_MOVE_PREEDIT_CARET)
@@ -489,10 +379,6 @@ SocketFrontEnd::socket_receive_callback (SocketServer *server, const Socket &cli
             socket_focus_out (id);
         else if (cmd == SCIM_TRANS_CMD_TRIGGER_PROPERTY)
             socket_trigger_property (id);
-        else if (cmd == SCIM_TRANS_CMD_PROCESS_HELPER_EVENT)
-            socket_process_helper_event (id);
-        else if (cmd == SCIM_TRANS_CMD_UPDATE_CLIENT_CAPABILITIES)
-            socket_update_client_capabilities (id);
         else if (cmd == SCIM_TRANS_CMD_GET_FACTORY_LIST)
             socket_get_factory_list (id);
         else if (cmd == SCIM_TRANS_CMD_GET_FACTORY_NAME)
@@ -549,35 +435,28 @@ SocketFrontEnd::socket_receive_callback (SocketServer *server, const Socket &cli
             socket_load_file (id);
         else if (cmd == SCIM_TRANS_CMD_CLOSE_CONNECTION) {
             socket_close_connection (server, client);
-            m_current_socket_client     = -1;
-            m_current_socket_client_key = 0;
             return;
         }
     }
 
     // Send reply to client
-    if (m_send_trans.get_data_type () == SCIM_TRANS_DATA_UNKNOWN)
-        m_send_trans.put_command (SCIM_TRANS_CMD_FAIL);
+    if (m_send_transaction.get_data_type () == SCIM_TRANS_DATA_UNKNOWN)
+        m_send_transaction.put_command (SCIM_TRANS_CMD_FAIL);
 
-    m_send_trans.write_to_socket (client);
-
-    m_current_socket_client     = -1;
-    m_current_socket_client_key = 0;
-
-    SCIM_DEBUG_FRONTEND (1) << "End of socket_receive_callback (" << id << ").\n";
+    m_send_transaction.write_to_socket (client);
 }
 
 bool
 SocketFrontEnd::socket_open_connection (SocketServer *server, const Socket &client)
 {
-    SCIM_DEBUG_FRONTEND (2) << " Open socket connection for client " << client.get_id () << "  number of clients=" << m_socket_client_repository.size () << ".\n";
+    SCIM_DEBUG_FRONTEND (2) << " Open socket connection for client " << client.get_id () << ".\n";
 
     uint32 key;
-    String type = scim_socket_accept_connection (key,
-                                                 String ("SocketFrontEnd"), 
-                                                 String ("SocketIMEngine,SocketConfig"),
-                                                 client,
-                                                 m_socket_timeout);
+    String type = scim_socket_trans_accept_connection (key,
+                                                       String ("SocketFrontEnd"), 
+                                                       String ("SocketIMEngine,SocketConfig"),
+                                                       client,
+                                                       m_socket_timeout);
 
     if (type.length ()) {
         ClientInfo info;
@@ -598,7 +477,7 @@ SocketFrontEnd::socket_open_connection (SocketServer *server, const Socket &clie
 void
 SocketFrontEnd::socket_close_connection (SocketServer *server, const Socket &client)
 {
-    SCIM_DEBUG_FRONTEND (2) << " Close client connection " << client.get_id () << "  number of clients=" << m_socket_client_repository.size () << ".\n";
+    SCIM_DEBUG_FRONTEND (2) << " Close client connection " << client.get_id () << ".\n";
 
     ClientInfo client_info = socket_get_client_info (client);
 
@@ -643,16 +522,16 @@ SocketFrontEnd::socket_get_factory_list (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_list.\n";
 
-    if (m_receive_trans.get_data (encoding)) {
+    if (m_receive_transaction.get_data (encoding)) {
         std::vector<String> uuids;
 
-        get_factory_list_for_encoding (uuids, encoding);
+        get_factory_list (uuids, encoding);
 
         SCIM_DEBUG_FRONTEND (3) << "  Encoding (" << encoding
             << ") Num(" << uuids.size () << ").\n";
 
-        m_send_trans.put_data (uuids);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (uuids);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -663,11 +542,11 @@ SocketFrontEnd::socket_get_factory_name (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_name.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         WideString name = get_factory_name (sfid);
 
-        m_send_trans.put_data (name);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (name);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -678,11 +557,11 @@ SocketFrontEnd::socket_get_factory_authors (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_authors.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         WideString authors = get_factory_authors (sfid);
 
-        m_send_trans.put_data (authors);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (authors);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -693,11 +572,11 @@ SocketFrontEnd::socket_get_factory_credits (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_credits.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         WideString credits = get_factory_credits (sfid);
 
-        m_send_trans.put_data (credits);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (credits);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -708,11 +587,11 @@ SocketFrontEnd::socket_get_factory_help (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_help.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         WideString help = get_factory_help (sfid);
 
-        m_send_trans.put_data (help);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (help);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -723,13 +602,13 @@ SocketFrontEnd::socket_get_factory_locales (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_locales.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         String locales = get_factory_locales (sfid);
 
         SCIM_DEBUG_FRONTEND (3) << "  Locales (" << locales << ").\n";
 
-        m_send_trans.put_data (locales);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (locales);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -740,13 +619,13 @@ SocketFrontEnd::socket_get_factory_icon_file (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_icon_file.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         String iconfile = get_factory_icon_file (sfid);
 
         SCIM_DEBUG_FRONTEND (3) << "  ICON File (" << iconfile << ").\n";
 
-        m_send_trans.put_data (iconfile);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (iconfile);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -757,13 +636,13 @@ SocketFrontEnd::socket_get_factory_language (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_factory_language.\n";
 
-    if (m_receive_trans.get_data (sfid)) {
+    if (m_receive_transaction.get_data (sfid)) {
         String language = get_factory_language (sfid);
 
         SCIM_DEBUG_FRONTEND (3) << "  Language (" << language << ").\n";
 
-        m_send_trans.put_data (language);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_data (language);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -775,8 +654,8 @@ SocketFrontEnd::socket_new_instance (int client_id)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_new_instance.\n";
 
-    if (m_receive_trans.get_data (sfid) &&
-        m_receive_trans.get_data (encoding)) {
+    if (m_receive_transaction.get_data (sfid) &&
+        m_receive_transaction.get_data (encoding)) {
         int siid = new_instance (sfid, encoding);
 
         // Instance created OK.
@@ -793,8 +672,8 @@ SocketFrontEnd::socket_new_instance (int client_id)
 
             SCIM_DEBUG_FRONTEND (3) << "  InstanceID (" << siid << ").\n";
 
-            m_send_trans.put_data ((uint32)siid);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data ((uint32)siid);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -806,15 +685,11 @@ SocketFrontEnd::socket_delete_instance (int client_id)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_delete_instance.\n";
 
-    if (m_receive_trans.get_data (siid)) {
+    if (m_receive_transaction.get_data (siid)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  InstanceID (" << siid << ").\n";
 
-        m_current_instance = (int) siid;
-
         delete_instance ((int) siid);
-
-        m_current_instance = -1;
 
         SocketInstanceRepository::iterator it =
             std::lower_bound (m_socket_instance_repository.begin (),
@@ -825,7 +700,7 @@ SocketFrontEnd::socket_delete_instance (int client_id)
             *it == std::pair <int, int> (client_id, siid))
             m_socket_instance_repository.erase (it);
 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -833,8 +708,6 @@ void
 SocketFrontEnd::socket_delete_all_instances (int client_id)
 {
     SCIM_DEBUG_FRONTEND (2) << " socket_delete_all_instances.\n";
-
-    SocketInstanceRepository::iterator it;
 
     SocketInstanceRepository::iterator lit =
         std::lower_bound (m_socket_instance_repository.begin (),
@@ -847,13 +720,8 @@ SocketFrontEnd::socket_delete_all_instances (int client_id)
                           std::pair <int, int> (client_id, INT_MAX));
 
     if (lit != uit) {
-        for (it = lit; it != uit; ++it) {
-            m_current_instance = it->second;
-            delete_instance (it->second);
-        }
-        m_current_instance = -1;
         m_socket_instance_repository.erase (lit, uit);
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -865,8 +733,8 @@ SocketFrontEnd::socket_process_key_event (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_process_key_event.\n";
 
-    if (m_receive_trans.get_data (siid) &&
-        m_receive_trans.get_data (event)) {
+    if (m_receive_transaction.get_data (siid) &&
+        m_receive_transaction.get_data (event)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ") KeyEvent ("
             << event.code << "," << event.mask << ").\n";
@@ -874,9 +742,9 @@ SocketFrontEnd::socket_process_key_event (int /*client_id*/)
         m_current_instance = (int) siid;
 
         if (process_key_event ((int) siid, event))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         else
-            m_send_trans.put_command (SCIM_TRANS_CMD_FAIL);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_FAIL);
 
         m_current_instance = -1;
     }
@@ -890,8 +758,8 @@ SocketFrontEnd::socket_move_preedit_caret (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_move_preedit_caret.\n";
 
-    if (m_receive_trans.get_data (siid) &&
-        m_receive_trans.get_data (caret)) {
+    if (m_receive_transaction.get_data (siid) &&
+        m_receive_transaction.get_data (caret)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid
             << ") Caret (" << caret << ").\n";
@@ -899,7 +767,7 @@ SocketFrontEnd::socket_move_preedit_caret (int /*client_id*/)
         m_current_instance = (int) siid;
 
         move_preedit_caret ((int) siid, caret); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -913,15 +781,15 @@ SocketFrontEnd::socket_select_candidate (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_select_candidate.\n";
 
-    if (m_receive_trans.get_data (siid) &&
-        m_receive_trans.get_data (item)) {
+    if (m_receive_transaction.get_data (siid) &&
+        m_receive_transaction.get_data (item)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ") Item (" << item << ").\n";
 
         m_current_instance = (int) siid;
 
         select_candidate ((int) siid, item); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -935,15 +803,15 @@ SocketFrontEnd::socket_update_lookup_table_page_size (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_update_lookup_table_page_size.\n";
 
-    if (m_receive_trans.get_data (siid) &&
-        m_receive_trans.get_data (size)) {
+    if (m_receive_transaction.get_data (siid) &&
+        m_receive_transaction.get_data (size)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ") PageSize (" << size << ").\n";
 
         m_current_instance = (int) siid;
 
         update_lookup_table_page_size ((int) siid, size); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -956,14 +824,14 @@ SocketFrontEnd::socket_lookup_table_page_up (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_lookup_table_page_up.\n";
 
-    if (m_receive_trans.get_data (siid)) {
+    if (m_receive_transaction.get_data (siid)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
 
         m_current_instance = (int) siid;
 
         lookup_table_page_up ((int) siid); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -976,14 +844,14 @@ SocketFrontEnd::socket_lookup_table_page_down (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_lookup_table_page_down.\n";
 
-    if (m_receive_trans.get_data (siid)) {
+    if (m_receive_transaction.get_data (siid)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
 
         m_current_instance = (int) siid;
 
         lookup_table_page_down ((int) siid); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -996,14 +864,14 @@ SocketFrontEnd::socket_reset (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_reset.\n";
 
-    if (m_receive_trans.get_data (siid)) {
+    if (m_receive_transaction.get_data (siid)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
 
         m_current_instance = (int) siid;
 
         reset ((int) siid); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -1016,14 +884,14 @@ SocketFrontEnd::socket_focus_in (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_focus_in.\n";
 
-    if (m_receive_trans.get_data (siid)) {
+    if (m_receive_transaction.get_data (siid)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
 
         m_current_instance = (int) siid;
 
         focus_in ((int) siid); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -1036,14 +904,14 @@ SocketFrontEnd::socket_focus_out (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_focus_out.\n";
 
-    if (m_receive_trans.get_data (siid)) {
+    if (m_receive_transaction.get_data (siid)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
 
         m_current_instance = (int) siid;
 
         focus_out ((int) siid); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
@@ -1057,66 +925,19 @@ SocketFrontEnd::socket_trigger_property (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_trigger_property.\n";
 
-    if (m_receive_trans.get_data (siid) &&
-        m_receive_trans.get_data (property)) {
+    if (m_receive_transaction.get_data (siid) &&
+        m_receive_transaction.get_data (property)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
 
         m_current_instance = (int) siid;
 
         trigger_property ((int) siid, property); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 
         m_current_instance = -1;
     }
 }
-
-void
-SocketFrontEnd::socket_process_helper_event (int /*client_id*/)
-{
-    uint32 siid;
-    String helper_uuid;
-    Transaction trans;
-
-    SCIM_DEBUG_FRONTEND (2) << " socket_process_helper_event.\n";
-
-    if (m_receive_trans.get_data (siid) &&
-        m_receive_trans.get_data (helper_uuid) &&
-        m_receive_trans.get_data (trans)) {
-
-        SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
-
-        m_current_instance = (int) siid;
-
-        process_helper_event ((int) siid, helper_uuid, trans); 
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
-
-        m_current_instance = -1;
-    }
-}
-
-void
-SocketFrontEnd::socket_update_client_capabilities (int /*client_id*/)
-{
-    uint32 siid;
-    uint32 cap;
-
-    SCIM_DEBUG_FRONTEND (2) << " socket_update_client_capabilities.\n";
-
-    if (m_receive_trans.get_data (siid) && m_receive_trans.get_data (cap)) {
-
-        SCIM_DEBUG_FRONTEND (3) << "  SI (" << siid << ").\n";
-
-        m_current_instance = (int) siid;
-
-        update_client_capabilities ((int) siid, cap); 
-
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
-
-        m_current_instance = -1;
-    }
-}
-
 
 void
 SocketFrontEnd::socket_flush_config (int /*client_id*/)
@@ -1127,7 +948,7 @@ SocketFrontEnd::socket_flush_config (int /*client_id*/)
     SCIM_DEBUG_FRONTEND (2) << " socket_flush_config.\n";
 
     if (m_config->flush ())
-        m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+        m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 }
 
 void
@@ -1140,12 +961,12 @@ SocketFrontEnd::socket_erase_config (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_erase_config.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  Key   (" << key << ").\n";
 
         if (m_config->erase (key))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1168,7 +989,7 @@ SocketFrontEnd::socket_reload_config (int /*client_id*/)
 
     gettimeofday (&last_timestamp, 0);
 
-    m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+    m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
 }
 
 void
@@ -1180,14 +1001,14 @@ SocketFrontEnd::socket_get_config_string (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_config_string.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
         String value;
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
 
         if (m_config->read (key, &value)) {
-            m_send_trans.put_data (value);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data (value);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -1203,14 +1024,14 @@ SocketFrontEnd::socket_set_config_string (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_set_config_string.\n";
 
-    if (m_receive_trans.get_data (key) &&
-        m_receive_trans.get_data (value)) {
+    if (m_receive_transaction.get_data (key) &&
+        m_receive_transaction.get_data (value)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  Key   (" << key << ").\n";
         SCIM_DEBUG_FRONTEND (3) << "  Value (" << value << ").\n";
 
         if (m_config->write (key, value))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1223,14 +1044,14 @@ SocketFrontEnd::socket_get_config_int (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_config_int.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
 
         int value;
         if (m_config->read (key, &value)) {
-            m_send_trans.put_data ((uint32) value);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data ((uint32) value);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -1246,14 +1067,14 @@ SocketFrontEnd::socket_set_config_int (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_set_config_int.\n";
 
-    if (m_receive_trans.get_data (key) &&
-        m_receive_trans.get_data (value)) {
+    if (m_receive_transaction.get_data (key) &&
+        m_receive_transaction.get_data (value)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  Key   (" << key << ").\n";
         SCIM_DEBUG_FRONTEND (3) << "  Value (" << value << ").\n";
 
         if (m_config->write (key, (int) value))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1266,14 +1087,14 @@ SocketFrontEnd::socket_get_config_bool (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_config_bool.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
         bool value;
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
 
         if (m_config->read (key, &value)) {
-            m_send_trans.put_data ((uint32) value);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data ((uint32) value);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -1289,14 +1110,14 @@ SocketFrontEnd::socket_set_config_bool (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_set_config_bool.\n";
 
-    if (m_receive_trans.get_data (key) &&
-        m_receive_trans.get_data (value)) {
+    if (m_receive_transaction.get_data (key) &&
+        m_receive_transaction.get_data (value)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  Key   (" << key << ").\n";
         SCIM_DEBUG_FRONTEND (3) << "  Value (" << value << ").\n";
 
         if (m_config->write (key, (bool) value))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1309,7 +1130,7 @@ SocketFrontEnd::socket_get_config_double (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_config_double.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
         double value;
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
@@ -1317,8 +1138,8 @@ SocketFrontEnd::socket_get_config_double (int /*client_id*/)
         if (m_config->read (key, &value)) {
             char buf [80];
             snprintf (buf, 79, "%lE", value);
-            m_send_trans.put_data (String (buf));
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data (String (buf));
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -1334,8 +1155,8 @@ SocketFrontEnd::socket_set_config_double (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_set_config_double.\n";
 
-    if (m_receive_trans.get_data (key) &&
-        m_receive_trans.get_data (str)) {
+    if (m_receive_transaction.get_data (key) &&
+        m_receive_transaction.get_data (str)) {
         double value;
         sscanf (str.c_str (), "%lE", &value);
 
@@ -1343,7 +1164,7 @@ SocketFrontEnd::socket_set_config_double (int /*client_id*/)
         SCIM_DEBUG_FRONTEND (3) << "  Value (" << value << ").\n";
 
         if (m_config->write (key, value))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1356,14 +1177,14 @@ SocketFrontEnd::socket_get_config_vector_string (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_config_vector_string.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
         std::vector <String> vec;
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
 
         if (m_config->read (key, &vec)) {
-            m_send_trans.put_data (vec);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data (vec);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -1379,13 +1200,13 @@ SocketFrontEnd::socket_set_config_vector_string (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_set_config_vector_string.\n";
 
-    if (m_receive_trans.get_data (key) &&
-        m_receive_trans.get_data (vec)) {
+    if (m_receive_transaction.get_data (key) &&
+        m_receive_transaction.get_data (vec)) {
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
 
         if (m_config->write (key, vec))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1398,7 +1219,7 @@ SocketFrontEnd::socket_get_config_vector_int (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_get_config_vector_int.\n";
 
-    if (m_receive_trans.get_data (key)) {
+    if (m_receive_transaction.get_data (key)) {
         std::vector <int> vec;
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
@@ -1409,8 +1230,8 @@ SocketFrontEnd::socket_get_config_vector_int (int /*client_id*/)
             for (uint32 i=0; i<vec.size (); ++i)
                 reply.push_back ((uint32) vec[i]);
 
-            m_send_trans.put_data (reply);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data (reply);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
     }
 }
@@ -1426,8 +1247,8 @@ SocketFrontEnd::socket_set_config_vector_int (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_set_config_vector_int.\n";
 
-    if (m_receive_trans.get_data (key) &&
-        m_receive_trans.get_data (vec)) {
+    if (m_receive_transaction.get_data (key) &&
+        m_receive_transaction.get_data (vec)) {
         std::vector<int> req;
 
         SCIM_DEBUG_FRONTEND (3) << "  Key (" << key << ").\n";
@@ -1436,7 +1257,7 @@ SocketFrontEnd::socket_set_config_vector_int (int /*client_id*/)
             req.push_back ((int) vec[i]);
 
         if (m_config->write (key, req))
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
     }
 }
 
@@ -1449,12 +1270,12 @@ SocketFrontEnd::socket_load_file (int /*client_id*/)
 
     SCIM_DEBUG_FRONTEND (2) << " socket_load_file.\n";
 
-    if (m_receive_trans.get_data (filename)) {
+    if (m_receive_transaction.get_data (filename)) {
         SCIM_DEBUG_FRONTEND (3) << "  File (" << filename << ").\n";
 
         if ((filesize = scim_load_file (filename, &bufptr)) > 0) {
-            m_send_trans.put_data (bufptr, filesize);
-            m_send_trans.put_command (SCIM_TRANS_CMD_OK);
+            m_send_transaction.put_data (bufptr, filesize);
+            m_send_transaction.put_command (SCIM_TRANS_CMD_OK);
         }
 
         delete [] bufptr;

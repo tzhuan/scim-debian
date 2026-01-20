@@ -18,20 +18,20 @@
 MAINTAINERCLEANFILES	= Makefile.in
 CLEANFILES		= *.bak
 
-AM_CPPFLAGS	= -I$(top_builddir) \
-			  -I$(top_builddir)/src \
-	    	  -I$(top_srcdir) \
+INCLUDES		= -I$(top_builddir) \
+	    		  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
 			  -I$(top_srcdir)/intl \
 			  -I$(top_srcdir)/data \
 			  -I$(top_srcdir)/utils \
 			  -I$(top_srcdir)/extras/panel \
-			  -DSCIM_DATADIR=\"@SCIM_DATADIR@\" \
-			  -DSCIM_LOCALEDIR=\"@SCIM_LOCALEDIR@\" \
-			  -DSCIM_SYSCONFDIR=\"@SCIM_SYSCONFDIR@\" \
-			  -DSCIM_LIBEXECDIR=\"@SCIM_LIBEXECDIR@\" \
-			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
-			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\"
+			  -DSCIM_BINDIR=\"$(bindir)\" \
+			  -DSCIM_LIBDIR=\"$(libdir)\" \
+			  -DSCIM_DATADIR=\"$(datadir)\" \
+			  -DSCIM_LOCALEDIR=\"$(datadir)/locale\" \
+			  -DSCIM_SYSCONFDIR=\"$(sysconfdir)\" \
+			  -DSCIM_ICONDIR=\"$(datadir)/scim/icons\" \
+			  -DSCIM_MODULE_PATH=\"$(libdir)/scim-1.0/\"
 
 if SCIM_BUILD_FRONTEND_X11
 CONFIG_FRONTEND_X11_MODULE	= x11.la
@@ -46,7 +46,7 @@ noinst_HEADERS		= scim_x11_ic.h \
 		  	  scim_x11_frontend.h \
 			  scim_socket_frontend.h
 
-moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/FrontEnd
+moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/FrontEnd
 
 module_LTLIBRARIES	= $(CONFIG_FRONTEND_X11_MODULE) \
 		     	  $(CONFIG_FRONTEND_SOCKET_MODULE)
@@ -66,8 +66,7 @@ x11_la_LDFLAGS		= -avoid-version \
 			  @LTLIBINTL@
 
 x11_la_LIBADD		= IMdkit/libXimd.la \
-			  $(top_builddir)/src/libscim@SCIM_EPOCH@.la \
-			  $(top_builddir)/utils/libscim-x11utils@SCIM_EPOCH@.la
+			  $(top_builddir)/src/libscim-1.0.la
 
 socket_la_SOURCES 	= scim_socket_frontend.cpp
 
@@ -76,5 +75,5 @@ socket_la_LDFLAGS	= -avoid-version \
 			  -module \
 			  @LIBTOOL_EXPORT_OPTIONS@
 
-socket_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
+socket_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
 

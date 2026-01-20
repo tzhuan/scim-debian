@@ -5,7 +5,9 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +25,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_iconv.h,v 1.18 2005/08/15 12:45:46 suzhe Exp $
+ * $Id: scim_iconv.h,v 1.14 2004/02/16 05:15:00 suzhe Exp $
  */
 
 #ifndef __SCIM_ICONVERT_H
@@ -32,7 +34,7 @@
 namespace scim {
 
 /**
- * @addtogroup Accessories
+ * @addtogroup Helper
  * @{
  */
 
@@ -69,15 +71,8 @@ public:
     /**
      * @brief Set the working local encoding.
      * @param encoding the local encoding to be used.
-     * @return whether the encoding is ok or not.
      */
     bool set_encoding (const String& encoding);
-
-    /**
-     * @brief Get the current working local encoding. 
-     * @return The name of the local encoding, like "UTF-8", "GB2312" etc.
-     */
-    String get_encoding () const;
 
     /**
      * @brief Convert a UCS-4 encoded WideString into a local encoded String.
