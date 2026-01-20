@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_types.h.in,v 1.2 2005/01/05 13:41:10 suzhe Exp $
+ * $Id: scim_types.h.in,v 1.2.4.1 2007/04/10 09:18:27 suzhe Exp $
  */
 
 
@@ -31,6 +31,13 @@
 #define __SCIM_TYPES_H
 
 @INCLUDE_STDINT@
+
+#ifdef __FreeBSD__
+# include <osreldate.h>
+# if __FreeBSD_version > 500035
+#  define __STDC_ISO_10646__
+# endif
+#endif
 
 namespace scim {
 

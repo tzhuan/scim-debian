@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_backend.cpp,v 1.38 2005/12/16 11:12:27 suzhe Exp $
+ * $Id: scim_backend.cpp,v 1.38.2.1 2006/09/24 16:00:52 suzhe Exp $
  *
  */
 
@@ -196,8 +196,9 @@ public:
                                        String ("/") + language,
                                        String (""));
 
+            // Match by Normalized language exactly.
             for (it = factories.begin (); it != factories.end (); ++it) {
-                if ((*it)->get_language () == language && lang_first.null ())
+                if (scim_get_normalized_language ((*it)->get_language ()) == language && lang_first.null ())
                     lang_first = *it;
 
                 if ((*it)->get_uuid () == def_uuid)
@@ -205,6 +206,11 @@ public:
             }
 
             if (!lang_first.null ()) return lang_first;
+
+            // Match by short language name.
+            for (it = factories.begin (); it != factories.end (); ++it)
+                if ((*it)->get_language () == language.substr (0,2))
+                    return *it;
 
             return factories [0];
         }

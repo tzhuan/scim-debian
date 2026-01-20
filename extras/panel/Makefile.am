@@ -19,7 +19,7 @@ if SCIM_BUILD_PANEL_GTK
 CONFIG_SCIM_PANEL_GTK    = scim-panel-gtk
 endif
 
-libexecdir		= $(libdir)/scim-1.0
+libexecdir		= $(libdir)/scim@SCIM_EPOCH@
 libexec_PROGRAMS        = $(CONFIG_SCIM_PANEL_GTK)
 
 scim_panel_gtk_SOURCES  = scim_panel_gtk.cpp
@@ -28,5 +28,5 @@ scim_panel_gtk_CXXFLAGS = @GTK2_CFLAGS@ @GTHREAD2_CFLAGS@
 
 scim_panel_gtk_LDFLAGS  = @GTK2_LIBS@ @GTHREAD2_LIBS@ @LTLIBINTL@
 
-scim_panel_gtk_LDADD    = $(top_builddir)/src/libscim-1.0.la \
-			  $(top_builddir)/utils/libscim-gtkutils-1.0.la
+scim_panel_gtk_LDADD    = $(top_builddir)/src/libscim@SCIM_EPOCH@.la \
+			  $(top_builddir)/utils/libscim-gtkutils@SCIM_EPOCH@.la

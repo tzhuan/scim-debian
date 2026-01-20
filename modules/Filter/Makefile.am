@@ -39,7 +39,7 @@ endif
 noinst_HEADERS		= scim_sctc_filter.h \
 			  scim_sctc_filter_data.h
 
-moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/Filter
+moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/Filter
 module_LTLIBRARIES	= $(CONFIG_FILTER_SCTC)
 
 sctc_la_SOURCES 	= scim_sctc_filter.cpp
@@ -50,5 +50,5 @@ sctc_la_LDFLAGS		= -avoid-version \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 
-sctc_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+sctc_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 

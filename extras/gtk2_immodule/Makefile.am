@@ -23,7 +23,7 @@ CONFIG_GTK2_IMMODULE = im-scim.la
 endif
 
 if SCIM_BUILD_X11_UTILS
-X11_UTILS=$(top_builddir)/utils/libscim-x11utils-1.0.la
+X11_UTILS=$(top_builddir)/utils/libscim-x11utils@SCIM_EPOCH@.la
 endif
 
 if SCIM_LD_VERSION_SCRIPT
@@ -48,4 +48,4 @@ im_scim_la_LDFLAGS = -rpath $(moduledir) \
 		     $(LD_VERSION_SCRIPT_OPTION) \
 		     @GTK2_LIBS@
 
-im_scim_la_LIBADD  = $(top_builddir)/src/libscim-1.0.la $(X11_UTILS)
+im_scim_la_LIBADD  = $(top_builddir)/src/libscim@SCIM_EPOCH@.la $(X11_UTILS)

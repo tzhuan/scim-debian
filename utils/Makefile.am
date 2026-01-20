@@ -31,47 +31,47 @@ TRAY_ICON_SOURCE=scimtrayicon.c
 endif
 
 if SCIM_BUILD_X11_UTILS
-libscimx11utilsincludedir = $(includedir)/scim-1.0/x11
+libscimx11utilsincludedir = $(includedir)/scim@SCIM_EPOCH@/x11
 libscimx11utilsinclude_HEADERS = scim_x11_utils.h
-X11_UTILS = libscim-x11utils-1.0.la
+X11_UTILS = libscim-x11utils@SCIM_EPOCH@.la
 endif
 
 if SCIM_BUILD_GTK_UTILS
-libscimgtkutilsincludedir = $(includedir)/scim-1.0/gtk
+libscimgtkutilsincludedir = $(includedir)/scim@SCIM_EPOCH@/gtk
 libscimgtkutilsinclude_HEADERS = scimstringview.h scimkeyselection.h $(TRAY_ICON_HEADER)
-GTK_UTILS = libscim-gtkutils-1.0.la
+GTK_UTILS = libscim-gtkutils@SCIM_EPOCH@.la
 endif
 
 lib_LTLIBRARIES = $(X11_UTILS) $(GTK_UTILS)
 
-libscim_gtkutils_1_0_la_SOURCES = scimstringview.c \
+libscim_gtkutils@SCIM_EPOCH@_la_SOURCES = scimstringview.c \
 				  scimkeyselection.cpp \
 				  $(TRAY_ICON_SOURCE)
 
-libscim_gtkutils_1_0_la_CFLAGS	= @GTK2_CFLAGS@
-libscim_gtkutils_1_0_la_CXXFLAGS= @GTK2_CFLAGS@
+libscim_gtkutils@SCIM_EPOCH@_la_CFLAGS = @GTK2_CFLAGS@
+libscim_gtkutils@SCIM_EPOCH@_la_CXXFLAGS= @GTK2_CFLAGS@
 
-libscim_gtkutils_1_0_la_LDFLAGS	= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+libscim_gtkutils@SCIM_EPOCH@_la_LDFLAGS= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
 				  -export-dynamic \
 				  -rpath $(libdir) \
 				  @LIBTOOL_EXPORT_OPTIONS@ \
 				  @LTLIBINTL@ \
 				  @GTK2_LIBS@ 
 
-libscim_gtkutils_1_0_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la $(X11_UTILS)
+libscim_gtkutils@SCIM_EPOCH@_la_LIBADD= $(top_builddir)/src/libscim@SCIM_EPOCH@.la $(X11_UTILS)
 
 
-libscim_x11utils_1_0_la_SOURCES = scim_x11_utils.cpp
+libscim_x11utils@SCIM_EPOCH@_la_SOURCES = scim_x11_utils.cpp
 
-libscim_x11utils_1_0_la_CFLAGS	= @X_CFLAGS@
-libscim_x11utils_1_0_la_CXXFLAGS= @X_CFLAGS@
+libscim_x11utils@SCIM_EPOCH@_la_CFLAGS= @X_CFLAGS@
+libscim_x11utils@SCIM_EPOCH@_la_CXXFLAGS= @X_CFLAGS@
 
-libscim_x11utils_1_0_la_LDFLAGS	= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+libscim_x11utils@SCIM_EPOCH@_la_LDFLAGS= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
 				  -export-dynamic \
 				  -rpath $(libdir) \
 				  @LIBTOOL_EXPORT_OPTIONS@ \
 				  @LTLIBINTL@ \
 				  @X_LIBS@ 
 
-libscim_x11utils_1_0_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+libscim_x11utils@SCIM_EPOCH@_la_LIBAD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 

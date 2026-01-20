@@ -19,11 +19,12 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_iconv.cpp,v 1.18 2005/08/15 12:45:46 suzhe Exp $
+ * $Id: scim_iconv.cpp,v 1.18.2.1 2007/04/14 08:35:54 suzhe Exp $
  *
  */
 
 #define Uses_SCIM_ICONV
+#define Uses_C_LIMITS
 #include "scim_private.h"
 #include "scim.h"
 

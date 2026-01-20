@@ -46,7 +46,7 @@ CONFIG_IMENGINE_SETUP_MODULE= aaa-imengine-setup.la
 endif
 
 # Rules for setup module
-setupmoduledir           = $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/SetupUI
+setupmoduledir           = $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/SetupUI
 
 setupmodule_LTLIBRARIES  = $(CONFIG_FRONTEND_SETUP_MODULE) \
 			   $(CONFIG_IMENGINE_SETUP_MODULE) \
@@ -61,8 +61,8 @@ aaa_frontend_setup_la_LDFLAGS = -avoid-version \
     				  @LIBTOOL_EXPORT_OPTIONS@ \
 		    		  @GTK2_LIBS@ \
     				  @LTLIBINTL@
-aaa_frontend_setup_la_LIBADD  = $(top_builddir)/src/libscim-1.0.la \
-				$(top_builddir)/utils/libscim-gtkutils-1.0.la
+aaa_frontend_setup_la_LIBADD  = $(top_builddir)/src/libscim@SCIM_EPOCH@.la \
+				$(top_builddir)/utils/libscim-gtkutils@SCIM_EPOCH@.la
 
 
 aaa_imengine_setup_la_SOURCES = scim_imengine_setup.cpp
@@ -74,8 +74,8 @@ aaa_imengine_setup_la_LDFLAGS = -avoid-version \
 				@LIBTOOL_EXPORT_OPTIONS@ \
 				@GTK2_LIBS@ \
 				@LTLIBINTL@
-aaa_imengine_setup_la_LIBADD  = $(top_builddir)/src/libscim-1.0.la \
-				$(top_builddir)/utils/libscim-gtkutils-1.0.la
+aaa_imengine_setup_la_LIBADD  = $(top_builddir)/src/libscim@SCIM_EPOCH@.la \
+				$(top_builddir)/utils/libscim-gtkutils@SCIM_EPOCH@.la
 
 
 panel_gtk_setup_la_SOURCES     = scim_panel_gtk_setup.cpp
@@ -87,5 +87,5 @@ panel_gtk_setup_la_LDFLAGS     = -avoid-version \
 				 @LIBTOOL_EXPORT_OPTIONS@ \
 				 @GTK2_LIBS@ \
 				 @LTLIBINTL@
-panel_gtk_setup_la_LIBADD      = $(top_builddir)/src/libscim-1.0.la
+panel_gtk_setup_la_LIBADD      = $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 

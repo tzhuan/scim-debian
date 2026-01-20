@@ -31,7 +31,7 @@ INCLUDES		= -I$(top_builddir) \
 			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
 			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\"
 
-moduledir		= $(libdir)/scim-1.0/$(SCIM_BINARY_VERSION)/Config
+moduledir		= $(libdir)/scim@SCIM_EPOCH@/$(SCIM_BINARY_VERSION)/Config
 
 noinst_HEADERS		= scim_simple_config.h \
 			  scim_socket_config.h
@@ -61,7 +61,7 @@ simple_la_LDFLAGS	= -avoid-version \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 
-simple_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+simple_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 
 socket_la_SOURCES 	= scim_socket_config.cpp
 
@@ -72,5 +72,5 @@ socket_la_LDFLAGS	= -avoid-version \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@
 
-socket_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+socket_la_LIBADD	= $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 

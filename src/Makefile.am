@@ -40,7 +40,7 @@ noinst_HEADERS		= ltdl.h \
 			  scim_keyevent_data.h \
 			  scim_stl_map.h
 
-libscimincludedir       = $(includedir)/scim-1.0
+libscimincludedir       = $(includedir)/scim@SCIM_EPOCH@
 
 libsciminclude_HEADERS 	= scim.h \
 			  scim_attribute.h \
@@ -93,9 +93,9 @@ if SCIM_LD_VERSION_SCRIPT
 LD_VERSION_SCRIPT_OPTION="-Wl,--version-script=$(srcdir)/libscim.version-script"
 endif
 
-lib_LTLIBRARIES 	= libscim-1.0.la
+lib_LTLIBRARIES 	= libscim@SCIM_EPOCH@.la
 
-libscim_1_0_la_SOURCES 	= scim_backend.cpp \
+libscim@SCIM_EPOCH@_la_SOURCES = scim_backend.cpp \
 		      	  scim_chartraits.cpp \
 			  scim_compose_key.cpp \
 			  scim_config_base.cpp \
@@ -128,7 +128,7 @@ libscim_1_0_la_SOURCES 	= scim_backend.cpp \
 			  scim_transaction.cpp \
 			  scim_utility.cpp
 
-libscim_1_0_la_LDFLAGS	= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+libscim@SCIM_EPOCH@_la_LDFLAGS= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
 			  -export-dynamic \
 			  -rpath $(libdir) \
 			  $(LD_VERSION_SCRIPT_OPTION) \
@@ -137,31 +137,31 @@ libscim_1_0_la_LDFLAGS	= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_A
 			  @LTLIBINTL@ \
 			  -lstdc++
 
-libscim_1_0_la_LIBADD	= libltdlc.la
+libscim@SCIM_EPOCH@_la_LIBADD	= libltdlc.la
 
 
 bin_PROGRAMS		= scim scim-config-agent
 
 scim_SOURCES	 	= scim.cpp 
-scim_LDADD		= libscim-1.0.la
+scim_LDADD		= libscim@SCIM_EPOCH@.la
 scim_LDFLAGS		= @LTLIBINTL@
 
 scim_config_agent_SOURCES = scim_config_agent.cpp
-scim_config_agent_LDADD   = libscim-1.0.la
+scim_config_agent_LDADD   = libscim@SCIM_EPOCH@.la
 scim_config_agent_LDFLAGS = @LTLIBINTL@
 
-libexecdir		= $(libdir)/scim-1.0
+libexecdir		= $(libdir)/scim@SCIM_EPOCH@
 libexec_PROGRAMS        = scim-launcher scim-helper-launcher scim-helper-manager
 
 scim_launcher_SOURCES 	= scim_launcher.cpp 
-scim_launcher_LDADD	= libscim-1.0.la
+scim_launcher_LDADD	= libscim@SCIM_EPOCH@.la
 scim_launcher_LDFLAGS	= @LTLIBINTL@
 
 scim_helper_launcher_SOURCES 	= scim_helper_launcher.cpp 
-scim_helper_launcher_LDADD	= libscim-1.0.la
+scim_helper_launcher_LDADD	= libscim@SCIM_EPOCH@.la
 scim_helper_launcher_LDFLAGS	= @LTLIBINTL@
 
 scim_helper_manager_SOURCES 	= scim_helper_manager_server.cpp 
-scim_helper_manager_LDADD	= libscim-1.0.la
+scim_helper_manager_LDADD	= libscim@SCIM_EPOCH@.la
 scim_helper_manager_LDFLAGS	= @LTLIBINTL@
 

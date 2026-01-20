@@ -8,7 +8,7 @@ sysconfdir=@sysconfdir@
 
 scimdatadir=@datadir@/scim
 icondir=@datadir@/scim/icons
-moduledir=@libdir@/scim-1.0
+moduledir=@libdir@/scim@SCIM_EPOCH@/@SCIM_BINARY_VERSION@
 
 scim_binary_version=@SCIM_BINARY_VERSION@
 
@@ -16,5 +16,5 @@ Name: SCIM
 Description: Smart Common Input Method platform
 Version: @SCIM_VERSION@
 Requires: 
-Libs: -L${libdir} -lscim-1.0
-Cflags: -I${includedir}/scim-1.0
+Libs: -L${libdir} -lscim@SCIM_EPOCH@
+Cflags: -I${includedir}/scim@SCIM_EPOCH@

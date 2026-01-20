@@ -3183,7 +3183,7 @@
   {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_parenright,            0,                      0                    }, 0x007D},
   {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_plus,                  0,                      0                    }, 0x00B1},
   {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_comma,                 0,                      0                    }, 0x00AC},
-  {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_minus,                 0,                      0                    }, 0x00AD},
+  {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_minus,                 SCIM_KEY_space,         0                    }, 0x00AD},
   {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_minus,                 SCIM_KEY_minus,         0                    }, 0x2014},
   {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_minus,                 SCIM_KEY_period,        0                    }, 0x2013},
   {{SCIM_KEY_Multi_key,             SCIM_KEY_minus,                 SCIM_KEY_colon,                 0,                      0                    }, 0x00F7},

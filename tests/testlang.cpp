@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: testlang.cpp,v 1.2 2005/01/05 13:41:13 suzhe Exp $
+ * $Id: testlang.cpp,v 1.2.4.1 2006/09/24 16:00:52 suzhe Exp $
  *
  */
 
@@ -39,4 +39,5 @@ int main ()
 	std::cout << "Current encoding: " << scim_get_locale_encoding (locale) << "\n";
 	std::cout << "Current language: " << language << " (" << scim_get_language_name (language) << ")\n";
 	std::cout << "Related locales:  " << scim_get_language_locales (language) << "\n";
+	std::cout << "Normalized language of " << language.substr (0,2) << " is " << scim_get_normalized_language (language.substr (0,2)) << "\n";
 }

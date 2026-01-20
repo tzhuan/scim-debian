@@ -1,3 +1,445 @@
+2007-04-16 05:42  James Su <suzhe@tsinghua.org.cn>
+
+	* configs/config, extras/gtk2_immodule/gtkimcontextscim.cpp,
+	src/scim_keyevent_data.h, utils/scim_x11_utils.cpp
+	(scim_1_4.[3,12,1,2]):
+
+	Fix QuirkKanaRo support.
+
+2007-04-14 08:35  James Su <suzhe@tsinghua.org.cn>
+
+	* src/scim_iconv.cpp (scim_1_4.1):
+
+	Added missing header.
+
+2007-04-11 15:24  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp, src/scim_event.h,
+	utils/scim_x11_utils.cpp (scim_1_4.[11,1,1]):
+
+	Prevent spot location from being changed too frequently.  Add
+	SCIM_KEY_QuirkKanaRoMask to KeyEvent::mask to distinguish two
+	backslash keys on jp106 keyboard.
+
+2007-04-11 11:30  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.15):
+
+	Automatically adjust the position of toolbar according to the size
+	of work area.  Patch is provided by Takuro Ashie.
+
+2007-04-11 06:10  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/FrontEnd/scim_x11_frontend.cpp (scim_1_4.4):
+
+	Just return when receiving events from an un-focused IC.
+
+2007-04-10 09:46  James Su <suzhe@tsinghua.org.cn>
+
+	* configure.ac, po/cs.po, po/de.po, po/fi.po, po/fr.po, po/it.po,
+	po/ja.po, po/ko.po, po/nl.po, po/pa.po, po/scim.pot, po/sv.po,
+	po/zh_CN.po, po/zh_TW.po (scim_1_4.[8,3,3,2,4,3,3,3,1,3,9,2,3,3]):
+
+	Added Dutch translation.
+
+2007-04-10 09:18  James Su <suzhe@tsinghua.org.cn>
+
+	* src/scim_types.h.in (scim_1_4.1):
+
+	Support for FreeBSD.
+
+2007-04-10 09:14  James Su <suzhe@tsinghua.org.cn>
+
+	* configure.ac, scim-gtkutils.pc.in, scim-x11utils.pc.in,
+	scim.pc.in, scim.spec.in, extras/gtk2_immodule/Makefile.am,
+	extras/gtk2_immodule/imscim.cpp, extras/panel/Makefile.am,
+	extras/setup/Makefile.am, modules/Config/Makefile.am,
+	modules/Filter/Makefile.am, modules/FrontEnd/Makefile.am,
+	modules/IMEngine/Makefile.am, modules/SetupUI/Makefile.am,
+	src/Makefile.am, tests/Makefile.am, utils/Makefile.am
+	(scim_1_4.[7,1,1,4,2,1,1,1,1,1,1,1,1,1,1,1,1]):
+
+	Use SCIM_EPOCH=-1.0 macro to replace hardcoded -1.0 suffix.
+
+2007-04-10 07:47  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp,
+	modules/IMEngine/scim_rawcode_imengine.cpp (scim_1_4.[14,7]):
+
+	Use GtkEventBox instead of GtkButton in tray icon.  Postpone the
+	initialization of a static string object in rawcode imengine.
+
+2007-03-13 07:57  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.10):
+
+	Fixed a null pointer issue.
+
+2007-03-11 12:35  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp, src/scim_private.cpp
+	(scim_1_4.[9,1]):
+
+	Don't call setlocale() if locale is already set.
+
+2006-12-14 04:12  Jens-Ulrik Petersen <juhp@users.sourceforge.net>
+
+	* extras/panel/scim_panel_gtk.cpp (1.125):
+
+	fix spelling of dragging in identifiers
+
+2006-11-30 02:19  James Su <suzhe@tsinghua.org.cn>
+
+	* src/scim_compose_key_data.h (scim_1_4.1):
+
+	Fixed a wrong sequence in compose key table.
+
+2006-11-17 00:39  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/FrontEnd/scim_x11_frontend.cpp (scim_1_4.3):
+
+	Just return if the IC is not focused.
+
+2006-11-02 04:14  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.13):
+
+	Return menu_item in ui_create_factory_menu_entry().
+
+2006-11-02 04:11  James Su <suzhe@tsinghua.org.cn>
+
+	* src/scim_utility.cpp (scim_1_4.5):
+
+	Accept language names such as "zh-cn" etc.
+
+2006-10-08 09:31  tag scim_1_4_5
+
+2006-10-08 09:31  James Su <suzhe@tsinghua.org.cn>
+
+	* ChangeLog, configure.ac (scim_1_4.[8,6]):
+
+	Bump version to 1.4.5
+
+2006-10-08 08:09  James Su <suzhe@tsinghua.org.cn>
+
+	* po/: scim.pot, sv.po (scim_1_4.[8,1]):
+
+	Added Swedish translation. Thanks Leo Wallentin.
+
+2006-09-30 07:40  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.12):
+
+	Don't show factory and command menu twice in very short time.
+
+2006-09-30 02:18  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/FrontEnd/scim_x11_frontend.cpp (scim_1_4.2):
+
+	Don't draw underline for characters which have attributes when
+	drawing preedit string.
+
+2006-09-29 15:17  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.8):
+
+	Don't draw underline for characters with attributes when drawing
+	preedit string.
+
+2006-09-27 03:33  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.11):
+
+	Fix multihead support of workarea code, by Takuro Ashie.
+
+2006-09-24 16:17  James Su <suzhe@tsinghua.org.cn>
+
+	* ChangeLog (scim_1_4.7):
+
+	Updated ChangeLog.
+
+2006-09-24 16:00  James Su <suzhe@tsinghua.org.cn>
+
+	* scim.pc.in, configs/config,
+	extras/gtk2_immodule/gtkimcontextscim.cpp,
+	extras/panel/scim_panel_gtk.cpp,
+	modules/SetupUI/scim_imengine_setup.cpp, po/scim.pot,
+	src/scim_backend.cpp, src/scim_utility.cpp, tests/testlang.cpp
+	(scim_1_4.[3,2,7,10,2,7,1,4,1]):
+
+	Merge some patches from RedHat Fedora Core's scim package as well
+	as some other contributors.
+
+2006-09-22 07:52  James Su <suzhe@tsinghua.org.cn>
+
+	* src/scim_utility.cpp (scim_1_4.3):
+
+	Use _exit() instead of exit() in scim_daemon().
+
+2006-08-23 16:12  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.9):
+
+	Enable Exit command by default.
+
+2006-08-10 13:59  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.6):
+
+	Emit preedit-start/preedit-end signal correctly.
+
+2006-08-10 05:16  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.5):
+
+	Add option to disable key snooper.(Again3)
+
+2006-08-09 14:02  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.4):
+
+	Add option to disable key snooper.(Again2)
+
+2006-08-09 13:48  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.3):
+
+	Add option to disable key snooper.(Again)
+
+2006-08-09 11:16  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/gtk2_immodule/gtkimcontextscim.cpp (scim_1_4.2):
+
+	Add option to disable key snooper.
+
+2006-07-11 03:50  James Su <suzhe@tsinghua.org.cn>
+
+	* ChangeLog (scim_1_4.6):
+
+	Update ChangeLog.
+
+2006-07-11 02:58  James Su <suzhe@tsinghua.org.cn>
+
+	* utils/scimtrayicon.c (scim_1_4.1):
+
+	Applied patch for bug #1520119. Make tray icon transparent.
+
+2006-07-03 04:49  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.8):
+
+	Set initial toolbar position to not overlap desktop panel.  Patch
+	from Takuro Ashie.
+
+2006-06-29 07:40  Jens-Ulrik Petersen <juhp@users.sourceforge.net>
+
+	* ChangeLog (scim_1_4.5):
+
+	add entry for changes to scim_panel_gtk.cpp to use toplevel factory
+	menu entries for single IME langs
+
+2006-06-22 01:07  LiuCougar <liuspider@users.sourceforge.net>
+
+	* po/ja.po (1.55):
+
+	update ja, thanks to Yukiko Bando
+
+2006-06-07 10:35  James Su <suzhe@tsinghua.org.cn>
+
+	* configure.ac, po/scim.pot (scim_1_4.[5,6]):
+
+	Add --without-doxygen option
+
+2006-06-07 09:40  James Su <suzhe@tsinghua.org.cn>
+
+	* configure.ac (1.151), extras/panel/scim_panel_gtk.cpp (1.124):
+
+	Handle --without-doxygen option correctly.
+
+2006-06-07 09:27  James Su <suzhe@tsinghua.org.cn>
+
+	* src/: scim_transaction.cpp (scim_1_4.1), scim_transaction.cpp
+	(1.14):
+
+	Handle empty LookupTable correctly in Transaction.
+
+2006-06-06 05:39  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.7):
+
+	Patch from Jens Petersen  <petersen@redhat.com>: Change the menu to
+	put a single factory for a language on the main menu.  Add
+	variables `engines', `lang', `ime' and `text'.	`engines' holds
+	number of factories for `lang'.  `ime' is the factory name.  Label
+	factories of miscellaneous `lang' with just the `ime' name.  Add a
+	tooltip to main menu entries with the `ime' name.
+
+2006-06-01 06:04  James Su <suzhe@tsinghua.org.cn>
+
+	* po/: fi.po (scim_1_4.1), fi.po (1.2):
+
+	Added fi.po
+
+2006-06-01 06:00  James Su <suzhe@tsinghua.org.cn>
+
+	* configure.ac, po/scim.pot (scim_1_4.[4,5]), configure.ac (1.150),
+	po/cs.po (1.21), po/de.po (1.42), po/fr.po (1.34), po/it.po (1.24),
+	po/ja.po (1.54), po/ko.po (1.45), po/pa.po (1.8), po/scim.pot
+	(1.113), po/zh_CN.po (1.159), po/zh_TW.po (1.160):
+
+	Added fi.po
+
+2006-04-24 01:59  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/FrontEnd/IMdkit/: i18nIMProto.c (1.2), i18nIc.c (1.6),
+	i18nMethod.c (1.5), i18nPtHdr.c (1.4):
+
+	Fix endian issue in IMdkit.
+	https://bugzilla.novell.com/show_bug.cgi?id=163522.
+
+2006-04-24 01:46  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/FrontEnd/IMdkit/: i18nIMProto.c, i18nIc.c, i18nMethod.c,
+	i18nPtHdr.c (scim_1_4.[1,1,1,1]):
+
+	Fix endian issue in IMdkit.
+	https://bugzilla.novell.com/show_bug.cgi?id=163522.
+
+2006-03-26 16:32  Kitae <neeum@users.sourceforge.net>
+
+	* po/ko.po (1.44):
+
+	translate some undtaranslated word in ko.po file
+
+2006-03-20 08:00  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/FrontEnd/: scim_x11_frontend.cpp (scim_1_4.1),
+	scim_x11_frontend.cpp (1.180):
+
+	Don't check whether ic is focused when doing helper related
+	operations.
+
+2006-03-01 10:25  James Su <suzhe@tsinghua.org.cn>
+
+	* ChangeLog (scim_1_4.4):
+
+	Updated ChangeLog.
+
+2006-02-24 04:32  James Su <suzhe@tsinghua.org.cn>
+
+	* scim.pc.in (scim_1_4.2):
+
+	Revert the moduledir change, this may lead incompatibility issue.
+
+2006-02-23 05:29  James Su <suzhe@tsinghua.org.cn>
+
+	* po/fr.po (scim_1_4.3):
+
+	Fixed some fuzzy strings.
+
+2006-02-23 04:35  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/SetupUI/scim_imengine_setup.cpp (1.11):
+
+	Initialize hotkey and filter buttons before factory list view to
+	prevent NULL pointers from being used in callback function.
+
+2006-02-23 04:32  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/SetupUI/scim_imengine_setup.cpp (scim_1_4.1):
+
+	Initialize hotkey and filter buttons before factory list view to
+	prevent NULL pointers from being used in callback function.
+
+2006-02-23 04:29  James Su <suzhe@tsinghua.org.cn>
+
+	* po/: cs.po, de.po, fr.po, it.po, ja.po, ko.po, pa.po, scim.pot,
+	zh_CN.po, zh_TW.po (scim_1_4.[2,2,2,2,2,2,2,4,2,2]):
+
+	Updated po files to add some new strings.
+
+2006-02-23 04:03  James Su <suzhe@tsinghua.org.cn>
+
+	* scim.pc.in (scim_1_4.1), scim.pc.in (1.18):
+
+	Change moduledir to @libdir@/scim-1.0/@SCIM_BINARY_VERSION@
+
+2006-02-22 04:03  Jens-Ulrik Petersen <juhp@users.sourceforge.net>
+
+	* ChangeLog, po/cs.po, po/de.po, po/fr.po, po/it.po, po/ja.po,
+	po/ko.po, po/pa.po, po/scim.pot, po/zh_CN.po, po/zh_TW.po,
+	src/scim_utility.cpp (scim_1_4.[3,1,1,1,1,1,1,1,3,1,1,2]):
+
+	2006-02-22  Jens Petersen  <petersen@redhat.com>
+
+		* src/scim_utility.cpp (__languages): Name of pa is
+	Punjabi.
+
+2006-02-22 03:47  Jens-Ulrik Petersen <juhp@users.sourceforge.net>
+
+	* ChangeLog (1.68), po/cs.po (1.20), po/de.po (1.41), po/fr.po
+	(1.33), po/it.po (1.23), po/ja.po (1.53), po/ko.po (1.43), po/pa.po
+	(1.7), po/scim.pot (1.112), po/zh_CN.po (1.158), po/zh_TW.po
+	(1.159), src/scim_utility.cpp (1.50):
+
+	2006-02-22  Jens Petersen  <petersen@redhat.com>
+
+		* src/scim_utility.cpp (__languages): Name of pa is
+	Punjabi.
+
+2006-02-16 05:49  James Su <suzhe@tsinghua.org.cn>
+
+	* configure.ac, extras/panel/scim_panel_gtk.cpp, intl/localename.c,
+	po/scim.pot, src/scim_utility.cpp (scim_1_4.[2,6,1,2,1]):
+
+	Added some new language names.
+
+2006-02-16 05:13  James Su <suzhe@tsinghua.org.cn>
+
+	* configs/config (1.44), docs/Makefile.am (1.7),
+	extras/panel/scim_panel_gtk.cpp (1.123),
+	extras/setup/scim_setup_helper.cpp (1.6),
+	extras/setup/scim_setup_ui.cpp (1.53), intl/localename.c (1.3),
+	modules/IMEngine/scim_rawcode_imengine.cpp (1.14),
+	modules/SetupUI/scim_frontend_setup.cpp (1.7),
+	modules/SetupUI/scim_imengine_setup.cpp (1.10),
+	modules/SetupUI/scim_panel_gtk_setup.cpp (1.16),
+	src/scim_utility.cpp (1.49), utils/scimkeyselection.cpp (1.8),
+	utils/scimstringview.c (1.5), utils/scimtrayicon.c (1.2):
+
+	Fixed some grammar errors.  Added some new languages into
+	scim_utility.cpp.
+
+2006-02-06 06:59  LiuCougar <liuspider@users.sourceforge.net>
+
+	* configure.ac (1.149):
+
+	added option --without-doxygen to disable API doc generation
+	(http://bugs.gentoo.org/show_bug.cgi?id=121295)
+
+2006-01-18 05:44  James Su <suzhe@tsinghua.org.cn>
+
+	* modules/IMEngine/: scim_rawcode_imengine.cpp (scim_1_4.6),
+	scim_rawcode_imengine.cpp (1.13):
+
+	Adjust max unicode length smartly according to the first inputted
+	char, to enhance usability.
+
+2006-01-13 01:27  James Su <suzhe@tsinghua.org.cn>
+
+	* extras/panel/scim_panel_gtk.cpp (scim_1_4.5):
+
+	Move the page up/down buttons of horizontal lookup table back to
+	right side.
+
+2006-01-12 09:21  tag scim_1_4_4
+
+2006-01-12 09:21  James Su <suzhe@tsinghua.org.cn>
+
+	* ChangeLog, scim.spec.in, po/scim.pot (scim_1_4.[2,1,1]):
+
+	Ready to release 1.4.4
+
 2006-01-12 07:22  James Su <suzhe@tsinghua.org.cn>
 
 	* extras/panel/: scim_panel_gtk.cpp (scim_1_4.4),
