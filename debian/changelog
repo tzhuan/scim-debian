@@ -6,6 +6,7 @@ scim (1.4.18+git20211204-0.4) UNRELEASED; urgency=medium
      - Use Git mode to really catch what is packaged
   * Maintain package in Debian team on Salsa
     Closes: #1125197
+  * ACK NMU 1.4.18-2.1 (Closes: #901056)
 
  -- Andreas Tille <tille@debian.org>  Tue, 20 Jan 2026 21:44:13 +0100
 
