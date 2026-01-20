@@ -6,7 +6,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -24,51 +24,60 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_x11_frontend.h,v 1.37 2004/08/24 14:42:20 suzhe Exp $
+ * $Id: scim_x11_frontend.h,v 1.56 2005/06/26 16:35:12 suzhe Exp $
  */
 
 #if !defined (__SCIM_X11_FRONTEND_H)
 #define __SCIM_X11_FRONTEND_H
 
+#include "scim_stl_map.h"
+
 using namespace scim;
 
 class X11FrontEnd : public FrontEndBase
 {
-    X11ICManager      m_ic_manager;
-    XIMS              m_xims;
-    Display          *m_display;
-    Window            m_xims_window;
-    String            m_server_name;
-    String            m_display_name;
+// first = UUID.
+// second= siid.
+#if SCIM_USE_STL_EXT_HASH_MAP
+    typedef __gnu_cxx::hash_map <String, int, scim_hash_string> DefaultInstanceMap;
+#elif SCIM_USE_STL_HASH_MAP
+    typedef std::hash_map <String, int, scim_hash_string>       DefaultInstanceMap;
+#else
+    typedef std::map <String, int>                              DefaultInstanceMap;
+#endif
 
-    SocketClient      m_panel_socket;
-    SocketTransaction m_send_transaction;
-    uint32            m_socket_magic_key;
+    X11ICManager            m_ic_manager;
+    XIMS                    m_xims;
+    Display                *m_display;
+    Window                  m_xims_window;
+    String                  m_server_name;
+    String                  m_display_name;
 
-    String            m_panel_socket_address;
-    int               m_panel_socket_timeout;
+    PanelClient             m_panel_client;
 
-    X11IC            *m_focus_ic;
+    X11IC                  *m_focus_ic;
 
-    KeyEventList      m_trigger_keys;
-    KeyEventList      m_next_factory_keys;
-    KeyEventList      m_previous_factory_keys;
-    KeyEventList      m_show_factory_menu_keys;
+    FrontEndHotkeyMatcher   m_frontend_hotkey_matcher;
+    IMEngineHotkeyMatcher   m_imengine_hotkey_matcher;
 
-    bool              m_xims_dynamic;
-    bool              m_wchar_ucs4_equal;
-    bool              m_broken_wchar;
-    int               m_valid_key_mask;
+    bool                    m_xims_dynamic;
+    bool                    m_wchar_ucs4_equal;
+    bool                    m_broken_wchar;
+    bool                    m_shared_input_method;
 
-    bool              m_should_exit;
+    KeyboardLayout          m_keyboard_layout;
 
-    IConvert          m_iconv;
-    ConfigPointer     m_config;
+    int                     m_valid_key_mask;
 
-    std::map<String, String> m_default_factories;
+    bool                    m_should_exit;
+
+    IConvert                m_iconv;
+    ConfigPointer           m_config;
 
     IMEngineFactoryPointer  m_fallback_factory;
     IMEngineInstancePointer m_fallback_instance;
+
+    DefaultInstanceMap      m_default_instance_map;
 
     int (*m_old_x_error_handler) (Display *, XErrorEvent *);
 
@@ -80,23 +89,30 @@ public:
     virtual ~X11FrontEnd ();
 
 protected:
-    virtual void show_preedit_string   (int id);
-    virtual void show_aux_string       (int id);
-    virtual void show_lookup_table     (int id);
+    virtual void show_preedit_string     (int siid);
+    virtual void show_aux_string         (int siid);
+    virtual void show_lookup_table       (int siid);
 
-    virtual void hide_preedit_string   (int id);
-    virtual void hide_aux_string       (int id);
-    virtual void hide_lookup_table     (int id);
+    virtual void hide_preedit_string     (int siid);
+    virtual void hide_aux_string         (int siid);
+    virtual void hide_lookup_table       (int siid);
 
-    virtual void update_preedit_caret  (int id, int caret);
-    virtual void update_preedit_string (int id, const WideString & str, const AttributeList & attrs = AttributeList ());
-    virtual void update_aux_string     (int id, const WideString & str, const AttributeList & attrs = AttributeList ());
-    virtual void commit_string         (int id, const WideString & str);
-    virtual void forward_key_event     (int id, const KeyEvent & key);
-    virtual void update_lookup_table   (int id, const LookupTable & table);
+    virtual void update_preedit_caret    (int siid, int caret);
+    virtual void update_preedit_string   (int siid, const WideString & str, const AttributeList & attrs = AttributeList ());
+    virtual void update_aux_string       (int siid, const WideString & str, const AttributeList & attrs = AttributeList ());
+    virtual void commit_string           (int siid, const WideString & str);
+    virtual void forward_key_event       (int siid, const KeyEvent & key);
+    virtual void update_lookup_table     (int siid, const LookupTable & table);
 
-    virtual void register_properties   (int id, const PropertyList & properties);
-    virtual void update_property       (int id, const Property     & property);
+    virtual void register_properties     (int siid, const PropertyList & properties);
+    virtual void update_property         (int siid, const Property     & property);
+    virtual void beep                    (int siid);
+    virtual void start_helper            (int siid, const String &helper_uuid);
+    virtual void stop_helper             (int siid, const String &helper_uuid);
+    virtual void send_helper_event       (int siid, const String &helper_uuid, const Transaction &trans);
+
+    virtual bool get_surrounding_text    (int siid, WideString &text, int &cursor, int maxlen_before, int maxlen_after);
+    virtual bool delete_surrounding_text (int siid, int offset, int len);
 
 public:
     virtual void init (int argc, char **argv);
@@ -105,15 +121,15 @@ public:
 private:
     String get_supported_locales (void);
 
-    void init_ims (void);
+    int get_default_instance (const String &language, const String &encoding);
 
-    String get_factory (const String &locale);
-    void set_factory (const String &locale, const String &sf_uuid);
-    void next_factory (const String &locale);
-    void previous_factory (const String &locale);
+    // Return the display name
+    String init_ims (void);
 
     XKeyEvent keyevent_scim_to_x11 (const KeyEvent& key);
     KeyEvent keyevent_x11_to_scim (const XKeyEvent& key);
+
+    bool filter_hotkeys                 (X11IC *ic, const KeyEvent &key);
 
     int ims_open_handler                (XIMS ims, IMOpenStruct *call_data);
     int ims_close_handler               (XIMS ims, IMCloseStruct *call_data);
@@ -140,53 +156,57 @@ private:
     void ims_preedit_callback_draw (X11IC *ic, const WideString& str, const AttributeList & attrs = AttributeList ());
     void ims_preedit_callback_caret (X11IC *ic, int caret);
 
+    bool ims_string_conversion_callback_retrieval (X11IC *ic, WideString &text, int &cursor, int maxlen_before, int maxlen_after); 
+    bool ims_string_conversion_callback_substitution (X11IC *ic, int offset, int len); 
+
     void ims_turn_on_ic (X11IC *ic);
     void ims_turn_off_ic (X11IC *ic);
 
     void ims_sync_ic (X11IC *ic);
 
-    void set_focus_ic (X11IC *ic);
-    void unset_focus_ic ();
+    void set_ic_capabilities (const X11IC *ic);
 
-    bool is_forward_mode () {
-        return !validate_ic (m_focus_ic) || !m_focus_ic->xims_on;
+    void start_ic (X11IC *ic);
+    void stop_ic (X11IC *ic);
+
+    bool is_focused_ic    (int siid) { return validate_ic (m_focus_ic) && m_focus_ic->siid == siid; }
+    bool is_inputing_ic   (int siid) { return is_focused_ic (siid) && m_focus_ic->xims_on; }
+    bool is_forwarding_ic (int siid) { return is_focused_ic (siid) && !m_focus_ic->xims_on; }
+
+    bool is_focused_ic    (const X11IC *ic) { return validate_ic (m_focus_ic) && validate_ic (ic) && m_focus_ic->icid == ic->icid; }
+    bool is_inputing_ic   (const X11IC *ic) { return is_focused_ic (ic) && ic->xims_on; }
+    bool is_forwarding_ic (const X11IC *ic) { return is_focused_ic (ic) && !ic->xims_on; }
+
+    bool is_input_mode () {
+        return validate_ic (m_focus_ic) && m_focus_ic->xims_on;
     }
 
-    bool socket_connect_panel (int argc, char **argv);
-    bool socket_prepare_transaction (const X11IC *ic);
-    bool socket_send_request (void);
-    bool socket_receive_reply (void);
-    bool socket_open_connection ();
+    bool is_forward_mode () {
+        return !is_input_mode ();
+    }
 
-    void socket_req_turn_on_panel (const X11IC *ic);
-    void socket_req_turn_off_panel (const X11IC *ic);
-    void socket_req_update_display (const X11IC *ic);
-    void socket_req_update_screen (const X11IC *ic);
-    void socket_req_show_help (const X11IC *ic);
-    void socket_req_show_factory_menu (const X11IC *ic);
+    void panel_slot_reload_config (int context);
+    void panel_slot_exit          (int context);
+    void panel_slot_update_lookup_table_page_size (int context, int page_size);
+    void panel_slot_lookup_table_page_up (int context);
+    void panel_slot_lookup_table_page_down (int context);
+    void panel_slot_trigger_property (int context, const String &property);
+    void panel_slot_process_helper_event (int context, const String &target_uuid, const String &helper_uuid, const Transaction &trans);
+    void panel_slot_move_preedit_caret (int context, int caret_pos);
+    void panel_slot_select_candidate (int context, int cand_index);
+    void panel_slot_process_key_event (int context, const KeyEvent &key);
+    void panel_slot_commit_string (int context, const WideString &wstr);
+    void panel_slot_forward_key_event (int context, const KeyEvent &key);
+    void panel_slot_request_help (int context);
+    void panel_slot_request_factory_menu (int context);
+    void panel_slot_change_factory (int context, const String &uuid);
 
-    void socket_req_focus_in (const X11IC *ic);
-    void socket_req_focus_out (const X11IC *ic);
-    void socket_req_update_factory_info (const X11IC *ic);
-    void socket_req_update_spot_location (const X11IC *ic);
-    void socket_req_show_preedit_string (const X11IC *ic);
-    void socket_req_hide_preedit_string (const X11IC *ic);
-    void socket_req_update_preedit_string (const X11IC *ic, const WideString &str, const AttributeList &attrs);
-    void socket_req_update_preedit_caret (const X11IC *ic, int caret);
-    void socket_req_show_aux_string (const X11IC *ic);
-    void socket_req_hide_aux_string (const X11IC *ic);
-    void socket_req_update_aux_string (const X11IC *ic, const WideString &str, const AttributeList &attrs);
-    void socket_req_show_lookup_table (const X11IC *ic);
-    void socket_req_hide_lookup_table (const X11IC *ic);
-    void socket_req_update_lookup_table (const X11IC *ic, const LookupTable &table);
-    void socket_req_register_properties (const X11IC *ic, const PropertyList &properties);
-    void socket_req_update_property (const X11IC *ic, const Property &property);
-
-    String get_help_info (const X11IC *ic);
-
-    bool check_socket_connection (const Socket &socket);
-
-    void launch_panel (int argc, char **argv);
+    void panel_req_update_screen (const X11IC *ic);
+    void panel_req_show_help (const X11IC *ic);
+    void panel_req_show_factory_menu (const X11IC *ic);
+    void panel_req_focus_in (const X11IC *ic);
+    void panel_req_update_factory_info (const X11IC *ic);
+    void panel_req_update_spot_location (const X11IC *ic);
 
     void reload_config_callback (const ConfigPointer &config);
 
@@ -195,14 +215,9 @@ private:
 private:
     static int ims_protocol_handler (XIMS ims, IMProtocol *call_data);
 
-    static bool match_key_event (const std::vector <KeyEvent> &keys, const KeyEvent &key);
-
     static int  x_error_handler (Display *display, XErrorEvent *error);
 
-    static bool validate_ic (const X11IC * ic) {
-        if (ic && ic->si_id >= 0) return true;
-        return false;
-    }
+    static bool validate_ic (const X11IC * ic) { return ic && ic->icid > 0 && ic->siid >= 0; }
 };
 
 #endif

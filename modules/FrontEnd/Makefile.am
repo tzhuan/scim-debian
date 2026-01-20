@@ -19,19 +19,19 @@ MAINTAINERCLEANFILES	= Makefile.in
 CLEANFILES		= *.bak
 
 INCLUDES		= -I$(top_builddir) \
+			  -I$(top_builddir)/src \
 	    		  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
 			  -I$(top_srcdir)/intl \
 			  -I$(top_srcdir)/data \
 			  -I$(top_srcdir)/utils \
 			  -I$(top_srcdir)/extras/panel \
-			  -DSCIM_BINDIR=\"$(bindir)\" \
-			  -DSCIM_LIBDIR=\"$(libdir)\" \
-			  -DSCIM_DATADIR=\"$(datadir)\" \
-			  -DSCIM_LOCALEDIR=\"$(datadir)/locale\" \
-			  -DSCIM_SYSCONFDIR=\"$(sysconfdir)\" \
-			  -DSCIM_ICONDIR=\"$(datadir)/scim/icons\" \
-			  -DSCIM_MODULE_PATH=\"$(libdir)/scim-1.0/\"
+			  -DSCIM_DATADIR=\"@SCIM_DATADIR@\" \
+			  -DSCIM_LOCALEDIR=\"@SCIM_LOCALEDIR@\" \
+			  -DSCIM_SYSCONFDIR=\"@SCIM_SYSCONFDIR@\" \
+			  -DSCIM_LIBEXECDIR=\"@SCIM_LIBEXECDIR@\" \
+			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
+			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\"
 
 if SCIM_BUILD_FRONTEND_X11
 CONFIG_FRONTEND_X11_MODULE	= x11.la
@@ -66,7 +66,8 @@ x11_la_LDFLAGS		= -avoid-version \
 			  @LTLIBINTL@
 
 x11_la_LIBADD		= IMdkit/libXimd.la \
-			  $(top_builddir)/src/libscim-1.0.la
+			  $(top_builddir)/src/libscim-1.0.la \
+			  $(top_builddir)/utils/libscim-x11utils-1.0.la
 
 socket_la_SOURCES 	= scim_socket_frontend.cpp
 

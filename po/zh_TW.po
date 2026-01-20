@@ -1,394 +1,547 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Free Software Foundation, Inc.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# translation of zh_TW.po to Traditional Chinese
+# Jim Huang <jserv@kaffe.org>, 2004, 2005.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: scim 0.1.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-12-30 21:03+0800\n"
-"PO-Revision-Date: 2004-08-12 22:41+0800\n"
+"POT-Creation-Date: 2005-07-08 22:32+0800\n"
+"PO-Revision-Date: 2005-07-06 22:41+0800\n"
 "Last-Translator: Jim Huang <jserv@kaffe.org>\n"
 "Language-Team: scim@freedesktop.org\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/scim_compose_key.cpp:127
+#: ../src/scim_compose_key.cpp:126
 msgid "English/European"
 msgstr "英文/歐洲語文"
 
 #. Append an entry for forward mode.
-#: src/scim_imengine.cpp:466 src/scim_utility.cpp:676
-#: modules/FrontEnd/scim_x11_frontend.cpp:1842
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1098
-#: extras/panel/scim_panel_gtk.cpp:3139
+#: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:692
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1888
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1225
+#: ../extras/panel/scim_panel_gtk.cpp:2551
 msgid "English/Keyboard"
 msgstr "英文鍵盤"
 
-#: src/scim_utility.cpp:677
+#: ../src/scim_utility.cpp:693
 msgid "Amharic"
 msgstr "阿姆哈拉語"
 
-#: src/scim_utility.cpp:678
+#: ../src/scim_utility.cpp:694
 msgid "Arabic"
 msgstr "阿拉伯文"
 
-#: src/scim_utility.cpp:679
+#: ../src/scim_utility.cpp:695
 msgid "Arabic (Egypt)"
 msgstr "阿拉伯文(埃及)"
 
-#: src/scim_utility.cpp:680
+#: ../src/scim_utility.cpp:696
 msgid "Arabic (Lebanon)"
 msgstr "阿拉伯文(黎巴嫩)"
 
-#: src/scim_utility.cpp:681
+#: ../src/scim_utility.cpp:697
 msgid "Assamese"
 msgstr "阿薩姆語"
 
-#: src/scim_utility.cpp:682
+#: ../src/scim_utility.cpp:698
 msgid "Azerbaijani"
 msgstr "亞賽拜然語"
 
-#: src/scim_utility.cpp:683
+#: ../src/scim_utility.cpp:699
 msgid "Belarusian"
 msgstr "白俄羅斯語"
 
-#: src/scim_utility.cpp:684
+#: ../src/scim_utility.cpp:700
 msgid "Bulgarian"
 msgstr "保加利亞語"
 
-#: src/scim_utility.cpp:685 src/scim_utility.cpp:686
+#: ../src/scim_utility.cpp:701 ../src/scim_utility.cpp:702
 msgid "Bengali"
 msgstr "孟加拉語"
 
-#: src/scim_utility.cpp:687
+#: ../src/scim_utility.cpp:703
 msgid "Bengali (India)"
 msgstr "孟加拉語(印度)"
 
-#: src/scim_utility.cpp:688
+#: ../src/scim_utility.cpp:704
 msgid "Tibetan"
 msgstr "藏語"
 
-#: src/scim_utility.cpp:689
+#: ../src/scim_utility.cpp:705
 msgid "Bosnian"
 msgstr "波斯尼亞語"
 
-#: src/scim_utility.cpp:690
+#: ../src/scim_utility.cpp:706
 msgid "Catalan"
 msgstr "加泰羅尼亞語"
 
-#: src/scim_utility.cpp:691
+#: ../src/scim_utility.cpp:707 ../src/scim_keyboard_layout_data.h:4398
 msgid "Czech"
 msgstr "捷克語"
 
-#: src/scim_utility.cpp:692
+#: ../src/scim_utility.cpp:708
 msgid "Welsh"
 msgstr "威爾斯語"
 
-#: src/scim_utility.cpp:693
+#: ../src/scim_utility.cpp:709 ../src/scim_keyboard_layout_data.h:4400
 msgid "Danish"
 msgstr "丹麥語"
 
-#: src/scim_utility.cpp:694
+#: ../src/scim_utility.cpp:710 ../src/scim_keyboard_layout_data.h:4408
 msgid "German"
 msgstr "德文"
 
-#: src/scim_utility.cpp:695
+#: ../src/scim_utility.cpp:711 ../src/scim_keyboard_layout_data.h:4411
 msgid "Greek"
 msgstr "希臘文"
 
-#: src/scim_utility.cpp:696
+#: ../src/scim_utility.cpp:712
 msgid "English"
 msgstr "英文"
 
-#: src/scim_utility.cpp:697
+#: ../src/scim_utility.cpp:713
 msgid "English (Australian)"
 msgstr "英文(澳洲)"
 
-#: src/scim_utility.cpp:698
+#: ../src/scim_utility.cpp:714
 msgid "English (Canadian)"
 msgstr "英文(加拿大)"
 
-#: src/scim_utility.cpp:699
+#: ../src/scim_utility.cpp:715
 msgid "English (British)"
 msgstr "英文(英國)"
 
-#: src/scim_utility.cpp:700
+#: ../src/scim_utility.cpp:716
 msgid "English (Ireland)"
 msgstr "英文(愛爾蘭)"
 
-#: src/scim_utility.cpp:701
+#: ../src/scim_utility.cpp:717
 msgid "English (American)"
 msgstr "英文(美國)"
 
-#: src/scim_utility.cpp:702 src/scim_utility.cpp:703
+#: ../src/scim_utility.cpp:718 ../src/scim_utility.cpp:719
+#: ../src/scim_keyboard_layout_data.h:4424
 msgid "Spanish"
 msgstr "西班牙文"
 
-#: src/scim_utility.cpp:704
+#: ../src/scim_utility.cpp:720
 msgid "Spanish (Mexico)"
 msgstr "西班牙文(墨西哥)"
 
-#: src/scim_utility.cpp:705
+#: ../src/scim_utility.cpp:721 ../src/scim_keyboard_layout_data.h:4403
 msgid "Estonian"
 msgstr "愛沙尼亞語"
 
-#: src/scim_utility.cpp:706
+#: ../src/scim_utility.cpp:722
 msgid "Basque"
 msgstr "巴斯克語"
 
-#: src/scim_utility.cpp:707
+#: ../src/scim_utility.cpp:723
 msgid "Persian"
 msgstr "波斯語"
 
-#: src/scim_utility.cpp:708
+#: ../src/scim_utility.cpp:724 ../src/scim_keyboard_layout_data.h:4404
 msgid "Finnish"
 msgstr "芬蘭文"
 
-#: src/scim_utility.cpp:709
+#: ../src/scim_utility.cpp:725 ../src/scim_keyboard_layout_data.h:4405
 msgid "French"
 msgstr "法文"
 
-#: src/scim_utility.cpp:710
+#: ../src/scim_utility.cpp:726
 msgid "Irish"
 msgstr "愛爾蘭語"
 
-#: src/scim_utility.cpp:711
+#: ../src/scim_utility.cpp:727
 msgid "Galician"
 msgstr "加利西亞語"
 
-#: src/scim_utility.cpp:712
+#: ../src/scim_utility.cpp:728
 msgid "Gujarati"
 msgstr "古吉拉特語"
 
-#: src/scim_utility.cpp:713 src/scim_utility.cpp:721
+#: ../src/scim_utility.cpp:729 ../src/scim_utility.cpp:737
 msgid "Hebrew"
 msgstr "希伯來文"
 
-#: src/scim_utility.cpp:714
+#: ../src/scim_utility.cpp:730
 msgid "Hindi"
 msgstr "北印度文"
 
-#: src/scim_utility.cpp:715
+#: ../src/scim_utility.cpp:731 ../src/scim_keyboard_layout_data.h:4397
 msgid "Croatian"
 msgstr "克羅埃西亞語"
 
-#: src/scim_utility.cpp:716
+#: ../src/scim_utility.cpp:732 ../src/scim_keyboard_layout_data.h:4412
 msgid "Hungarian"
 msgstr "匈牙利文"
 
-#: src/scim_utility.cpp:717
+#: ../src/scim_utility.cpp:733
 msgid "Interlingua"
 msgstr "世界語"
 
-#: src/scim_utility.cpp:718
+#: ../src/scim_utility.cpp:734
 msgid "Indonesian"
 msgstr "印尼語"
 
-#: src/scim_utility.cpp:719
+#: ../src/scim_utility.cpp:735
 msgid "Icelandic"
 msgstr "冰島語"
 
-#: src/scim_utility.cpp:720
+#: ../src/scim_utility.cpp:736 ../src/scim_keyboard_layout_data.h:4413
 msgid "Italian"
 msgstr "義大利文"
 
-#: src/scim_utility.cpp:722
+#: ../src/scim_utility.cpp:738 ../src/scim_keyboard_layout_data.h:4414
 msgid "Japanese"
 msgstr "日文"
 
-#: src/scim_utility.cpp:723
+#: ../src/scim_utility.cpp:739
 msgid "Kazakh"
 msgstr "哈薩克語"
 
-#: src/scim_utility.cpp:724
+#: ../src/scim_utility.cpp:740
 msgid "Cambodian"
 msgstr "柬埔寨文"
 
-#: src/scim_utility.cpp:725
+#: ../src/scim_utility.cpp:741
 msgid "Kannada"
 msgstr "卡納達語"
 
-#: src/scim_utility.cpp:726
+#: ../src/scim_utility.cpp:742
 msgid "Korean"
 msgstr "韓文"
 
-#: src/scim_utility.cpp:727
+#: ../src/scim_utility.cpp:743
 msgid "Laothian"
 msgstr "老撾語"
 
-#: src/scim_utility.cpp:728
+#: ../src/scim_utility.cpp:744
 msgid "Lithuanian"
 msgstr "立陶宛文"
 
-#: src/scim_utility.cpp:729
+#: ../src/scim_utility.cpp:745
 msgid "Latvian"
 msgstr "拉脫維亞語"
 
-#: src/scim_utility.cpp:730
+#: ../src/scim_utility.cpp:746
 msgid "Macedonian"
 msgstr "馬其頓語"
 
-#: src/scim_utility.cpp:731
+#: ../src/scim_utility.cpp:747
 msgid "Malayalam"
 msgstr "馬拉雅拉姆語"
 
-#: src/scim_utility.cpp:732
+#: ../src/scim_utility.cpp:748
 msgid "Mongolian"
 msgstr "蒙古文"
 
-#: src/scim_utility.cpp:733
+#: ../src/scim_utility.cpp:749
 msgid "Marathi"
 msgstr "馬拉地語"
 
-#: src/scim_utility.cpp:734
+#: ../src/scim_utility.cpp:750
 msgid "Malay"
 msgstr "馬來語"
 
-#: src/scim_utility.cpp:735
-#, fuzzy
+#: ../src/scim_utility.cpp:751
 msgid "Nepali"
-msgstr "孟加拉語"
+msgstr "尼泊爾語"
 
-#: src/scim_utility.cpp:736
+#: ../src/scim_utility.cpp:752 ../src/scim_keyboard_layout_data.h:4401
 msgid "Dutch"
 msgstr "荷蘭文"
 
-#: src/scim_utility.cpp:737
+#: ../src/scim_utility.cpp:753
 msgid "Norwegian (nynorsk)"
 msgstr "挪威語(nynorsk)"
 
-#: src/scim_utility.cpp:738
+#: ../src/scim_utility.cpp:754
 msgid "Norwegian (bokmal)"
 msgstr "挪威語(bokmal)"
 
-#: src/scim_utility.cpp:739
+#: ../src/scim_utility.cpp:755
 msgid "Oriya"
 msgstr "奧里雅語"
 
-#: src/scim_utility.cpp:740
+#: ../src/scim_utility.cpp:756
 msgid "Panjabi"
 msgstr "旁遮普語"
 
-#: src/scim_utility.cpp:741
+#: ../src/scim_utility.cpp:757 ../src/scim_keyboard_layout_data.h:4416
 msgid "Polish"
 msgstr "波蘭文"
 
-#: src/scim_utility.cpp:742 src/scim_utility.cpp:744
+#: ../src/scim_utility.cpp:758 ../src/scim_utility.cpp:760
+#: ../src/scim_keyboard_layout_data.h:4417
 msgid "Portuguese"
 msgstr "葡萄牙文"
 
-#: src/scim_utility.cpp:743
-msgid "Portuguese (Brazilian)"
+#: ../src/scim_utility.cpp:759 ../src/scim_keyboard_layout_data.h:4418
+msgid "Portuguese (Brazil)"
 msgstr "葡萄牙文(巴西)"
 
-#: src/scim_utility.cpp:745
+#: ../src/scim_utility.cpp:761
 msgid "Romanian"
 msgstr "羅馬尼亞語"
 
-#: src/scim_utility.cpp:746
+#: ../src/scim_utility.cpp:762 ../src/scim_keyboard_layout_data.h:4420
 msgid "Russian"
 msgstr "俄文"
 
-#: src/scim_utility.cpp:747
+#: ../src/scim_utility.cpp:763 ../src/scim_keyboard_layout_data.h:4421
 msgid "Slovak"
 msgstr "斯洛伐克語"
 
-#: src/scim_utility.cpp:748
+#: ../src/scim_utility.cpp:764 ../src/scim_keyboard_layout_data.h:4423
 msgid "Slovenian"
 msgstr "斯洛文尼亞語"
 
-#: src/scim_utility.cpp:749
+#: ../src/scim_utility.cpp:765
 msgid "Albanian"
 msgstr "亞爾巴尼亞語"
 
-#: src/scim_utility.cpp:750 src/scim_utility.cpp:751 src/scim_utility.cpp:752
+#: ../src/scim_utility.cpp:766 ../src/scim_utility.cpp:767
+#: ../src/scim_utility.cpp:768
 msgid "Serbian"
 msgstr "塞爾維亞語"
 
-#: src/scim_utility.cpp:753 src/scim_utility.cpp:755
+#: ../src/scim_utility.cpp:769 ../src/scim_utility.cpp:771
+#: ../src/scim_keyboard_layout_data.h:4427
 msgid "Swedish"
 msgstr "瑞典語"
 
-#: src/scim_utility.cpp:754
+#: ../src/scim_utility.cpp:770
 msgid "Swedish (Finland)"
 msgstr "瑞典語(芬蘭)"
 
-#: src/scim_utility.cpp:756
+#: ../src/scim_utility.cpp:772
 msgid "Tamil"
 msgstr "塔米爾語"
 
-#: src/scim_utility.cpp:757
+#: ../src/scim_utility.cpp:773
 msgid "Telugu"
 msgstr "泰盧固語"
 
-#: src/scim_utility.cpp:758
+#: ../src/scim_utility.cpp:774
 msgid "Thai"
 msgstr "泰文"
 
-#: src/scim_utility.cpp:759
+#: ../src/scim_utility.cpp:775 ../src/scim_keyboard_layout_data.h:4428
 msgid "Turkish"
 msgstr "土耳其文"
 
-#: src/scim_utility.cpp:760
+#: ../src/scim_utility.cpp:776
 msgid "Uighur"
 msgstr "維吾爾語"
 
-#: src/scim_utility.cpp:761
+#: ../src/scim_utility.cpp:777
 msgid "Ukrainian"
 msgstr "烏克蘭語"
 
-#: src/scim_utility.cpp:762
+#: ../src/scim_utility.cpp:778
 msgid "Urdu"
 msgstr "烏爾都語(巴基斯坦)"
 
-#: src/scim_utility.cpp:763
+#: ../src/scim_utility.cpp:779
 msgid "Uzbek"
 msgstr "烏玆別克語"
 
-#: src/scim_utility.cpp:764
+#: ../src/scim_utility.cpp:780
 msgid "Vietnamese"
 msgstr "越南文"
 
-#: src/scim_utility.cpp:765
+#: ../src/scim_utility.cpp:781
 msgid "Walloon"
 msgstr "華隆語"
 
-#: src/scim_utility.cpp:766 src/scim_utility.cpp:767
+#: ../src/scim_utility.cpp:782 ../src/scim_utility.cpp:783
 msgid "Yiddish"
 msgstr "依地語"
 
-#: src/scim_utility.cpp:768
+#: ../src/scim_utility.cpp:784
 msgid "Chinese"
 msgstr "中文"
 
-#: src/scim_utility.cpp:769 src/scim_utility.cpp:771
+#: ../src/scim_utility.cpp:785 ../src/scim_utility.cpp:787
 msgid "Chinese (simplified)"
-msgstr "中文(簡體)"
+msgstr "簡體中文"
 
-#: src/scim_utility.cpp:770 src/scim_utility.cpp:772
+#: ../src/scim_utility.cpp:786 ../src/scim_utility.cpp:788
 msgid "Chinese (traditional)"
-msgstr "中文(繁體)"
+msgstr "繁體中文"
 
-#: src/scim_utility.cpp:839
+#: ../src/scim_utility.cpp:855
 msgid "Other"
-msgstr "其它語言"
+msgstr "其它語文"
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:55
+#: ../src/scim_keyboard_layout_data.h:4394
+#: ../modules/IMEngine/scim_socket_imengine.cpp:386
+#: ../modules/IMEngine/scim_socket_imengine.cpp:416
+#: ../modules/IMEngine/scim_socket_imengine.cpp:501
+#: ../modules/IMEngine/scim_socket_imengine.cpp:531
+#: ../modules/IMEngine/scim_socket_imengine.cpp:561
+msgid "Unknown"
+msgstr "未知"
+
+#: ../src/scim_keyboard_layout_data.h:4395
+msgid "English (US)"
+msgstr "英文"
+
+#: ../src/scim_keyboard_layout_data.h:4396
+msgid "Belgian"
+msgstr "比利時語"
+
+#: ../src/scim_keyboard_layout_data.h:4399
+msgid "Czech (qwerty)"
+msgstr "捷克(標準鍵盤)"
+
+#: ../src/scim_keyboard_layout_data.h:4402
+msgid "Dvorak"
+msgstr ""
+
+#: ../src/scim_keyboard_layout_data.h:4406
+msgid "French (Canadian)"
+msgstr "法文(加拿大)"
+
+#: ../src/scim_keyboard_layout_data.h:4407
+msgid "French (Switzerland)"
+msgstr "法文(瑞士)"
+
+#: ../src/scim_keyboard_layout_data.h:4409
+msgid "German (with deadkeys)"
+msgstr "德文(有deadkeys)"
+
+#: ../src/scim_keyboard_layout_data.h:4410
+msgid "German (Swiss)"
+msgstr "德文(瑞士)"
+
+#: ../src/scim_keyboard_layout_data.h:4415
+msgid "Norwegian"
+msgstr "挪威語"
+
+#: ../src/scim_keyboard_layout_data.h:4419
+msgid "Portuguese (Brazil US accents)"
+msgstr "葡萄牙文(巴西、美式發音)"
+
+#: ../src/scim_keyboard_layout_data.h:4422
+msgid "Slovak (qwerty)"
+msgstr "斯洛伐克語(標準鍵盤)"
+
+#: ../src/scim_keyboard_layout_data.h:4425
+msgid "Spanish (CP 850)"
+msgstr "西班牙文(CP 850)"
+
+#: ../src/scim_keyboard_layout_data.h:4426
+msgid "Spanish (Latin America)"
+msgstr "西班牙文(拉丁美洲)"
+
+#: ../src/scim_keyboard_layout_data.h:4429
+msgid "English (UK)"
+msgstr "英式英文"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:57
+msgid "Simplified-Traditional Chinese Conversion"
+msgstr "繁簡體中文轉換"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:60
+msgid "Convert between Simplified Chinese and Traditional Chinese"
+msgstr "繁體中文"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:71
+msgid "SC-TC"
+msgstr "繁簡體轉換"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:73
+#: ../modules/Filter/scim_sctc_filter.cpp:78
+msgid "Simplified-Traditional Chinese conversion"
+msgstr "繁簡體中文轉換"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:76
+msgid "No Conversion"
+msgstr "不轉換"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:81
+msgid "Simplified to Traditional"
+msgstr "簡體轉繁體中文"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:83
+msgid "Convert Simplified Chinese to Traditional Chinese"
+msgstr "轉換簡體中文為繁體中文"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:86
+msgid "Traditional to Simplified"
+msgstr "繁體轉簡體中文"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:88
+msgid "Convert Traditional Chinese to Simplified Chinese"
+msgstr "轉換繁體中文為簡體中文"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:320
+msgid "James Su <suzhe@tsinghua.org.cn>"
+msgstr "蘇哲 <suzhe@tsinghua.org.cn>"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:445
+#: ../modules/Filter/scim_sctc_filter.cpp:575
+#: ../modules/Filter/scim_sctc_filter.cpp:591
+msgid "SC->TC"
+msgstr "簡轉繁體"
+
+#: ../modules/Filter/scim_sctc_filter.cpp:451
+#: ../modules/Filter/scim_sctc_filter.cpp:579
+#: ../modules/Filter/scim_sctc_filter.cpp:595
+msgid "TC->SC"
+msgstr "繁轉簡體"
+
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1836
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1175
+#: ../extras/panel/scim_panel_gtk.cpp:2101
+msgid "Smart Common Input Method platform "
+msgstr "泛用智慧型輸入法平台"
+
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1838
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
+msgid ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
+"\n"
+msgstr ""
+"\n"
+"(C) 2002-2005 蘇哲 <suzhe@tsinghua.org.cn>\n"
+"\n"
+
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1842
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1182
+msgid ""
+":\n"
+"\n"
+msgstr ""
+
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1845
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1848
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1185
+#: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1188
+msgid ""
+"\n"
+"\n"
+msgstr ""
+
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:55
 msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
 msgstr ""
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:90
-#: modules/IMEngine/scim_rawcode_imengine.cpp:99
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:90
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:99
 msgid "RAW CODE"
 msgstr "內碼輸入"
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:132
-msgid "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:132
+msgid "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
 msgstr ""
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:145
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:145
 msgid ""
 "Hot Keys:\n"
 "\n"
@@ -418,1124 +571,368 @@ msgstr ""
 "  Esc:\n"
 "    重設輸入法。\n"
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:199
-#: modules/IMEngine/scim_rawcode_imengine.cpp:423
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:199
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:423
 msgid "Unicode"
 msgstr ""
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:199
-#: modules/IMEngine/scim_table_imengine.cpp:186
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:199
 msgid "The status of the current input method. Click to change it."
 msgstr "目前輸入法的模式狀態，滑鼠點選可切換模式。"
 
-#: modules/IMEngine/scim_rawcode_imengine.cpp:421
-#: modules/IMEngine/scim_table_imengine.cpp:827
+#: ../modules/IMEngine/scim_rawcode_imengine.cpp:421
 msgid "En"
 msgstr "英"
 
-#: modules/IMEngine/scim_table_imengine.cpp:181
-msgid "Full/Half Letter"
-msgstr "全/半形"
+#: ../modules/SetupUI/scim_frontend_setup.cpp:82
+#: ../modules/SetupUI/scim_imengine_setup.cpp:88
+msgid "Global Setup"
+msgstr "全域設定"
 
-#: modules/IMEngine/scim_table_imengine.cpp:182
-msgid "Full/Half Punct"
-msgstr ""
-
-#: modules/IMEngine/scim_table_imengine.cpp:187
-msgid "The input mode of the letters. Click to toggle between half and full."
-msgstr "英文字母輸入模式。滑鼠點選可切換 全型/半型 模式。"
-
-#: modules/IMEngine/scim_table_imengine.cpp:188
+#: ../modules/SetupUI/scim_frontend_setup.cpp:87
 msgid ""
-"The input mode of the puncutations. Click to toggle between half and full."
-msgstr "標點符號輸入模式。滑鼠點選擊可切換 全型/半型 模式。"
-
-#: modules/IMEngine/scim_table_imengine.cpp:296
-msgid ""
-"Hot Keys:\n"
-"\n"
-"  "
+"Setup the global options used by All FrontEnd modules, including X11 "
+"FrontEnd, GTK IMModule, QT IMModule etc."
 msgstr ""
-"快速鍵：\n"
-"\n"
-"  "
-
-#: modules/IMEngine/scim_table_imengine.cpp:298
-msgid ""
-"    Switch between full/half width letter mode.\n"
-"\n"
-"  "
-msgstr ""
-"    切換全型和半型英文字母模式。\n"
-"\n"
-"  "
-
-#: modules/IMEngine/scim_table_imengine.cpp:300
-msgid ""
-"    Switch between full/half width punctuation mode.\n"
-"\n"
-"  "
-msgstr ""
-"    切換 全/半型 標點符號模式。\n"
-"\n"
-"  "
-
-#: modules/IMEngine/scim_table_imengine.cpp:302
-msgid ""
-"    Switch between Forward/Input mode.\n"
-"\n"
-"  "
-msgstr ""
-"    切換 轉送/輸入 模式。\n"
-"\n"
-"  "
-
-#: modules/IMEngine/scim_table_imengine.cpp:304
-msgid ""
-"    Add a new phrase.\n"
-"\n"
-"  "
-msgstr ""
-"    新增片語.\n"
-"\n"
-"  "
-
-#: modules/IMEngine/scim_table_imengine.cpp:306
-msgid ""
-"    Delete the selected phrase.\n"
-"\n"
-msgstr ""
-"    刪除所選定的片語.\n"
-"\n"
-
-#: modules/IMEngine/scim_table_imengine.cpp:307
-msgid ""
-"  Control+Down:\n"
-"    Move lookup cursor to next shorter phrase\n"
-"    Only available when LongPhraseFirst option is set.\n"
-"\n"
-msgstr ""
-"  Control+Down:\n"
-"    將列表的遊標移到下一個更短的片語\n"
-"    只有在設定了 LongPhraseFirst 選項的時候才會作用。\n"
-"\n"
-
-#: modules/IMEngine/scim_table_imengine.cpp:309
-msgid ""
-"  Control+Up:\n"
-"    Move lookup cursor to previous longer phrase\n"
-"    Only available when LongPhraseFirst option is set.\n"
-"\n"
-msgstr ""
-"  Control+Up:\n"
-"    將列表的遊標移到上一個更長的片語\n"
-"    只在設定了 LongPhraseFirst 選項的時候才會作用。\n"
-"\n"
-
-#: modules/IMEngine/scim_table_imengine.cpp:311
-msgid ""
-"  Esc:\n"
-"    reset the input method.\n"
-"\n"
-"\n"
-msgstr ""
-"  Esc:\n"
-"    重設輸入法。\n"
-"\n"
-"\n"
-
-#: modules/IMEngine/scim_table_imengine.cpp:312
-msgid ""
-"How to add a phrase:\n"
-"    Input the new phrase as normal, then press the\n"
-"  hot key. A hint will be shown to let you input a key\n"
-"  for this phrase.\n"
-"    Input a key then press the space bar.\n"
-"  A hint will be shown to indicate whether\n"
-"  the phrase was added sucessfully.\n"
-msgstr ""
-"如何新增片語：\n"
-"    就如平常作法輸入該新片語，然後按下快速鍵。\n"
-"  這時會出現一個提示來讓您為這個片語設定快速鍵。\n"
-"    輸入一個鍵值然後按下空白鍵，\n"
-"  之後會再出現一個提示以確認該片語是否成功地新增了。\n"
-
-#: modules/IMEngine/scim_table_imengine.cpp:1667
-msgid "Input a key string for phrase: "
-msgstr "為這個片語輸入一個鍵值: "
-
-#: modules/IMEngine/scim_table_imengine.cpp:1669
-msgid "Success."
-msgstr "成功。"
-
-#: modules/IMEngine/scim_table_imengine.cpp:1672
-msgid "Failed."
-msgstr "失敗。"
-
-#: modules/IMEngine/scim_make_table.cpp:139
-msgid ""
-"Too few argument!\n"
-"Usage:\n"
-"  scim-make-table <table_file> [options]\n"
-"\n"
-"  table_file\tthe table file for table module\n"
-"  -b\t\tconvert to binary format, otherwise to text format\n"
-"  -o output\tsave new table to file output\n"
-"  -no\t\tdo not save new phrase table\n"
-"  -if ifreq\tload phrase frequencies from this file\n"
-"  -of ofreq\tsave phrase frequencies to this file\n"
-"  -s file\tspecifiy the source file to count phrase ages.\n"
-msgstr ""
-"參數不足！\n"
-"用法：\n"
-"  scim-make-table <表格檔名> [選項]\n"
-"\n"
-"  表格檔名\t對照表程式模組所使用的對照檔\n"
-"  -b\t\t轉換成二進制格式，否則使用純文字格式\n"
-"  -o output\t把新的對照表儲存為檔案輸出\n"
-"  -no\t\t不要儲存新的片語表\n"
-"  -if ifreq\t從這個檔案中載入常用的片語\n"
-"  -of ofreq\t把常用的片語儲存到這個檔案中\n"
-"  -s file\t指定一個來源檔以計算片語使用頻率。\n"
-
-# modules/Server/scim_make_table.cpp 167
-#: modules/IMEngine/scim_make_table.cpp:163
-msgid "option -no cannot be used with -o\n"
-msgstr "選項 -no 不能和 -o 一起使用\n"
-
-#: modules/IMEngine/scim_make_table.cpp:172
-msgid "option -o cannot be used with -no\n"
-msgstr "選項 -o 不能和 -no 一起使用\n"
-
-#: modules/IMEngine/scim_make_table.cpp:176
-#: modules/IMEngine/scim_make_table.cpp:185
-#: modules/IMEngine/scim_make_table.cpp:194
-msgid "No argument for option "
-msgstr "在選項中沒有指定參數"
-
-#: modules/IMEngine/scim_make_table.cpp:210
-msgid "Invalid option: "
-msgstr "不正確的選項："
-
-#: modules/IMEngine/scim_make_table.cpp:216
-msgid "Loading table file "
-msgstr "正在載入對照檔 "
-
-#: modules/IMEngine/scim_make_table.cpp:216
-#: modules/IMEngine/scim_make_table.cpp:229
-#: modules/IMEngine/scim_make_table.cpp:235
-msgid " ...\n"
-msgstr ""
-
-#: modules/IMEngine/scim_make_table.cpp:219
-msgid "table file load failed!"
-msgstr "對照檔載入失敗！"
-
-#: modules/IMEngine/scim_make_table.cpp:229
-msgid "Saving frequency table file "
-msgstr "正在儲存常用對照檔 "
-
-#: modules/IMEngine/scim_make_table.cpp:231
-msgid "frequency table file load failed!"
-msgstr "常用對照檔載入失敗！"
-
-#: modules/IMEngine/scim_make_table.cpp:235
-msgid "Saving table file "
-msgstr "正在儲存對照檔 "
-
-#: modules/IMEngine/scim_make_table.cpp:238
-msgid "Table file save failed!"
-msgstr "對照檔儲存失敗！"
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1973
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1715
-#: extras/panel/scim_panel_gtk.cpp:2179
-msgid "Smart Common Input Method platform "
-msgstr "泛用智慧型輸入法平台"
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1975
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1717
-msgid ""
-"\n"
-"(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>\n"
-"\n"
-"Hot keys:\n"
-"\n"
-"  "
-msgstr ""
-"\n"
-"(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>\n"
-"\n"
-"快速鍵：\n"
-"\n"
-"  "
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1979
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1721
-msgid ""
-":\n"
-"    open/close the input method.\n"
-"\n"
-"  "
-msgstr ""
-":\n"
-"    開啟/關閉輸入程式。\n"
-"\n"
-"  "
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1982
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1724
-msgid ""
-":\n"
-"    switch to the next input method.\n"
-"\n"
-"  "
-msgstr ""
-":\n"
-"    切換到下一種輸入法。\n"
-"\n"
-"  "
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1985
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1727
-msgid ""
-":\n"
-"    switch to the previous input method.\n"
-"\n"
-"\n"
-msgstr ""
-":\n"
-"    切換到上一種輸入法。\n"
-"\n"
-"\n"
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1989
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1731
-msgid ""
-":\n"
-"\n"
-msgstr ""
-
-#: modules/FrontEnd/scim_x11_frontend.cpp:1992
-#: modules/FrontEnd/scim_x11_frontend.cpp:1995
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1734
-#: extras/gtk2_immodule/gtkimcontextscim.cpp:1737
-msgid ""
-"\n"
-"\n"
-msgstr ""
-
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:87
-msgid "X Window"
-msgstr ""
-
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:92
-msgid "A FrontEnd module for X11R6 Window System, using XIM Protocol."
-msgstr "一個用於 X11R6 Window 系統的介面模組，使用 XIM 協定。"
+"調整所有介面模組的共通設定，包含 X11 介面、GTK+ IMModule、Qt IMModule 等"
 
 #. label
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:140
+#: ../modules/SetupUI/scim_frontend_setup.cpp:143
 msgid "_Trigger:"
 msgstr "作用鍵(_T)："
 
 #. title
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:142
+#: ../modules/SetupUI/scim_frontend_setup.cpp:145
 msgid "Select the trigger keys"
 msgstr "選擇輸入法的作用鍵"
 
 #. tooltip
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:144
+#: ../modules/SetupUI/scim_frontend_setup.cpp:147
 msgid ""
 "The key events to turn on/off SCIM input method. Click on the button on the "
 "right to edit it."
-msgstr "用來 開啟/關閉 SCIM 輸入法的作用鍵，按鈕上滑鼠點選可編輯。"
+msgstr "用來 開啟/關閉 SCIM 輸入法的作用鍵，用滑鼠點壓該按鈕選可編輯。"
 
 #. label
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:157
+#: ../modules/SetupUI/scim_frontend_setup.cpp:160
+msgid "Turn _On:"
+msgstr "開啟(_O)"
+
+#. title
+#: ../modules/SetupUI/scim_frontend_setup.cpp:162
+msgid "Select the Turn On keys"
+msgstr "選擇開啟 SCIM 按鍵"
+
+#. tooltip
+#: ../modules/SetupUI/scim_frontend_setup.cpp:164
+msgid ""
+"The key events to turn on SCIM input method. Click on the button on the "
+"right to edit it."
+msgstr "用來開啟 SCIM 輸入法，用滑鼠點壓該按鈕選可編輯。"
+
+#. label
+#: ../modules/SetupUI/scim_frontend_setup.cpp:177
+msgid "Turn O_ff:"
+msgstr "關閉 (_F)"
+
+#. title
+#: ../modules/SetupUI/scim_frontend_setup.cpp:179
+msgid "Select the Turn Off keys"
+msgstr "選擇關閉 SCIM 按鍵"
+
+#. tooltip
+#: ../modules/SetupUI/scim_frontend_setup.cpp:181
+msgid ""
+"The key events to turn off SCIM input method. Click on the button on the "
+"right to edit it."
+msgstr "用來關閉 SCIM 輸入法，用滑鼠點壓該按鈕選可編輯。"
+
+#. label
+#: ../modules/SetupUI/scim_frontend_setup.cpp:194
 msgid "_Next input method:"
 msgstr "下一種輸入法(_N)："
 
 #. title
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:159
+#: ../modules/SetupUI/scim_frontend_setup.cpp:196
 msgid "Select the next input method keys"
 msgstr "選擇下一種輸入法按鍵"
 
 #. tooltip
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:161
+#: ../modules/SetupUI/scim_frontend_setup.cpp:198
 msgid ""
 "The key events to switch to the next input method. Click on the button on "
 "the right to edit it."
 msgstr "用來切換至下一種輸入法的按鍵，按鈕上滑鼠點選可編輯。"
 
 #. label
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:176
+#: ../modules/SetupUI/scim_frontend_setup.cpp:213
 msgid "_Previous input method:"
 msgstr "上一種輸入法(_P)："
 
 #. title
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:178
+#: ../modules/SetupUI/scim_frontend_setup.cpp:215
 msgid "Select the previous input method keys"
 msgstr "選擇上一種輸入法按鍵"
 
 #. tooltip
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:180
+#: ../modules/SetupUI/scim_frontend_setup.cpp:217
 msgid ""
 "The key events to switch to the previous input method. Click on the button "
 "on the right to edit it."
 msgstr "用來切換至上一種輸入法的按鍵，按鈕上滑鼠點選可編輯。"
 
 #. label
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:195
-msgid "_Show input method menu:"
-msgstr "顯示輸入法選單(_S):"
+#: ../modules/SetupUI/scim_frontend_setup.cpp:232
+msgid "Show input method _menu:"
+msgstr "顯示輸入法選單(_M):"
 
 #. title
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:197
+#: ../modules/SetupUI/scim_frontend_setup.cpp:234
 msgid "Select the show input method menu keys"
 msgstr "選擇顯示輸入法選單按鍵"
 
 #. tooltip
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:199
+#: ../modules/SetupUI/scim_frontend_setup.cpp:236
 msgid ""
 "The key events to show the input method menu. Click on the button on the "
 "right to edit it."
-msgstr "用來顯示輸入法選單的按鍵，按鈕上滑鼠點選可編輯。"
+msgstr "用來顯示輸入法選單的按鍵，用滑鼠點壓該按鈕可編輯。"
 
-#. Create the ToolBar setup block.
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:266
-msgid "XIM Settings"
-msgstr "XIM 設定"
+#: ../modules/SetupUI/scim_frontend_setup.cpp:306
+msgid "Options"
+msgstr "選項設定"
 
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:276
-msgid "_On The Spot"
-msgstr "_On The Spot"
+#: ../modules/SetupUI/scim_frontend_setup.cpp:321
+msgid "_Keyboard Layout:"
+msgstr "鍵盤排列(_K):"
 
-#. Create the Lookup Table setup block.
-#. Create the label for this note page.
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:281
-#: modules/SetupUI/scim_table_imengine_setup.cpp:739
-msgid "Keyboard"
-msgstr "鍵盤"
-
-#: modules/SetupUI/scim_x11_frontend_setup.cpp:333
+#: ../modules/SetupUI/scim_frontend_setup.cpp:342
 msgid ""
-"If this option is checked, the OnTheSpot input style will be used when the "
-"client supports it."
-msgstr "如果勾取了這個選項，同時用戶端也支援時，將使用 On The Spot 模式。"
+"You should choose your currently used keyboard layout here so that input "
+"methods, who care about keyboard layout, could work correctly."
+msgstr "您應該合適的挑選鍵盤排列方式，這樣輸入法才能正確運作。"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:100
-msgid "Generic Table"
-msgstr "泛用對照表"
+#. On The Spot.
+#: ../modules/SetupUI/scim_frontend_setup.cpp:346
+msgid "_Embed Preedit String into client window"
+msgstr "在輸入法客戶端視窗嵌入預先編輯字串(_E)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:105
-msgid "An IMEngine Module which uses generic table input method file."
-msgstr "一個使用泛用對照表輸入文字的功能模組。"
-
-#. label
-#: modules/SetupUI/scim_table_imengine_setup.cpp:209
-msgid "Full width _punctuation:"
-msgstr "切換 全/半型 標點符號(_P)："
-
-#. title
-#: modules/SetupUI/scim_table_imengine_setup.cpp:211
-msgid "Select full width puncutation keys"
-msgstr "選擇 全/半型 標點符號模式切換鍵"
-
-#. tooltip
-#: modules/SetupUI/scim_table_imengine_setup.cpp:213
+#: ../modules/SetupUI/scim_frontend_setup.cpp:351
 msgid ""
-"The key events to switch full/half width punctuation input mode. Click on "
-"the button on the right to edit it."
-msgstr "用來切換 全/半型 標點符號輸入模式的按鍵，按鈕上滑鼠點選可編輯。"
+"If this option is checked, the preedit string will be displayed directly in "
+"the client input window, rather than in a independent float window."
+msgstr ""
+"如果勾取這個選項，預先編輯字串將會直接顯示於輸入法客戶端，而非出現於獨立的浮"
+"動視窗"
 
-#. label
-#: modules/SetupUI/scim_table_imengine_setup.cpp:226
-msgid "Full width _letter:"
-msgstr "切換 全/半 型英文字母(_L)："
+#. Shared input method.
+#: ../modules/SetupUI/scim_frontend_setup.cpp:360
+msgid "_Share the same input method among all applications"
+msgstr "在所有的應用程式共享同樣的輸入法(_S)"
 
-#. title
-#: modules/SetupUI/scim_table_imengine_setup.cpp:228
-msgid "Select full width letter keys"
-msgstr "選擇 全/半型 英文字母模式切換鍵"
-
-#. tooltip
-#: modules/SetupUI/scim_table_imengine_setup.cpp:230
+#: ../modules/SetupUI/scim_frontend_setup.cpp:365
 msgid ""
-"The key events to switch full/half width letter input mode. Click on the "
-"button on the right to edit it."
-msgstr "用來切換 全/半型 英文字母輸入模式的按鍵，按鈕上滑鼠點選可編輯。"
+"If this option is checked, then only one input method could be used by all "
+"applications at the same time.Otherwise different input method could be used "
+"by each application."
+msgstr ""
+"如果啟用本選項，所有應用程式在一時間將只會有一個輸入法，否則個別的應用程式可"
+"以使用不同的輸入法。"
 
-#. label
-#: modules/SetupUI/scim_table_imengine_setup.cpp:243
-msgid "_Mode switch:"
-msgstr "輸入模式切換(_M)："
+#: ../modules/SetupUI/scim_frontend_setup.cpp:373
+#: ../modules/SetupUI/scim_imengine_setup.cpp:450
+msgid "Hotkeys"
+msgstr "快速鍵"
 
-#. title
-#: modules/SetupUI/scim_table_imengine_setup.cpp:245
-msgid "Select mode switch keys"
-msgstr "選擇輸入模式切換鍵"
-
-#. tooltip
-#: modules/SetupUI/scim_table_imengine_setup.cpp:247
+#: ../modules/SetupUI/scim_imengine_setup.cpp:93
 msgid ""
-"The key events to change current input mode. Click on the button on the "
-"right to edit it."
-msgstr "用來切換目前輸入模式的按鍵，按鈕上滑鼠點選可編輯。"
+"You can enable/disable input methods and set hotkeys for input methods here."
+msgstr "你可在此開啟或關閉已安裝的輸入法，並設定快速鍵"
 
-#. label
-#: modules/SetupUI/scim_table_imengine_setup.cpp:263
-msgid "_Add phrase:"
-msgstr "新增片語(_A)："
+#: ../modules/SetupUI/scim_imengine_setup.cpp:296
+msgid "The installed input method services:"
+msgstr "已安裝的輸入法服務："
 
-#. title
-#: modules/SetupUI/scim_table_imengine_setup.cpp:265
-msgid "Select add phrase keys."
-msgstr "選擇新增片語鍵。"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:321
+msgid "Edit _Hotkeys"
+msgstr "編輯快速鍵(_H)"
 
-#. tooltip
-#: modules/SetupUI/scim_table_imengine_setup.cpp:267
-msgid ""
-"The key events to add a new user defined phrase. Click on the button on the "
-"right to edit it."
-msgstr "用來新增片語的按鍵，按鈕上滑鼠點選可編輯。"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:331
+msgid "Edit Hotkeys associated with the selected input method."
+msgstr "編輯所選取輸入法關連的快速鍵"
 
-#. label
-#: modules/SetupUI/scim_table_imengine_setup.cpp:281
-msgid "_Delete phrase:"
-msgstr "刪除片語(_D)："
+#: ../modules/SetupUI/scim_imengine_setup.cpp:333
+msgid "Select _Filters"
+msgstr "選定的轉換過濾器"
 
-#. title
-#: modules/SetupUI/scim_table_imengine_setup.cpp:283
-msgid "Select delete phrase keys."
-msgstr "選擇刪除片語鍵。"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:343
+msgid "Select the Filters which will be attached to this input method."
+msgstr "選擇施加到輸入法的轉換過濾器"
 
-#. tooltip
-#: modules/SetupUI/scim_table_imengine_setup.cpp:285
-msgid ""
-"The key events to delete a selected phrase. Click on the button on the right "
-"to edit it."
-msgstr "用來刪除所選定片語的按鍵，按鈕上滑鼠點選可編輯。"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:345
+msgid "_Expand"
+msgstr "展開(_E)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:412
-msgid "Show _prompt"
-msgstr "顯示提示訊息(_P)"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:354
+msgid "Expand all language categories."
+msgstr "展開所有語言目錄"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:417
-msgid "Show key _hint"
-msgstr "顯現提示訊息(_H)"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:356
+msgid "_Collapse"
+msgstr "折疊(_C)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:422
-msgid "Save _user table in binary format"
-msgstr "以二進制格式儲存使用者的對照表(_U)"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:365
+msgid "Collapse all language categories."
+msgstr "折疊所有語言目錄"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:427
-msgid "Show the u_ser defined phrases first"
-msgstr "優先顯示使用者自訂的片語(_S)"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:367
+msgid "E_nable All"
+msgstr "使用所有的輸入法(_E)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:432
-msgid "Show the _longer phrases first"
-msgstr "優先顯示較長的片語(_L)"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:376
+msgid "Enable all input methods."
+msgstr "使用所有輸入法"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:456
-msgid ""
-"If this option is checked, the key prompt of the currently selected phrase "
-"will be shown."
-msgstr "如果勾取這個選項，則顯示目前所選定片語按鍵的提示訊息。"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:378
+msgid "_Disable All"
+msgstr "停用所有輸入法(_D)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:461
-msgid ""
-"If this option is checked, the remaining keystrokes of the phraseswill be "
-"shown on the lookup table."
-msgstr "如果勾取這個選項，將在選詞列表中顯示每個片語所保留的輸入按鍵。"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:387
+msgid "Disable all input methods."
+msgstr "停用所有輸入法"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:466
-msgid ""
-"If this option is checked, the user table will be stored with binary format, "
-"this will increase the loading speed."
-msgstr "如果勾取這個選項，使用者對照表將以二進制格式儲存，如此會提高載入速度。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:471
-msgid ""
-"If this option is checked, the user defined phrases will be shown in front "
-"of others. "
-msgstr "如果勾取這個選項，將優先顯示使用者自訂的片語。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:476
-msgid ""
-"If this option is checked, the longer phrase will be shown in front of "
-"others. "
-msgstr "如果勾取這個選項，將優先顯示較長的片語。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:571
-msgid "The installed tables:"
-msgstr "已安裝的對照表："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:602
-#: extras/setup/scim_setup_ui.cpp:579
+#: ../modules/SetupUI/scim_imengine_setup.cpp:411
+#: ../modules/SetupUI/scim_imengine_setup.cpp:538
 msgid "Name"
 msgstr "名稱"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:623
-msgid "Language"
-msgstr "語言"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:429
+#: ../modules/SetupUI/scim_imengine_setup.cpp:519
+msgid "Enable"
+msgstr "開啟"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:639
-msgid "Type"
-msgstr "格式"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:464
+msgid "Filters"
+msgstr "轉換過濾器"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:655
-msgid "File"
-msgstr "檔案"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:557
+msgid "Languages"
+msgstr "語文"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:677
-msgid "_Install"
-msgstr "安裝(_I)"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:571
+msgid "Description"
+msgstr "描述"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:681
-msgid "Install a new table."
-msgstr "安裝新的對照表"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:687
-msgid "_Delete"
-msgstr "刪除(_D)"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:691
-msgid "Delete the selected table."
-msgstr "刪除所選定的對照表。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:697
-msgid "_Properties"
-msgstr "內容(_P)"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:701
-msgid "Edit the properties of the selected table."
-msgstr "編輯所選定的對照表的內容"
-
-#. Create the label for this note page.
-#: modules/SetupUI/scim_table_imengine_setup.cpp:731
-msgid "Generic"
-msgstr "泛用"
-
-#. Create the label for this note page.
-#: modules/SetupUI/scim_table_imengine_setup.cpp:749
-msgid "Table Management"
-msgstr "管理對照表"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:951
-msgid "Select an icon file"
-msgstr "選擇一個圖示檔"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1070
-msgid "User"
-msgstr "使用者"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1070
-msgid "System"
-msgstr "系統"
-
-#. Select the table file.
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1238
-msgid "Please select the table file to be installed."
-msgstr "請選擇所要安裝的對照檔。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1266
-msgid "Failed to install the table! It's already in table file directory."
-msgstr "無法安裝該對照表！它已存在於對照檔目錄中了。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1285
-msgid "Failed to load the table file!"
-msgstr "無法載入該對照檔！"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1305
-msgid ""
-"Failed to install the table! Another version of this table was already "
-"installed."
-msgstr "無法安裝該對照表！已安裝了這個對照表的另一個版本。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1319
-msgid ""
-"Another version of this table was already installed. Do you want to replace "
-"it with the new one?"
-msgstr "已安裝了這個對照表的另一個版本。您是否想要用新的將其取代？"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1345
-msgid ""
-"Failed to install the table! A table with the same file name was already "
-"installed."
-msgstr "無法安裝該對照表！已安裝了使用相同檔名的對照表。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1359
-msgid ""
-"A table with the same file name was already installed. Do you want to "
-"overwrite it?"
-msgstr "已安裝了使用相同檔名的對照表。您是否想要覆蓋過去？"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1378
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1194
 #, c-format
-msgid "Failed to install the table to %s!"
-msgstr "無法將對照表安裝至 %s！"
+msgid "Edit Hotkeys for %s"
+msgstr "編輯 %s 的快速鍵"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1415
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1419
 #, c-format
-msgid "Can not delete the file %s!"
-msgstr "無法刪除 %s 這個檔案！"
+msgid "Select Filters for %s"
+msgstr "編輯 %s 的轉換過濾器"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1426
-msgid "Are you sure to delete this table file?"
-msgstr "您確定要刪除這個對照檔嗎？"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1452
+msgid "Move _Up"
+msgstr "上移(_U)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1439
-msgid "Failed to delete the table file!"
-msgstr "無法刪除這個對照檔！"
+#: ../modules/SetupUI/scim_imengine_setup.cpp:1459
+msgid "Move _Down"
+msgstr "下移(_D)"
 
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1454
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1852
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1875
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1899
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1923
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1947
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1971
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1995
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2019
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2044
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2071
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2094
-msgid "True"
-msgstr "是"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1456
-msgid "False"
-msgstr "否"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1500
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1501
-msgid "Split Keys:"
-msgstr "斷句鍵："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1502
-msgid "The key strokes to split inputed string."
-msgstr "用來對所輸入字串斷句的按鍵。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1508
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1509
-msgid "Commit Keys:"
-msgstr "傳送鍵："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1510
-msgid "The key strokes to commit converted result to client."
-msgstr "本按鍵可將轉換結果傳遞到用戶端。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1516
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1517
-msgid "Forward Keys:"
-msgstr "轉送鍵："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1518
-msgid "The key strokes to forward inputed string to client."
-msgstr "本按鍵可將輸入的字串傳遞到用戶端。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1524
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1525
-msgid "Select Keys:"
-msgstr "選擇按鍵："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1526
-msgid "The key strokes to select candidate phrases in lookup table."
-msgstr "本按鍵用以在片語列表中選擇候選字詞。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1532
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1533
-msgid "Page Up Keys:"
-msgstr "上一頁按鍵："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1534
-msgid "The lookup table page up keys"
-msgstr "片語列表的上一頁按鍵"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1540
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1541
-msgid "Page Down Keys:"
-msgstr "下一頁按鍵"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1542
-msgid "The lookup table page down keys"
-msgstr "片語列表的下一頁按鍵"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1565
-msgid "Table Properties"
-msgstr "對照表內容"
-
-#. Name
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1589
-msgid "Name:"
-msgstr "名稱："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1603
-msgid "The name of this table."
-msgstr "該對照表的名稱。"
-
-#. Author
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1608
-msgid "Author:"
-msgstr "作者："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1622
-msgid "The author of this table."
-msgstr "該對照表的作者。"
-
-#. UUID
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1627
-msgid "UUID:"
-msgstr ""
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1641
-msgid "The unique ID of this table."
-msgstr "該對照表的識別碼。"
-
-#. Serial Number
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1646
-msgid "Serial Number:"
-msgstr "序號："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1660
-msgid "The serial number of this table."
-msgstr "該對照表的序號。"
-
-#. Icon file
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1665
-msgid "Icon File:"
-msgstr "圖示檔："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1682
-msgid "Browse"
-msgstr "瀏覽"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1691
-msgid "The icon file of this table."
-msgstr "該對照表的圖示檔。"
-
-#. Supported Languages
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1696
-msgid "Supported Languages:"
-msgstr "所支援的語言："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1710
-msgid "The languages supported by this table."
-msgstr "該對照表所支援的語言。"
-
-#. Status Prompts
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1715
-msgid "Status Prompt:"
-msgstr "狀態提示："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1729
-msgid "A prompt string to be shown in status area."
-msgstr "在狀態區中所顯現的提示字串。"
-
-#. Valid Input Chars
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1734
-msgid "Valid Input Chars:"
-msgstr "可用的輸入字元："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1748
-msgid "The valid input chars of this table."
-msgstr "在該對照表中可用的輸入字元。"
-
-#. Mulit Wildcard Char
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1753
-msgid "Multi Wildcard Char:"
-msgstr "萬用比對字元："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1767
-msgid ""
-"The multi wildcard chars of this table. These chars can be used to match one "
-"or more arbitrary chars."
-msgstr "該對照表所使用的萬用比對字元。這些字元可以用來代表一個或多個任意字元。"
-
-#. Single Wildcard Char
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1773
-msgid "Single Wildcard Char:"
-msgstr "單一比對字元："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1787
-msgid ""
-"The single wildcard chars of this table.These chars can be used to match one "
-"arbitrary char."
-msgstr "該對照表所使用的單一比對字元。這些字元可以用來代表一個任意字元。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1811
-#: utils/scimkeyselection.cpp:211
-msgid "..."
-msgstr ""
-
-#. Max key length
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1825
-msgid "Max Key Length:"
-msgstr "鍵的最大長度"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1840
-msgid "The maxmium length of key strings."
-msgstr "鍵值的最大長度。"
-
-#. Show key prompt.
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1845
-msgid "Show Key Prompt:"
-msgstr "顯示按鍵訊息(_P)"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1863
-msgid "If true then the key prompts will be shown instead of the raw keys."
-msgstr "如果勾取這個選項，將顯示按鍵訊息而非原始按鍵。"
-
-#. Auto Select
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1868
-msgid "Auto Select:"
-msgstr "自動選擇："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1886
-msgid ""
-"If true then the first candidate phrase will be selected automatically when "
-"inputing the next key."
-msgstr "啟用之後，在輸入下一鍵時會自動選擇列表中的第一個片語。"
-
-#. Auto Wildcard
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1892
-msgid "Auto Wildcard:"
-msgstr "自動比對："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1910
-msgid ""
-"If true then a multi wildcard char will be append to the end of inputed key "
-"string when searching phrases."
-msgstr "啟用之後，在尋找片語時會在所輸入字串的後面加上萬用比對字元。"
-
-#. Auto Commit
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1916
-msgid "Auto Commit:"
-msgstr "自動傳送："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1934
-msgid ""
-"If true then the converted result string will be committed to client "
-"automatically."
-msgstr "啟用之後，所轉換後的字串會自動傳遞到用戶端。"
-
-#. Auto Split
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1940
-msgid "Auto Split:"
-msgstr "自動斷句："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1958
-msgid ""
-"If true then the inputed key string will be splitted automatically when "
-"necessary."
-msgstr "啟用之後，所輸入的字串會適當自動斷句。"
-
-#. Discard Invalid Key
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1964
-msgid "Discard Invalid Key:"
-msgstr "丟棄無效的鍵值:"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1982
-msgid ""
-"If true then the invalid key will be discarded automatically.This option is "
-"only valid when Auto Select and Auto Commit is true."
-msgstr ""
-"如果啟用本選項，無效的鍵值將被自動丟棄。本選項只會在自動選字和自動傳送功能生"
-"效時有效。"
-
-#. Dynamic Adjust
-#: modules/SetupUI/scim_table_imengine_setup.cpp:1988
-msgid "Dynamic Adjust:"
-msgstr "動態調整："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2006
-msgid "If true then the phrases' frequencies will be adjusted dynamically."
-msgstr "啟用之後，會自動調整片語的使用頻率。"
-
-#. Auto Fill Preedit String
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2012
-msgid "Auto Fill Preedit Area:"
-msgstr "自動填充預編輯區："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2030
-msgid ""
-"If true then the preedit string will be filled up with the current candiate "
-"phrase automatically.This option is only valid when Auto Select is TRUE."
-msgstr ""
-"如果啟用本選項，預先編輯字串將自動被目前候選字詞所填充。本選項只會在自動選字"
-"功能生效時有效。"
-
-#. Always Show Lookup
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2037
-msgid "Always Show Lookup Table:"
-msgstr "一直顯示選詞列表："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2055
-msgid ""
-"If true then the lookup table will always be shown when any candidate phrase "
-"is available. Otherwise the lookup table will only be shown when necessary.\n"
-"If Auto Fill is false, then this option will be no effect, and always be "
-"true."
-msgstr ""
-"啟用後查詢表格的動作將會永遠顯示候選字詞，否則，查詢表格視窗將只會在必要時顯"
-"示。\n"
-"如果自動填充功能被關閉，本選項將不會有所影響，並一直保持啟用。"
-
-#. Default full width punctuation
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2064
-msgid "Default Full Width Punct:"
-msgstr "預設全型標點符號："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2082
-msgid "If true then full width punctuations will be inputed by default."
-msgstr "啟用之後，會預設輸入全型標點符號。"
-
-#. Default full width letter
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2087
-msgid "Default Full Width Letter:"
-msgstr "預設全型英文字母："
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2105
-msgid "If true then full width letters will be inputed by default."
-msgstr "啟用之後，會預設輸入全型英文字母。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2255
-msgid "Invalid icon file."
-msgstr "不正確的圖示檔。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2260
-msgid "Invalid languages."
-msgstr "不正確的語言。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2265
-msgid "Invalid status prompt."
-msgstr "不正確的狀態提示。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2273
-msgid "Invalid multi wildcard chars."
-msgstr "不正確的萬用比對字元。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2285
-msgid "Invalid single wildcard chars."
-msgstr "不正確的單一比對字元。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2293
-msgid "Invalid commit keys."
-msgstr "不正確的傳送鍵。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2298
-msgid "Invalid select keys."
-msgstr "不正確的選擇鍵。"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2303
-msgid "Invalid page up keys."
-msgstr "不正確的上一頁鍵"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2308
-msgid "Invalid page down keys."
-msgstr "不正確的下一頁鍵"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2314
-msgid "Invalid max key length."
-msgstr "不正確的最大鍵值長度"
-
-#: modules/SetupUI/scim_table_imengine_setup.cpp:2513
-#, c-format
-msgid "Failed to save table %s!"
-msgstr "無法儲存對照表 %s ！"
-
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:95
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:94
 msgid "GTK"
 msgstr ""
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:100
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:99
 msgid "A panel daemon based on GTK+-2.x library."
-msgstr "一個使用 GTK+-2.x 函式庫的操控面板背景程式。"
+msgstr "一個使用 GTK+-2.x 撰寫的操控面板背景程式。"
 
 #. Create the ToolBar setup block.
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:198
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:197
 msgid "ToolBar"
 msgstr "工具列"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:209
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:208
 msgid "Always _show"
 msgstr "永遠顯示(_S)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:215
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:214
 msgid "Auto s_nap"
 msgstr "自動靠邊(_N)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:221
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:220
 msgid "Show _input method icon"
 msgstr "顯示輸入法圖示(_I)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:227
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:226
 msgid "Show inp_ut method name"
 msgstr "顯示輸入法名稱(_U)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:239
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:238
 msgid "Hide time_out:"
 msgstr "逾時隱藏(_O)："
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:252
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
 msgid "Show s_tick icon"
 msgstr "顯示固定圖示(_T)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:258
-msgid "Show s_etup icon"
-msgstr "顯示設定圖示(_E)"
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
+msgid "Show m_enu icon"
+msgstr "顯示選單圖示(_E)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:264
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:263
 msgid "Show _help icon"
 msgstr "顯示求助圖示(_H)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:270
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
 msgid "Show _property label"
 msgstr "顯示屬性名稱(_P)"
 
 #. Create the Input Window setup block
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:281
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:280
 msgid "Input window"
 msgstr "輸入視窗"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:290
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:289
 msgid "E_mbedded lookup table"
 msgstr "嵌入式選詞列表(_M)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:294
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:293
 msgid "_Vertical lookup table"
 msgstr "垂直式選詞列表(_V)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:298
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:297
 msgid "Misc"
 msgstr "其它"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:307
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:306
 msgid "Show tra_y icon"
 msgstr "顯示系統列圖示(_Y)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:311
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:310
 msgid "Stick _windows"
 msgstr "固定視窗(_W)"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:319
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:318
 msgid "_Font:"
 msgstr "字形(_F)："
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:389
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:388
 msgid ""
 "If this option is checked, the toolbar will be always shown on the screen."
 "Otherwise, it will be hidden when SCIM is deactivated."
 msgstr ""
-"如果勾取這個選項，工具列將永遠顯示在螢幕上。否則當 SCIM 並不是動作視窗時工具"
-"列將被隱藏。"
+"如果勾取這個選項，工具列將永遠顯示在螢幕上。否則當 SCIM 未被啟用時，工具列將"
+"被隱藏。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:395
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:394
 msgid ""
 "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr "如果勾取這個選項，工具列將緊黏在螢幕邊緣。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:400
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:399
 msgid ""
 "The toolbar will be hidden out after this timeout is elapsed. This option is "
 "only valid when \"Always show\" is checked. Set to zero to disable this "
@@ -1544,101 +941,97 @@ msgstr ""
 "在經過一定時間後，工具列將被隱藏起來。該選項只在勾取「永遠顯示」時才會作用。"
 "設定成 0 則關閉此功能。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:407
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:406
 msgid ""
 "If this option is checked, the input method icon will be showed on the "
 "toolbar."
 msgstr "如果勾取這個選項，輸入法圖示將顯示在工具列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:411
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:410
 msgid ""
 "If this option is checked, the input method name will be showed on the "
 "toolbar."
 msgstr "如果勾取這個選項，輸入法名稱將顯示在工具列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:415
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:414
 msgid ""
 "If this option is checked, the stick icon will be showed on the toolbar."
 msgstr "如果勾取這個選項，固定圖示將顯示在工具列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:419
-msgid ""
-"If this option is checked, the setup icon will be showed on the toolbar."
-msgstr "如果勾取這個選項，設定圖示將顯示在工具列上。"
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:418
+msgid "If this option is checked, the menu icon will be showed on the toolbar."
+msgstr "如果勾取這個選項，選單圖示將顯示在工具列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:423
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:422
 msgid "If this option is checked, the help icon will be showed on the toolbar."
 msgstr "如果勾取這個選項，求助圖示將顯示在工具列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:427
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
 msgid ""
 "If this option is checked, the text label of input method properties will be "
 "showed on the toolbar."
 msgstr "如果勾取這個選項，輸入法屬性的名稱將顯示在工具列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:431
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:430
 msgid ""
 "If this option is checked, the lookup table will be embedded into the input "
 "window."
 msgstr "如果勾取這個選項，選詞列表將出現在輸入視窗中。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:436
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:435
 msgid ""
 "If this option is checked, the lookup table will be displayed vertically."
 msgstr "如果勾取這個選項，選詞列表將垂直顯示。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:441
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:440
 msgid ""
 "If this option is checked, the tray icon will be showed on the desktop's "
 "taskbar."
 msgstr "如果勾取這個選項，系統圖示將顯示在桌面的工作列上。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:445
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:444
 msgid ""
 "If this option is checked, the toolbar, input and lookup table windows will "
 "be sticked to its original position."
 msgstr "如果勾取這個選項，則輸入和選詞列表視窗將停留在它們的原本位置。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:451
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
 msgid "The font setting will be used in the input and lookup table windows."
 msgstr "該字形設定將套用於輸入和選詞列表視窗。"
 
-#: modules/SetupUI/scim_panel_gtk_setup.cpp:692
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:691
 msgid "Select Interface Font"
 msgstr "選擇介面字形"
 
-#: extras/setup/scim_setup_ui.cpp:44
+#: ../extras/setup/scim_setup_ui.cpp:47
 msgid "SCIM"
 msgstr ""
 
-#: extras/setup/scim_setup_ui.cpp:45
+#: ../extras/setup/scim_setup_ui.cpp:48
 msgid "FrontEnd"
 msgstr "介面"
 
-#: extras/setup/scim_setup_ui.cpp:46 extras/setup/scim_setup_ui.cpp:539
+#: ../extras/setup/scim_setup_ui.cpp:49
 msgid "IMEngine"
 msgstr "輸入法引擎"
 
-#: extras/setup/scim_setup_ui.cpp:47
+#: ../extras/setup/scim_setup_ui.cpp:50
 msgid "Panel"
 msgstr "面板"
 
-#: extras/setup/scim_setup_ui.cpp:48
+#: ../extras/setup/scim_setup_ui.cpp:51
 msgid "Extra"
 msgstr "附加項目"
-
-#: extras/setup/scim_setup_ui.cpp:242
-msgid "Failed to load any Config Modules!"
-msgstr "無法載入任何設定模組！"
 
 #.
 #. vi:ts=4:nowrap:ai:expandtab
 #.
-#: extras/setup/scim_setup_ui.cpp:271 extras/setup/scim-setup.desktop.in.h:1
+#: ../extras/setup/scim_setup_ui.cpp:230
+#: ../extras/setup/scim-setup.desktop.in.h:1
 msgid "SCIM Input Method Setup"
 msgstr "SCIM 輸入法設定"
 
-#: extras/setup/scim_setup_ui.cpp:404
+#: ../extras/setup/scim_setup_ui.cpp:369
 msgid ""
 " <span size=\"20000\">Smart Common Input Method platform</span> \n"
 "\n"
@@ -1658,218 +1051,212 @@ msgstr ""
 "<span size=\"12000\">版權所有 2002-2004, 蘇  哲&lt;suzhe@tsinghua.org.cn&gt;"
 "</span>"
 
-#: extras/setup/scim_setup_ui.cpp:418
-msgid "_Current Config Module:"
-msgstr "目前設定模組(_C)："
-
-#: extras/setup/scim_setup_ui.cpp:434
-msgid "<Not found>"
-msgstr "<無法找到>"
-
-#: extras/setup/scim_setup_ui.cpp:470 extras/setup/scim_setup_ui.cpp:538
+#: ../extras/setup/scim_setup_ui.cpp:394
 #, c-format
 msgid "<span size=\"x-large\">The Setup for %s modules.</span>"
 msgstr "<span size=\"x-large\">%s 模組的設定。</span>"
 
-#: extras/setup/scim_setup_ui.cpp:555
-msgid "The installed input method services:"
-msgstr "已安裝的輸入法服務："
-
-#: extras/setup/scim_setup_ui.cpp:597
-msgid "Enable"
-msgstr "開啟"
-
-#: extras/setup/scim_setup_ui.cpp:845
+#: ../extras/setup/scim_setup_ui.cpp:456
 msgid "Are you sure to quit SCIM Setup?"
 msgstr "是否關閉 SCIM 設定程式？"
 
-#: extras/setup/scim_setup_ui.cpp:913
-msgid "You can enable/disable installed input methods here."
-msgstr "你可在此開啟或關閉已安裝的輸入法。"
-
-#: extras/setup/scim_setup_ui.cpp:1173
-#, c-format
-msgid "Current Config Module has been changed to %s."
-msgstr "目前的設定模組已更換成 %s。"
-
-#: extras/setup/scim_setup_ui.cpp:1248
+#: ../extras/setup/scim_setup_ui.cpp:685
 msgid ""
 "Not all configuration can be reloaded on the fly. Don't forget to restart "
 "SCIM in order to let all of the new configuration take effect."
 msgstr "並非所有設定都可以立即生效。別忘了重新啟動 SCIM 來讓新的設定生效。"
 
-#: extras/setup/scim-setup.desktop.in.h:2
+#: ../extras/setup/scim_setup_helper.cpp:49
+msgid "SCIM Setup"
+msgstr "SCIM 設定"
+
+#: ../extras/setup/scim_setup_helper.cpp:51
+msgid "Integrated Setup Utility based on GTK Widget library."
+msgstr "以 GTK+ 撰寫的整合設定工具。"
+
+#: ../extras/setup/scim-setup.desktop.in.h:2
 msgid "Setup utility for Smart Common Input Method platform"
 msgstr "泛用智慧型輸入法平台的設定工具"
 
-#: extras/panel/scim_panel_gtk.cpp:1005
+#: ../extras/panel/scim_panel_gtk.cpp:950
 msgid "SCIM Help"
 msgstr "求助 SCIM"
 
-#: extras/panel/scim_panel_gtk.cpp:1022
+#: ../extras/panel/scim_panel_gtk.cpp:967
 msgid "Smart Common Input Method"
 msgstr "泛用智慧型輸入法平台"
 
-#: extras/panel/scim_panel_gtk.cpp:1081
+#: ../extras/panel/scim_panel_gtk.cpp:1026
 msgid "Stick/unstick the input window and the toolbar."
 msgstr "固定/釋開 輸入視窗和工具列。"
 
-#: extras/panel/scim_panel_gtk.cpp:1087
-msgid "Start the SCIM Setup Utility."
-msgstr "啟動 SCIM 設定工具。"
-
-#: extras/panel/scim_panel_gtk.cpp:1093
+#: ../extras/panel/scim_panel_gtk.cpp:1031
 msgid "Show a brief help about SCIM and the current input method."
 msgstr "顯示關於 SCIM 和目前輸入法的精簡說明。"
 
-#: extras/panel/scim_panel_gtk.cpp:2181
+#: ../extras/panel/scim_panel_gtk.cpp:1036
+msgid "Show command menu."
+msgstr "顯示指令選單."
+
+#: ../extras/panel/scim_panel_gtk.cpp:2103
 msgid ""
 "\n"
-"(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
 msgstr ""
 
 #. Reload Configuration.
-#: extras/panel/scim_panel_gtk.cpp:2346
+#: ../extras/panel/scim_panel_gtk.cpp:2182
 msgid "Reload Configuration"
 msgstr "重新載入設定值"
 
 #. Stick
-#: extras/panel/scim_panel_gtk.cpp:2356
+#: ../extras/panel/scim_panel_gtk.cpp:2192
 msgid "Stick Windows"
 msgstr "固定視窗"
 
-#. Setup
-#: extras/panel/scim_panel_gtk.cpp:2366
-msgid "Setup ..."
-msgstr "設定 ..."
-
 #. Help
-#: extras/panel/scim_panel_gtk.cpp:2377
+#: ../extras/panel/scim_panel_gtk.cpp:2201
 msgid "Help ..."
 msgstr "求助 ..."
 
 #. Clients exit.
-#: extras/panel/scim_panel_gtk.cpp:2396
+#: ../extras/panel/scim_panel_gtk.cpp:2220
 msgid "Exit"
 msgstr "離開"
 
-#: utils/scimstringview.c:196
+#: ../utils/scimstringview.c:196
 msgid "Cursor Position"
-msgstr "遊標位置"
+msgstr "游標位置"
 
-#: utils/scimstringview.c:197
+#: ../utils/scimstringview.c:197
 msgid "The current position of the insertion cursor in chars."
-msgstr "在字元中插入的遊標的所在位置。"
+msgstr "在字元中插入的游標的所在位置。"
 
-#: utils/scimstringview.c:206
+#: ../utils/scimstringview.c:206
 msgid "Maximum length"
 msgstr "最大長度"
 
-#: utils/scimstringview.c:207
+#: ../utils/scimstringview.c:207
 msgid "Maximum number of characters for this string view. Zero if no maximum."
 msgstr "這個字串視窗最長可以容衲多少字元。0 表示無限制。"
 
-#: utils/scimstringview.c:216
+#: ../utils/scimstringview.c:216
 msgid "Maximum width"
 msgstr "最大寬度"
 
-#: utils/scimstringview.c:217
+#: ../utils/scimstringview.c:217
 msgid "Maximum width of this string view."
 msgstr "這個字串視窗的最大寬度。"
 
-#: utils/scimstringview.c:226
+#: ../utils/scimstringview.c:226
 msgid "Has Frame"
 msgstr "有外框"
 
-#: utils/scimstringview.c:227
+#: ../utils/scimstringview.c:227
 msgid "FALSE removes outside bevel from string view."
 msgstr "無效時，移除字串視窗的外部斜邊。"
 
-#: utils/scimstringview.c:234
+#: ../utils/scimstringview.c:234
 msgid "Draw cursor"
-msgstr "繪製遊標"
+msgstr "繪製游標"
 
-#: utils/scimstringview.c:235
+#: ../utils/scimstringview.c:235
 msgid "TRUE draw blinking cursor."
-msgstr "啟用時，繪製閃爍遊標"
+msgstr "啟用時，繪製閃爍游標"
 
-#: utils/scimstringview.c:242
+#: ../utils/scimstringview.c:242
 msgid "Auto move cursor"
-msgstr "自動移動遊標"
+msgstr "自動移動游標"
 
-#: utils/scimstringview.c:243
+#: ../utils/scimstringview.c:243
 msgid "TRUE auto move cursor position when mouse clicking."
-msgstr "啟用時，當滑鼠點選時會自動移動遊標。"
+msgstr "啟用時，當滑鼠點選時會自動移動游標。"
 
-#: utils/scimstringview.c:250
+#: ../utils/scimstringview.c:250
 msgid "Forward button press event"
 msgstr "轉送按鍵事件"
 
-#: utils/scimstringview.c:251
+#: ../utils/scimstringview.c:251
 msgid "TRUE forward button press event to user program."
 msgstr "啟用時，轉送鍵擊事件給使用者程式。"
 
-#: utils/scimstringview.c:258
+#: ../utils/scimstringview.c:258
 msgid "Auto resize the widget to fit the string"
 msgstr "根據字串自動調整邊框大小"
 
-#: utils/scimstringview.c:259
+#: ../utils/scimstringview.c:259
 msgid "TRUE Auto resize on."
 msgstr "啟用時，自動調整大小。"
 
-#: utils/scimstringview.c:266
+#: ../utils/scimstringview.c:266
 msgid "Width in chars"
 msgstr "字元寬度"
 
-#: utils/scimstringview.c:267
+#: ../utils/scimstringview.c:267
 msgid "Number of characters to leave space for in the string view."
 msgstr "在字串視窗裡所保留的空白字元數。"
 
-#: utils/scimstringview.c:276
+#: ../utils/scimstringview.c:276
 msgid "Scroll offset"
 msgstr "捲軸位移"
 
-#: utils/scimstringview.c:277
+#: ../utils/scimstringview.c:277
 msgid "Number of pixels of the string view scrolled off the screen to the left"
 msgstr "字串視窗距離螢幕左邊的像素值"
 
-#: utils/scimstringview.c:286
+#: ../utils/scimstringview.c:286
 msgid "Text"
 msgstr "文字"
 
-#: utils/scimstringview.c:287
+#: ../utils/scimstringview.c:287
 msgid "The contents of the string view"
 msgstr "字串視窗的說明"
 
-#: utils/scimkeyselection.cpp:148
+#: ../utils/scimkeyselection.cpp:155
 msgid "Selected _Keys:"
 msgstr "選定的按鍵(_K)："
 
-#: utils/scimkeyselection.cpp:193
+#: ../utils/scimkeyselection.cpp:200
 msgid "Key Code:"
 msgstr "鍵值："
 
-#: utils/scimkeyselection.cpp:216
+#: ../utils/scimkeyselection.cpp:218
+msgid "..."
+msgstr ""
+
+#: ../utils/scimkeyselection.cpp:223
 msgid "Modifiers:"
 msgstr "作用鍵："
 
-#: utils/scimkeyselection.cpp:229
+#: ../utils/scimkeyselection.cpp:236
 msgid "_Ctrl"
 msgstr ""
 
-#: utils/scimkeyselection.cpp:233
+#: ../utils/scimkeyselection.cpp:240
 msgid "A_lt"
 msgstr ""
 
-#: utils/scimkeyselection.cpp:237
+#: ../utils/scimkeyselection.cpp:244
 msgid "_Shift"
 msgstr ""
 
-#: utils/scimkeyselection.cpp:241
+#: ../utils/scimkeyselection.cpp:248
 msgid "_Release"
 msgstr "放開(_R)"
 
-#: utils/scimkeyselection.cpp:340
+#: ../utils/scimkeyselection.cpp:258
+msgid "_Meta"
+msgstr ""
+
+#: ../utils/scimkeyselection.cpp:262
+msgid "S_uper"
+msgstr ""
+
+#: ../utils/scimkeyselection.cpp:266
+msgid "_Hyper"
+msgstr ""
+
+#: ../utils/scimkeyselection.cpp:371
 msgid ""
 "Press a key (or a key combination).\n"
 "This dialog will be closed when the key is released."
@@ -1877,197 +1264,18 @@ msgstr ""
 "請按一個按鍵或組合鍵。\n"
 "本對話框會在按鍵釋放時關閉。"
 
-#: utils/scimkeyselection.cpp:343
+#: ../utils/scimkeyselection.cpp:374
 msgid "Grabbing a key."
 msgstr "捕捉按鍵"
 
-#: utils/scimkeyselection.cpp:617
+#: ../utils/scimkeyselection.cpp:664
 msgid "Key Selection"
 msgstr "選擇按鍵"
 
-#: utils/scimtrayicon.c:108
+#: ../utils/scimtrayicon.c:108
 msgid "Orientation"
 msgstr "方位"
 
-#: utils/scimtrayicon.c:109
+#: ../utils/scimtrayicon.c:109
 msgid "The orientation of the tray."
 msgstr "狀態列的方位。"
-
-#~ msgid "Show status _box"
-#~ msgstr "顯示狀態列(_B)"
-
-#~ msgid ""
-#~ "If this option is checked, a float status box will be displayed to show "
-#~ "the status of current input module."
-#~ msgstr ""
-#~ "如果勾取這個選項，將顯示一個浮動的狀態列用來顯示目前的輸入模組的狀態。"
-
-#~ msgid ""
-#~ "If this option is checked, a status box will be displayed on the lower "
-#~ "left corner of the client window to show the status of the current input "
-#~ "method.This option needs the support of the client application."
-#~ msgstr ""
-#~ "如果勾取了這個選項，將在使用者視窗的左下角顯示一個用來顯示目前輸入法的模式"
-#~ "的浮動的狀態列。該選項必須要用戶端應用程式也能支援才行。"
-
-#~ msgid "Interface"
-#~ msgstr "介面"
-
-#~ msgid "Socket"
-#~ msgstr "連線"
-
-#~ msgid ""
-#~ "A FrontEnd module to provide the input method service via a network/local "
-#~ "socket."
-#~ msgstr "一個透過 網路/本機 連線提供輸入法功能的介面模組。"
-
-#~ msgid "_Connect Address:"
-#~ msgstr "連線位址(_C)："
-
-#~ msgid "Connect _Timeout:"
-#~ msgstr "連線逾時(_T)："
-
-#~ msgid "_Max Clients:"
-#~ msgstr "最大用戶端數(_M)："
-
-#~ msgid "_Config ReadOnly"
-#~ msgstr "設定為唯讀(_C)"
-
-#, fuzzy
-#~ msgid ""
-#~ "The address of this FrontEnd to which Socket IMEngine modules should "
-#~ "connect. Must begin with local: or inet:. For example:\n"
-#~ "  local:/tmp/scim-socket-frontend\n"
-#~ "  inet:localhost:12345"
-#~ msgstr ""
-#~ "在該介面和連線功能模組連線時所使用的位址。必須以 local: 或者 inet: 開始。"
-#~ "例如:\n"
-#~ "  local:/tmp/scim-socket-frontend\n"
-#~ "  inet:localhost:12345"
-
-#~ msgid ""
-#~ "The timeout value of the connections, in milliseconds. -1 means unlimited."
-#~ msgstr "連線的逾時值，單位為毫秒，-1 表示無限大。"
-
-#~ msgid ""
-#~ "The maximum number of clients can connect to this Socket FrontEnd. -1 "
-#~ "means unlimited."
-#~ msgstr "允許和此連線介面連線的用戶端的最多個數，-1 表示無限制。"
-
-#~ msgid ""
-#~ "If this option is checked, then the clients can only read the "
-#~ "configurations via this Socket FrontEnd. Otherwise, the update will be "
-#~ "allowed."
-#~ msgstr ""
-#~ "如果勾取了這個選項，則用戶端在透過此連線介面時只能讀取設定。否則將允許用戶"
-#~ "端更新設定。"
-
-#~ msgid "Connect address must begin with \"local:\" or \"inet:\"."
-#~ msgstr "連線位址必須以 \"local:\" 或 \"inet:\" 開始。"
-
-#, fuzzy
-#~ msgid ""
-#~ "A IMEngine Module which uses the input mothod service provided by a "
-#~ "Socket FrontEnd."
-#~ msgstr "一個使用連線介面來提供輸入法的功能模組。"
-
-#~ msgid ""
-#~ "The address of the Socket FrontEnd to be connected. Must begin with "
-#~ "local: or inet:. For example:\n"
-#~ "  local:/tmp/scim-socket-frontend\n"
-#~ "  inet:localhost:12345"
-#~ msgstr ""
-#~ "和連線介面連接時所使用的位址。\n"
-#~ "必須以 local: 或者 inet: 開始。例如:\n"
-#~ "  local:/tmp/scim-socket-frontend\n"
-#~ "  inet:localhost:12345"
-
-#~ msgid ""
-#~ "The timeout value of the connection, in milliseconds. -1 means unlimited."
-#~ msgstr "連線的逾時值，單位為毫秒，-1 表示無限大。"
-
-#~ msgid "Connection"
-#~ msgstr "連線"
-
-#~ msgid "_Connect address:"
-#~ msgstr "連線位址(_C)："
-
-#~ msgid "Connect _timeout:"
-#~ msgstr "連線逾時(_T)："
-
-#~ msgid ""
-#~ "The address of this panel to which FrontEnds should connect. Must begin "
-#~ "with local: or inet:. For example:\n"
-#~ "  local:/tmp/scim-panel-socket"
-#~ msgstr ""
-#~ "該面板和前端介面連線時所使用的位址。必須以 local: 或 inet: 開始。例如：\n"
-#~ "  local:/tmp/scim-panel-socket"
-
-#~ msgid ""
-#~ "zh_CN.UTF-8,zh_CN.GB18030,zh_CN.GBK,zh_CN.GB2312,zh_CN,zh_TW.UTF-8,zh_TW."
-#~ "Big5,zh_TW,zh_HK.UTF-8,zh_HK,ja_JP.eucJP,ja_JP.ujis,ja_JP,ja,ko_KR.eucKR,"
-#~ "ko_KR"
-#~ msgstr ""
-#~ "zh_CN.UTF-8,zh_CN.GB18030,zh_CN.GBK,zh_CN.GB2312,zh_CN,zh_TW.UTF-8,zh_TW."
-#~ "Big5,zh_TW,zh_HK.UTF-8,zh_HK,ja_JP.eucJP,ja_JP.ujis,ja_JP,ja,ko_KR.eucKR,"
-#~ "ko_KR"
-
-#~ msgid "Server"
-#~ msgstr "功能"
-
-#~ msgid "Unstick Windows"
-#~ msgstr "釋開視窗"
-
-#~ msgid ""
-#~ "\n"
-#~ "(C) 2002,2003 James Su <suzhe@tsinghua.org.cn>\n"
-#~ "    2004 James Su <suzhe@tsinghua.org.cn>\n"
-#~ "\n"
-#~ "Hot keys:\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ "\n"
-#~ "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>\n"
-#~ "\n"
-#~ "快捷鍵：\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid "_Timeout:"
-#~ msgstr "逾時(_T)："
-
-#~ msgid ""
-#~ "The address of the socket to be listened. Must begin with local: or "
-#~ "inet:. For example:\n"
-#~ "  local:/tmp/scim-socket-frontend\n"
-#~ "  inet:localhost:12345"
-#~ msgstr ""
-#~ "指定監聽的連線位址。必須以 local: 或 inet: 開始。例如：\n"
-#~ "  local:/tmp/scim-socket-frontend\n"
-#~ "  inet:localhost:12345"
-
-#~ msgid "Show server _icon"
-#~ msgstr "顯示服務圖示(_I)"
-
-#~ msgid "Show se_rver name"
-#~ msgstr "顯示服務名稱(_R)"
-
-#~ msgid ""
-#~ "If this option is checked, the server icon will be showed on the toolbar."
-#~ msgstr "如果勾取這個選項，服務圖示將顯示在工具列上."
-
-#~ msgid "_Embedded"
-#~ msgstr "嵌入(_E)"
-
-#~ msgid "_Vertical"
-#~ msgstr "垂直(_V)"
-
-#~ msgid "Input"
-#~ msgstr "輸入"
-
-#~ msgid "S_ticked"
-#~ msgstr "粘住(_T)"
-
-#~ msgid "Look and Feel"
-#~ msgstr "視感"

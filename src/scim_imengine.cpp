@@ -1,11 +1,11 @@
 /** @file scim_imengine.cpp
- *  @brief Implementation of class IMEngineInstanceBase.
+ *  @brief Implementation of class IMEngineFactoryBase and IMEngineInstanceBase.
  */
 
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_imengine.cpp,v 1.4 2004/06/19 12:57:59 suzhe Exp $
+ * $Id: scim_imengine.cpp,v 1.15 2005/04/08 15:24:11 suzhe Exp $
  *
  */
 
@@ -46,6 +46,9 @@ typedef Signal2<void, IMEngineInstanceBase*,int>
 typedef Signal2<void, IMEngineInstanceBase*,bool>
         IMEngineSignalBool;
 
+typedef Signal2<void, IMEngineInstanceBase*,const String&>
+        IMEngineSignalString;
+
 typedef Signal2<void, IMEngineInstanceBase*,const WideString&>
         IMEngineSignalWideString;
 
@@ -61,8 +64,17 @@ typedef Signal2<void, IMEngineInstanceBase*,const PropertyList&>
 typedef Signal2<void, IMEngineInstanceBase*,const LookupTable&>
         IMEngineSignalLookupTable;
 
+typedef Signal3<void, IMEngineInstanceBase*,const String&,const Transaction&>
+        IMEngineSignalStringTransaction;
+
 typedef Signal3<void, IMEngineInstanceBase*,const WideString&,const AttributeList&>
         IMEngineSignalWideStringAttributeList;
+
+typedef Signal5<bool, IMEngineInstanceBase*,WideString&,int&,int,int>
+        IMEngineSignalGetSurroundingText;
+
+typedef Signal3<bool, IMEngineInstanceBase*,int,int>
+        IMEngineSignalDeleteSurroundingText;
 
 class IMEngineFactoryBase::IMEngineFactoryBaseImpl
 {
@@ -75,29 +87,42 @@ public:
 class IMEngineInstanceBase::IMEngineInstanceBaseImpl
 {
 public:
-    IMEngineFactoryPointer         m_factory;
-    String                         m_encoding;
+    IMEngineFactoryPointer                m_factory;
+    String                                m_encoding;
 
-    IMEngineSignalVoid             m_signal_show_preedit_string;
-    IMEngineSignalVoid             m_signal_show_aux_string;
-    IMEngineSignalVoid             m_signal_show_lookup_table;
+    IMEngineSignalVoid                    m_signal_show_preedit_string;
+    IMEngineSignalVoid                    m_signal_show_aux_string;
+    IMEngineSignalVoid                    m_signal_show_lookup_table;
 
-    IMEngineSignalVoid             m_signal_hide_preedit_string;
-    IMEngineSignalVoid             m_signal_hide_aux_string;
-    IMEngineSignalVoid             m_signal_hide_lookup_table;
+    IMEngineSignalVoid                    m_signal_hide_preedit_string;
+    IMEngineSignalVoid                    m_signal_hide_aux_string;
+    IMEngineSignalVoid                    m_signal_hide_lookup_table;
 
-    IMEngineSignalInt              m_signal_update_preedit_caret;
+    IMEngineSignalInt                     m_signal_update_preedit_caret;
     IMEngineSignalWideStringAttributeList m_signal_update_preedit_string;
     IMEngineSignalWideStringAttributeList m_signal_update_aux_string;
-    IMEngineSignalWideString       m_signal_commit_string;
-    IMEngineSignalLookupTable      m_signal_update_lookup_table;
+    IMEngineSignalWideString              m_signal_commit_string;
+    IMEngineSignalLookupTable             m_signal_update_lookup_table;
 
-    IMEngineSignalKeyEvent         m_signal_forward_key_event;
+    IMEngineSignalKeyEvent                m_signal_forward_key_event;
 
-    IMEngineSignalPropertyList     m_signal_register_properties;
-    IMEngineSignalProperty         m_signal_update_property;
+    IMEngineSignalPropertyList            m_signal_register_properties;
+    IMEngineSignalProperty                m_signal_update_property;
 
-    int m_id;
+    IMEngineSignalVoid                    m_signal_beep;
+
+    IMEngineSignalString                  m_signal_start_helper;
+    IMEngineSignalString                  m_signal_stop_helper;
+    IMEngineSignalStringTransaction       m_signal_send_helper_event;
+
+    IMEngineSignalGetSurroundingText      m_signal_get_surrounding_text;
+    IMEngineSignalDeleteSurroundingText   m_signal_delete_surrounding_text;
+
+
+    int    m_id;
+    void * m_frontend_data;
+
+    IMEngineInstanceBaseImpl () : m_id (0), m_frontend_data (0) { }
 };
 
 IMEngineFactoryBase::IMEngineFactoryBase ()
@@ -253,7 +278,6 @@ IMEngineInstanceBase::set_encoding (const String &encoding)
 {
     if (!m_impl->m_factory.null () && m_impl->m_factory->validate_encoding (encoding)) {
         m_impl->m_encoding = encoding;
-        reset ();
         return true;
     }
     return false;
@@ -278,6 +302,73 @@ IMEngineInstanceBase::get_factory_uuid () const
         return m_impl->m_factory->get_uuid ();
 
     return String ();
+}
+
+void
+IMEngineInstanceBase::set_frontend_data (void *data)
+{
+    m_impl->m_frontend_data = data;
+}
+
+void *
+IMEngineInstanceBase::get_frontend_data (void)
+{
+    return m_impl->m_frontend_data;
+}
+
+void
+IMEngineInstanceBase::move_preedit_caret (unsigned int)
+{
+}
+
+void
+IMEngineInstanceBase::select_candidate (unsigned int)
+{
+}
+
+void
+IMEngineInstanceBase::update_lookup_table_page_size (unsigned int)
+{
+}
+
+void
+IMEngineInstanceBase::lookup_table_page_up ()
+{
+}
+
+void
+IMEngineInstanceBase::lookup_table_page_down ()
+{
+}
+
+void
+IMEngineInstanceBase::reset ()
+{
+}
+
+void
+IMEngineInstanceBase::focus_in ()
+{
+}
+
+void
+IMEngineInstanceBase::focus_out ()
+{
+}
+
+void
+IMEngineInstanceBase::trigger_property (const String &)
+{
+}
+
+void
+IMEngineInstanceBase::process_helper_event (const String &, const Transaction &)
+{
+}
+
+void
+IMEngineInstanceBase::update_client_capabilities (unsigned int /*cap*/)
+{
 }
 
 Connection
@@ -362,6 +453,42 @@ Connection
 IMEngineInstanceBase::signal_connect_update_property (IMEngineSlotProperty *slot)
 {
     return m_impl->m_signal_update_property.connect (slot);
+}
+
+Connection
+IMEngineInstanceBase::signal_connect_beep (IMEngineSlotVoid *slot)
+{
+    return m_impl->m_signal_beep.connect (slot);
+}
+
+Connection
+IMEngineInstanceBase::signal_connect_start_helper (IMEngineSlotString *slot)
+{
+    return m_impl->m_signal_start_helper.connect (slot);
+}
+
+Connection
+IMEngineInstanceBase::signal_connect_stop_helper (IMEngineSlotString *slot)
+{
+    return m_impl->m_signal_stop_helper.connect (slot);
+}
+
+Connection
+IMEngineInstanceBase::signal_connect_send_helper_event (IMEngineSlotStringTransaction *slot)
+{
+    return m_impl->m_signal_send_helper_event.connect (slot);
+}
+
+Connection
+IMEngineInstanceBase::signal_connect_get_surrounding_text (IMEngineSlotGetSurroundingText *slot)
+{
+    return m_impl->m_signal_get_surrounding_text.connect (slot);
+}
+
+Connection
+IMEngineInstanceBase::signal_connect_delete_surrounding_text (IMEngineSlotDeleteSurroundingText *slot)
+{
+    return m_impl->m_signal_delete_surrounding_text.connect (slot);
 }
 
 void
@@ -450,6 +577,51 @@ IMEngineInstanceBase::update_property (const Property &property)
     m_impl->m_signal_update_property (this, property);
 }
 
+void
+IMEngineInstanceBase::beep ()
+{
+    m_impl->m_signal_beep (this);
+}
+
+void
+IMEngineInstanceBase::start_helper (const String &helper_uuid)
+{
+    m_impl->m_signal_start_helper (this, helper_uuid);
+}
+
+void
+IMEngineInstanceBase::stop_helper (const String &helper_uuid)
+{
+    m_impl->m_signal_stop_helper (this, helper_uuid);
+}
+
+void
+IMEngineInstanceBase::send_helper_event (const String &helper_uuid, const Transaction &trans)
+{
+    m_impl->m_signal_send_helper_event (this, helper_uuid, trans);
+}
+
+bool
+IMEngineInstanceBase::get_surrounding_text (WideString &text, int &cursor, int maxlen_before, int maxlen_after)
+{
+    text = WideString ();
+    cursor = 0;
+
+    if (maxlen_before == 0 && maxlen_after == 0)
+        return false;
+
+    if (m_impl->m_signal_get_surrounding_text (this, text, cursor, maxlen_before, maxlen_after) && text.length ())
+        return true;
+
+    return false;
+}
+
+bool
+IMEngineInstanceBase::delete_surrounding_text (int offset, int len)
+{
+    return m_impl->m_signal_delete_surrounding_text (this, offset, len);
+}
+
 // implementation of DummyIMEngine
 DummyIMEngineFactory::DummyIMEngineFactory ()
 {
@@ -532,49 +704,9 @@ DummyIMEngineInstance::process_key_event (const KeyEvent& key)
 }
 
 void
-DummyIMEngineInstance::move_preedit_caret (unsigned int /*pos*/)
-{
-}
-
-void
-DummyIMEngineInstance::select_candidate (unsigned int /*item*/)
-{
-}
-
-void
-DummyIMEngineInstance::update_lookup_table_page_size (unsigned int /*page_size*/)
-{
-}
-
-void
-DummyIMEngineInstance::lookup_table_page_up ()
-{
-}
-
-void
-DummyIMEngineInstance::lookup_table_page_down ()
-{
-}
-
-void
-DummyIMEngineInstance::reset ()
-{
-}
-
-void
 DummyIMEngineInstance::focus_in ()
 {
     register_properties (PropertyList ());
-}
-
-void
-DummyIMEngineInstance::focus_out ()
-{
-}
-
-void
-DummyIMEngineInstance::trigger_property (const String & /*property*/)
-{
 }
 
 } // namespace scim

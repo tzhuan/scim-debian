@@ -5,9 +5,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -25,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_imengine_module.h,v 1.1.2.1 2004/09/28 05:18:32 liuspider Exp $
+ * $Id: scim_imengine_module.h,v 1.4 2005/01/10 08:30:54 suzhe Exp $
  */
 
 #ifndef __SCIM_IMENGINE_MODULE_H
@@ -141,10 +139,10 @@ public:
 
 /**
  * @brief Get a name list of currently available IMEngine modules.
- * @param engine_list - the result list will be stored here.
+ * @param mod_list - the result list will be stored here.
  * @return the number of the modules, equal to mod_list.size ().
  */
-int scim_get_imengine_module_list (std::vector <String>& engine_list);
+int scim_get_imengine_module_list (std::vector <String> &mod_list);
 
 /** @} */
 

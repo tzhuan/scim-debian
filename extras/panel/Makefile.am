@@ -1,17 +1,19 @@
 MAINTAINERCLEANFILES 	= Makefile.in
 
 INCLUDES		= -I$(top_builddir) \
+			  -I$(top_builddir)/src \
 	    		  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
 			  -I$(top_srcdir)/intl \
 			  -I$(top_srcdir)/data \
 			  -I$(top_srcdir)/utils \
-			  -DSCIM_BINDIR=\"$(bindir)\" \
-			  -DSCIM_LIBDIR=\"$(libdir)\" \
-			  -DSCIM_DATADIR=\"$(datadir)\" \
-			  -DSCIM_LOCALEDIR=\"$(datadir)/locale\" \
-			  -DSCIM_SYSCONFDIR=\"$(sysconfdir)\" \
-			  -DSCIM_ICONDIR=\"$(datadir)/scim/icons\" 
+			  -DSCIM_DATADIR=\"@SCIM_DATADIR@\" \
+			  -DSCIM_LOCALEDIR=\"@SCIM_LOCALEDIR@\" \
+			  -DSCIM_SYSCONFDIR=\"@SCIM_SYSCONFDIR@\" \
+			  -DSCIM_LIBEXECDIR=\"@SCIM_LIBEXECDIR@\" \
+			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
+			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\" \
+			  -DSCIM_TEMPDIR=\"@SCIM_TEMPDIR@\"
 
 if SCIM_BUILD_PANEL_GTK
 CONFIG_SCIM_PANEL_GTK    = scim-panel-gtk

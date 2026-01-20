@@ -33,6 +33,9 @@ struct _ScimKeySelection
     GtkWidget *toggle_ctrl;
     GtkWidget *toggle_alt;
     GtkWidget *toggle_shift;
+    GtkWidget *toggle_meta;
+    GtkWidget *toggle_super;
+    GtkWidget *toggle_hyper;
     GtkWidget *toggle_release;
     GtkWidget *key_code;
 

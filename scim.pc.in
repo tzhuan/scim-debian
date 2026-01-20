@@ -8,7 +8,6 @@ sysconfdir=@sysconfdir@
 
 scimdatadir=@datadir@/scim
 icondir=@datadir@/scim/icons
-tabledir=@datadir@/scim/tables
 moduledir=@libdir@/scim-1.0
 
 scim_binary_version=@SCIM_BINARY_VERSION@

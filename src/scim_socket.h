@@ -6,9 +6,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2004 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2003 James Su <suzhe@turbolinux.com.cn>
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -26,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_socket.h,v 1.17 2004/06/19 12:58:00 suzhe Exp $
+ * $Id: scim_socket.h,v 1.25 2005/01/25 15:13:15 suzhe Exp $
  */
 
 #ifndef __SCIM_SOCKET_H
@@ -356,7 +354,7 @@ public:
      *
      * @return true if the socket server is valid and ready to run.
      */
-    bool valid ();
+    bool valid () const;
 
     /**
      * @brief Create a socket on an address.
@@ -390,8 +388,9 @@ public:
      * @brief Close a client connection.
      *
      * @param socket the client socket object to be closed.
+     * @return true if the socket was closed successfully.
      */
-    void close_connection (const Socket &socket);
+    bool close_connection (const Socket &socket);
 
     /**
      * @brief Get the number of the last occurred error.
@@ -420,6 +419,24 @@ public:
      * @param max_clients the max number of socket clients allowed to connect this server.
      */
     void set_max_clients (int max_clients);
+
+    /**
+     * @brief Insert an external socket into the main loop.
+     *
+     * If data is available on this socket, then the receive signal will be emitted.
+     *
+     * @param sock The external socket to be inserted.
+     * @return true if the socket is valid.
+     */
+    bool insert_external_socket (const Socket &sock);
+
+    /**
+     * @brief Remove an external socket which was inserted by insert_external_socket ().
+     *
+     * @param sock The external socket to be removed.
+     * @return true if the socket is valid and has been removed successfully.
+     */
+    bool remove_external_socket (const Socket &sock);
 
 public:
     /**
@@ -539,7 +556,12 @@ String scim_get_default_socket_config_address ();
  * The panel running on local host should listen on this address by default.
  * All FrontEnds which need panel should connect to this address by default.
  */
-String scim_get_default_panel_socket_address ();
+String scim_get_default_panel_socket_address (const String &display);
+
+/**
+ * @brief Get the default socket address of Helper Manager Server running on localhost.
+ */
+String scim_get_default_helper_manager_socket_address ();
 
 /**
  * @brief Get the default socket timeout value.
@@ -548,6 +570,67 @@ String scim_get_default_panel_socket_address ();
  */
 int    scim_get_default_socket_timeout ();
 
+/**
+ * @brief Helper function to open a connection to a socket server
+ * with a standard hand shake protocol.
+ *
+ * This function is used by a socket client to establish a connection
+ * between a socket server with a standard hand shake protocol.
+ *
+ * The communication between Panel and FrontEnd, SocketFrontEnd and SocketIMEngine,
+ * SocketFrontEnd and SocketConfig all uses this hand shake protocol.
+ *
+ * @param key         A random magic key sent from the socket server
+ *                    to identify this client in later communications.
+ * @param client_type The type of this socket client, for example:
+ *                    "FrontEnd", "GUI", "SocketIMEngine", "SocketConfig" etc.
+ *                    If the type is "ConnectionTester" then this call just
+ *                    test if the connection can be established. The client
+ *                    should close this socket just after the call.
+ * @param server_type The request socket server type, for example:
+ *                    "Panel", "SocketFrontEnd" etc.
+ * @param socket      The reference to the client socket which has been
+ *                    connected to the socket server.
+ * @param timeout     The socket read timeout in millisecond, -1 means unlimited.
+ *
+ * @return true if the connection was established successfully, otherwise
+ *         return false, and the client should close the socket.
+ */
+bool   scim_socket_open_connection   (uint32       &key,
+                                      const String &client_type,
+                                      const String &server_type,
+                                      const Socket &socket,
+                                      int           timeout = -1);
+
+/**
+ * @brief Helper function to accept a connection request from a socket client
+ * with a standard hand shake protocol.
+ *
+ * This function is used by a socket server to accept a connection request
+ * from a socket client which is calling scim_socket_open_connection ().
+ *
+ * If a client with type "ConnectionTester" connected to this socket server, then
+ * this function will return an empty string, but tell the client the connection
+ * was established successfully.
+ *
+ * @param key          A random magic key to identify the socket client in later
+ *                     communications.
+ * @param server_types The type of this server, for example:
+ *                     "SocketFrontEnd", "Panel" etc.
+ *                     One server can have multiple types, separated by comma.
+ * @param client_types A list of acceptable client types, separated by comma.
+ *                     The client type maybe: "FrontEnd", "GUI", "SocketIMEngine" etc.
+ * @param socket       The socket connected to the client.
+ * @param timeout      the socket read timeout in millisecond, -1 means unlimited.
+ *
+ * @return The type of the accepted socket client, or an empty string if the
+ *         connection could not be established.
+ */
+String scim_socket_accept_connection (uint32       &key,
+                                      const String &server_types,
+                                      const String &client_types,
+                                      const Socket &socket,
+                                      int           timeout = -1);
 /** @} */
 
 } // namespace scim

@@ -5,7 +5,7 @@
 /* 
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,11 +23,11 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_rawcode_imengine.h,v 1.2 2004/06/12 11:05:17 suzhe Exp $
+ * $Id: scim_rawcode_imengine.h,v 1.5 2005/01/13 14:54:21 suzhe Exp $
  */
 
-#if !defined (__SCIM_RAWCODE_SERVER_H)
-#define __SCIM_RAWCODE_SERVER_H
+#if !defined (__SCIM_RAWCODE_IMENGINE_H)
+#define __SCIM_RAWCODE_IMENGINE_H
 
 using namespace scim;
 

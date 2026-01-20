@@ -1,6 +1,7 @@
-/* GTK - The GIMP Toolkit
- * Copyright (C) 2000 Red Hat, Inc.
+/* Smart Common Input Method
  *
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
+ * 
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
  * License as published by the Free Software Foundation; either

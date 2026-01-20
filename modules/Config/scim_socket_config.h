@@ -5,7 +5,7 @@
 /*
  * Smart Common Input Method
  * 
- * Copyright (c) 2002 James Su <suzhe@turbolinux.com.cn>
+ * Copyright (c) 2002-2005 James Su <suzhe@tsinghua.org.cn>
  *
  *
  * This library is free software; you can redistribute it and/or
@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_socket_config.h,v 1.6 2004/05/19 08:55:42 suzhe Exp $
+ * $Id: scim_socket_config.h,v 1.11 2005/07/06 03:57:04 suzhe Exp $
  */
 
 #if !defined (__SCIM_SOCKET_CONFIG_H)
@@ -31,7 +31,7 @@
 
 #include <sys/time.h>
 
-using namespace scim;
+namespace scim {
 
 class SocketConfig : public ConfigBase
 {
@@ -44,11 +44,13 @@ class SocketConfig : public ConfigBase
     mutable timeval      m_update_timestamp;
 
 public:
-    SocketConfig (const String& app_name = String ("scim"));
+    SocketConfig ();
 
     virtual ~SocketConfig ();
 
     virtual bool valid () const;
+
+    virtual String get_name () const;
     
     // String
     virtual bool read (const String& key, String *pStr) const;
@@ -85,9 +87,12 @@ public:
     // reload the configurations.
     virtual bool reload ();
 private:
-    void init_transaction (SocketTransaction &trans) const;
+    void init_transaction (Transaction &trans) const;
     bool open_connection () const;
 };
+
+} // namespace scim
+
 #endif
 
 /*

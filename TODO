@@ -1,5 +1,9 @@
-* Implement Proxy IMEngineFactory and IMEngineInstance,
-  to support the functions like on-the-fly TC<->SC conversion and 
-  inverse searching.
+Stage 1:
+* Hotkeys for Helper Module and Panel.
+* Refactory FrontEndBase class to make it into a generic SCIM Client interface.
+* Common GUI Setup framework
+* Common storage framework
 
-* Implement Customized UI API.
+Stage 2:
+* Modulize Panel component, use an UI independent hub server to manage all client components, including FrontEnds, Helpers, Common UI components etc.
+* Multi-user enabled Socket FrontEnd and Socket IMEngine/Config.

@@ -1,5 +1,3 @@
 base referer
-rect $a00122.html 103,186 220,210
-rect $a00161.html 7,96 164,120
-rect $a00165.html 188,96 470,120
-rect $a00162.html 288,18 370,42
+rect $a00181.html 7,84 202,108
+rect $a00201.html 23,9 186,33
