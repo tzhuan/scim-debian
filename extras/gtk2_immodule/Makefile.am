@@ -32,7 +32,7 @@ endif
 
 noinst_HEADERS = gtkimcontextscim.h
 
-moduledir = @GTK_LIBDIR@/gtk-2.0/immodules
+moduledir = @GTK_IM_MODULEDIR@
 
 module_LTLIBRARIES = $(CONFIG_GTK2_IMMODULE)
 

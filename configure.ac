@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script
-AC_INIT(scim, 1.4.6, suzhe@tsinghua.org.cn)
+AC_INIT(scim, 1.4.7, suzhe@tsinghua.org.cn)
 AC_CONFIG_SRCDIR([src/scim.h])
 
 ###########################################################
@@ -8,7 +8,7 @@ AC_CONFIG_SRCDIR([src/scim.h])
 
 SCIM_MAJOR_VERSION=1
 SCIM_MINOR_VERSION=4
-SCIM_MICRO_VERSION=6
+SCIM_MICRO_VERSION=7
 
 SCIM_VERSION=$SCIM_MAJOR_VERSION.$SCIM_MINOR_VERSION.$SCIM_MICRO_VERSION
 
@@ -23,7 +23,7 @@ AC_SUBST(SCIM_VERSION)
 SCIM_CURRENT=10
 
 # increment any time the source changes; set to 0 if you increment CURRENT
-SCIM_REVISION=2
+SCIM_REVISION=3
 
 # increment if any interfaces have been added; set to 0
 # if any interfaces have been removed. removal has 
@@ -235,7 +235,9 @@ if test "$SCIM_HAS_GTK2" = "yes"; then
   if test -z "$GTK_LIBDIR)"; then
     GTK_LIBDIR="$libdir"
   fi
+  GTK_IM_MODULEDIR=$GTK_LIBDIR/gtk-2.0/immodules
   AC_SUBST(GTK_LIBDIR)
+  AC_SUBST(GTK_IM_MODULEDIR)
   AC_SUBST(GTK_VERSION)
   AC_SUBST(GTK_BINARY_VERSION)
 fi
@@ -256,6 +258,11 @@ fi
 ###########################################################
 ##             Definiation of compile args.              ##
 ###########################################################
+AC_ARG_WITH(gtk-im-module-dir,
+	    AS_HELP_STRING([--with-gtk-im-module-dir=dir],
+			   [Select gtk immodule dir]),
+	    GTK_IM_MODULEDIR=$with_gtk_im_module_dir)
+
 AC_ARG_ENABLE(ld-version-script,
 	      [  --enable-ld-version-script Use ld version script to limit exported symbols],
        	      enable_ld_version_script=yes,
@@ -589,6 +596,7 @@ Module options:
   X11 Utility Library      $enable_x11_utils
 
   GTK2 IMModule            $enable_gtk2_immodule
+  GTK2 IMModule dir        $GTK_IM_MODULEDIR
 
   GUI Setup Utility        $enable_setup_ui
 
