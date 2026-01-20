@@ -7,6 +7,8 @@ scim (1.4.18+git20211204-0.4) UNRELEASED; urgency=medium
   * Maintain package in Debian team on Salsa
     Closes: #1125197
   * ACK NMU 1.4.18-2.1 (Closes: #901056)
+  * debhelper-compat = 13
+  * Adapt path doc-base to new location chosen by dehhelper-compat 13
 
  -- Andreas Tille <tille@debian.org>  Tue, 20 Jan 2026 21:44:13 +0100
 
