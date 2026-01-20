@@ -19,7 +19,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_backend.cpp,v 1.37 2005/06/26 16:35:33 suzhe Exp $
+ * $Id: scim_backend.cpp,v 1.38 2005/12/16 11:12:27 suzhe Exp $
  *
  */
 
@@ -491,6 +491,7 @@ CommonBackEnd::~CommonBackEnd ()
     clear ();
 
     delete [] m_impl->m_engine_modules;
+    delete m_impl->m_filter_manager;
     delete m_impl;
 }
 

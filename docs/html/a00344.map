@@ -1,0 +1,4 @@
+base referer
+rect $a00198.html 7,86 170,110
+rect $a00202.html 194,86 405,110
+rect $a00199.html 253,9 346,33

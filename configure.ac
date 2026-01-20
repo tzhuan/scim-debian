@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script
-AC_INIT(scim, 1.4.2, suzhe@tsinghua.org.cn)
+AC_INIT(scim, 1.4.4, suzhe@tsinghua.org.cn)
 AC_CONFIG_SRCDIR([src/scim.h])
 
 ###########################################################
@@ -8,7 +8,7 @@ AC_CONFIG_SRCDIR([src/scim.h])
 
 SCIM_MAJOR_VERSION=1
 SCIM_MINOR_VERSION=4
-SCIM_MICRO_VERSION=2
+SCIM_MICRO_VERSION=4
 
 SCIM_VERSION=$SCIM_MAJOR_VERSION.$SCIM_MINOR_VERSION.$SCIM_MICRO_VERSION
 
@@ -70,7 +70,8 @@ AC_SUBST(LIBTOOL_DEPS)
 
 # libtool option to control which symbols are exported
 # right now, symbols starting with _ are not exported
-LIBTOOL_EXPORT_OPTIONS='-export-symbols-regex "^[[^_]].*"'
+# !!! DO NOT USE IT !!!
+LIBTOOL_EXPORT_OPTIONS=''
 AC_SUBST(LIBTOOL_EXPORT_OPTIONS)
 
 # Checks for programs.
@@ -200,7 +201,7 @@ AC_CHECK_FUNCS([gethostbyname gethostbyname_r socket bind accept connect listen]
 AM_ICONV
 
 # Check if we should build scim-panel-gtk daemon
-PKG_CHECK_MODULES(GTK2, [gtk+-2.0 >= 2.0.0 pango >= 1.0.0 gdk-pixbuf-2.0 >= 2.0.0],
+PKG_CHECK_MODULES(GTK2, [gtk+-2.0 >= 2.4.0 pango >= 1.1.0 gdk-pixbuf-2.0 >= 2.4.0],
 			[SCIM_HAS_GTK2=yes],
 			[SCIM_HAS_GTK2=no])
 

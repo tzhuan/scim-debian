@@ -24,7 +24,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_event.h,v 1.25 2005/07/14 09:13:26 suzhe Exp $
+ * $Id: scim_event.h,v 1.26 2005/10/06 18:02:06 liuspider Exp $
  */
 
 #ifndef __SCIM_EVENT_H
@@ -2093,6 +2093,7 @@ struct KeyEvent
      * @brief Default constructor.
      * @param c - the key code.
      * @param m - the key masks.
+     * @param l - the keyboard layout
      */
     KeyEvent (uint32 c = 0, uint16 m = 0, uint16 l = 0)
         : code (c), mask (m), layout (l) { }

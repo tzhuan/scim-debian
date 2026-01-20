@@ -41,9 +41,9 @@ MAINTAINERCLEANFILES 	= Makefile.in \
 			  config.h.in \
 			  $(AUX_DIST)
 
-DISTCLEANFILES		= scim.pc scim-gtkutils.pc
+DISTCLEANFILES		= scim.pc scim-gtkutils.pc intltool-extract intltool-merge intltool-update
 
-CLEANFILES		= *.bak intltool-extract intltool-merge intltool-update
+CLEANFILES		= *.bak 
 
 ACLOCAL			= aclocal -I $(ac_aux_dir)
 
@@ -62,3 +62,8 @@ pkgconfig_DATA          = scim.pc \
 			  $(X11_UTILS_PKGCONFIG)
 
 ACLOCAL_AMFLAGS = -I m4
+
+.PHONY: update-ChangeLog
+
+update-ChangeLog:
+	/bin/sh $(top_srcdir)/cvs2cl.pl --gmt -P -r -b -T -S -U $(top_srcdir)/developers -f $(top_srcdir)/ChangeLog

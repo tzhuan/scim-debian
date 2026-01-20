@@ -1,3 +1,4 @@
+# translation of pa.po to Punjabi
 # translation of scim.NEW.po to Punjabi
 # translation of scim.po to Punjabi
 # This file is distributed under the same license as the PACKAGE package.
@@ -6,12 +7,12 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: scim.NEW\n"
+"Project-Id-Version: pa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-08-16 10:07+0800\n"
-"PO-Revision-Date: 2005-08-05 09:08+0530\n"
+"POT-Creation-Date: 2005-12-16 19:15+0800\n"
+"PO-Revision-Date: 2005-12-13 08:28+0530\n"
 "Last-Translator: Amanpreet Singh Alam <amanpreetalam@yahoo.com>\n"
-"Language-Team: Punjabi <fedora-transa-pa@redhat.com>\n"
+"Language-Team: Punjabi <fedora-trans-pa@redhat.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -24,9 +25,9 @@ msgstr "ਅੰਗਰੇਜ਼ੀ/ਯੂਰਪ"
 
 #. Append an entry for forward mode.
 #: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:692
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1890
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1895
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1227
-#: ../extras/panel/scim_panel_gtk.cpp:2551
+#: ../extras/panel/scim_panel_gtk.cpp:2591
 msgid "English/Keyboard"
 msgstr "ਅੰਗਰੇਜ਼ੀ/ਕੀ-ਬੋਰਡ"
 
@@ -500,13 +501,13 @@ msgstr "SC->TC"
 msgid "TC->SC"
 msgstr "TC->SC"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1838
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1843
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
-#: ../extras/panel/scim_panel_gtk.cpp:2101
+#: ../extras/panel/scim_panel_gtk.cpp:2128
 msgid "Smart Common Input Method platform "
 msgstr "ਸਮਾਰਟ ਕਾਮਨ ਇੰਪੁੱਟ ਮੈਥਡ ਪਲੇਟਫਾਰਮ"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1840
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1845
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1179
 msgid ""
 "\n"
@@ -517,7 +518,7 @@ msgstr ""
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1844
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1849
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1184
 msgid ""
 ":\n"
@@ -526,8 +527,8 @@ msgstr ""
 ":\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1847
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1850
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1852
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1855
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1187
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1190
 msgid ""
@@ -842,155 +843,169 @@ msgstr "ਉੱਪਰ ਜਾਓ(_U)"
 msgid "Move _Down"
 msgstr "ਹੇਠਾਂ ਜਾਓ(_D)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:94
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:95
 msgid "GTK"
 msgstr "GTK"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:99
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:100
 msgid "A panel daemon based on GTK+-2.x library."
 msgstr "GTK+-2.x ਲਾਇਬਰੇਰੀ 'ਤੇ ਪੈਨਲ ਡਾਈਮੋਨ ਹੈ।"
 
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:163
+msgid "Always"
+msgstr "ਹਮੇਸ਼ਾ"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:164
+msgid "On demand"
+msgstr "ਲੋੜ ਸਮੇਂ"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:165
+msgid "Never"
+msgstr "ਕਦੇ ਨਹੀਂ"
+
 #. Create the ToolBar setup block.
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:197
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:211
 msgid "ToolBar"
 msgstr "ਸੰਦ-ਪੱਟੀ"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:208
-msgid "Always _show"
-msgstr "ਹਮੇਸ਼ਾ ਵੇਖਾਓ(_s)"
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:229
+msgid "_Show:"
+msgstr "ਵੇਖਾਓ(_S):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:214
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:245
 msgid "Auto s_nap"
 msgstr "ਸਵੈ ਸਨੈਪ(_n)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:220
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
 msgid "Show _input method icon"
 msgstr "ਇੰਪੁੱਟ ਆਈਕਾਨ ਢੰਗ ਆਈਕਾਨ ਵੇਖਾਓ(_i)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:226
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
 msgid "Show inp_ut method name"
 msgstr "ਇੰਪੁੱਟ ਢੰਗ ਨਾਂ ਵੇਖਾਓ(_u)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:238
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
 msgid "Hide time_out:"
 msgstr "ਸਮਾਂ-ਅੰਤਰਾਲ ਓਹਲੇ(_o):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:282
 msgid "Show s_tick icon"
 msgstr "ਟਿੱਕ ਆਈਕਾਨ ਵੇਖਾਓ(_t)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:288
 msgid "Show m_enu icon"
 msgstr "ਮੇਨੂ ਆਈਕਾਨ ਵੇਖਾਓ(_e)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:263
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:294
 msgid "Show _help icon"
 msgstr "ਸਹਾਇਤਾ ਆਈਕਾਨ ਵੇਖਾਓ(_h)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:300
 msgid "Show _property label"
 msgstr "ਵਿਸ਼ੇਸ਼ਤਾ ਲੇਬਲ ਵੇਖਾਓ(_p)"
 
 #. Create the Input Window setup block
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:280
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:311
 msgid "Input window"
 msgstr "ਇੰਪੁੱਟ ਝਰੋਖਾ"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:289
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:320
 msgid "E_mbedded lookup table"
 msgstr "ਸ਼ਾਮਲ ਖੋਜ ਸਾਰਣੀ(_m)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:293
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:324
 msgid "_Vertical lookup table"
 msgstr "ਲੰਬਕਾਰੀ ਖੋਜ ਸਾਰਣੀ(_V)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:297
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:328
 msgid "Misc"
 msgstr "ਫੁਟਕਲ"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:306
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:337
 msgid "Show tra_y icon"
 msgstr "ਟਰੇ ਆਈਕਾਨ ਵੇਖਾਓ(_y)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:310
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:341
 msgid "Stick _windows"
 msgstr "ਝਰੋਖੇ ਚੇਪੋ(_w)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:318
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:349
 msgid "_Font:"
 msgstr "ਫੋਂਟ(_F):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:388
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:419
 msgid ""
-"If this option is checked, the toolbar will be always shown on the screen."
-"Otherwise, it will be hidden when SCIM is deactivated."
+"If option \"Always\" is selected, the toolbar will always be shown on the "
+"screen. If option \"On demand\" is selected, it will only be shown when SCIM "
+"is activated. If option \"Never\" is selected, it will never be shown."
 msgstr ""
-"ਜੇਕਰ ਇਹ ਚੋਣ ਯੋਗ ਕੀਤੀ ਗਈ ਤਾਂ, ਸੰਦ-ਪੱਟੀ ਨੂੰ ਹਮੇਸ਼ਾ ਪਰਦੇ 'ਤੇ ਵਿਖਾਇਆ ਜਾਵੇਗਾ। ਨਹੀਂ ਤਾਂ, SCIM ਦੇ "
-"ਨਾ-ਸਰਗਰਮ ਹੋਣ ਦੀ ਸੂਰਤ 'ਚ ਓਹਲੇ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ।"
+"ਜੇਕਰ \"ਹਮੇਸ਼ਾ\" ਚੋਣ ਯੋਗ ਕੀਤੀ ਗਈ ਤਾਂ, ਸੰਦ-ਪੱਟੀ ਨੂੰ ਹਮੇਸ਼ਾ ਪਰਦੇ 'ਤੇ ਵਿਖਾਇਆ ਜਾਵੇਗਾ। ਜੇਕਰ \"ਲੋੜ ਸਮੇਂ"
+"\" ਦੀ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਹੀ ਵੇਖਾਇਆ ਜਾਵੇਗਾ, ਜਦੋਂ SCIM ਦੇ ਸਰਗਰਮ ਹੋਵੇਗਾ। ਜੇਕਰ \"ਕਦੇ ਨਹੀਂ\" ਦੀ "
+"ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਇਸ ਨੂੰ ਕਦੇ ਨਹੀਂ ਵੇਖਾਇਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:394
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
 msgid ""
 "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ, ਸੰਦ-ਪੱਟੀ ਸਕਰੀਨ ਹਾਸ਼ੀਏ 'ਚ ਸਮੇਟੀ ਜਾਵੇਗੀ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:399
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:431
 msgid ""
 "The toolbar will be hidden out after this timeout is elapsed. This option is "
-"only valid when \"Always show\" is checked. Set to zero to disable this "
+"only valid when \"Always show\" is selected. Set to zero to disable this "
 "behavior."
 msgstr ""
 "ਇਸ ਅੰਤਰਾਲ ਖਤਮ ਹੋਣ ਦੇ ਬਾਅਦ ਸੰਦ-ਪੱਟੀ ਨੂੰ ਓਹਲੇ ਕੀਤਾ ਜਾਵੇਗਾ। ਇਹ ਚੋਣ ਸਿਰਫ਼ ਤਾਂ ਹੀ ਠੀਕ ਹੈ, ਜੇਕਰ "
-"\"ਹਮੇਸ਼ਾ ਵੇਖਾਓ\" ਦੀ ਚੋਣ ਕੀਤੀ ਹੈ। ਇਸ ਵਿਹਾਰ ਨੂੰ ਅਯੋਗ ਕਰਨ ਲਈ 0 ਬਣਾਓ।"
+"\"ਹਮੇਸ਼ਾ ਵੇਖਾਓ\" ਦੀ ਚੋਣ ਕੀਤੀ ਹੈ। ਇਸ ਵਿਹਾਰ ਨੂੰ ਅਯੋਗ ਕਰਨ ਲਈ ਜ਼ੀਰੋ (0) ਬਣਾਓ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:406
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:438
 msgid ""
 "If this option is checked, the input method icon will be showed on the "
 "toolbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਇੰਪੁੱਟ ਢੰਗ ਆਈਕਾਨ ਸੰਦ-ਪੱਟੀ 'ਚ ਵਿਖਾਇਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:410
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:442
 msgid ""
 "If this option is checked, the input method name will be showed on the "
 "toolbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਇੰਪੁੱਟ ਢੰਗ ਨਾਂ ਨੂੰ ਸੰਦ-ਪੱਟੀ 'ਚ ਚੁਣਿਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:414
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:446
 msgid ""
 "If this option is checked, the stick icon will be showed on the toolbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ, ਸਟਿੱਕੀ ਆਈਕਾਨ ਸੰਦ-ਪੱਟੀ 'ਚ ਵਿਖਾਇਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:418
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
 msgid "If this option is checked, the menu icon will be showed on the toolbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਮੇਨੂ ਆਈਕਾਨ ਨੂੰ ਸੰਦ-ਪੱਟੀ 'ਚ ਵਿਖਾਇਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:422
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:454
 msgid "If this option is checked, the help icon will be showed on the toolbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਸਹਾਇਤਾ ਆਈਕਾਨ ਸੰਦ-ਪੱਟੀ 'ਚ ਵਿਖਾਇਆ ਜਾਦਾ ਹੈ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:458
 msgid ""
 "If this option is checked, the text label of input method properties will be "
 "showed on the toolbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਇੰਪੁੱਟ ਢੰਗ ਵਿਸ਼ੇਸ਼ਤਾ ਦਾ ਪਾਠ ਲੇਬਲ ਸੰਦ-ਪੱਟੀ 'ਚ ਵਿਖਾਇਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:430
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:462
 msgid ""
 "If this option is checked, the lookup table will be embedded into the input "
 "window."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ, ਖੋਜ ਸਾਰਣੀ ਨੂੰ ਇੰਪੁੱਟ ਝਰੋਖੇ 'ਚ ਹੀ ਸ਼ਾਮਲ ਕੀਤਾ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:435
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:467
 msgid ""
 "If this option is checked, the lookup table will be displayed vertically."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ, ਖੋਜ ਸਾਰਣੀ ਨੂੰ ਲੰਬਕਾਰੀ ਰੂਪ 'ਚ ਵਿਖਾਇਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:440
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:472
 msgid ""
 "If this option is checked, the tray icon will be showed on the desktop's "
 "taskbar."
 msgstr "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ ਟਰੇ ਆਈਕਾਨ ਨੂੰ ਵੇਹੜੇ ਦੀ ਸੰਦ-ਪੱਟੀ 'ਚ ਵਿਖਾਉ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:444
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:476
 msgid ""
 "If this option is checked, the toolbar, input and lookup table windows will "
 "be sticked to its original position."
@@ -998,11 +1013,11 @@ msgstr ""
 "ਜੇਕਰ ਇਹ ਚੋਣ ਕੀਤੀ ਗਈ ਤਾਂ, ਸੰਦ-ਪੱਟੀ, ਇੰਪੁੱਟ ਅਤੇ ਖੋਜ ਸਾਰਣੀ ਝਰੋਖੇ ਨੂੰ ਇਸ ਦੀ ਅਸਲੀ ਸਥਿਤੀ ਨਾਲ ਹੀ "
 "ਜੋੜੀ ਰੱਖਿਆ ਜਾਵੇਗਾ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:482
 msgid "The font setting will be used in the input and lookup table windows."
 msgstr "ਇੰਪੁੱਟ ਅਤੇ ਖੋਜ ਸਾਰਣੀ ਝਰੋਖੇ ਵਿੱਚ ਫੋਂਟ ਸੈਟਿੰਗ ਵਰਤੀ ਜਾਵੇਗੀ।"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:691
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:801
 msgid "Select Interface Font"
 msgstr "ਇੰਟਰਫੇਸ ਫੋਂਟ ਚੁਣੋ"
 
@@ -1083,27 +1098,27 @@ msgstr "GTK ਵਿਦਗਿਟ ਲਾਇਬਰੇਰੀ 'ਤੇ ਅਧਾਰਤ 
 msgid "Setup utility for Smart Common Input Method platform"
 msgstr "ਸਮਾਰਟ ਕਾਮਨ ਇੰਪੁੱਟ ਮੈਂਥਸਡ ਪਲੇਟਫਾਰਮ ਲਈ ਸੈਟਅੱਪ ਸਹੂਲਤ"
 
-#: ../extras/panel/scim_panel_gtk.cpp:950
+#: ../extras/panel/scim_panel_gtk.cpp:962
 msgid "SCIM Help"
 msgstr "SCIM ਸਹਾਇਤਾ"
 
-#: ../extras/panel/scim_panel_gtk.cpp:967
+#: ../extras/panel/scim_panel_gtk.cpp:979
 msgid "Smart Common Input Method"
 msgstr "ਸਮਾਰਟ ਕਾਮਨ ਇੰਪੁੱਟ ਮੈਂਥਡ"
 
-#: ../extras/panel/scim_panel_gtk.cpp:1026
+#: ../extras/panel/scim_panel_gtk.cpp:1038
 msgid "Stick/unstick the input window and the toolbar."
 msgstr "ਇੰਪੁੱਟ ਝਰੋਖਾ ਅਤੇ ਸੰਦ-ਪੱਟੀ ਸਟਿੱਕੀ/ਨਾ-ਸਟਿੱਕੀ ਹੈ।"
 
-#: ../extras/panel/scim_panel_gtk.cpp:1031
+#: ../extras/panel/scim_panel_gtk.cpp:1043
 msgid "Show a brief help about SCIM and the current input method."
 msgstr "SCIM ਅਤੇ ਮੌਜੂਦਾ ਇੰਪੁੱਟ ਢੰਗ ਬਾਰੇ ਸੰਖੇਪ ਸਹਾਇਤਾ ਵਿਖਾਓ।"
 
-#: ../extras/panel/scim_panel_gtk.cpp:1036
+#: ../extras/panel/scim_panel_gtk.cpp:1048
 msgid "Show command menu."
 msgstr "ਕਮਾਂਡ ਮੇਨ ਵੇਖਾਓ।"
 
-#: ../extras/panel/scim_panel_gtk.cpp:2103
+#: ../extras/panel/scim_panel_gtk.cpp:2130
 msgid ""
 "\n"
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
@@ -1112,22 +1127,27 @@ msgstr ""
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
 
 #. Reload Configuration.
-#: ../extras/panel/scim_panel_gtk.cpp:2182
+#: ../extras/panel/scim_panel_gtk.cpp:2209
 msgid "Reload Configuration"
 msgstr "ਸੰਰਚਨਾ ਮੁੜ-ਲੋਡ"
 
 #. Stick
-#: ../extras/panel/scim_panel_gtk.cpp:2192
+#: ../extras/panel/scim_panel_gtk.cpp:2219
 msgid "Stick Windows"
 msgstr "ਸਟਿੱਕੀ ਝਰੋਖੇ"
 
+#. Toolbar
+#: ../extras/panel/scim_panel_gtk.cpp:2228
+msgid "Hide Toolbar"
+msgstr "ਸੰਦ-ਪੱਟੀ ਓਹਲੇ"
+
 #. Help
-#: ../extras/panel/scim_panel_gtk.cpp:2201
+#: ../extras/panel/scim_panel_gtk.cpp:2237
 msgid "Help ..."
 msgstr "ਸਹਾਇਤਾ ..."
 
 #. Clients exit.
-#: ../extras/panel/scim_panel_gtk.cpp:2220
+#: ../extras/panel/scim_panel_gtk.cpp:2256
 msgid "Exit"
 msgstr "ਬਾਹਰ"
 
@@ -1263,7 +1283,11 @@ msgstr "ਸੁਪਰ(_u)"
 msgid "_Hyper"
 msgstr "ਹਾਈਪਰ(_H)"
 
-#: ../utils/scimkeyselection.cpp:371
+#: ../utils/scimkeyselection.cpp:331
+msgid "Please enter a Key Code first."
+msgstr "ਪਹਿਲਾਂ ਇੱਕ ਸਵਿੱਚ ਕੋਡ ਦਿਓ।"
+
+#: ../utils/scimkeyselection.cpp:385
 msgid ""
 "Press a key (or a key combination).\n"
 "This dialog will be closed when the key is released."
@@ -1271,11 +1295,11 @@ msgstr ""
 "ਇੱਕ ਸਵਿੱਚ (ਜਾਂ ਇੱਕ ਸਵਿੱਚ ਜੋੜ) ਦਬਾਉ।\n"
 "ਇਹ ਵਾਰਤਾਲਾਪ ਇੱਕ ਸਵਿੱਚ ਦਬਾਉਣ ਨਾਲ ਬੰਦ ਹੋ ਜਾਵੇਗਾ।"
 
-#: ../utils/scimkeyselection.cpp:374
+#: ../utils/scimkeyselection.cpp:388
 msgid "Grabbing a key."
 msgstr "ਇੱਕ ਸਵਿੱਚ ਫੜੋ।"
 
-#: ../utils/scimkeyselection.cpp:664
+#: ../utils/scimkeyselection.cpp:678
 msgid "Key Selection"
 msgstr "ਸਵਿੱਚ ਚੋਣ"
 

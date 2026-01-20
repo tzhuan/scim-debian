@@ -1,18 +1,17 @@
 # translation of ko.
 # Copyright (C) 2004 THE ko'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the ko package.
-# <>, 2004.
-# <>, 2004.
+#
 # Kitae <bluetux@gmail.com>, 2005.
-# 
-# 
+# Choe Hwanjin <choe.hwanjin@gmail.com>, 2005.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: SCIM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-08-16 10:07+0800\n"
+"POT-Creation-Date: 2005-12-16 19:15+0800\n"
 "PO-Revision-Date: 2005-07-08 18:16+0900\n"
-"Last-Translator: Kitae Kim <bluetux@gmail.com>\n"
+"Last-Translator: Choe Hwanjin <choe.hwanjin@gmail.com>\n"
 "Language-Team: Korean <en@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,9 +23,9 @@ msgstr "영어/유럽어"
 
 #. Append an entry for forward mode.
 #: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:692
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1890
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1895
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1227
-#: ../extras/panel/scim_panel_gtk.cpp:2551
+#: ../extras/panel/scim_panel_gtk.cpp:2591
 msgid "English/Keyboard"
 msgstr "영어/키보드"
 
@@ -44,7 +43,7 @@ msgstr "아랍어 (이집트)"
 
 #: ../src/scim_utility.cpp:696
 msgid "Arabic (Lebanon)"
-msgstr "아랍 (레바논)"
+msgstr "아랍어 (레바논)"
 
 #: ../src/scim_utility.cpp:697
 msgid "Assamese"
@@ -145,7 +144,7 @@ msgstr "바스크어"
 
 #: ../src/scim_utility.cpp:723
 msgid "Persian"
-msgstr "페드시아어"
+msgstr "페르시아어"
 
 #: ../src/scim_utility.cpp:724 ../src/scim_keyboard_layout_data.h:4601
 msgid "Finnish"
@@ -157,7 +156,7 @@ msgstr "프랑스어"
 
 #: ../src/scim_utility.cpp:726
 msgid "Irish"
-msgstr "아일래든어"
+msgstr "아일랜드어"
 
 #: ../src/scim_utility.cpp:727
 msgid "Galician"
@@ -197,7 +196,7 @@ msgstr "아이스랜드어"
 
 #: ../src/scim_utility.cpp:736 ../src/scim_keyboard_layout_data.h:4610
 msgid "Italian"
-msgstr "이테리어"
+msgstr "이탈리아어"
 
 #: ../src/scim_utility.cpp:738 ../src/scim_keyboard_layout_data.h:4611
 msgid "Japanese"
@@ -217,7 +216,7 @@ msgstr "칸나다어"
 
 #: ../src/scim_utility.cpp:742
 msgid "Korean"
-msgstr "한글"
+msgstr "한국어"
 
 #: ../src/scim_utility.cpp:743
 msgid "Laothian"
@@ -229,23 +228,23 @@ msgstr "리투아니아어"
 
 #: ../src/scim_utility.cpp:745
 msgid "Latvian"
-msgstr "리트비아어"
+msgstr "라트비아어"
 
 #: ../src/scim_utility.cpp:746
 msgid "Macedonian"
-msgstr "마케도디아어"
+msgstr "마케도니아어"
 
 #: ../src/scim_utility.cpp:747
 msgid "Malayalam"
-msgstr "말라바르어"
+msgstr "말라얄람어"
 
 #: ../src/scim_utility.cpp:748
 msgid "Mongolian"
-msgstr "몽고어"
+msgstr "몽골어"
 
 #: ../src/scim_utility.cpp:749
 msgid "Marathi"
-msgstr "마하리스트라어"
+msgstr "마라타어"
 
 #: ../src/scim_utility.cpp:750
 msgid "Malay"
@@ -282,11 +281,11 @@ msgstr "폴란드어"
 #: ../src/scim_utility.cpp:758 ../src/scim_utility.cpp:760
 #: ../src/scim_keyboard_layout_data.h:4614
 msgid "Portuguese"
-msgstr "포루투칼어"
+msgstr "포루투갈어"
 
 #: ../src/scim_utility.cpp:759 ../src/scim_keyboard_layout_data.h:4615
 msgid "Portuguese (Brazil)"
-msgstr "포루투칼어 (브라질)"
+msgstr "포루투갈어 (브라질)"
 
 #: ../src/scim_utility.cpp:761
 msgid "Romanian"
@@ -294,7 +293,7 @@ msgstr "루마니아어"
 
 #: ../src/scim_utility.cpp:762 ../src/scim_keyboard_layout_data.h:4617
 msgid "Russian"
-msgstr "러시안어"
+msgstr "러시아어"
 
 #: ../src/scim_utility.cpp:763 ../src/scim_keyboard_layout_data.h:4618
 msgid "Slovak"
@@ -344,7 +343,7 @@ msgstr "위그루어"
 
 #: ../src/scim_utility.cpp:777 ../src/scim_keyboard_layout_data.h:4629
 msgid "Ukrainian"
-msgstr "우크라니아어"
+msgstr "우크라이나어"
 
 #: ../src/scim_utility.cpp:778
 msgid "Urdu"
@@ -397,11 +396,11 @@ msgstr "영어 (미국)"
 
 #: ../src/scim_keyboard_layout_data.h:4593
 msgid "Belgian"
-msgstr "벨기안어"
+msgstr "벨기에어"
 
 #: ../src/scim_keyboard_layout_data.h:4596
 msgid "Czech (qwerty)"
-msgstr "체코 (쿼티)"
+msgstr "체코어 (쿼티)"
 
 #: ../src/scim_keyboard_layout_data.h:4599
 msgid "Dvorak"
@@ -417,7 +416,7 @@ msgstr "프랑스어 (스위스)"
 
 #: ../src/scim_keyboard_layout_data.h:4606
 msgid "German (with deadkeys)"
-msgstr "독일어 (데드 키포함)"
+msgstr "독일어 (데드키 포함)"
 
 #: ../src/scim_keyboard_layout_data.h:4607
 msgid "German (Swiss)"
@@ -425,15 +424,15 @@ msgstr "독일어 (스위스)"
 
 #: ../src/scim_keyboard_layout_data.h:4612
 msgid "Norwegian"
-msgstr "노르웨이어 (부크말)어"
+msgstr "노르웨이어"
 
 #: ../src/scim_keyboard_layout_data.h:4616
 msgid "Portuguese (Brazil US accents)"
-msgstr "포루투칼어 (브라질 미국 엑센트)"
+msgstr "포루투갈어 (브라질 미국 엑센트)"
 
 #: ../src/scim_keyboard_layout_data.h:4619
 msgid "Slovak (qwerty)"
-msgstr "슬로바키아 (쿼티)"
+msgstr "슬로바키아어 (쿼티)"
 
 #: ../src/scim_keyboard_layout_data.h:4622
 msgid "Spanish (CP 850)"
@@ -449,11 +448,11 @@ msgstr "영어 (영국)"
 
 #: ../modules/Filter/scim_sctc_filter.cpp:57
 msgid "Simplified-Traditional Chinese Conversion"
-msgstr "단순화된-전통 중국어 전환"
+msgstr "중국어 간체-번체 변환"
 
 #: ../modules/Filter/scim_sctc_filter.cpp:60
 msgid "Convert between Simplified Chinese and Traditional Chinese"
-msgstr "간체 에서 번체로의 변환"
+msgstr "중국어를 간체와 번체로 변환"
 
 #: ../modules/Filter/scim_sctc_filter.cpp:71
 msgid "SC-TC"
@@ -462,7 +461,7 @@ msgstr "간체-번체"
 #: ../modules/Filter/scim_sctc_filter.cpp:73
 #: ../modules/Filter/scim_sctc_filter.cpp:78
 msgid "Simplified-Traditional Chinese conversion"
-msgstr "간체에서 번체로의 변환"
+msgstr "중국어 간체-번체 변환"
 
 #: ../modules/Filter/scim_sctc_filter.cpp:76
 msgid "No Conversion"
@@ -500,13 +499,13 @@ msgstr "간체->번체"
 msgid "TC->SC"
 msgstr "번체->간체"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1838
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1843
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
-#: ../extras/panel/scim_panel_gtk.cpp:2101
+#: ../extras/panel/scim_panel_gtk.cpp:2128
 msgid "Smart Common Input Method platform "
-msgstr "똑똑한 일반 입력방식 플랫폼 "
+msgstr "똑똑한 일반 입력 방식 플랫폼 "
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1840
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1845
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1179
 msgid ""
 "\n"
@@ -517,7 +516,7 @@ msgstr ""
 "(C) 2002-2005 제임스 수 <suzhe@tsinghua.org.cn>\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1844
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1849
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1184
 msgid ""
 ":\n"
@@ -526,8 +525,8 @@ msgstr ""
 ":\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1847
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1850
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1852
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1855
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1187
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1190
 msgid ""
@@ -560,13 +559,13 @@ msgid ""
 "  Esc:\n"
 "    reset the input method.\n"
 msgstr ""
-"단축키 들:\n"
+"단축키:\n"
 "\n"
 "  Control+u:\n"
-"    멀티바이트 엔코딩과 유니코드 전환.\n"
+"    멀티바이트 인코딩과 유니코드간 전환.\n"
 "\n"
 "  Esc:\n"
-"    입력보드 재설정.\n"
+"    입력기 초기화.\n"
 
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:195
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:434
@@ -575,7 +574,7 @@ msgstr "유니코드"
 
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:195
 msgid "The status of the current input method. Click to change it."
-msgstr "현재 입력 방식입니다. 바꾸길 원하시면 \"선택\"버튼을 누른후 바꾸세요."
+msgstr "현재 입력 상태입니다. 바꾸길 원하시면 클릭하십시오."
 
 #: ../modules/IMEngine/scim_rawcode_imengine.cpp:432
 msgid "En"
@@ -591,18 +590,17 @@ msgid ""
 "Setup the global options used by All FrontEnd modules, including X11 "
 "FrontEnd, GTK IMModule, QT IMModule etc."
 msgstr ""
-"전체 설정 옵션은 X11 프로튼 앤드와, GTK IM모듈, QT IM모듈등 모든 프론트 앤드 "
-"모듈에 쓰인다."
+"X11, GTK 입력모듈, QT 입력모듈 등 모든 프론트엔드에대한 전체 설정을 합니다."
 
 #. label
 #: ../modules/SetupUI/scim_frontend_setup.cpp:143
 msgid "_Trigger:"
-msgstr "시작키(_T):"
+msgstr "전환키(_T):"
 
 #. title
 #: ../modules/SetupUI/scim_frontend_setup.cpp:145
 msgid "Select the trigger keys"
-msgstr "시작키 선택"
+msgstr "전환키 선택"
 
 #. tooltip
 #: ../modules/SetupUI/scim_frontend_setup.cpp:147
@@ -610,7 +608,8 @@ msgid ""
 "The key events to turn on/off SCIM input method. Click on the button on the "
 "right to edit it."
 msgstr ""
-"SCIM 입력방식을 끄고/켜기 위한 키 설정. 우측 단추를 클릭하고 수정하세요."
+"SCIM 입력방식을 끄고/켜기 위한 키 설정입니다. 우측 단추를 클릭하고 수정하세"
+"요."
 
 #. label
 #: ../modules/SetupUI/scim_frontend_setup.cpp:160
@@ -654,7 +653,7 @@ msgstr "다음 입력방식(_N):"
 #. title
 #: ../modules/SetupUI/scim_frontend_setup.cpp:196
 msgid "Select the next input method keys"
-msgstr "다음 입력방식 선택"
+msgstr "다음 입력 방식으로 바꾸는데 사용할 키 선택"
 
 #. tooltip
 #: ../modules/SetupUI/scim_frontend_setup.cpp:198
@@ -718,15 +717,15 @@ msgstr ""
 #. On The Spot.
 #: ../modules/SetupUI/scim_frontend_setup.cpp:346
 msgid "_Embed Preedit String into client window"
-msgstr "미리 보기 글자를 클라이언트 윈도우에 삽입(_E)"
+msgstr "조합중인 글자를 클라이언트 윈도우에서 보여줌(_E)"
 
 #: ../modules/SetupUI/scim_frontend_setup.cpp:351
 msgid ""
 "If this option is checked, the preedit string will be displayed directly in "
 "the client input window, rather than in a independent float window."
 msgstr ""
-"만약 이 설정이 선택되면, 미리보기 테이블이 입력창에 바로 붙을 것입니다. 그렇"
-"지 않은경우 독립적으로 창이 나타날 것입니다."
+"이 옵션을 켜면, 조합중인 글자가 독립된 창에서 보이지 않고 입력창에서 바로 보"
+"이게됩니다."
 
 #. Shared input method.
 #: ../modules/SetupUI/scim_frontend_setup.cpp:360
@@ -739,8 +738,8 @@ msgid ""
 "applications at the same time.Otherwise different input method could be used "
 "by each application."
 msgstr ""
-"만약 이 옵션을 선택하면 단하나의 입력 방법을 모든 프로그램에서 동시에 사용가"
-"능. 선택하지 않으면 각각의 프로그램에서 다른 입력방법 사용가능."
+"이 옵션을 켜면 단하나의 입력 방법을 모든 프로그램에서 동시에 사용하게됩니다. "
+"선택하지 않으면 각각의 프로그램에서 다른 입력 방법이 적용됩니다."
 
 #: ../modules/SetupUI/scim_frontend_setup.cpp:373
 #: ../modules/SetupUI/scim_imengine_setup.cpp:450
@@ -750,13 +749,11 @@ msgstr "단축키"
 #: ../modules/SetupUI/scim_imengine_setup.cpp:93
 msgid ""
 "You can enable/disable input methods and set hotkeys for input methods here."
-msgstr ""
-"입력방법들을 위한 입력 방법 관 단축키 설정을 활성/비활성화 을 이곳에서 할 수 "
-"있습니다."
+msgstr "각 입력 방법들과 단축키를 활성화하거나, 비활성화 할수 있습니다."
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:296
 msgid "The installed input method services:"
-msgstr "설치된 입력 모듈 서비스들:"
+msgstr "설치된 입력기 서비스들:"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:321
 msgid "Edit _Hotkeys"
@@ -764,15 +761,15 @@ msgstr "단축키 수정(_H)"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:331
 msgid "Edit Hotkeys associated with the selected input method."
-msgstr "선택된 입력방식에 포함된 단축키 수정."
+msgstr "선택된 입력 방식에 관련된 단축키 수정."
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:333
 msgid "Select _Filters"
-msgstr "필서 선택"
+msgstr "필터 선택"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:343
 msgid "Select the Filters which will be attached to this input method."
-msgstr "현재 입력방법에 연결될 필터 선택."
+msgstr "현재 입력 방법에 연결될 필터 선택."
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:345
 msgid "_Expand"
@@ -788,11 +785,11 @@ msgstr "축소(_C)"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:365
 msgid "Collapse all language categories."
-msgstr "모든 언더 카테고리를 축소."
+msgstr "모든 언어 카테고리를 축소."
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:367
 msgid "E_nable All"
-msgstr "모두 활성화"
+msgstr "모두 활성화(_n)"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:376
 msgid "Enable all input methods."
@@ -836,7 +833,7 @@ msgstr "%s 단축기 수정"
 #: ../modules/SetupUI/scim_imengine_setup.cpp:1412
 #, c-format
 msgid "Select Filters for %s"
-msgstr "%s 를 위한 필터 선택"
+msgstr "%s(을)를 위한 필터 선택"
 
 #: ../modules/SetupUI/scim_imengine_setup.cpp:1445
 msgid "Move _Up"
@@ -846,177 +843,182 @@ msgstr "위로(_U)"
 msgid "Move _Down"
 msgstr "아래로(_D)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:94
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:95
 msgid "GTK"
 msgstr "GTK"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:99
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:100
 msgid "A panel daemon based on GTK+-2.x library."
-msgstr "이 패널 데몬은 GTK+-2.x 라이브러리를 기반으로 합니다."
+msgstr "GTK+-2.x 라이브러리를 기반으로 한 패널 디먼"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:163
+msgid "Always"
+msgstr "항상"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:164
+msgid "On demand"
+msgstr "필요할때"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:165
+msgid "Never"
+msgstr "전혀안함"
 
 #. Create the ToolBar setup block.
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:197
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:211
 msgid "ToolBar"
 msgstr "도구바"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:208
-msgid "Always _show"
-msgstr "항상 보이기(_s)"
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:229
+msgid "_Show:"
+msgstr "보이기(_S):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:214
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:245
 msgid "Auto s_nap"
 msgstr "자동 스냅(_n)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:220
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
 msgid "Show _input method icon"
 msgstr "입력방식 아이콘 보임(_i)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:226
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
 msgid "Show inp_ut method name"
-msgstr "입력방식 방법 보임(_u)"
+msgstr "입력방식 이름 보임(_u)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:238
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
 msgid "Hide time_out:"
 msgstr "숨기기 시간 제한(_o):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:282
 msgid "Show s_tick icon"
 msgstr "고정 아이콘 보임(_t)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:288
 msgid "Show m_enu icon"
 msgstr "메뉴 아이콘 보임(_e)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:263
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:294
 msgid "Show _help icon"
-msgstr "도울말 아이콘 보임(_h)"
+msgstr "도움말 아이콘 보임(_h)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:300
 msgid "Show _property label"
-msgstr "라벨 상태 보임(_p)"
+msgstr "속성 상태 보임(_p)"
 
 #. Create the Input Window setup block
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:280
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:311
 msgid "Input window"
 msgstr "입력창"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:289
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:320
 msgid "E_mbedded lookup table"
-msgstr "미리보기 테이블 내장(_m)"
+msgstr "내장된 미리보기 테이블 사용(_m)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:293
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:324
 msgid "_Vertical lookup table"
-msgstr "미리보기 테이블 세로보기(_V)"
+msgstr "미리보기 테이블 세로로 보기(_V)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:297
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:328
 msgid "Misc"
 msgstr "기타"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:306
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:337
 msgid "Show tra_y icon"
 msgstr "트레이 아이콘 보이기(_y)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:310
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:341
 msgid "Stick _windows"
 msgstr "창 고정(_w)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:318
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:349
 msgid "_Font:"
 msgstr "글꼴(_F):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:388
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:419
 msgid ""
-"If this option is checked, the toolbar will be always shown on the screen."
-"Otherwise, it will be hidden when SCIM is deactivated."
+"If option \"Always\" is selected, the toolbar will always be shown on the "
+"screen. If option \"On demand\" is selected, it will only be shown when SCIM "
+"is activated. If option \"Never\" is selected, it will never be shown."
 msgstr ""
-"만약 이 설정이 선택되면, 도구바은 항상 화면상에 보여질것입니다. 설정하지 않으"
-"면 SCIM을 사용하지 않을때는 숨겨질것입니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:394
-msgid ""
-"If this option is checked, the toolbar will be snapped to the screen border."
-msgstr ""
-"만약 이 설정이 선택 되어 있으면, 도구창은 화면 테두리에 마추어 바둑판식 이동"
-"을 할것입니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:399
-msgid ""
-"The toolbar will be hidden out after this timeout is elapsed. This option is "
-"only valid when \"Always show\" is checked. Set to zero to disable this "
-"behavior."
-msgstr ""
-"도구가 시간이 지나면 사라질것입니다. 이 옵션은 \"항상 보임\"이 선택 되어 있어"
-"야만 효과가 있습니다. 0으로 설정 하는것은 이 기능을 작동하지 않게 합니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:406
-msgid ""
-"If this option is checked, the input method icon will be showed on the "
-"toolbar."
-msgstr ""
-"만약 이 설정이 선택 되어 있으면, 입력방법 아이콘이 도구창에 나타납니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:410
-msgid ""
-"If this option is checked, the input method name will be showed on the "
-"toolbar."
-msgstr ""
-"만약 이 설정이 선택 되어 있으면, 입력방법의 이름이 도구창에 나타납니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:414
-msgid ""
-"If this option is checked, the stick icon will be showed on the toolbar."
-msgstr "만약 이 설정이 선택되어 있으면, \"고정 아이콘\"이 도구창에 나타납니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:418
-msgid "If this option is checked, the menu icon will be showed on the toolbar."
-msgstr ""
-"만약 이 설정이 선택되어 있으면, \"설정 아이콘\"이 도구바 위에 나타납니다."
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:422
-msgid "If this option is checked, the help icon will be showed on the toolbar."
-msgstr "만약 이설정이 선택되면, 도구창에 도움말 아이콘이 나타납니다."
+"\"항상\" 옵션이 선택되면 도구상자는 항상 화면에 보이게 됩니다. \"필요할때\" "
+"옵션이 선택되면 SCIM이 활성화 됐을 때만 보이게 됩니다. \"전혀안함\" 옵션을 선"
+"택하면 전혀 보이지 않게 됩니다."
 
 #: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
 msgid ""
+"If this option is checked, the toolbar will be snapped to the screen border."
+msgstr "이 설정을 선택하면, 도구상자가 화면 가장자리에 맞춰 움직이게 됩니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:431
+msgid ""
+"The toolbar will be hidden out after this timeout is elapsed. This option is "
+"only valid when \"Always show\" is selected. Set to zero to disable this "
+"behavior."
+msgstr ""
+"일정 시간이 지나면 도구상자가 사라질 것입니다. 이 옵션은 \"항상 보임\" 옵션"
+"이 선택 되어 있을때 작동합니다. 0으로 설정하면 작동하지 않습니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:438
+msgid ""
+"If this option is checked, the input method icon will be showed on the "
+"toolbar."
+msgstr "이 옵션을 선택하면, 입력방법 아이콘이 도구상자에 나타납니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:442
+msgid ""
+"If this option is checked, the input method name will be showed on the "
+"toolbar."
+msgstr "이 옵션을 선택하면, 입력방법의 이름이 도구상자에 나타납니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:446
+msgid ""
+"If this option is checked, the stick icon will be showed on the toolbar."
+msgstr "이 옵션을 선택하면, 고정 아이콘이 도구상자에 나타납니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
+msgid "If this option is checked, the menu icon will be showed on the toolbar."
+msgstr "이 옵션을 선택하면, 메뉴 아이콘이 도구상자에 나타납니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:454
+msgid "If this option is checked, the help icon will be showed on the toolbar."
+msgstr "이 옵션을 선택하면, 도구창에 도움말 아이콘이 나타납니다."
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:458
+msgid ""
 "If this option is checked, the text label of input method properties will be "
 "showed on the toolbar."
-msgstr "만약 이 설정이 선택되면, 입력 방식의 이름이 도구창에 보여질것입니다."
+msgstr "이 옵션을 선택하면, 입력 방식의 속성들을 도구상자에서 볼 수 있습니다."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:430
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:462
 msgid ""
 "If this option is checked, the lookup table will be embedded into the input "
 "window."
-msgstr ""
-"만약 이 설정이 선택되면, 미리보기 테이블이 입력창에 바로 붙을 것입니다."
+msgstr "이 옵션을 선택하면, 미리보기 테이블이 입력창에 바로 붙을 것입니다."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:435
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:467
 msgid ""
 "If this option is checked, the lookup table will be displayed vertically."
-msgstr "만약 이 설정이 선택되면, 미리보기 테이블이 수직으로 나타납니다."
+msgstr "이 옵션을 선택하면, 미리보기 테이블이 세로로 나타납니다."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:440
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:472
 msgid ""
 "If this option is checked, the tray icon will be showed on the desktop's "
 "taskbar."
-msgstr ""
-"만약 이 설정이 선택되면, 트레이 아이콘이 데스크탑 테스크바에 보여져질것입니"
-"다."
+msgstr "이 옵션을 선택하면, 트레이 아이콘이 데스크탑 테스크바에 보이게 됩니다."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:444
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:476
 msgid ""
 "If this option is checked, the toolbar, input and lookup table windows will "
 "be sticked to its original position."
 msgstr ""
-"만약 이설정이 선택되면, 도구바, 입력 과 미리보기 테이블 창들이 원래의 위치로 "
-"붙을 것입니다."
+"이 옵션을 선택하면, 도구상자, 입력창과 미리보기창들의 위치가 고정됩니다."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:482
 msgid "The font setting will be used in the input and lookup table windows."
-msgstr "글꼴 설정은 입력과 미리보기 테이블 창에 사용될것입니다."
+msgstr "글꼴 설정은 입력창과 미리보기 테이블 창에 사용됩니다."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:691
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:801
 msgid "Select Interface Font"
-msgstr "보여주기 글꼴 선택"
+msgstr "글꼴 선택"
 
 #: ../extras/setup/scim_setup_ui.cpp:47
 msgid "SCIM"
@@ -1024,11 +1026,11 @@ msgstr "SCIM"
 
 #: ../extras/setup/scim_setup_ui.cpp:48
 msgid "FrontEnd"
-msgstr "프로트엔드"
+msgstr "프론트엔드"
 
 #: ../extras/setup/scim_setup_ui.cpp:49
 msgid "IMEngine"
-msgstr "IM엔진"
+msgstr "입력기엔진"
 
 #: ../extras/setup/scim_setup_ui.cpp:50
 msgid "Panel"
@@ -1036,7 +1038,7 @@ msgstr "패널"
 
 #: ../extras/setup/scim_setup_ui.cpp:51
 msgid "Extra"
-msgstr "여분"
+msgstr "기타"
 
 #.
 #. vi:ts=4:nowrap:ai:expandtab
@@ -1044,7 +1046,7 @@ msgstr "여분"
 #: ../extras/setup/scim_setup_ui.cpp:230
 #: ../extras/setup/scim-setup.desktop.in.h:1
 msgid "SCIM Input Method Setup"
-msgstr "SCIM 입력 모드 설정"
+msgstr "SCIM 입력기 설정"
 
 #: ../extras/setup/scim_setup_ui.cpp:369
 msgid ""
@@ -1057,13 +1059,13 @@ msgid ""
 "<span size=\"12000\">Copyright 2002-2004, James Su &lt;suzhe@tsinghua.org."
 "cn&gt;</span>"
 msgstr ""
-" <span size=\"20000\">SCIM 똑똑한 일반 입력 방법</span> \n"
+" <span size=\"20000\">똑똑한 공통 입력 방법</span> \n"
 "\n"
 "<span size=\"16000\" style=\"italic\">GUI 설정 프로그램</span>\n"
 "\n"
 "\n"
 "\n"
-"<span size=\"12000\">저작권 2002-2004, 제임스 수 &lt;suzhe@tsinghua.org."
+"<span size=\"12000\">Copyright 2002-2004, 제임스 수 &lt;suzhe@tsinghua.org."
 "cn&gt;</span>"
 
 #: ../extras/setup/scim_setup_ui.cpp:394
@@ -1080,8 +1082,8 @@ msgid ""
 "Not all configuration can be reloaded on the fly. Don't forget to restart "
 "SCIM in order to let all of the new configuration take effect."
 msgstr ""
-"모든 환경 설정이 새로 불러오진 못 합니다. 새로운 환경설정을 모두 적용 하기 위"
-"해선 SCIM을 새로 구동해야 한다는것을 잊지 마십시요."
+"모든 환경 설정을 새로 불러오진 못 합니다. 새로운 환경설정을 모두 적용 하기 위"
+"해서는 SCIM을 다시 시작해야 합니다."
 
 #: ../extras/setup/scim_setup_helper.cpp:49
 msgid "SCIM Setup"
@@ -1089,33 +1091,33 @@ msgstr "SCIM 설정"
 
 #: ../extras/setup/scim_setup_helper.cpp:51
 msgid "Integrated Setup Utility based on GTK Widget library."
-msgstr "GTK 위제 라이브러리 기반의 설절 프로그램 초기화."
+msgstr "GTK 라이브러리 기반의 설정 프로그램"
 
 #: ../extras/setup/scim-setup.desktop.in.h:2
 msgid "Setup utility for Smart Common Input Method platform"
-msgstr "똑똑한 일반 입력 방법 (SCIM) 기반을 위한 설정 프로그램"
+msgstr "똑똑한 공통 입력 방법 (SCIM)을 위한 설정 프로그램"
 
-#: ../extras/panel/scim_panel_gtk.cpp:950
+#: ../extras/panel/scim_panel_gtk.cpp:962
 msgid "SCIM Help"
 msgstr "SCIM 도움말"
 
-#: ../extras/panel/scim_panel_gtk.cpp:967
+#: ../extras/panel/scim_panel_gtk.cpp:979
 msgid "Smart Common Input Method"
-msgstr "똑똑한 일반 입력 방법"
+msgstr "똑똑한 공통 입력 방법"
 
-#: ../extras/panel/scim_panel_gtk.cpp:1026
+#: ../extras/panel/scim_panel_gtk.cpp:1038
 msgid "Stick/unstick the input window and the toolbar."
-msgstr "입력창과 도구창 고정/비고정."
+msgstr "입력창과 도구상자 고정/비고정."
 
-#: ../extras/panel/scim_panel_gtk.cpp:1031
+#: ../extras/panel/scim_panel_gtk.cpp:1043
 msgid "Show a brief help about SCIM and the current input method."
 msgstr "SCIM 과 현재 입력 방법에 대한 간단한 도움말을 보여줌."
 
-#: ../extras/panel/scim_panel_gtk.cpp:1036
+#: ../extras/panel/scim_panel_gtk.cpp:1048
 msgid "Show command menu."
-msgstr "명령 메뉴를 보임"
+msgstr "명령 메뉴를 보임."
 
-#: ../extras/panel/scim_panel_gtk.cpp:2103
+#: ../extras/panel/scim_panel_gtk.cpp:2130
 msgid ""
 "\n"
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
@@ -1124,22 +1126,27 @@ msgstr ""
 "(C) 2002-2005 제임스 수 <suzhe@tsinghua.org.cn>"
 
 #. Reload Configuration.
-#: ../extras/panel/scim_panel_gtk.cpp:2182
+#: ../extras/panel/scim_panel_gtk.cpp:2209
 msgid "Reload Configuration"
 msgstr "설정 새로 불러오기"
 
 #. Stick
-#: ../extras/panel/scim_panel_gtk.cpp:2192
+#: ../extras/panel/scim_panel_gtk.cpp:2219
 msgid "Stick Windows"
 msgstr "윈도우 고정"
 
+#. Toolbar
+#: ../extras/panel/scim_panel_gtk.cpp:2228
+msgid "Hide Toolbar"
+msgstr "도구바 숨김"
+
 #. Help
-#: ../extras/panel/scim_panel_gtk.cpp:2201
+#: ../extras/panel/scim_panel_gtk.cpp:2237
 msgid "Help ..."
 msgstr "도움말 ..."
 
 #. Clients exit.
-#: ../extras/panel/scim_panel_gtk.cpp:2220
+#: ../extras/panel/scim_panel_gtk.cpp:2256
 msgid "Exit"
 msgstr "끝내기"
 
@@ -1149,7 +1156,7 @@ msgstr "커서 위치"
 
 #: ../utils/scimstringview.c:197
 msgid "The current position of the insertion cursor in chars."
-msgstr "문자 안에서 교차 커서의 현재 위치."
+msgstr "문자열에서 커서의 현재 위치."
 
 #: ../utils/scimstringview.c:206
 msgid "Maximum length"
@@ -1157,11 +1164,11 @@ msgstr "최대 길이"
 
 #: ../utils/scimstringview.c:207
 msgid "Maximum number of characters for this string view. Zero if no maximum."
-msgstr "문자열를 보기 위한 최대 문자수, 값이 없으면 0."
+msgstr "문자열를 보기 위한 최대 문자수, 0은 제한 없음."
 
 #: ../utils/scimstringview.c:216
 msgid "Maximum width"
-msgstr "최대화 폭"
+msgstr "최대폭"
 
 #: ../utils/scimstringview.c:217
 msgid "Maximum width of this string view."
@@ -1173,15 +1180,15 @@ msgstr "프레임을 가짐"
 
 #: ../utils/scimstringview.c:227
 msgid "FALSE removes outside bevel from string view."
-msgstr "거짓 문자열 보기의 외각 경사 지우기."
+msgstr "거짓으로 설정하면 문자열 보기의 외각 경사가 없어집니다."
 
 #: ../utils/scimstringview.c:234
 msgid "Draw cursor"
-msgstr "커서 끌기"
+msgstr "커서 그리기"
 
 #: ../utils/scimstringview.c:235
 msgid "TRUE draw blinking cursor."
-msgstr "참 깜박이는 커서 끌기."
+msgstr "참으로 설정하면 커서를 깜빡이게 합니다."
 
 #: ../utils/scimstringview.c:242
 msgid "Auto move cursor"
@@ -1189,39 +1196,39 @@ msgstr "자동 커서 이동"
 
 #: ../utils/scimstringview.c:243
 msgid "TRUE auto move cursor position when mouse clicking."
-msgstr "참 마우스 클릭시 자동 커서 위치 이동."
+msgstr "참으로 설정하면 마우스 클릭시 자동 커서가 이동합니다."
 
 #: ../utils/scimstringview.c:250
 msgid "Forward button press event"
-msgstr "전달 버트 눌림 상태"
+msgstr "전달 버튼 프레스 이벤트를 전달함"
 
 #: ../utils/scimstringview.c:251
 msgid "TRUE forward button press event to user program."
-msgstr "참 단추 선택을 사용자 프로그램에 전달."
+msgstr "참으로 설정하면 버튼 프레스 이벤트를 사용자 프로그램에 전달."
 
 #: ../utils/scimstringview.c:258
 msgid "Auto resize the widget to fit the string"
-msgstr "문자열에 크기에 따라 위젯 자동 크기조절"
+msgstr "문자열에 크기에 따라 위젯 크기 자동 조절"
 
 #: ../utils/scimstringview.c:259
 msgid "TRUE Auto resize on."
-msgstr "참 자동 크기변화."
+msgstr "참으로 설정하면 자동으로 크기가 변합니다."
 
 #: ../utils/scimstringview.c:266
 msgid "Width in chars"
-msgstr "문자 폭"
+msgstr "폭(글자 단위)"
 
 #: ../utils/scimstringview.c:267
 msgid "Number of characters to leave space for in the string view."
-msgstr "문자열 보기에서 스페이스를 남기기 위한 글자수."
+msgstr "문자열 보기에서 공간을 만들기위해 사용할 글자수."
 
 #: ../utils/scimstringview.c:276
 msgid "Scroll offset"
-msgstr "화면 말기 단위"
+msgstr "스크롤 단위"
 
 #: ../utils/scimstringview.c:277
 msgid "Number of pixels of the string view scrolled off the screen to the left"
-msgstr "화면 좌측으로 부터 문자열 보기에서 화면 말기을 위한 픽셀수"
+msgstr "화면 좌측으로 부터 문자열 보기에서 스크롤을 위한 픽셀수"
 
 #: ../utils/scimstringview.c:286
 msgid "Text"
@@ -1229,7 +1236,7 @@ msgstr "본문"
 
 #: ../utils/scimstringview.c:287
 msgid "The contents of the string view"
-msgstr "문자열 보기 컨텐츠"
+msgstr "문자열 보기의 내용"
 
 #: ../utils/scimkeyselection.cpp:155
 msgid "Selected _Keys:"
@@ -1249,797 +1256,56 @@ msgstr "수정:"
 
 #: ../utils/scimkeyselection.cpp:236
 msgid "_Ctrl"
-msgstr "컨트롤키(_C)"
+msgstr ""
 
 #: ../utils/scimkeyselection.cpp:240
 msgid "A_lt"
-msgstr "알트키(_l)"
+msgstr ""
 
 #: ../utils/scimkeyselection.cpp:244
 msgid "_Shift"
-msgstr "쉬프트키(_S)"
+msgstr ""
 
 #: ../utils/scimkeyselection.cpp:248
 msgid "_Release"
-msgstr "풀어줌(_R)"
+msgstr "놓음(_R)"
 
 #: ../utils/scimkeyselection.cpp:258
 msgid "_Meta"
-msgstr "메타(_M)"
+msgstr ""
 
 #: ../utils/scimkeyselection.cpp:262
 msgid "S_uper"
-msgstr "슈퍼(_S)"
+msgstr ""
 
 #: ../utils/scimkeyselection.cpp:266
 msgid "_Hyper"
-msgstr "하이퍼(_H)"
+msgstr ""
 
-#: ../utils/scimkeyselection.cpp:371
+#: ../utils/scimkeyselection.cpp:331
+msgid "Please enter a Key Code first."
+msgstr "키 코드를 입력하십시오"
+
+#: ../utils/scimkeyselection.cpp:385
 msgid ""
 "Press a key (or a key combination).\n"
 "This dialog will be closed when the key is released."
 msgstr ""
-"키를 누르세요(또는 키의 조합을).\n"
-"키선택후 이창은 자동으로 닫힙니다."
+"키를 누르십시오(또는 키의 조합을).\n"
+"키 선택 후 이창은 자동으로 닫힙니다."
 
-#: ../utils/scimkeyselection.cpp:374
+#: ../utils/scimkeyselection.cpp:388
 msgid "Grabbing a key."
-msgstr "키를 누른채."
+msgstr "키를 기록합니다."
 
-#: ../utils/scimkeyselection.cpp:664
+#: ../utils/scimkeyselection.cpp:678
 msgid "Key Selection"
 msgstr "키 선택"
 
 #: ../utils/scimtrayicon.c:108
 msgid "Orientation"
-msgstr "방침"
+msgstr "방향"
 
 #: ../utils/scimtrayicon.c:109
 msgid "The orientation of the tray."
-msgstr "트래이의 위치."
-
-#, fuzzy
-#~ msgid "_Switch input method globally"
-#~ msgstr "입력방식 아이콘 보임(_i)"
-
-#~ msgid "X Window"
-#~ msgstr "X Window"
-
-#~ msgid "A FrontEnd module for X11R6 Window System, using XIM Protocol."
-#~ msgstr "XIM 프로토콜을 이용한 X11R6 Window 시스템을 위한 기본 준비 모듈."
-
-#~ msgid "XIM Settings"
-#~ msgstr "XIM 설정"
-
-#~ msgid "_On The Spot"
-#~ msgstr "_On The Spot"
-
-#~ msgid ""
-#~ "If this option is checked, the OnTheSpot input style will be used when "
-#~ "the client supports it."
-#~ msgstr ""
-#~ "만약 이 설정이 선택 되어 있다면 클라이언트가 지원한다면 On The Spot 방식"
-#~ "의 입력이 사용될것입니다."
-
-#~ msgid "Portuguese (Brazilian)"
-#~ msgstr "포루투칼어 (브라질)"
-
-#, fuzzy
-#~ msgid "Slovene"
-#~ msgstr "슬로바키아어"
-
-#, fuzzy
-#~ msgid ""
-#~ "\n"
-#~ "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>\n"
-#~ "\n"
-#~ msgstr ""
-#~ "\n"
-#~ "(C) 2002-2004 제임스 수 <suzhe@tsinghua.org.cn>"
-
-#~ msgid ""
-#~ "\n"
-#~ "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
-#~ msgstr ""
-#~ "\n"
-#~ "(C) 2002-2004 제임스 수 <suzhe@tsinghua.org.cn>"
-
-#, fuzzy
-#~ msgid "Hot Keys"
-#~ msgstr ""
-#~ "단축키:\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ "\n"
-#~ "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>\n"
-#~ "\n"
-#~ "Hot keys:\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ "\n"
-#~ "(C) 2002-2004 제임스 수 <suzhe@tsinghua.org.cn>\n"
-#~ "\n"
-#~ "단축키:\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ ":\n"
-#~ "    open/close the input method.\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ ":\n"
-#~ "    입력 방식 열기/닫기.\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ ":\n"
-#~ "    switch to the next input method.\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ ":\n"
-#~ "    다음 입력방식으로 전환.\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ ":\n"
-#~ "    switch to the previous input method.\n"
-#~ "\n"
-#~ "\n"
-#~ msgstr ""
-#~ ":\n"
-#~ "    이전 입력방식으로 전환.\n"
-#~ "\n"
-#~ "\n"
-
-#~ msgid "Full/Half Letter"
-#~ msgstr "전/반각 문자"
-
-#~ msgid "Full/Half Punct"
-#~ msgstr "전/반각 구두점"
-
-#~ msgid ""
-#~ "The input mode of the letters. Click to toggle between half and full."
-#~ msgstr "전각 반각 문자 입력방식 변경을 원하시면 클릭하세요."
-
-#~ msgid ""
-#~ "The input mode of the puncutations. Click to toggle between half and full."
-#~ msgstr "전각 반각 구두점 입력방식 변경을 원하시면 클릭 하세요."
-
-#~ msgid ""
-#~ "    Switch between full/half width letter mode.\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ "    전/반각 문자 모드 전환\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ "    Switch between full/half width punctuation mode.\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ "    전/반각 구두점 모드 전환\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ "    Switch between Forward/Input mode.\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ "    전달/입력 모드 전환\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ "    Add a new phrase.\n"
-#~ "\n"
-#~ "  "
-#~ msgstr ""
-#~ "    새로운 문절 더하기.\n"
-#~ "\n"
-#~ "  "
-
-#~ msgid ""
-#~ "    Delete the selected phrase.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "    선택된 문절 지우기\n"
-#~ "\n"
-
-#~ msgid ""
-#~ "  Control+Down:\n"
-#~ "    Move lookup cursor to next shorter phrase\n"
-#~ "    Only available when LongPhraseFirst option is set.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "  Control+Down:\n"
-#~ "    미리보기 커서를 다음 짧은 문절로 이동\n"
-#~ "    긴문구우선 선택이 설정 되어 있어야만 가능\n"
-#~ "\n"
-
-#~ msgid ""
-#~ "  Control+Up:\n"
-#~ "    Move lookup cursor to previous longer phrase\n"
-#~ "    Only available when LongPhraseFirst option is set.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "  Control+Up:\n"
-#~ "    미리보기 커서를 다음 짧은 문절로 이동\n"
-#~ "    긴문절 우선 선택이 설정 되어 있어야만 가능\n"
-#~ "\n"
-
-#~ msgid ""
-#~ "  Esc:\n"
-#~ "    reset the input method.\n"
-#~ "\n"
-#~ "\n"
-#~ msgstr ""
-#~ "  Esc:\n"
-#~ "    입력 방식 재설정.\n"
-#~ "\n"
-#~ "\n"
-
-#~ msgid ""
-#~ "How to add a phrase:\n"
-#~ "    Input the new phrase as normal, then press the\n"
-#~ "  hot key. A hint will be shown to let you input a key\n"
-#~ "  for this phrase.\n"
-#~ "    Input a key then press the space bar.\n"
-#~ "  A hint will be shown to indicate whether\n"
-#~ "  the phrase was added sucessfully.\n"
-#~ msgstr ""
-#~ "문절을 더하는 방법:\n"
-#~ "    새로운 문절를 입력하고 단축키를 누른다. 힌트가 새로운 문절에 키를 설정"
-#~ "할 수 있도록\n"
-#~ "  보여질것입니다.\n"
-#~ "    키늘 입력하고 스페이스바를 누릅니다.\n"
-#~ "  힌트가 다시 나오면서 어느곳에 문절이 성공적으로 더해\n"
-#~ "  졌는지 보여줄것입니다.\n"
-
-#~ msgid "Input a key string for phrase: "
-#~ msgstr "문절를 위한 문자열 키를 입력하세요 "
-
-#~ msgid "Success."
-#~ msgstr "성공."
-
-#~ msgid "Failed."
-#~ msgstr "실패."
-
-#~ msgid ""
-#~ "Too few argument!\n"
-#~ "Usage:\n"
-#~ "  scim-make-table <table_file> [options]\n"
-#~ "\n"
-#~ "  table_file\tthe table file for table module\n"
-#~ "  -b\t\tconvert to binary format, otherwise to text format\n"
-#~ "  -o output\tsave new table to file output\n"
-#~ "  -no\t\tdo not save new phrase table\n"
-#~ "  -if ifreq\tload phrase frequencies from this file\n"
-#~ "  -of ofreq\tsave phrase frequencies to this file\n"
-#~ "  -s file\tspecifiy the source file to count phrase ages.\n"
-#~ msgstr ""
-#~ "변수가 너무 적습니다!\n"
-#~ "사용법:\n"
-#~ "  scim-make-table <table_file> [options]\n"
-#~ "\n"
-#~ "  table_file\t테이블 모듈을 위한 테이블 파일\n"
-#~ "  -b\t\t텍스트 파일 포멧을 바이러니 포멧으로 변환\n"
-#~ "  -o output\toutput 이란이름으로 새 테이블 파일 저장\n"
-#~ "  -no\t\t테이블에 새로운 문절 저장하지 않기\n"
-#~ "  -if ifreq\t이 파일에서 문절을 불러 들인다.\n"
-#~ "  -of ofreq\t절을 이파일로 저장을 한다.\n"
-#~ "  -s file\t절의 나이를 세기 위한 .특화된 소스파일\n"
-
-#~ msgid "option -no cannot be used with -o\n"
-#~ msgstr "-no 옵션은 -o 옵션과 함께 사용할 수 없습니다\n"
-
-#~ msgid "option -o cannot be used with -no\n"
-#~ msgstr "-o 옵션은 -no 옵션과 함께 사용할 수 없습니다\n"
-
-#~ msgid "No argument for option "
-#~ msgstr "옵션에 아무 변수 값이 없습니다."
-
-#~ msgid "Invalid option: "
-#~ msgstr "잘못된 옵션: "
-
-#~ msgid "Loading table file "
-#~ msgstr "테이블 파일을 불러들이는 중입니다 "
-
-#~ msgid " ...\n"
-#~ msgstr " ...\n"
-
-#~ msgid "table file load failed!"
-#~ msgstr "테이블 파일을 불러들이는데 실패했습니다!"
-
-#~ msgid "Saving frequency table file "
-#~ msgstr "테이블 파일 저장 "
-
-#~ msgid "frequency table file load failed!"
-#~ msgstr "테이블 파일 저장 실패!"
-
-#~ msgid "Saving table file "
-#~ msgstr "테이블 파일을 저장중"
-
-#~ msgid "Table file save failed!"
-#~ msgstr "테이블 파일 저장에 실패했습니다!"
-
-#~ msgid "Generic Table"
-#~ msgstr "일반 테이블"
-
-#~ msgid "An IMEngine Module which uses generic table input method file."
-#~ msgstr "일반 테이블 입력 방법."
-
-#~ msgid "Full width _punctuation:"
-#~ msgstr "전각 구두점(_p):"
-
-#~ msgid "Select full width puncutation keys"
-#~ msgstr "전각 구두점 키 선택"
-
-#~ msgid ""
-#~ "The key events to switch full/half width punctuation input mode. Click on "
-#~ "the button on the right to edit it."
-#~ msgstr ""
-#~ "전/반각 구두점 입력 모드 전환을 위한 키 설정. 수정을 위해 오른쪽 단추를 선"
-#~ "택하세요."
-
-#~ msgid "Full width _letter:"
-#~ msgstr "전각 문자(_l):"
-
-#~ msgid "Select full width letter keys"
-#~ msgstr "전각 문자 키를 선택"
-
-#~ msgid ""
-#~ "The key events to switch full/half width letter input mode. Click on the "
-#~ "button on the right to edit it."
-#~ msgstr ""
-#~ "전/반각 문자 입력 모드 전환을 위한 키 설정. 수정을 위해 오른쪽 단추를 선택"
-#~ "하세요."
-
-#~ msgid "_Mode switch:"
-#~ msgstr "모드변환(_M):"
-
-#~ msgid "Select mode switch keys"
-#~ msgstr "모드변환 키 선택"
-
-#~ msgid ""
-#~ "The key events to change current input mode. Click on the button on the "
-#~ "right to edit it."
-#~ msgstr ""
-#~ "현재 입력 모드 전환을 위한 키 설정. 수정을 위해 오른쪽 단추를 선택하세요."
-
-#~ msgid "_Add phrase:"
-#~ msgstr "문절 더하기(_A):"
-
-#~ msgid "Select add phrase keys."
-#~ msgstr "문절 더하기 키를 선택."
-
-#~ msgid ""
-#~ "The key events to add a new user defined phrase. Click on the button on "
-#~ "the right to edit it."
-#~ msgstr ""
-#~ "새로운 사용자 정의 문절 더하기 키 설정. 수정을 위해 오른쪽 단추를 선택하세"
-#~ "요."
-
-#~ msgid "_Delete phrase:"
-#~ msgstr "문절 지우기(_D):"
-
-#~ msgid "Select delete phrase keys."
-#~ msgstr "문절 지우기 키를 선택."
-
-#~ msgid ""
-#~ "The key events to delete a selected phrase. Click on the button on the "
-#~ "right to edit it."
-#~ msgstr ""
-#~ "선택된 문절을 지우기 위한 키 설정. 수정을 위해 오른쪽 단추를 선택하세요."
-
-#~ msgid "Show _prompt"
-#~ msgstr "상태 보이기(_p)"
-
-#~ msgid "Show key _hint"
-#~ msgstr "힌트 보이기(_h)"
-
-#~ msgid "Save _user table in binary format"
-#~ msgstr "사용자 테이블을 바이너리 파일로 저장(_u)"
-
-#~ msgid "Show the u_ser defined phrases first"
-#~ msgstr "사용자 정의 문절 먼저 보이기(_s)"
-
-#~ msgid "Show the _longer phrases first"
-#~ msgstr "긴 문절을 먼저 보이기(_l)"
-
-#~ msgid ""
-#~ "If this option is checked, the key prompt of the currently selected "
-#~ "phrase will be shown."
-#~ msgstr ""
-#~ "만약 이 설정이 선택되어 있으면, 현재 선택된 문절의 키 상태를 보여줄것입니"
-#~ "다."
-
-#~ msgid ""
-#~ "If this option is checked, the remaining keystrokes of the phraseswill be "
-#~ "shown on the lookup table."
-#~ msgstr ""
-#~ "만약 이 설정이 선택되어 있으면 문절의 나머지 부분을 완성하기위한 미리보기 "
-#~ "테이블을 줄것입니다."
-
-#~ msgid ""
-#~ "If this option is checked, the user table will be stored with binary "
-#~ "format, this will increase the loading speed."
-#~ msgstr ""
-#~ "만약 이 설정이 선택되어 있으면, 사용자 테이블은 불러들이기 속도를 증가시키"
-#~ "는바이러니 형식으로 저정 될것입니다."
-
-#~ msgid ""
-#~ "If this option is checked, the user defined phrases will be shown in "
-#~ "front of others. "
-#~ msgstr ""
-#~ "만약 이 설정이 선택되어 있으면, 사용자 정의 문절이 다른 것보다 먼저 보여 "
-#~ "질것입니다."
-
-#~ msgid ""
-#~ "If this option is checked, the longer phrase will be shown in front of "
-#~ "others. "
-#~ msgstr ""
-#~ "만약 이 설정이 체크 되어 있으면, 다른 부분보다 긴문절이 먼저 보여질것입니"
-#~ "다."
-
-#~ msgid "The installed tables:"
-#~ msgstr "설치된 테이블들:"
-
-#~ msgid "_Install"
-#~ msgstr "설치(_I)"
-
-#~ msgid "Install a new table."
-#~ msgstr "새 테이블 설치."
-
-#~ msgid "_Delete"
-#~ msgstr "지우기(_D)"
-
-#~ msgid "Delete the selected table."
-#~ msgstr "선택된 테이블 지우기."
-
-#~ msgid "_Properties"
-#~ msgstr "등록 정보(_P)"
-
-#~ msgid "Edit the properties of the selected table."
-#~ msgstr "선택된 테이블 바꾸기."
-
-#~ msgid "Generic"
-#~ msgstr "일반"
-
-#~ msgid "Table Management"
-#~ msgstr "테이블 관리"
-
-#~ msgid "Select an icon file"
-#~ msgstr "아이콘 파일 선택"
-
-#~ msgid "User"
-#~ msgstr "사용자"
-
-#~ msgid "System"
-#~ msgstr "시스템"
-
-#~ msgid "Please select the table file to be installed."
-#~ msgstr "설치할 테이블 파일을 선택하세요."
-
-#~ msgid "Failed to install the table! It's already in table file directory."
-#~ msgstr ""
-#~ "테이블을 설치하는데 실패했습니다. 이미 디렉토리에 테이블 파일이 존재합니"
-#~ "다."
-
-#~ msgid "Failed to load the table file!"
-#~ msgstr "테이블 파일을 불러들이는데 실패했습니다!"
-
-#~ msgid ""
-#~ "Failed to install the table! Another version of this table was already "
-#~ "installed."
-#~ msgstr ""
-#~ "테이블 파일을 설치하는데 실패했습니다. 기존에 다른 버전의 테이블 파일이 이"
-#~ "미 설치 되어 있습니다."
-
-#~ msgid ""
-#~ "Another version of this table was already installed. Do you want to "
-#~ "replace it with the new one?"
-#~ msgstr ""
-#~ "다른 버전의 테이블 파일이 이미 설치 되어 있습니다. 새 파일로 덥어 쓰기를 "
-#~ "하겠습니까?"
-
-#~ msgid ""
-#~ "Failed to install the table! A table with the same file name was already "
-#~ "installed."
-#~ msgstr ""
-#~ "테이블 파일을 설치하는데 실패했습니다! 똑같은 파일이 이미 설치 되어 있습니"
-#~ "다."
-
-#~ msgid ""
-#~ "A table with the same file name was already installed. Do you want to "
-#~ "overwrite it?"
-#~ msgstr ""
-#~ "테이블이 이미 설치되어 같은 이름의 테이블 파일이 있습니다. 덮어 쓰기를 하"
-#~ "겠습니까?"
-
-#~ msgid "Failed to install the table to %s!"
-#~ msgstr "%s 테이블을 설치하는데 실패했습니다!"
-
-#~ msgid "Can not delete the file %s!"
-#~ msgstr "%s 파일을 지울 수 없습니다."
-
-#~ msgid "Are you sure to delete this table file?"
-#~ msgstr "이 테이블을 지울려고 하는게 확실합니까?"
-
-#~ msgid "Failed to delete the table file!"
-#~ msgstr "테이블 파일을 지우는데 실패했습니다!"
-
-#~ msgid "True"
-#~ msgstr "참"
-
-#~ msgid "False"
-#~ msgstr "거짓"
-
-#~ msgid "Split Keys:"
-#~ msgstr "분할 키들:"
-
-#~ msgid "The key strokes to split inputed string."
-#~ msgstr "키입력은 입력된 문자열을 나눈것입니다."
-
-#~ msgid "Commit Keys:"
-#~ msgstr "응답 키들:"
-
-#~ msgid "The key strokes to commit converted result to client."
-#~ msgstr "키입력은 클라이언트에 결과를 전달할것입니다."
-
-#~ msgid "Forward Keys:"
-#~ msgstr "이전 키:"
-
-#~ msgid "The key strokes to forward inputed string to client."
-#~ msgstr "키 입력은 입력된 문자열을 클라이언트에거 전달한다."
-
-#~ msgid "The key strokes to select candidate phrases in lookup table."
-#~ msgstr "이 키 입력이 미리보기 테이블에서 추천되는 단어를 선택하게 한다."
-
-#~ msgid "Page Up Keys:"
-#~ msgstr "위 페이지로 키:"
-
-#~ msgid "The lookup table page up keys"
-#~ msgstr "미리보기 테이블을 이전페이지로 이동키"
-
-#~ msgid "Page Down Keys:"
-#~ msgstr "아래 페이지로 키:"
-
-#~ msgid "The lookup table page down keys"
-#~ msgstr "미리보기 테이블 다음 페이지로 이동 키"
-
-#~ msgid "Table Properties"
-#~ msgstr "테이블 설정"
-
-#~ msgid "Name:"
-#~ msgstr "이름:"
-
-#~ msgid "The name of this table."
-#~ msgstr "테이블 이름."
-
-#~ msgid "Author:"
-#~ msgstr "작성자:"
-
-#~ msgid "The author of this table."
-#~ msgstr "테이블 작성자."
-
-#~ msgid "UUID:"
-#~ msgstr "UUID:"
-
-#~ msgid "The unique ID of this table."
-#~ msgstr "테이블 고유 번호."
-
-#~ msgid "Serial Number:"
-#~ msgstr "시리얼 번호:"
-
-#~ msgid "The serial number of this table."
-#~ msgstr "테이블의 시리얼번호."
-
-#~ msgid "Icon File:"
-#~ msgstr "아이콘 파일:"
-
-#~ msgid "Browse"
-#~ msgstr "찾아보기"
-
-#~ msgid "The icon file of this table."
-#~ msgstr "테이블의 아이콘 파일."
-
-#~ msgid "Supported Languages:"
-#~ msgstr "지원 언어:"
-
-#~ msgid "The languages supported by this table."
-#~ msgstr "이 테이블이 지원하는 언어들."
-
-#~ msgid "Status Prompt:"
-#~ msgstr "상태 프롬프트:"
-
-#~ msgid "A prompt string to be shown in status area."
-#~ msgstr "문자열 프롬프트가 상태장 내에서 보여짐."
-
-#~ msgid "Valid Input Chars:"
-#~ msgstr "정확한 입력 문자:"
-
-#~ msgid "The valid input chars of this table."
-#~ msgstr "이 테이블에 재대로된 입력 문자."
-
-#~ msgid "Multi Wildcard Char:"
-#~ msgstr "멀티 와일드카드 문자:"
-
-#~ msgid ""
-#~ "The multi wildcard chars of this table. These chars can be used to match "
-#~ "one or more arbitrary chars."
-#~ msgstr ""
-#~ "이 테이블의 멀티 와일드카드 문자들은 하나 또는 그 이상의 임의의 문자를 비"
-#~ "교하는데 사용 될수 있습니다."
-
-#~ msgid "Single Wildcard Char:"
-#~ msgstr "단일 와일드카드 문자:"
-
-#~ msgid ""
-#~ "The single wildcard chars of this table.These chars can be used to match "
-#~ "one arbitrary char."
-#~ msgstr ""
-#~ "이 테이블의 단일 와일드카드 문자들은 하나의 임의의 문자를 비교하는데사용 "
-#~ "될수 있다."
-
-#~ msgid "Max Key Length:"
-#~ msgstr "최대 키 길이:"
-
-#~ msgid "The maxmium length of key strings."
-#~ msgstr "키 문자열의 최대 길이."
-
-#~ msgid "Show Key Prompt:"
-#~ msgstr "키 상태 보임:"
-
-#~ msgid "If true then the key prompts will be shown instead of the raw keys."
-#~ msgstr "만약 참이면 키상태가 로키 상태 되신 보여 줄것입니다."
-
-#~ msgid "Auto Select:"
-#~ msgstr "자동 선택:"
-
-#~ msgid ""
-#~ "If true then the first candidate phrase will be selected automatically "
-#~ "when inputing the next key."
-#~ msgstr ""
-#~ "만약 참이면 다음 키를 넣을때 첫번째 후보 문구가 자동으로 선택될것입니다."
-
-#~ msgid "Auto Wildcard:"
-#~ msgstr "자동 와일드카드:"
-
-#~ msgid ""
-#~ "If true then a multi wildcard char will be append to the end of inputed "
-#~ "key string when searching phrases."
-#~ msgstr ""
-#~ "만약 참이면 절 을 찾을 때 멀티 와일드카드 문자가 자동으로 입력하는 문자열 "
-#~ "키에 추가로 붙습니다."
-
-#~ msgid "Auto Commit:"
-#~ msgstr "자동 응답:"
-
-#~ msgid ""
-#~ "If true then the converted result string will be committed to client "
-#~ "automatically."
-#~ msgstr "만약 참이면 변환된 문자열이 자동으로 클라이언터에게 전달 됩니다."
-
-#~ msgid "Auto Split:"
-#~ msgstr "자동 분할:"
-
-#~ msgid ""
-#~ "If true then the inputed key string will be splitted automatically when "
-#~ "necessary."
-#~ msgstr "만약 참이면 입력하는 문자열이 필요에 따라 자동으로 나뉘어 집니다."
-
-#~ msgid "Discard Invalid Key:"
-#~ msgstr "잘못된 키 버리기:"
-
-#~ msgid ""
-#~ "If true then the invalid key will be discarded automatically.This option "
-#~ "is only valid when Auto Select and Auto Commit is true."
-#~ msgstr ""
-#~ "만약 참이 아니고 잘못된 키라면 자동으로 버려집니다. 이 옵션은 자동선택과 "
-#~ "자동응답이 참일때만 작동합니다."
-
-#~ msgid "Dynamic Adjust:"
-#~ msgstr "동적 조정:"
-
-#~ msgid "If true then the phrases' frequencies will be adjusted dynamically."
-#~ msgstr "만약 참이면 절이 능동적으로 적용됩니다."
-
-#~ msgid "Auto Fill Preedit Area:"
-#~ msgstr "자동 Preedit 영역 채움:"
-
-#~ msgid ""
-#~ "If true then the preedit string will be filled up with the current "
-#~ "candiate phrase automatically.This option is only valid when Auto Select "
-#~ "is TRUE."
-#~ msgstr ""
-#~ "만약 참이면 미리 입력된 문자열이 현재 추천되는 절로 자동으로 채워져질것 입"
-#~ "니다. 이 옵션은 자동선택이 참일때만 작동합니다."
-
-#~ msgid "Always Show Lookup Table:"
-#~ msgstr "미리보기 테이블 항상 보임:"
-
-#~ msgid ""
-#~ "If true then the lookup table will always be shown when any candidate "
-#~ "phrase is available. Otherwise the lookup table will only be shown when "
-#~ "necessary.\n"
-#~ "If Auto Fill is false, then this option will be no effect, and always be "
-#~ "true."
-#~ msgstr ""
-#~ "만약 참이면 미리보기 테이블은 추천하는 절이 있을 때는 항상 보여 질것이다."
-#~ "그렇지 않다면 미리보기태이블은 필요할 때만 보여집니다.\n"
-#~ "만약 자동 체우기가 거짓이면 이 설정은 아무 효과 없이 항상 참이 된다."
-
-#~ msgid "Default Full Width Punct:"
-#~ msgstr "기본 전각 구두점:"
-
-#~ msgid "If true then full width punctuations will be inputed by default."
-#~ msgstr "만약 참이면 전각 구두점 이 기본으로 입력됩니다."
-
-#~ msgid "Default Full Width Letter:"
-#~ msgstr "기본 전각 문자:"
-
-#~ msgid "If true then full width letters will be inputed by default."
-#~ msgstr "만약 참이면 전각 문자가 기본으로 입력됩니다."
-
-#~ msgid "Invalid icon file."
-#~ msgstr "잘못된 아이콘 파일."
-
-#~ msgid "Invalid languages."
-#~ msgstr "잘못된 언어."
-
-#~ msgid "Invalid status prompt."
-#~ msgstr "잘못된 상태 프롬프트."
-
-#~ msgid "Invalid multi wildcard chars."
-#~ msgstr "잘못된 멀티 와일드카드 문자."
-
-#~ msgid "Invalid single wildcard chars."
-#~ msgstr "잘못된 단일 와일드 카드 문자."
-
-#~ msgid "Invalid commit keys."
-#~ msgstr "잘못된 응답 키."
-
-#~ msgid "Invalid select keys."
-#~ msgstr "잘못된 선택 키."
-
-#~ msgid "Invalid page up keys."
-#~ msgstr "잘못된 위페이지로 이동키."
-
-#~ msgid "Invalid page down keys."
-#~ msgstr "잘못된 아래 페이지로 이동키."
-
-#~ msgid "Invalid max key length."
-#~ msgstr "잘못된 최대화 키 길이."
-
-#~ msgid "Failed to save table %s!"
-#~ msgstr "%s 테이블을 저장하는데 실패했습니다."
-
-#~ msgid "Failed to load any Config Modules!"
-#~ msgstr "설정 모듈을 불러오는데 실패했습니다!"
-
-#~ msgid "_Current Config Module:"
-#~ msgstr "현재 설정 모듈(_C):"
-
-#~ msgid "<Not found>"
-#~ msgstr "<발견되지 않음>"
-
-#~ msgid "Current Config Module has been changed to %s."
-#~ msgstr "현재 모듈설정이 %s(으)로 바껴졌습니다."
-
-#~ msgid "Start the SCIM Setup Utility."
-#~ msgstr "SCIM 설정 프로그램 시작."
-
-#~ msgid "Setup ..."
-#~ msgstr "설정 ..."
+msgstr "트레이의 방향."

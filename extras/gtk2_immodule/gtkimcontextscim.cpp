@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: gtkimcontextscim.cpp,v 1.170 2005/08/16 07:26:54 suzhe Exp $
+ * $Id: gtkimcontextscim.cpp,v 1.170.2.1 2005/12/30 08:50:09 suzhe Exp $
  */
 
 #define Uses_SCIM_DEBUG
@@ -1289,11 +1289,14 @@ panel_initialize ()
 {
     String display_name;
 
+    {
 #if GDK_MULTIHEAD_SAFE
-    display_name = gdk_display_get_name (gdk_display_get_default ());
+        const char *p = gdk_display_get_name (gdk_display_get_default ());
 #else
-    display_name = getenv ("DISPLAY");
+        const char *p = getenv ("DISPLAY");
 #endif
+        if (p) display_name = String (p);
+    }
 
     SCIM_DEBUG_FRONTEND(1) << "panel_initialize..\n";
 

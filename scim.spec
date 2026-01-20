@@ -1,5 +1,5 @@
 %define nam             scim
-%define ver             1.4.2
+%define ver             1.4.4
 %define rel             1
 %define build_config_socket	1
 %define build_config_simple	1
@@ -100,7 +100,7 @@ CFLAGS="-O3" CXXFLAGS="-O3" \
 %if ! %{build_scim_setup}
   -disable-setup-ui \
 %endif
-  --disable-schemas-install
+
 
 make 
 

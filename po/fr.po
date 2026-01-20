@@ -1,21 +1,20 @@
 # translation of fr.po to French
-# translation of scim.po to French
 # This file is distributed under the same license as the scim package.
 # Copyright (C) 2004 James Su <suzhe@tsinghua.org.cn>.
-# Damien Menanteau <damien.menanteau@cegetel.net>, 2004, 2005.
 #
+# Damien Menanteau <MengDaming@nerdshack.com>, 2005.
 msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-08-16 10:07+0800\n"
-"PO-Revision-Date: 2005-07-06 11:27+0200\n"
-"Last-Translator: Damien Menanteau <damien.menanteau@cegetel.net>\n"
+"POT-Creation-Date: 2005-12-16 19:15+0800\n"
+"PO-Revision-Date: 2005-12-11 13:54+0800\n"
+"Last-Translator: Damien Menanteau <MengDaming@nerdshack.com>\n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.10.1\n"
+"X-Generator: KBabel 1.11\n"
 "Plural-Forms:  nplurals=2; plural=(n > 1);\n"
 
 #: ../src/scim_compose_key.cpp:126
@@ -24,9 +23,9 @@ msgstr "Français/Européen"
 
 #. Append an entry for forward mode.
 #: ../src/scim_imengine.cpp:638 ../src/scim_utility.cpp:692
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1890
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1895
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1227
-#: ../extras/panel/scim_panel_gtk.cpp:2551
+#: ../extras/panel/scim_panel_gtk.cpp:2591
 msgid "English/Keyboard"
 msgstr "Français/Clavier"
 
@@ -500,13 +499,13 @@ msgstr "CS->CT"
 msgid "TC->SC"
 msgstr "CT->CS"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1838
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1843
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1177
-#: ../extras/panel/scim_panel_gtk.cpp:2101
+#: ../extras/panel/scim_panel_gtk.cpp:2128
 msgid "Smart Common Input Method platform "
 msgstr "Plateforme Smart Common Input Method"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1840
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1845
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1179
 msgid ""
 "\n"
@@ -517,7 +516,7 @@ msgstr ""
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1844
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1849
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1184
 msgid ""
 ":\n"
@@ -526,8 +525,8 @@ msgstr ""
 " :\n"
 "\n"
 
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1847
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1850
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1852
+#: ../modules/FrontEnd/scim_x11_frontend.cpp:1855
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1187
 #: ../extras/gtk2_immodule/gtkimcontextscim.cpp:1190
 msgid ""
@@ -856,111 +855,125 @@ msgstr "_Monter"
 msgid "Move _Down"
 msgstr "_Descendre"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:94
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:95
 msgid "GTK"
 msgstr "GTK"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:99
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:100
 msgid "A panel daemon based on GTK+-2.x library."
 msgstr "Un panneau serveur basé sur la librairie GTK+-2.x."
 
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:163
+msgid "Always"
+msgstr "Toujours"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:164
+msgid "On demand"
+msgstr "A la demande"
+
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:165
+msgid "Never"
+msgstr "Jamais"
+
 #. Create the ToolBar setup block.
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:197
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:211
 msgid "ToolBar"
 msgstr "Barre d'Outils"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:208
-msgid "Always _show"
-msgstr "Affichage _permanent"
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:229
+msgid "_Show:"
+msgstr "_Afficher"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:214
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:245
 msgid "Auto s_nap"
 msgstr "Aligne_ment automatique"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:220
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
 msgid "Show _input method icon"
 msgstr "Affichage icône méthode de _saisie"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:226
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
 msgid "Show inp_ut method name"
 msgstr "Affichage _nom méthode de saisie"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:238
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
 msgid "Hide time_out:"
 msgstr "_Délai avant masquage :"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:251
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:282
 msgid "Show s_tick icon"
 msgstr "Affichage icône d'épin_glage fenêtre"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:257
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:288
 msgid "Show m_enu icon"
 msgstr "Afficher l'icône de m_enu"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:263
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:294
 msgid "Show _help icon"
 msgstr "Affichage icône d'_aide"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:269
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:300
 msgid "Show _property label"
 msgstr "Affichage label de p_ropriété"
 
 #. Create the Input Window setup block
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:280
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:311
 msgid "Input window"
 msgstr "Fenêtre de saisie"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:289
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:320
 msgid "E_mbedded lookup table"
 msgstr "Table de recherche _embarquée"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:293
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:324
 msgid "_Vertical lookup table"
 msgstr "Table de recherche _verticale"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:297
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:328
 msgid "Misc"
 msgstr "Divers"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:306
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:337
 msgid "Show tra_y icon"
 msgstr "Affichage icône barre de _tâches"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:310
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:341
 msgid "Stick _windows"
 msgstr "Epinglage _fenêtres"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:318
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:349
 msgid "_Font:"
 msgstr "P_olice :"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:388
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:419
 msgid ""
-"If this option is checked, the toolbar will be always shown on the screen."
-"Otherwise, it will be hidden when SCIM is deactivated."
+"If option \"Always\" is selected, the toolbar will always be shown on the "
+"screen. If option \"On demand\" is selected, it will only be shown when SCIM "
+"is activated. If option \"Never\" is selected, it will never be shown."
 msgstr ""
-"Quand cette option est sélectionnée, la barre d'outils est affichée en "
-"permanence à l'écran. Dans le cas contraire, elle est masquée "
-"automatiquement lorsque SCIM est désactivé."
+"Quand l'option \"Toujours\" est sélectionnée, la barre d'outils est affichée "
+"en permanence à l'écran. Quand l'option \"A la demande\" est sélectionnée, "
+"la barre d'outils est affichée uniquement lorsque SCIM est activé. Quand "
+"l'option \"Jamais\" estsélectionnée, la barre d'outils n'est jamais affichée."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:394
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
 msgid ""
 "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr ""
 "Quand cette option est sélectionnée, la barre d'outil s'aligne "
 "automatiquement sur le bord de l'écran."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:399
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:431
 msgid ""
 "The toolbar will be hidden out after this timeout is elapsed. This option is "
-"only valid when \"Always show\" is checked. Set to zero to disable this "
+"only valid when \"Always show\" is selected. Set to zero to disable this "
 "behavior."
 msgstr ""
 "La barre d'outils sera masquée automatiquement après l'expiration de ce "
-"délai. Cette option n'est valide que si l'option \"Affichage permanent\" est "
+"délai. Cette option n'est valide que si l'option \"Afficher Toujours\" est "
 "sélectionnée. Une valeur de délai de 0 supprime ce comportement."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:406
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:438
 msgid ""
 "If this option is checked, the input method icon will be showed on the "
 "toolbar."
@@ -968,7 +981,7 @@ msgstr ""
 "Quand cette option est sélectionnée, l'icône de la méthode de saisie est "
 "inséré dans la barre d'outils."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:410
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:442
 msgid ""
 "If this option is checked, the input method name will be showed on the "
 "toolbar."
@@ -976,26 +989,26 @@ msgstr ""
 "Quand cette option est sélectionnée, le nom de la méthode de saisie est "
 "inséré dans la barre d'outils."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:414
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:446
 msgid ""
 "If this option is checked, the stick icon will be showed on the toolbar."
 msgstr ""
 "Quand cette option est sélectionnée, l'icône d'épinglage de fenêtre est "
 "inséré dans la barre d'outils."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:418
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
 msgid "If this option is checked, the menu icon will be showed on the toolbar."
 msgstr ""
 "Quand cette option est sélectionnée, l'icône de menu est inséré dans la "
 "barre d'outils."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:422
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:454
 msgid "If this option is checked, the help icon will be showed on the toolbar."
 msgstr ""
 "Quand cette option est sélectionnée, l'icône d'aide est inséré dans la barre "
 "d'outils."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:426
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:458
 msgid ""
 "If this option is checked, the text label of input method properties will be "
 "showed on the toolbar."
@@ -1003,7 +1016,7 @@ msgstr ""
 "Quand cette option est sélectionnée, le label des propriétés de la méthode "
 "de saisie est inséré dans la barre d'outils."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:430
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:462
 msgid ""
 "If this option is checked, the lookup table will be embedded into the input "
 "window."
@@ -1011,14 +1024,14 @@ msgstr ""
 "Quand cette option est sélectionnée, la table de recherche est embarquée "
 "dans la fenêtre de saisie."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:435
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:467
 msgid ""
 "If this option is checked, the lookup table will be displayed vertically."
 msgstr ""
 "Quand cette option est sélectionnée, la table de recherche est affichée "
 "verticalement."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:440
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:472
 msgid ""
 "If this option is checked, the tray icon will be showed on the desktop's "
 "taskbar."
@@ -1026,7 +1039,7 @@ msgstr ""
 "Quand cette option est sélectionnée, l'icône est inséré dans la barre de "
 "tâches du bureau."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:444
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:476
 msgid ""
 "If this option is checked, the toolbar, input and lookup table windows will "
 "be sticked to its original position."
@@ -1034,13 +1047,13 @@ msgstr ""
 "Quand cette option est sélectionnée, les fenêtres de saisie et de recherche "
 "sont maintenues à leur position originale."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:450
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:482
 msgid "The font setting will be used in the input and lookup table windows."
 msgstr ""
 "La police de caractères configurée est utilisée dans les fenêtres de saisie "
 "et de recherche."
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:691
+#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:801
 msgid "Select Interface Font"
 msgstr "Police de Caractères"
 
@@ -1123,27 +1136,27 @@ msgid "Setup utility for Smart Common Input Method platform"
 msgstr ""
 "Utilitaire de configuration de la plateforme \"Smart Common Input Method\""
 
-#: ../extras/panel/scim_panel_gtk.cpp:950
+#: ../extras/panel/scim_panel_gtk.cpp:962
 msgid "SCIM Help"
 msgstr "Aide SCIM"
 
-#: ../extras/panel/scim_panel_gtk.cpp:967
+#: ../extras/panel/scim_panel_gtk.cpp:979
 msgid "Smart Common Input Method"
 msgstr "Smart Common Input Method"
 
-#: ../extras/panel/scim_panel_gtk.cpp:1026
+#: ../extras/panel/scim_panel_gtk.cpp:1038
 msgid "Stick/unstick the input window and the toolbar."
 msgstr "Epingle la fenêtre de saisie et la barre d'outils."
 
-#: ../extras/panel/scim_panel_gtk.cpp:1031
+#: ../extras/panel/scim_panel_gtk.cpp:1043
 msgid "Show a brief help about SCIM and the current input method."
 msgstr "Affiche une aide succincte sur SCIM et la méthode de saisie courante."
 
-#: ../extras/panel/scim_panel_gtk.cpp:1036
+#: ../extras/panel/scim_panel_gtk.cpp:1048
 msgid "Show command menu."
 msgstr "Afficher le menu des commandes."
 
-#: ../extras/panel/scim_panel_gtk.cpp:2103
+#: ../extras/panel/scim_panel_gtk.cpp:2130
 msgid ""
 "\n"
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
@@ -1152,22 +1165,27 @@ msgstr ""
 "(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
 
 #. Reload Configuration.
-#: ../extras/panel/scim_panel_gtk.cpp:2182
+#: ../extras/panel/scim_panel_gtk.cpp:2209
 msgid "Reload Configuration"
 msgstr "Recharger la Configuration"
 
 #. Stick
-#: ../extras/panel/scim_panel_gtk.cpp:2192
+#: ../extras/panel/scim_panel_gtk.cpp:2219
 msgid "Stick Windows"
 msgstr "Epingler les Fenêtres"
 
+#. Toolbar
+#: ../extras/panel/scim_panel_gtk.cpp:2228
+msgid "Hide Toolbar"
+msgstr "Masquer la Barre d'Outils"
+
 #. Help
-#: ../extras/panel/scim_panel_gtk.cpp:2201
+#: ../extras/panel/scim_panel_gtk.cpp:2237
 msgid "Help ..."
 msgstr "Aide ..."
 
 #. Clients exit.
-#: ../extras/panel/scim_panel_gtk.cpp:2220
+#: ../extras/panel/scim_panel_gtk.cpp:2256
 msgid "Exit"
 msgstr "Quitter"
 
@@ -1310,7 +1328,11 @@ msgstr "S_uper"
 msgid "_Hyper"
 msgstr "_Hyper"
 
-#: ../utils/scimkeyselection.cpp:371
+#: ../utils/scimkeyselection.cpp:331
+msgid "Please enter a Key Code first."
+msgstr "Veuillez d'abord entrer un code de touche."
+
+#: ../utils/scimkeyselection.cpp:385
 msgid ""
 "Press a key (or a key combination).\n"
 "This dialog will be closed when the key is released."
@@ -1318,11 +1340,11 @@ msgstr ""
 "Appuyer sur une touche (ou une combinaison de touches).\n"
 "Cette fenêtre se fermera dès que la touche sera relâchée."
 
-#: ../utils/scimkeyselection.cpp:374
+#: ../utils/scimkeyselection.cpp:388
 msgid "Grabbing a key."
 msgstr "Capture de touche."
 
-#: ../utils/scimkeyselection.cpp:664
+#: ../utils/scimkeyselection.cpp:678
 msgid "Key Selection"
 msgstr "Sélection de Touche"
 

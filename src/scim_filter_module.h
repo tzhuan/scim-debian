@@ -23,7 +23,7 @@
  * Free Software Foundation, Inc., 59 Temple Place, Suite 330,
  * Boston, MA  02111-1307  USA
  *
- * $Id: scim_filter_module.h,v 1.6 2005/05/24 12:22:51 suzhe Exp $
+ * $Id: scim_filter_module.h,v 1.7 2005/10/06 18:02:06 liuspider Exp $
  */
 
 #ifndef __SCIM_FILTER_MODULE_H
@@ -176,12 +176,9 @@ public:
      * @brief Get basic information of the FilterFactory class provided by this module.
      *
      * @param index The index of the Filter factory to be queried. 
-     * @param name The localized name of this filter should be stored here.
-     * @param desc A short description of this filter could be stored here.
-     * @param icon A icon file path of this filter could be stored here.
-     * @param langs The languages supported by this Filter, separated by comma.
+     * @param info The result will be stored in this parameter.
      *
-     * @return The uuid of this FilterFactory class.
+     * @return whether the info is successfully retrieved
      */
     bool get_filter_info (unsigned int index, FilterInfo &info) const;
 };

@@ -51,3 +51,4 @@ sctc_la_LDFLAGS		= -avoid-version \
 			  @LTLIBINTL@
 
 sctc_la_LIBADD	= $(top_builddir)/src/libscim-1.0.la
+
