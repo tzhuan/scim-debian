@@ -7,6 +7,11 @@ export DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
 %:
 	dh $@
 
+override_dh_auto_clean:
+	dh_auto_clean
+	find . -name Makefile.in -delete
+	rm -rf libltdl m4
+
 override_dh_autoreconf:
 	./bootstrap
 

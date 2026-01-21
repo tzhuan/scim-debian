@@ -1,1 +1,16 @@
 docs/html/*
+ABOUT-NLS
+INSTALL
+aclocal.m4
+compile
+config.*
+depcomp
+install-sh
+po/Makefile.in.in
+po/Rules-quot
+po/.*.lock
+configure
+intltool-*.in
+ltmain.sh
+missing
+mkinstalldirs
