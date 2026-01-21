@@ -1,13 +1,23 @@
 Source: scim
-Section: utils
-Priority: optional
-Maintainer: Rolf Leggewie <foss@rolf.leggewie.biz>
-Uploaders: Tz-Huan Huang <tzhuan@gmail.com>, Benda Xu <heroxbd@gentoo.org>
 Standards-Version: 4.7.3
-Build-Depends: debhelper-compat (= 13),
- intltool, autopoint, pkgconf, x11proto-core-dev, libx11-dev,
- libpango1.0-dev, libglib2.0-dev, libgtk2.0-dev, libgtk-3-dev | libgtk2.0-dev (<< 2.21),
- libltdl-dev, doxygen,
+Maintainer: Rolf Leggewie <foss@rolf.leggewie.biz>
+Uploaders:
+ Tz-Huan Huang <tzhuan@gmail.com>,
+ Benda Xu <heroxbd@gentoo.org>,
+Section: utils
+Build-Depends:
+ debhelper-compat (= 13),
+ intltool,
+ autopoint,
+ pkgconf,
+ x11proto-core-dev,
+ libx11-dev,
+ libpango1.0-dev,
+ libglib2.0-dev,
+ libgtk2.0-dev,
+ libgtk-3-dev,
+ libltdl-dev,
+ doxygen,
  libgtk-4-dev,
 Vcs-Browser: https://salsa.debian.org/debian/scim
 Vcs-Git: https://salsa.debian.org/debian/scim.git
@@ -16,9 +26,27 @@ Homepage: https://github.com/scim-im/scim
 Package: scim
 Architecture: any
 Multi-Arch: foreign
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: scim-gtk-immodule, im-config | im-switch, scim-im-agent
-Suggests: scim-uim, scim-pinyin, scim-hangul, scim-chewing, scim-m17n, scim-prime, scim-anthy, scim-skk, scim-canna, scim-tables-additional, scim-tables-ja, scim-tables-ko, scim-tables-zh, scim-thai
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Recommends:
+ scim-gtk-immodule,
+ im-config | im-switch,
+ scim-im-agent,
+Suggests:
+ scim-uim,
+ scim-pinyin,
+ scim-hangul,
+ scim-chewing,
+ scim-m17n,
+ scim-prime,
+ scim-anthy,
+ scim-skk,
+ scim-tables-additional,
+ scim-tables-ja,
+ scim-tables-ko,
+ scim-tables-zh,
+ scim-thai,
 Description: smart common input method platform
  Smart Common Input Method (SCIM) is an input method (IM) platform.  Input
  methods are needed to enter complex characters in many non-latin languages.
@@ -51,13 +79,18 @@ Description: smart common input method platform
  package.
 
 Package: libscim8v5
-Section: libs
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Conflicts: libscim8c2a
-Replaces: libscim8c2a
+Section: libs
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Pre-Depends:
+ ${misc:Pre-Depends},
+Conflicts:
+ libscim8c2a,
+Replaces:
+ libscim8c2a,
 Description: library for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -66,11 +99,16 @@ Description: library for SCIM platform
  For more information about SCIM, please see the description of scim package.
 
 Package: libscim-dev
-Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: libscim8v5 (= ${binary:Version}), libx11-dev, libgtk2.0-dev,
- libgtk-3-dev | libgtk2.0-dev (<< 2.21), libpango1.0-dev, ${misc:Depends}
+Section: libdevel
+Depends:
+ libscim8v5 (= ${binary:Version}),
+ libx11-dev,
+ libgtk2.0-dev,
+ libgtk-3-dev,
+ libpango1.0-dev,
+ ${misc:Depends},
 Description: development library for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -92,12 +130,21 @@ Description: development library for SCIM platform
 Package: scim-gtk-immodule
 Architecture: any
 Multi-Arch: same
-Depends: scim (= ${binary:Version}), scim-im-agent (= ${binary:Version}),
- ${shlibs:Depends}, ${misc:Depends}
-Provides: scim-gtk2-immodule, scim-gtk-immodule
-Conflicts: scim-gtk2-immodule, scim-gtk-immodule
-Replaces: scim-gtk2-immodule
-Enhances: scim
+Depends:
+ scim (= ${binary:Version}),
+ scim-im-agent (= ${binary:Version}),
+ ${shlibs:Depends},
+ ${misc:Depends},
+Enhances:
+ scim,
+Conflicts:
+ scim-gtk2-immodule,
+ scim-gtk-immodule,
+Provides:
+ scim-gtk2-immodule,
+ scim-gtk-immodule,
+Replaces:
+ scim-gtk2-immodule,
 Description: GTK+ input method module, with SCIM as the input backend
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -114,10 +161,16 @@ Description: GTK+ input method module, with SCIM as the input backend
 Package: scim-im-agent
 Architecture: any
 Multi-Arch: foreign
-Depends: scim-modules-socket (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
-Provides: scim-bridge-agent
-Conflicts: scim-bridge-agent
-Enhances: scim
+Depends:
+ scim-modules-socket (= ${binary:Version}),
+ ${shlibs:Depends},
+ ${misc:Depends},
+Enhances:
+ scim,
+Conflicts:
+ scim-bridge-agent,
+Provides:
+ scim-bridge-agent,
 Description: IM agent for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -130,8 +183,11 @@ Description: IM agent for SCIM platform
 Package: scim-modules-socket
 Architecture: any
 Multi-Arch: same
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Enhances: scim
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+Enhances:
+ scim,
 Description: socket modules for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -144,9 +200,12 @@ Description: socket modules for SCIM platform
  For more information about SCIM, please see the description of scim package.
 
 Package: scim-dev
-Section: devel
 Architecture: all
-Depends: libscim-dev (>= ${source:Version}), scim-dev-doc (= ${source:Version}), ${misc:Depends}
+Section: devel
+Depends:
+ libscim-dev (>= ${source:Version}),
+ scim-dev-doc (= ${source:Version}),
+ ${misc:Depends},
 Description: development files for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -156,10 +215,12 @@ Description: development files for SCIM platform
  For more information about SCIM, please see the description of scim package.
 
 Package: scim-dev-doc
-Section: doc
-Depends: ${misc:Depends}, libjs-jquery
 Architecture: all
 Multi-Arch: foreign
+Section: doc
+Depends:
+ ${misc:Depends},
+ libjs-jquery,
 Description: development documentation for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
