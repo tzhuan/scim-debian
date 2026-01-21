@@ -14,6 +14,7 @@ scim (1.4.18+git20211204-0.4) UNRELEASED; urgency=medium
      - extensive review
   * Fix clean target
     Closes: #1048318
+  * Standards-Version: 4.7.3 (routine-update)
 
  -- Andreas Tille <tille@debian.org>  Tue, 20 Jan 2026 21:44:13 +0100
 
