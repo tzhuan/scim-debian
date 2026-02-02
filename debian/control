@@ -59,20 +59,20 @@ Description: smart common input method platform
  .
  SCIM achieves the communication between IM engines and front ends through
  both shared library linking and server/client mode.  It supports XIM
- protocol, as well as GTK+ IM module.
+ protocol, as well as GTK IM module.
  .
  This package is the main binary package of SCIM.  It includes: the main
- program scim (GTK+ based) and other support programs; simple configuration
+ program scim (GTK based) and other support programs; simple configuration
  module, X11 front end module, rawcode IM engine module,
  simplified/traditional Chinese conversion filter module, and their
- corresponding setup GUI modules; GTK+ panel and its setup GUI module; and a
- GTK+ based setup tool.
+ corresponding setup GUI modules; GTK panel and its setup GUI module; and a
+ GTK based setup tool.
  .
  SCIM is a well accepted platform and features various input method engines
  for many languages.  In Debian you can find the following separately packaged
  IMs useful: scim-tables-{additional,ja,ko,zh}, scim-pinyin, scim-uim,
  scim-m17n, scim-chewing, scim-anthy, scim-canna, scim-prime, and scim-skk.
- GTK+ users would also find package scim-gtk-immodule useful for GTK+ IM
+ GTK users would also find package scim-gtk-immodule useful for GTK IM
  module support.
  .
  For development on SCIM platform, please see the description of scim-dev
@@ -105,7 +105,6 @@ Section: libdevel
 Depends:
  libscim8v5 (= ${binary:Version}),
  libx11-dev,
- libgtk2.0-dev,
  libgtk-3-dev,
  libpango1.0-dev,
  ${misc:Depends},
@@ -119,7 +118,7 @@ Description: development library for SCIM platform
  SCIM can be used as a dynamically loaded library on a single machine, or as a
  server/client model through socket in a network environment.  As a component
  of the system, SCIM can work with existing IM framework such as XIM or IIIMF
- (in progress), as well as using client specific IM interface, such as GTK+
+ (in progress), as well as using client specific IM interface, such as GTK
  IM module.  SCIM provides an IM application, scim, which use various IM
  engines to provide input methods for many languages, either by native modules
  (such as scim-pinyin and scim-hangul) or interfaces to other IM libraries
@@ -139,21 +138,19 @@ Enhances:
  scim,
 Conflicts:
  scim-gtk2-immodule,
- scim-gtk-immodule,
 Provides:
  scim-gtk2-immodule,
- scim-gtk-immodule,
 Replaces:
  scim-gtk2-immodule,
-Description: GTK+ input method module, with SCIM as the input backend
+Description: GTK input method module, with SCIM as the input backend
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
- This package is the GTK+ native input method module for SCIM.  It provides
- a GTK+ IM module for versions 2 and 3 of GTK+, with SCIM as the input backend.
- This input method module should work within all GTK+ platforms, including
+ This package is the GTK native input method module for SCIM.  It provides
+ a GTK IM module for versions 2, 3, and 4 of GTK, with SCIM as the input backend.
+ This input method module should work within all GTK platforms, including
  gtk-x11, gtk-linuxfb and gtk-directfb.
  .
- The GTK+ IM module communicates with the SCIM backend through the IM agent
+ The GTK IM module communicates with the SCIM backend through the IM agent
  provided by the scim-im-agent package.
  .
  For more information about SCIM, please see the description of scim package.
