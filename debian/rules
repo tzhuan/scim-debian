@@ -7,8 +7,7 @@ export DEB_HOST_MULTIARCH ?= $(shell dpkg-architecture -qDEB_HOST_MULTIARCH)
 %:
 	dh $@
 
-override_dh_auto_clean:
-	dh_auto_clean
+execute_after_dh_auto_clean:
 	find . -name Makefile.in -delete
 	rm -rf libltdl m4
 
@@ -18,13 +17,11 @@ override_dh_autoreconf:
 override_dh_auto_configure:
 	dh_auto_configure -- --disable-qt3-immodule --disable-qt4-immodule
 
-override_dh_auto_build:
+execute_before_dh_auto_build:
 	$(MAKE) docs
 	rm -f docs/html/FreeSans.ttf
-	dh_auto_build
 
-override_dh_auto_install:
-	dh_auto_install
+execute_after_dh_auto_install:
 	# empty the dependency_libs field in .la files (bug 591628)
 	find debian/tmp/usr/lib/ -name *.la -exec sed -i "/dependency_libs/ s/'.*'/''/" {} \;
 
@@ -41,6 +38,3 @@ override_dh_makeshlibs:
 override_dh_shlibdeps:
 	dh_shlibdeps -l debian/libscim8v5/usr/lib -L libscim8v5 -- \
 		-xlibgtk2.0-0t64 -xlibgtk-3-0t64 -xlibgtk-4-1
-
-override_dh_missing:
-	dh_missing --fail-missing
