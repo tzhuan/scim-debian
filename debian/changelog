@@ -1,3 +1,10 @@
+scim (1.4.18+git20211204-0.5) unstable; urgency=medium
+
+  * Non-maintainer upload
+  * scim-gtk-immodule: Avoid direct dependency on gtk2, gtk3, or gtk4
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Mon, 02 Feb 2026 13:38:59 -0500
+
 scim (1.4.18+git20211204-0.4) unstable; urgency=medium
 
   * Team upload.
