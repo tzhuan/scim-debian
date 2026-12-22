@@ -8,159 +8,259 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/projects/scim\n"
-"POT-Creation-Date: 2014-11-20 00:09+0400\n"
+"POT-Creation-Date: 2026-12-22 22:47+0900\n"
 "PO-Revision-Date: 2015-02-11 16:45+0100\n"
 "Last-Translator: test2\n"
 "Language-Team: Dutch <kde-i18n-doc@kde.org>\n"
-"Language: nl\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 1.5\n"
 
-#: ../extras/gtk_immodule/gtkimcontextscim.cpp:1311
-#: ../extras/panel/scim_panel_gtk.cpp:2692
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1849
-msgid "Smart Common Input Method platform "
-msgstr "Smart Common Input Method platform"
-
-#: ../extras/gtk_immodule/gtkimcontextscim.cpp:1313
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1851
-msgid ""
-"\n"
-"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
-"\n"
-msgstr ""
-"\n"
-"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
-"\n"
-
-#: ../extras/gtk_immodule/gtkimcontextscim.cpp:1318
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1855
-msgid ""
-":\n"
-"\n"
-msgstr ""
-":\n"
-"\n"
-
-#: ../extras/gtk_immodule/gtkimcontextscim.cpp:1321
-#: ../extras/gtk_immodule/gtkimcontextscim.cpp:1324
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1858
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1861
-msgid ""
-"\n"
-"\n"
-msgstr ""
-"\n"
-"\n"
-
-#. Append an entry for forward mode.
-#: ../extras/gtk_immodule/gtkimcontextscim.cpp:1361
-#: ../extras/panel/scim_panel_gtk.cpp:3227
-#: ../modules/FrontEnd/scim_x11_frontend.cpp:1901 ../src/scim_imengine.cpp:638
-#: ../src/scim_panel_agent.cpp:217 ../src/scim_panel_agent.cpp:218
-#: ../src/scim_utility.cpp:703
-msgid "English/Keyboard"
-msgstr "英語/キーボード"
-
-#: ../extras/panel/scim_panel_gtk.cpp:1145
-msgid "SCIM Help"
-msgstr "SCIMヘルプ"
-
-#: ../extras/panel/scim_panel_gtk.cpp:1235
-#: ../extras/panel/scim_panel_gtk.cpp:1238
-msgid "Stick/unstick the input window and the toolbar."
-msgstr "入力ウィンドウ・ツールバーを固定する/固定しない"
-
-#: ../extras/panel/scim_panel_gtk.cpp:1245
-#: ../extras/panel/scim_panel_gtk.cpp:1248
-msgid "Show a brief help about SCIM and the current input method."
-msgstr "SCIMと現在の入力メソッドについて簡単なヘルプを表示します"
-
-#: ../extras/panel/scim_panel_gtk.cpp:1254
-#: ../extras/panel/scim_panel_gtk.cpp:1257
-msgid "Show command menu."
-msgstr "コマンドメニューを表示"
-
-#: ../extras/panel/scim_panel_gtk.cpp:2694
-msgid ""
-"\n"
-"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
-msgstr ""
-"\n"
-"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
-
-#. Reload Configuration.
-#: ../extras/panel/scim_panel_gtk.cpp:2777
-msgid "Reload Configuration"
-msgstr "設定をリロード"
-
-#. Stick
-#: ../extras/panel/scim_panel_gtk.cpp:2787
-msgid "Stick Windows"
-msgstr "ウィンドウを固定"
-
-#. Toolbar
-#: ../extras/panel/scim_panel_gtk.cpp:2796
-msgid "Hide Toolbar"
-msgstr "ツールバーを隠す"
-
-#. Help
-#: ../extras/panel/scim_panel_gtk.cpp:2805
-msgid "Help ..."
-msgstr "ヘルプ..."
-
-#. Clients exit.
-#: ../extras/panel/scim_panel_gtk.cpp:2823
-msgid "Exit"
-msgstr "終了"
-
-#.
-#. vi:ts=4:nowrap:expandtab
-#.
-#: ../extras/setup/scim-setup.desktop.in.h:1
+#: data/scim-virtual-keyboard.desktop.in:3 data/scim.desktop.in:3
+#: extras/setup/scim-setup.desktop.in:2
 msgid "SCIM Input Method"
 msgstr ""
 
-#: ../extras/setup/scim-setup.desktop.in.h:2
+#: data/scim-virtual-keyboard.desktop.in:4 data/scim.desktop.in:4
+#, fuzzy
+#| msgid "SCIM Input Method Setup"
+msgid "Input Method"
+msgstr "SCIM入力メソッドの設定"
+
+#: data/scim-virtual-keyboard.desktop.in:5
+#, fuzzy
+#| msgid "Smart Common Input Method platform "
+msgid "Smart Common Input Method, as the compositor's input method"
+msgstr "Smart Common Input Method platform"
+
+#: data/scim.desktop.in:5
+#, fuzzy
+#| msgid "Smart Common Input Method platform "
+msgid "Start the Smart Common Input Method platform"
+msgstr "Smart Common Input Method platform"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:471
+#: extras/immodule/qt/scimqtinputcontext.cpp:392
+#: extras/panel/scim_panel_gtk.cpp:2140
+#: modules/FrontEnd/scim_x11_frontend.cpp:2055
+msgid "Smart Common Input Method platform "
+msgstr "Smart Common Input Method platform"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:473
+#: extras/immodule/qt/scimqtinputcontext.cpp:394
+#: modules/FrontEnd/scim_x11_frontend.cpp:2057
+msgid ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
+"\n"
+msgstr ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
+"\n"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:478
+#: extras/immodule/qt/scimqtinputcontext.cpp:399
+#: modules/FrontEnd/scim_x11_frontend.cpp:2061
+msgid ""
+":\n"
+"\n"
+msgstr ""
+":\n"
+"\n"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:481
+#: extras/immodule/gtk/scimgtkimcommon.cpp:484
+#: extras/immodule/qt/scimqtinputcontext.cpp:400
+#: extras/immodule/qt/scimqtinputcontext.cpp:401
+#: modules/FrontEnd/scim_x11_frontend.cpp:2064
+#: modules/FrontEnd/scim_x11_frontend.cpp:2067
+msgid ""
+"\n"
+"\n"
+msgstr ""
+"\n"
+"\n"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:522
+#: extras/immodule/qt/scimqtinputcontext.cpp:435
+#: extras/panel/scim_panel_gtk.cpp:2756 extras/panel/scim_panel_gtk.cpp:3672
+#: modules/FrontEnd/scim_wayland_frontend.cpp:1114
+#: modules/FrontEnd/scim_x11_frontend.cpp:2187 src/scim_imengine.cpp:671
+#: src/scim_panel_agent.cpp:203 src/scim_panel_agent.cpp:204
+#: src/scim_utility.cpp:758
+msgid "English/Keyboard"
+msgstr "英語/キーボード"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:522
+#: extras/immodule/qt/scimqtinputcontext.cpp:437
+#: extras/panel/scim_panel_gtk.cpp:3672
+#: modules/FrontEnd/scim_wayland_frontend.cpp:1116
+#: modules/FrontEnd/scim_x11_frontend.cpp:2187 src/scim_compose_key.cpp:122
+#: src/scim_imengine.cpp:661 src/scim_panel_agent.cpp:203
+#: src/scim_panel_agent.cpp:204
+msgid "En"
+msgstr ""
+
+#: extras/panel/scim_panel_gtk.cpp:1096
+msgid "SCIM Help"
+msgstr "SCIMヘルプ"
+
+#: extras/panel/scim_panel_gtk.cpp:1111
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:242
+#: extras/setup/scim_setup_ui.cpp:456
+#: modules/SetupUI/scim_imengine_setup.cpp:1730
+#: utils/gtkutils/scimkeyselection.cpp:734
+msgid "_OK"
+msgstr ""
+
+#: extras/panel/scim_panel_gtk.cpp:1141
+msgid "Stick/unstick the input window and the toolbar."
+msgstr "入力ウィンドウ・ツールバーを固定する/固定しない"
+
+#: extras/panel/scim_panel_gtk.cpp:1145
+msgid "Show a brief help about SCIM and the current input method."
+msgstr "SCIMと現在の入力メソッドについて簡単なヘルプを表示します"
+
+#: extras/panel/scim_panel_gtk.cpp:1149
+msgid "Show command menu."
+msgstr "コマンドメニューを表示"
+
+#: extras/panel/scim_panel_gtk.cpp:2142
+msgid ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
+msgstr ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
+
+#: extras/panel/scim_panel_gtk.cpp:2196 extras/panel/scim_panel_gtk.cpp:2816
+msgid "Reload Configuration"
+msgstr "設定をリロード"
+
+#: extras/panel/scim_panel_gtk.cpp:2201
+msgid "Stick Windows"
+msgstr "ウィンドウを固定"
+
+#: extras/panel/scim_panel_gtk.cpp:2210
+msgid "Hide Toolbar"
+msgstr "ツールバーを隠す"
+
+#: extras/panel/scim_panel_gtk.cpp:2218 extras/panel/scim_panel_gtk.cpp:2822
+msgid "Help ..."
+msgstr "ヘルプ..."
+
+#: extras/panel/scim_panel_gtk.cpp:2224 extras/panel/scim_panel_gtk.cpp:2828
+msgid "Exit"
+msgstr "終了"
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:220
+msgid "SCIM Legacy Setup (GTK3)"
+msgstr ""
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:228
+msgid "No GTK3 legacy setup modules were found."
+msgstr ""
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:240
+#: extras/setup/scim_setup_ui.cpp:446
+msgid "_Apply"
+msgstr ""
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:241
+#: extras/setup/scim_setup_ui.cpp:453
+#: modules/SetupUI/scim_imengine_setup.cpp:1726
+#: utils/gtkutils/scimkeyselection.cpp:429
+#: utils/gtkutils/scimkeyselection.cpp:729
+msgid "_Cancel"
+msgstr ""
+
+#: extras/setup/scim-setup.desktop.in:3
 msgid "Configure the Smart Common Input Method platform"
 msgstr ""
 
-#: ../extras/setup/scim_setup_helper.cpp:49
+#: extras/setup/scim_setup_helper.cpp:50
 msgid "SCIM Setup"
 msgstr "SCIMを設定"
 
-#: ../extras/setup/scim_setup_helper.cpp:51
+#: extras/setup/scim_setup_helper.cpp:52
 msgid "Integrated Setup Utility based on GTK Widget library."
 msgstr "GTK Widget library に基づく統合設定ユーティリティ"
 
-#: ../extras/setup/scim_setup_ui.cpp:47
+#: extras/setup/scim_setup_ui.cpp:42
 msgid "SCIM"
 msgstr "SCIM"
 
-#: ../extras/setup/scim_setup_ui.cpp:48
+#: extras/setup/scim_setup_ui.cpp:43
 msgid "FrontEnd"
 msgstr "フロントエンド"
 
-#: ../extras/setup/scim_setup_ui.cpp:49
+#: extras/setup/scim_setup_ui.cpp:44
 msgid "IMEngine"
 msgstr "IMエンジン"
 
-#: ../extras/setup/scim_setup_ui.cpp:50
+#: extras/setup/scim_setup_ui.cpp:45
 msgid "Panel"
 msgstr "パネル"
 
-#: ../extras/setup/scim_setup_ui.cpp:51
+#: extras/setup/scim_setup_ui.cpp:46
 msgid "Extra"
 msgstr "その他"
 
-#: ../extras/setup/scim_setup_ui.cpp:230
+#: extras/setup/scim_setup_ui.cpp:261
+msgid "Legacy setup panels (GTK3)"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:263
+msgid ""
+"The following setup modules are built for GTK3 and cannot be shown inside "
+"this GTK4 window. Open them in a separate legacy settings window instead:"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:279
+msgid "_Open legacy settings..."
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:290
+msgid "Legacy"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:292
+msgid "Legacy settings (GTK3)"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:311
+msgid "Unsupported setup panels"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:313
+msgid ""
+"The following setup modules are built for a GUI toolkit that is no longer "
+"supported and cannot be shown. Rebuild them against GTK4 (or GTK3 for the "
+"legacy window) to use their settings:"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:334
+msgid "Unsupported"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:336
+msgid "Unsupported modules"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:363
 msgid "SCIM Input Method Setup"
 msgstr "SCIM入力メソッドの設定"
 
-#: ../extras/setup/scim_setup_ui.cpp:397
+#: extras/setup/scim_setup_ui.cpp:442
+#, fuzzy
+#| msgid "Never"
+msgid "_Revert"
+msgstr "しない"
+
+#: extras/setup/scim_setup_ui.cpp:483
 msgid ""
 " <span size=\"20000\">Smart Common Input Method platform</span> \n"
 "\n"
@@ -168,8 +268,8 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"<span size=\"12000\">Copyright 2002-2004, James Su &lt;suzhe@tsinghua.org."
-"cn&gt;</span>"
+"<span size=\"12000\">Copyright 2002-2004, James Su "
+"&lt;suzhe@tsinghua.org.cn&gt;</span>"
 msgstr ""
 " <span size=\"20000\">Smart Common Input Method platform</span> \n"
 "\n"
@@ -177,84 +277,154 @@ msgstr ""
 "\n"
 "\n"
 "\n"
-"<span size=\"12000\">Copyright 2002-2004, James Su &lt;suzhe@tsinghua.org."
-"cn&gt;</span>"
+"<span size=\"12000\">Copyright 2002-2004, James Su "
+"&lt;suzhe@tsinghua.org.cn&gt;</span>"
 
-#: ../extras/setup/scim_setup_ui.cpp:422
+#: extras/setup/scim_setup_ui.cpp:502
 #, c-format
 msgid "<span size=\"x-large\">The Setup for %s modules.</span>"
 msgstr "<span size=\"x-large\">%s モジュールの設定</span>"
 
-#: ../extras/setup/scim_setup_ui.cpp:698
-msgid ""
-"Not all configuration can be reloaded on the fly. Don't forget to restart "
-"SCIM in order to let all of the new configuration take effect."
+#: extras/setup/scim_setup_ui.cpp:757
+#, c-format
+msgid "Failed to launch the legacy settings helper: %s"
 msgstr ""
-"すぐに有効にならない設定項目があります。\n"
-"すべての変更を有効にするにはSCIMを再起動して下さい。"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:57
-msgid "Simplified-Traditional Chinese Conversion"
-msgstr "簡体-繁体中国語相互変換"
+#: extras/setup/scim_setup_ui.cpp:758
+#, fuzzy
+#| msgid "Unknown"
+msgid "unknown error"
+msgstr "不明"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:60
-msgid "Convert between Simplified Chinese and Traditional Chinese"
+#: modules/Filter/scim_hanconv_filter.cpp:55
+msgid "Han Script Variant Conversion"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:58
+#, fuzzy
+#| msgid "Convert between Simplified Chinese and Traditional Chinese"
+msgid ""
+"Convert between Simplified Chinese, Traditional Chinese and Japanese "
+"shinjitai"
 msgstr "簡体中国語と繁体中国語を相互変換する"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:71
-msgid "SC-TC"
-msgstr "簡体-繁体"
+#: modules/Filter/scim_hanconv_filter.cpp:78
+msgid "hanconv"
+msgstr "漢字変換"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:73
-#: ../modules/Filter/scim_sctc_filter.cpp:78
-msgid "Simplified-Traditional Chinese conversion"
-msgstr "簡体-繁体中国語相互変換"
+#: modules/Filter/scim_hanconv_filter.cpp:80
+msgid "Han script variant conversion"
+msgstr ""
 
-#: ../modules/Filter/scim_sctc_filter.cpp:76
+#: modules/Filter/scim_hanconv_filter.cpp:96
 msgid "No Conversion"
 msgstr "変換しない"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:81
+#: modules/Filter/scim_hanconv_filter.cpp:96
+msgid "off"
+msgstr "オフ"
+
+#: modules/Filter/scim_hanconv_filter.cpp:98
+msgid "Pass text through unchanged"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:100
 msgid "Simplified to Traditional"
 msgstr "簡体から繁体へ"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:83
+#: modules/Filter/scim_hanconv_filter.cpp:100
+msgid "SC→TC"
+msgstr "簡体→繁体"
+
+#: modules/Filter/scim_hanconv_filter.cpp:102
 msgid "Convert Simplified Chinese to Traditional Chinese"
 msgstr "簡体中国語を繁体中国語に変換する"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:86
+#: modules/Filter/scim_hanconv_filter.cpp:104
 msgid "Traditional to Simplified"
 msgstr "繁体から簡体へ"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:88
+#: modules/Filter/scim_hanconv_filter.cpp:104
+msgid "TC→SC"
+msgstr "繁体→簡体"
+
+#: modules/Filter/scim_hanconv_filter.cpp:106
 msgid "Convert Traditional Chinese to Simplified Chinese"
 msgstr "繁体中国語を簡体中国語に変換する"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:300
+#: modules/Filter/scim_hanconv_filter.cpp:108
+msgid "Traditional to Japanese"
+msgstr "正体字から新字体へ"
+
+#: modules/Filter/scim_hanconv_filter.cpp:108
+msgid "TC→JP"
+msgstr "正体→新字体"
+
+#: modules/Filter/scim_hanconv_filter.cpp:110
+#, fuzzy
+#| msgid "Convert Traditional Chinese to Simplified Chinese"
+msgid "Convert Traditional Chinese to Japanese shinjitai"
+msgstr "繁体中国語を簡体中国語に変換する"
+
+#: modules/Filter/scim_hanconv_filter.cpp:112
+msgid "Japanese to Traditional"
+msgstr "新字体から正体字へ"
+
+#: modules/Filter/scim_hanconv_filter.cpp:112
+msgid "JP→TC"
+msgstr "新字体→正体"
+
+#: modules/Filter/scim_hanconv_filter.cpp:114
+#, fuzzy
+#| msgid "Convert Simplified Chinese to Traditional Chinese"
+msgid "Convert Japanese shinjitai to Traditional Chinese"
+msgstr "簡体中国語を繁体中国語に変換する"
+
+#: modules/Filter/scim_hanconv_filter.cpp:116
+msgid "Simplified to Japanese"
+msgstr "簡体字から新字体へ"
+
+#: modules/Filter/scim_hanconv_filter.cpp:116
+msgid "SC→JP"
+msgstr "簡体→新字体"
+
+#: modules/Filter/scim_hanconv_filter.cpp:118
+#, fuzzy
+#| msgid "Convert Simplified Chinese to Traditional Chinese"
+msgid "Convert Simplified Chinese to Japanese shinjitai"
+msgstr "簡体中国語を繁体中国語に変換する"
+
+#: modules/Filter/scim_hanconv_filter.cpp:120
+msgid "Japanese to Simplified"
+msgstr "新字体から簡体字へ"
+
+#: modules/Filter/scim_hanconv_filter.cpp:120
+msgid "JP→SC"
+msgstr "新字体→簡体"
+
+#: modules/Filter/scim_hanconv_filter.cpp:122
+#, fuzzy
+#| msgid "Convert Traditional Chinese to Simplified Chinese"
+msgid "Convert Japanese shinjitai to Simplified Chinese"
+msgstr "繁体中国語を簡体中国語に変換する"
+
+#: modules/Filter/scim_hanconv_filter.cpp:410
 msgid "James Su <suzhe@tsinghua.org.cn>"
 msgstr "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
 
-#: ../modules/Filter/scim_sctc_filter.cpp:425
-#: ../modules/Filter/scim_sctc_filter.cpp:555
-#: ../modules/Filter/scim_sctc_filter.cpp:571
-msgid "SC->TC"
-msgstr "簡体->繁体"
+#: modules/IMEngine/scim_rawcode_imengine.cpp:111
+msgid "RAW"
+msgstr ""
 
-#: ../modules/Filter/scim_sctc_filter.cpp:431
-#: ../modules/Filter/scim_sctc_filter.cpp:559
-#: ../modules/Filter/scim_sctc_filter.cpp:575
-msgid "TC->SC"
-msgstr "繁体->簡体"
-
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:120
+#: modules/IMEngine/scim_rawcode_imengine.cpp:121
 msgid "RAW CODE"
 msgstr "RAW CODE"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:127
+#: modules/IMEngine/scim_rawcode_imengine.cpp:128
 msgid "(C) 2002-2006 James Su <suzhe@tsinghua.org.cn>"
 msgstr "(C) 2002-2006 James Su <suzhe@tsinghua.org.cn>"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:140
+#: modules/IMEngine/scim_rawcode_imengine.cpp:141
 msgid ""
 "Hot Keys:\n"
 "\n"
@@ -272,30 +442,250 @@ msgstr ""
 "  Esc:\n"
 "   入力メソッドをリセット\n"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:407
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:423
+#: modules/IMEngine/scim_rawcode_imengine.cpp:408
+#: modules/IMEngine/scim_rawcode_imengine.cpp:424
 msgid "The status of the current input method. Click to change it."
 msgstr "現在の入力モード。変更するにはここをクリックして下さい。"
 
-#: ../modules/IMEngine/scim_rawcode_imengine.cpp:409
+#: modules/IMEngine/scim_rawcode_imengine.cpp:410
 msgid "Unicode"
 msgstr "ユニコード"
 
-#: ../modules/IMEngine/scim_socket_imengine.cpp:386
-#: ../modules/IMEngine/scim_socket_imengine.cpp:416
-#: ../modules/IMEngine/scim_socket_imengine.cpp:501
-#: ../modules/IMEngine/scim_socket_imengine.cpp:531
-#: ../modules/IMEngine/scim_socket_imengine.cpp:561
-#: ../src/scim_keyboard_layout_data.h:4591
+#: modules/IMEngine/scim_socket_imengine.cpp:414
+#: modules/IMEngine/scim_socket_imengine.cpp:445
+#: modules/IMEngine/scim_socket_imengine.cpp:544
+#: modules/IMEngine/scim_socket_imengine.cpp:574
+#: modules/IMEngine/scim_socket_imengine.cpp:604
+#: src/scim_keyboard_layout_data.h:4591
 msgid "Unknown"
 msgstr "不明"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:82
-#: ../modules/SetupUI/scim_imengine_setup.cpp:88
+#: modules/SetupUI/scim_candidates_setup.cpp:99
+msgid "Appearance"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:104
+msgid "How the candidate window drawn at the cursor looks."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:404
+#, fuzzy
+#| msgid "_Font:"
+msgid "Fonts"
+msgstr "フォント(_F):"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:409
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:323
+msgid "_Font:"
+msgstr "フォント(_F):"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:410
+msgid "_Preedit font:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:424
+msgid "Colors"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:430
+msgid "Color _scheme:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:434
+msgid "Follow the desktop"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:434
+msgid "Light"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:434
+msgid "Dark"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:440
+msgid ""
+"Which built-in appearance the colors below fall back to. \"Follow the "
+"desktop\" works in GTK applications, which can report their theme; elsewhere "
+"it means light, so choose Dark explicitly for a dark candidate window."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:451
+msgid "_Background:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:452
+#, fuzzy
+#| msgid "Text"
+msgid "_Text:"
+msgstr "テキスト"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:453
+msgid "P_reedit text:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:454
+msgid "_Label:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:455
+#, fuzzy
+#| msgid "Selected _Keys:"
+msgid "Selected bac_kground:"
+msgstr "設定済のキー:"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:456
+#, fuzzy
+#| msgid "Selected _Keys:"
+msgid "Selected te_xt:"
+msgstr "設定済のキー:"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:457
+msgid "B_order:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:482
+msgid "Shape"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:488
+#, fuzzy
+#| msgid "Orientation"
+msgid "_Orientation:"
+msgstr "方向"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:492
+msgid "Default"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:492
+#: modules/SetupUI/scim_candidates_setup.cpp:546
+msgid "Horizontal"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:492
+#: modules/SetupUI/scim_candidates_setup.cpp:546
+msgid "Vertical"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:498
+msgid "Whether the candidates are listed side by side or one per line."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:507
+msgid "Border _width:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:508
+msgid "Corner ra_dius:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:509
+msgid "Pa_dding:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:510
+msgid "S_pacing:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:539
+msgid "KDE panel (kimpanel)"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:542
+#, fuzzy
+#| msgid "Orientation"
+msgid "Or_ientation:"
+msgstr "方向"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:546
+#, fuzzy
+#| msgid "Panel"
+msgid "Panel's own"
+msgstr "パネル"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:553
+msgid ""
+"How the candidates are arranged when KDE's panel draws them instead of SCIM. "
+"\"Panel's own\" leaves the choice to the panel, which has a setting of its "
+"own; anything else overrides it. The rest of this page does not apply to the "
+"KDE panel, which draws in its own style."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:579
+msgid "_Reset to defaults"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:585
+msgid ""
+"Discard every setting on this page, so the candidate window follows the "
+"built-in appearance again -- including any later change to it. Applies when "
+"you press Apply."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:601
+msgid "The font used for the candidate list and the auxiliary text."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:605
+msgid ""
+"The font used for the string being composed.  Leave as \"default\" to use "
+"the font above."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:609
+msgid ""
+"The candidate window's background.  Lower the opacity to see through it; "
+"that needs a compositor on X11."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:614
+#, fuzzy
+#| msgid "The contents of the string view"
+msgid "The color of the string being composed."
+msgstr "String viewウィジェットの内容"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:617
+msgid "The color of the number in front of each candidate."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:621
+msgid ""
+"Thickness of the line around the candidate window.  Zero draws no border."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:625
+msgid ""
+"How far the corners are rounded.  Zero draws a plain rectangle.  Rounded "
+"corners need a compositor on X11."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:630
+msgid "Space between the window's border and its contents."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:634
+msgid "Space between the preedit, the auxiliary text and the candidates."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:943
+#, fuzzy
+#| msgid "Select Interface Font"
+msgid "Select Preedit Font"
+msgstr "インターフェイスのフォントを選択"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:943
+#, fuzzy
+#| msgid "Select Interface Font"
+msgid "Select Candidate Font"
+msgstr "インターフェイスのフォントを選択"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:82
+#: modules/SetupUI/scim_imengine_setup.cpp:90
 msgid "Global Setup"
 msgstr "全体設定"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:87
+#: modules/SetupUI/scim_frontend_setup.cpp:87
 msgid ""
 "Setup the global options used by All FrontEnd modules, including X11 "
 "FrontEnd, GTK IMModule, QT IMModule etc."
@@ -303,18 +693,15 @@ msgstr ""
 "全てのフロントエンドモジュール(X11 FrontEnd/GTK-Immoduele/Qt-Immoduleを含む)"
 "で使用する全体オプションを設定"
 
-#. label
-#: ../modules/SetupUI/scim_frontend_setup.cpp:146
+#: modules/SetupUI/scim_frontend_setup.cpp:141
 msgid "_Trigger:"
 msgstr "開始/終了(_T):"
 
-#. title
-#: ../modules/SetupUI/scim_frontend_setup.cpp:148
+#: modules/SetupUI/scim_frontend_setup.cpp:143
 msgid "Select the trigger keys"
 msgstr "開始/終了キーの設定"
 
-#. tooltip
-#: ../modules/SetupUI/scim_frontend_setup.cpp:150
+#: modules/SetupUI/scim_frontend_setup.cpp:145
 msgid ""
 "The key events to turn on/off SCIM input method. Click on the button on the "
 "right to edit it."
@@ -322,18 +709,15 @@ msgstr ""
 "入力メソッドを開始/終了するキー。変更する\n"
 "場合は右のボタンをクリックして下さい。"
 
-#. label
-#: ../modules/SetupUI/scim_frontend_setup.cpp:163
+#: modules/SetupUI/scim_frontend_setup.cpp:158
 msgid "Turn _On:"
 msgstr "開始(_O):"
 
-#. title
-#: ../modules/SetupUI/scim_frontend_setup.cpp:165
+#: modules/SetupUI/scim_frontend_setup.cpp:160
 msgid "Select the Turn On keys"
 msgstr "開始キーの設定"
 
-#. tooltip
-#: ../modules/SetupUI/scim_frontend_setup.cpp:167
+#: modules/SetupUI/scim_frontend_setup.cpp:162
 msgid ""
 "The key events to turn on SCIM input method. Click on the button on the "
 "right to edit it."
@@ -341,18 +725,15 @@ msgstr ""
 "入力メソッドを開始するキー。変更する場合は\n"
 "右のボタンをクリックして下さい。"
 
-#. label
-#: ../modules/SetupUI/scim_frontend_setup.cpp:180
+#: modules/SetupUI/scim_frontend_setup.cpp:175
 msgid "Turn O_ff:"
 msgstr "終了(_F):"
 
-#. title
-#: ../modules/SetupUI/scim_frontend_setup.cpp:182
+#: modules/SetupUI/scim_frontend_setup.cpp:177
 msgid "Select the Turn Off keys"
 msgstr "終了キーの設定"
 
-#. tooltip
-#: ../modules/SetupUI/scim_frontend_setup.cpp:184
+#: modules/SetupUI/scim_frontend_setup.cpp:179
 msgid ""
 "The key events to turn off SCIM input method. Click on the button on the "
 "right to edit it."
@@ -360,18 +741,15 @@ msgstr ""
 "入力メソッドを終了するキー。変更する場合は\n"
 "右のボタンをクリックして下さい。"
 
-#. label
-#: ../modules/SetupUI/scim_frontend_setup.cpp:197
+#: modules/SetupUI/scim_frontend_setup.cpp:192
 msgid "_Next input method:"
 msgstr "次の入力メソッド(_N):"
 
-#. title
-#: ../modules/SetupUI/scim_frontend_setup.cpp:199
+#: modules/SetupUI/scim_frontend_setup.cpp:194
 msgid "Select the next input method keys"
 msgstr "次の入力メソッドキーの設定"
 
-#. tooltip
-#: ../modules/SetupUI/scim_frontend_setup.cpp:201
+#: modules/SetupUI/scim_frontend_setup.cpp:196
 msgid ""
 "The key events to switch to the next input method. Click on the button on "
 "the right to edit it."
@@ -379,18 +757,15 @@ msgstr ""
 "次の入力メソッドに切替えるキー。変更する場合は\n"
 "右のボタンをクリックして下さい。"
 
-#. label
-#: ../modules/SetupUI/scim_frontend_setup.cpp:216
+#: modules/SetupUI/scim_frontend_setup.cpp:211
 msgid "_Previous input method:"
 msgstr "前の入力メソッド(_P):"
 
-#. title
-#: ../modules/SetupUI/scim_frontend_setup.cpp:218
+#: modules/SetupUI/scim_frontend_setup.cpp:213
 msgid "Select the previous input method keys"
 msgstr "前の入力メソッドキーの設定"
 
-#. tooltip
-#: ../modules/SetupUI/scim_frontend_setup.cpp:220
+#: modules/SetupUI/scim_frontend_setup.cpp:215
 msgid ""
 "The key events to switch to the previous input method. Click on the button "
 "on the right to edit it."
@@ -398,18 +773,15 @@ msgstr ""
 "前の入力メソッドに切替えるキー。変更する場合は\n"
 "右のボタンをクリックして下さい。"
 
-#. label
-#: ../modules/SetupUI/scim_frontend_setup.cpp:235
+#: modules/SetupUI/scim_frontend_setup.cpp:229
 msgid "Show input method _menu:"
 msgstr "入力メソッドメニューを表示(_M):"
 
-#. title
-#: ../modules/SetupUI/scim_frontend_setup.cpp:237
+#: modules/SetupUI/scim_frontend_setup.cpp:231
 msgid "Select the show input method menu keys"
 msgstr "入力メソッドメニュー表示キーの設定"
 
-#. tooltip
-#: ../modules/SetupUI/scim_frontend_setup.cpp:239
+#: modules/SetupUI/scim_frontend_setup.cpp:233
 msgid ""
 "The key events to show the input method menu. Click on the button on the "
 "right to edit it."
@@ -417,16 +789,15 @@ msgstr ""
 "入力メソッドメニューを表示させるキー。変更する\n"
 "場合は右のボタンをクリックして下さい。"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:316
+#: modules/SetupUI/scim_frontend_setup.cpp:299
 msgid "Options"
 msgstr "オプション"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:339
+#: modules/SetupUI/scim_frontend_setup.cpp:317
 msgid "_Keyboard Layout:"
 msgstr "キーボード配列(_K):"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:369
-#: ../modules/SetupUI/scim_frontend_setup.cpp:373
+#: modules/SetupUI/scim_frontend_setup.cpp:337
 msgid ""
 "You should choose your currently used keyboard layout here so that input "
 "methods, who care about keyboard layout, could work correctly."
@@ -434,13 +805,11 @@ msgstr ""
 "キーボード配列を認識する入力メソッドが正しく動作するように、現在使用されてい"
 "るキーボード配列を選んでください。"
 
-#. On The Spot.
-#: ../modules/SetupUI/scim_frontend_setup.cpp:378
+#: modules/SetupUI/scim_frontend_setup.cpp:341
 msgid "_Embed Preedit String into client window"
 msgstr "未確定文字列を入力対象クライアントのウィンドウに表示(_E)"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:384
-#: ../modules/SetupUI/scim_frontend_setup.cpp:389
+#: modules/SetupUI/scim_frontend_setup.cpp:345
 msgid ""
 "If this option is checked, the preedit string will be displayed directly in "
 "the client input window, rather than in a independent float window."
@@ -448,13 +817,11 @@ msgstr ""
 "このオプションを有効にすると、未確定文字列は独立した入力ウィンドウにではなく"
 "入力対象クライアントに直接表示されます。"
 
-#. Shared input method.
-#: ../modules/SetupUI/scim_frontend_setup.cpp:399
+#: modules/SetupUI/scim_frontend_setup.cpp:354
 msgid "_Share the same input method among all applications"
 msgstr "全てのアプリケーションで同一入力メソッドを使用(_S)"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:405
-#: ../modules/SetupUI/scim_frontend_setup.cpp:410
+#: modules/SetupUI/scim_frontend_setup.cpp:358
 msgid ""
 "If this option is checked, then only one input method could be used by all "
 "applications at the same time.Otherwise different input method could be used "
@@ -464,208 +831,201 @@ msgstr ""
 "用できるようになります。アプリケーションごとに別々の入力メソッドを使用する場"
 "合はこのオプションを無効にして下さい。"
 
-#: ../modules/SetupUI/scim_frontend_setup.cpp:419
-#: ../modules/SetupUI/scim_imengine_setup.cpp:501
+#: modules/SetupUI/scim_frontend_setup.cpp:366
+#: modules/SetupUI/scim_imengine_setup.cpp:782
 msgid "Hotkeys"
 msgstr "ホットキー"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:93
+#: modules/SetupUI/scim_imengine_setup.cpp:95
 msgid ""
 "You can enable/disable input methods and set hotkeys for input methods here."
 msgstr "入力メソッドの有効/無効とホットキーの設定を行います。"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:306
+#: modules/SetupUI/scim_imengine_setup.cpp:490
 msgid "The installed input method services:"
 msgstr "インストールされている入力メソッド:"
 
-#. Create hotkey and filter button before factory list view, because
-#. factory_list_selection_changed_callback may access these two buttons.
-#: ../modules/SetupUI/scim_imengine_setup.cpp:321
+#: modules/SetupUI/scim_imengine_setup.cpp:503
 msgid "Edit _Hotkeys"
 msgstr "ホットキー(_H)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:331
-#: ../modules/SetupUI/scim_imengine_setup.cpp:334
+#: modules/SetupUI/scim_imengine_setup.cpp:511
 msgid "Edit Hotkeys associated with the selected input method."
 msgstr "この入力メソッドに切り替えるホットキーを編集"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:337
+#: modules/SetupUI/scim_imengine_setup.cpp:513
 msgid "Select _Filters"
 msgstr "フィルター(_F)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:347
-#: ../modules/SetupUI/scim_imengine_setup.cpp:350
+#: modules/SetupUI/scim_imengine_setup.cpp:521
 msgid "Select the Filters which will be attached to this input method."
 msgstr "この入力メソッドで使用するフィルターを選択"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:376
+#: modules/SetupUI/scim_imengine_setup.cpp:537
 msgid "_Expand"
 msgstr "開く(_E)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:386
-#: ../modules/SetupUI/scim_imengine_setup.cpp:389
+#: modules/SetupUI/scim_imengine_setup.cpp:545
 msgid "Expand all language categories."
 msgstr "全ての言語グループを展開する"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:392
+#: modules/SetupUI/scim_imengine_setup.cpp:547
 msgid "_Collapse"
 msgstr "閉じる(_C)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:402
-#: ../modules/SetupUI/scim_imengine_setup.cpp:405
+#: modules/SetupUI/scim_imengine_setup.cpp:555
 msgid "Collapse all language categories."
 msgstr "全ての言語グループを閉じる"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:408
+#: modules/SetupUI/scim_imengine_setup.cpp:557
 msgid "E_nable All"
 msgstr "全て有効(_N)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:418
-#: ../modules/SetupUI/scim_imengine_setup.cpp:421
+#: modules/SetupUI/scim_imengine_setup.cpp:565
 msgid "Enable all input methods."
 msgstr "全ての入力メソッドを有効にする"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:424
+#: modules/SetupUI/scim_imengine_setup.cpp:567
 msgid "_Disable All"
 msgstr "全て無効(_D)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:434
-#: ../modules/SetupUI/scim_imengine_setup.cpp:437
+#: modules/SetupUI/scim_imengine_setup.cpp:575
 msgid "Disable all input methods."
 msgstr "全ての入力メソッドを無効にする"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:462
-#: ../modules/SetupUI/scim_imengine_setup.cpp:589
+#: modules/SetupUI/scim_imengine_setup.cpp:776
+#: modules/SetupUI/scim_imengine_setup.cpp:922
 msgid "Name"
 msgstr "名称"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:480
-#: ../modules/SetupUI/scim_imengine_setup.cpp:570
+#: modules/SetupUI/scim_imengine_setup.cpp:779
+#: modules/SetupUI/scim_imengine_setup.cpp:910
 msgid "Enable"
 msgstr "有効にする"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:515
+#: modules/SetupUI/scim_imengine_setup.cpp:786
 msgid "Filters"
 msgstr "フィルター"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:608
+#: modules/SetupUI/scim_imengine_setup.cpp:927
 msgid "Languages"
 msgstr "言語"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:622
+#: modules/SetupUI/scim_imengine_setup.cpp:932
 msgid "Description"
 msgstr "説明"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1238
+#: modules/SetupUI/scim_imengine_setup.cpp:1383
 #, c-format
 msgid "Edit Hotkeys for %s"
 msgstr "%s のホットキーを編集"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1465
+#: modules/SetupUI/scim_imengine_setup.cpp:1650
 #, c-format
 msgid "Select Filters for %s"
 msgstr "%s のフィルターを編集"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1521
+#: modules/SetupUI/scim_imengine_setup.cpp:1678
 msgid "Move _Up"
 msgstr "上に移動(_U)"
 
-#: ../modules/SetupUI/scim_imengine_setup.cpp:1528
+#: modules/SetupUI/scim_imengine_setup.cpp:1686
 msgid "Move _Down"
 msgstr "下に移動(_D)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:95
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:94
 msgid "GTK"
 msgstr "GTK"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:100
-msgid "A panel daemon based on GTK+-2.x library."
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:99
+#, fuzzy
+#| msgid "A panel daemon based on GTK+-2.x library."
+msgid "A panel daemon based on the GTK library."
 msgstr "GTK+-2.xライブラリによるパネルデーモン"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:166
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:165
 msgid "Always"
 msgstr "常に"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:167
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:166
 msgid "On demand"
 msgstr "開始時に"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:168
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:167
 msgid "Never"
 msgstr "しない"
 
-#. Create the ToolBar setup block.
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:217
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:220
 msgid "ToolBar"
 msgstr "ツールバー"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:235
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:236
 msgid "_Show:"
 msgstr "表示(_S):"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:261
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:251
 msgid "Auto s_nap"
 msgstr "オートスナップ(_N)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:267
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:252
 msgid "Show _input method icon"
 msgstr "入力メソッドのアイコンを表示(_I)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:273
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:253
 msgid "Show inp_ut method name"
 msgstr "入力メソッドの名称を表示(_U)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:285
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:268
 msgid "Hide time_out:"
 msgstr "オートハイド(_O)："
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:298
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:280
 msgid "Show s_tick icon"
 msgstr "スティックアイコンを表示(_T)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:304
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:281
 msgid "Show m_enu icon"
 msgstr "メニューアイコンを表示(_E)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:310
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:282
 msgid "Show _help icon"
 msgstr "ヘルプアイコンを表示(_H)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:316
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:283
 msgid "Show _property label"
 msgstr "プロパティーラベルを表示(_P)"
 
-#. Create the Input Window setup block
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:327
-msgid "Input window"
-msgstr "入力ウィンドウ"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:336
-msgid "E_mbedded lookup table"
-msgstr "候補ウィンドウを埋め込む(_M)"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:340
-msgid "_Vertical lookup table"
-msgstr "候補ウィンドウを縦に表示(_V)"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:344
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:306
 msgid "Misc"
 msgstr "その他"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:353
-msgid "Show tra_y icon"
-msgstr "トレーアイコンを表示(_Y)"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:357
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:317
 msgid "Stick _windows"
 msgstr "ウィンドウを固定(_W)"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:365
-msgid "_Font:"
-msgstr "フォント(_F):"
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:333
+msgid "Panel colors"
+msgstr ""
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:436
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:504
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:352
+msgid "N_ormal background:"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:353
+msgid "No_rmal text:"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:354
+msgid "Se_lected background:"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:355
+#, fuzzy
+#| msgid "Selected _Keys:"
+msgid "Selec_ted text:"
+msgstr "設定済のキー:"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:419
 msgid ""
 "If option \"Always\" is selected, the toolbar will always be shown on the "
 "screen. If option \"On demand\" is selected, it will only be shown when SCIM "
@@ -675,16 +1035,14 @@ msgstr ""
 "時に\"を選ぶと、SCIMがアクティブな時だけ表示されます。\"しない\"を選ぶと、"
 "SCIMがアクティブな時もツールバーは表示されません。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:443
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:511
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:426
 msgid ""
 "If this option is checked, the toolbar will be snapped to the screen border."
 msgstr ""
 "このオプションを有効にするとツールバーが\n"
 "自動的にスクリーンの端に移動します。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:449
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:517
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:432
 msgid ""
 "The toolbar will be hidden out after this timeout is elapsed. This option is "
 "only valid when \"Always show\" is selected. Set to zero to disable this "
@@ -694,8 +1052,7 @@ msgstr ""
 "表示に\"常に\"が選択されている場合にのみ有効です。オートハイドを無効にするに"
 "は値をゼロにして下さい。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:456
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:524
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:439
 msgid ""
 "If this option is checked, the input method icon will be showed on the "
 "toolbar."
@@ -703,8 +1060,7 @@ msgstr ""
 "このオプションを有効にすると入力メソッドの\n"
 "アイコンがツールバーに表示されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:460
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:528
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:443
 msgid ""
 "If this option is checked, the input method name will be showed on the "
 "toolbar."
@@ -712,30 +1068,26 @@ msgstr ""
 "このオプションを有効にすると入力メソッドの\n"
 "名称がツールバーに表示されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:464
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:532
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:447
 msgid ""
 "If this option is checked, the stick icon will be showed on the toolbar."
 msgstr ""
 "このオプションを有効にするとスティックアイコンが\n"
 "ツールバーに表示されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:468
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:536
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:451
 msgid "If this option is checked, the menu icon will be showed on the toolbar."
 msgstr ""
 "このオプションを有効にするとメニューアイコンが\n"
 "ツールバーに表示されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:472
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:540
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:455
 msgid "If this option is checked, the help icon will be showed on the toolbar."
 msgstr ""
 "このオプションを有効にするとヘルプアイコンが\n"
 "ツールバーに表示されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:476
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:544
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:459
 msgid ""
 "If this option is checked, the text label of input method properties will be "
 "showed on the toolbar."
@@ -743,34 +1095,7 @@ msgstr ""
 "このオプションを有効にすると入力メソッドの\n"
 "プロパティーがツールバーにテキスト表示されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:480
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:548
-msgid ""
-"If this option is checked, the lookup table will be embedded into the input "
-"window."
-msgstr ""
-"このオプションを有効にすると候補ウィンドウが\n"
-"入力ウィンドウの中に表示されます。"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:485
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:553
-msgid ""
-"If this option is checked, the lookup table will be displayed vertically."
-msgstr ""
-"このオプションを有効にすると候補ウィンドウが\n"
-"縦に表示されます。"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:490
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:558
-msgid ""
-"If this option is checked, the tray icon will be showed on the desktop's "
-"taskbar."
-msgstr ""
-"このオプションを有効にするとトレーアイコンが\n"
-"タスクバーに表示されます。"
-
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:494
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:562
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:463
 msgid ""
 "If this option is checked, the toolbar, input and lookup table windows will "
 "be sticked to its original position."
@@ -778,603 +1103,600 @@ msgstr ""
 "このオプションを有効にするとツールバーと入力/候補ウィンドウが\n"
 "本来の表示位置に固定されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:500
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:568
-msgid "The font setting will be used in the input and lookup table windows."
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:469
+#, fuzzy
+#| msgid "The font setting will be used in the input and lookup table windows."
+msgid "The font used by the panel windows."
 msgstr "このフォント設定は入力/候補ウィンドウに適用されます。"
 
-#: ../modules/SetupUI/scim_panel_gtk_setup.cpp:889
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:801
 msgid "Select Interface Font"
 msgstr "インターフェイスのフォントを選択"
 
-#: ../src/scim_compose_key.cpp:128
+#: src/scim_compose_key.cpp:132
 msgid "English/European"
 msgstr "英語/ヨーロッパ言語"
 
-#. bail out: can't continue without the helper
-#: ../src/scim_helper_manager.cpp:134
+#: src/scim_helper_manager.cpp:135
 msgid "Failed to launch HelperManager: exiting..."
 msgstr ""
 
-#: ../src/scim_helper_manager.cpp:162 ../src/scim_helper_manager.cpp:178
-#: ../src/scim_helper_manager.cpp:184 ../src/scim_helper_manager.cpp:189
-#: ../src/scim_helper_manager.cpp:194
+#: src/scim_helper_manager.cpp:163 src/scim_helper_manager.cpp:187
+#: src/scim_helper_manager.cpp:193 src/scim_helper_manager.cpp:198
+#: src/scim_helper_manager.cpp:203
 msgid "Error launching HelperManager"
 msgstr ""
 
-#: ../src/scim_helper_manager.cpp:162 ../src/scim_helper_manager.cpp:178
-#: ../src/scim_socket.cpp:476 ../src/scim_socket.cpp:510
+#: src/scim_helper_manager.cpp:163 src/scim_helper_manager.cpp:187
+#: src/scim_socket.cpp:474 src/scim_socket.cpp:508
 msgid "failed"
 msgstr ""
 
-#: ../src/scim_helper_manager.cpp:184
+#: src/scim_helper_manager.cpp:193
 msgid "abnormal process termination"
 msgstr ""
 
-#: ../src/scim_helper_manager.cpp:190
+#: src/scim_helper_manager.cpp:199
 msgid "it exited with signal"
 msgstr ""
 
-#: ../src/scim_helper_manager.cpp:194
+#: src/scim_helper_manager.cpp:203
 msgid "unknown process launch error"
 msgstr ""
 
-#: ../src/scim_keyboard_layout_data.h:4592
+#: src/scim_keyboard_layout_data.h:4592
 msgid "English (US)"
 msgstr "英語(US)"
 
-#: ../src/scim_keyboard_layout_data.h:4593
+#: src/scim_keyboard_layout_data.h:4593
 msgid "Belgian"
 msgstr "ベルギー"
 
-#: ../src/scim_keyboard_layout_data.h:4594 ../src/scim_utility.cpp:744
+#: src/scim_keyboard_layout_data.h:4594 src/scim_utility.cpp:799
 msgid "Croatian"
 msgstr "クロアチア語"
 
-#: ../src/scim_keyboard_layout_data.h:4595 ../src/scim_utility.cpp:718
+#: src/scim_keyboard_layout_data.h:4595 src/scim_utility.cpp:773
 msgid "Czech"
 msgstr "チェコ語"
 
-#: ../src/scim_keyboard_layout_data.h:4596
+#: src/scim_keyboard_layout_data.h:4596
 msgid "Czech (qwerty)"
 msgstr "チェコ語(qwerty)"
 
-#: ../src/scim_keyboard_layout_data.h:4597 ../src/scim_utility.cpp:720
+#: src/scim_keyboard_layout_data.h:4597 src/scim_utility.cpp:775
 msgid "Danish"
 msgstr "デンマーク語"
 
-#: ../src/scim_keyboard_layout_data.h:4598 ../src/scim_utility.cpp:768
+#: src/scim_keyboard_layout_data.h:4598 src/scim_utility.cpp:823
 msgid "Dutch"
 msgstr "オランダ語"
 
-#: ../src/scim_keyboard_layout_data.h:4599
+#: src/scim_keyboard_layout_data.h:4599
 msgid "Dvorak"
 msgstr "Dvorak"
 
-#: ../src/scim_keyboard_layout_data.h:4600 ../src/scim_utility.cpp:734
+#: src/scim_keyboard_layout_data.h:4600 src/scim_utility.cpp:789
 msgid "Estonian"
 msgstr "エストニア語"
 
-#: ../src/scim_keyboard_layout_data.h:4601 ../src/scim_utility.cpp:737
+#: src/scim_keyboard_layout_data.h:4601 src/scim_utility.cpp:792
 msgid "Finnish"
 msgstr "フィンランド語"
 
-#: ../src/scim_keyboard_layout_data.h:4602 ../src/scim_utility.cpp:738
+#: src/scim_keyboard_layout_data.h:4602 src/scim_utility.cpp:793
 msgid "French"
 msgstr "フランス語"
 
-#: ../src/scim_keyboard_layout_data.h:4603
+#: src/scim_keyboard_layout_data.h:4603
 msgid "French (Canadian)"
 msgstr "フランス語(カナダ)"
 
-#: ../src/scim_keyboard_layout_data.h:4604
+#: src/scim_keyboard_layout_data.h:4604
 msgid "French (Switzerland)"
 msgstr "フランス語(スイス)"
 
-#: ../src/scim_keyboard_layout_data.h:4605 ../src/scim_utility.cpp:721
+#: src/scim_keyboard_layout_data.h:4605 src/scim_utility.cpp:776
 msgid "German"
 msgstr "ドイツ語"
 
-#: ../src/scim_keyboard_layout_data.h:4606
+#: src/scim_keyboard_layout_data.h:4606
 msgid "German (with deadkeys)"
 msgstr "ドイツ語(deadkeyあり)"
 
-#: ../src/scim_keyboard_layout_data.h:4607
+#: src/scim_keyboard_layout_data.h:4607
 msgid "German (Swiss)"
 msgstr "ドイツ語(スイス)"
 
-#: ../src/scim_keyboard_layout_data.h:4608 ../src/scim_utility.cpp:723
+#: src/scim_keyboard_layout_data.h:4608 src/scim_utility.cpp:778
 msgid "Greek"
 msgstr "ギリシャ語"
 
-#: ../src/scim_keyboard_layout_data.h:4609 ../src/scim_utility.cpp:745
+#: src/scim_keyboard_layout_data.h:4609 src/scim_utility.cpp:800
 msgid "Hungarian"
 msgstr "ハンガリー語"
 
-#: ../src/scim_keyboard_layout_data.h:4610 ../src/scim_utility.cpp:750
+#: src/scim_keyboard_layout_data.h:4610 src/scim_utility.cpp:805
 msgid "Italian"
 msgstr "イタリア語"
 
-#: ../src/scim_keyboard_layout_data.h:4611 ../src/scim_utility.cpp:752
+#: src/scim_keyboard_layout_data.h:4611 src/scim_utility.cpp:807
 msgid "Japanese"
 msgstr "日本語"
 
-#: ../src/scim_keyboard_layout_data.h:4612
+#: src/scim_keyboard_layout_data.h:4612
 msgid "Norwegian"
 msgstr "ノルウェー語"
 
-#: ../src/scim_keyboard_layout_data.h:4613 ../src/scim_utility.cpp:773
+#: src/scim_keyboard_layout_data.h:4613 src/scim_utility.cpp:828
 msgid "Polish"
 msgstr "ポーランド語"
 
-#: ../src/scim_keyboard_layout_data.h:4614 ../src/scim_utility.cpp:774
-#: ../src/scim_utility.cpp:776
+#: src/scim_keyboard_layout_data.h:4614 src/scim_utility.cpp:829
+#: src/scim_utility.cpp:831
 msgid "Portuguese"
 msgstr "ポルトガル語"
 
-#: ../src/scim_keyboard_layout_data.h:4615 ../src/scim_utility.cpp:775
+#: src/scim_keyboard_layout_data.h:4615 src/scim_utility.cpp:830
 msgid "Portuguese (Brazil)"
 msgstr "ポルトガル語(ブラジル)"
 
-#: ../src/scim_keyboard_layout_data.h:4616
+#: src/scim_keyboard_layout_data.h:4616
 msgid "Portuguese (Brazil US accents)"
 msgstr "ポルトガル語(ブラジルUSアクセント)"
 
-#: ../src/scim_keyboard_layout_data.h:4617 ../src/scim_utility.cpp:778
+#: src/scim_keyboard_layout_data.h:4617 src/scim_utility.cpp:833
 msgid "Russian"
 msgstr "ロシア語"
 
-#: ../src/scim_keyboard_layout_data.h:4618 ../src/scim_utility.cpp:782
+#: src/scim_keyboard_layout_data.h:4618 src/scim_utility.cpp:837
 msgid "Slovak"
 msgstr "スロバキア語"
 
-#: ../src/scim_keyboard_layout_data.h:4619
+#: src/scim_keyboard_layout_data.h:4619
 msgid "Slovak (qwerty)"
 msgstr "スロバキア語(qwerty)"
 
-#: ../src/scim_keyboard_layout_data.h:4620 ../src/scim_utility.cpp:783
+#: src/scim_keyboard_layout_data.h:4620 src/scim_utility.cpp:838
 msgid "Slovenian"
 msgstr "スロベニア語"
 
-#: ../src/scim_keyboard_layout_data.h:4621 ../src/scim_utility.cpp:731
-#: ../src/scim_utility.cpp:732
+#: src/scim_keyboard_layout_data.h:4621 src/scim_utility.cpp:786
+#: src/scim_utility.cpp:787
 msgid "Spanish"
 msgstr "スペイン語"
 
-#: ../src/scim_keyboard_layout_data.h:4622
+#: src/scim_keyboard_layout_data.h:4622
 msgid "Spanish (CP 850)"
 msgstr "スペイン語(CP 850)"
 
-#: ../src/scim_keyboard_layout_data.h:4623
+#: src/scim_keyboard_layout_data.h:4623
 msgid "Spanish (Latin America)"
 msgstr "スペイン語(ラテンアメリカ)"
 
-#: ../src/scim_keyboard_layout_data.h:4624 ../src/scim_utility.cpp:788
-#: ../src/scim_utility.cpp:790
+#: src/scim_keyboard_layout_data.h:4624 src/scim_utility.cpp:843
+#: src/scim_utility.cpp:845
 msgid "Swedish"
 msgstr "スウェーデン語"
 
-#: ../src/scim_keyboard_layout_data.h:4625 ../src/scim_utility.cpp:794
+#: src/scim_keyboard_layout_data.h:4625 src/scim_utility.cpp:849
 msgid "Turkish"
 msgstr "トルコ語"
 
-#: ../src/scim_keyboard_layout_data.h:4626
+#: src/scim_keyboard_layout_data.h:4626
 msgid "English (UK)"
 msgstr "英語(UK)"
 
-#: ../src/scim_keyboard_layout_data.h:4627 ../src/scim_utility.cpp:749
+#: src/scim_keyboard_layout_data.h:4627 src/scim_utility.cpp:804
 msgid "Icelandic"
 msgstr "アイスランド語"
 
-#: ../src/scim_keyboard_layout_data.h:4628 ../src/scim_utility.cpp:759
+#: src/scim_keyboard_layout_data.h:4628 src/scim_utility.cpp:814
 msgid "Lithuanian"
 msgstr "リトアニア語"
 
-#: ../src/scim_keyboard_layout_data.h:4629 ../src/scim_utility.cpp:796
+#: src/scim_keyboard_layout_data.h:4629 src/scim_utility.cpp:851
 msgid "Ukrainian"
 msgstr "ウクライナ語"
 
-#. NOTE another instance of the server is running: we can't just keep running like this
-#. if we attempt to bind anyway there may be more than one servers listening on this socket.
-#. In addition on FreeBSD bind will get EADDRINUSE, not clear why Linux doesn;t produce this same error.
-#: ../src/scim_socket.cpp:475 ../src/scim_socket.cpp:483
-#: ../src/scim_socket.cpp:491 ../src/scim_socket.cpp:509
+#: src/scim_socket.cpp:473 src/scim_socket.cpp:481 src/scim_socket.cpp:489
+#: src/scim_socket.cpp:507
 msgid "Creating socket"
 msgstr ""
 
-#: ../src/scim_socket.cpp:476
+#: src/scim_socket.cpp:474
 msgid "file exists and we were unable to delete it"
 msgstr ""
 
-#: ../src/scim_socket.cpp:476 ../src/scim_socket.cpp:510
+#: src/scim_socket.cpp:474 src/scim_socket.cpp:508
 msgid "syscall"
 msgstr ""
 
-#: ../src/scim_socket.cpp:478 ../src/scim_socket.cpp:484
-#: ../src/scim_socket.cpp:492
+#: src/scim_socket.cpp:476 src/scim_socket.cpp:482 src/scim_socket.cpp:490
 msgid "exiting"
 msgstr ""
 
-#: ../src/scim_socket.cpp:484
+#: src/scim_socket.cpp:482
 msgid "file exists and is not a socket"
 msgstr ""
 
-#: ../src/scim_socket.cpp:492
+#: src/scim_socket.cpp:490
 msgid "another instance of the server is already listening on this socket"
 msgstr ""
 
-#: ../src/scim_socket.cpp:510
+#: src/scim_socket.cpp:508
 msgid "unable to change the mode of this file"
 msgstr ""
 
-#: ../src/scim_socket.cpp:511
+#: src/scim_socket.cpp:509
 msgid "continuing"
 msgstr ""
 
-#: ../src/scim_socket.cpp:519 ../src/scim_socket.cpp:535
-#: ../src/scim_socket.cpp:589
+#: src/scim_socket.cpp:517 src/scim_socket.cpp:533 src/scim_socket.cpp:587
 msgid "Error creating socket"
 msgstr ""
 
-#: ../src/scim_socket.cpp:519 ../src/scim_socket.cpp:535
-#: ../src/scim_socket.cpp:589
+#: src/scim_socket.cpp:517 src/scim_socket.cpp:533 src/scim_socket.cpp:587
 msgid "syscall failed"
 msgstr ""
 
-#: ../src/scim_utility.cpp:704
+#: src/scim_utility.cpp:759
 msgid "Amharic"
 msgstr "アムハラ語"
 
-#: ../src/scim_utility.cpp:705
+#: src/scim_utility.cpp:760
 msgid "Arabic"
 msgstr "アラビア語"
 
-#: ../src/scim_utility.cpp:706
+#: src/scim_utility.cpp:761
 msgid "Arabic (Egypt)"
 msgstr "アラビア語(エジプト)"
 
-#: ../src/scim_utility.cpp:707
+#: src/scim_utility.cpp:762
 msgid "Arabic (Lebanon)"
 msgstr "アラビア語(レバノン)"
 
-#: ../src/scim_utility.cpp:708
+#: src/scim_utility.cpp:763
 msgid "Assamese"
 msgstr "アッサム語"
 
-#: ../src/scim_utility.cpp:709
+#: src/scim_utility.cpp:764
 msgid "Azerbaijani"
 msgstr "アゼルバイジャン語"
 
-#: ../src/scim_utility.cpp:710
+#: src/scim_utility.cpp:765
 msgid "Belarusian"
 msgstr "白ロシア語"
 
-#: ../src/scim_utility.cpp:711
+#: src/scim_utility.cpp:766
 msgid "Bulgarian"
 msgstr "ブルガリア語"
 
-#: ../src/scim_utility.cpp:712 ../src/scim_utility.cpp:713
+#: src/scim_utility.cpp:767 src/scim_utility.cpp:768
 msgid "Bengali"
 msgstr "ベンガル語"
 
-#: ../src/scim_utility.cpp:714
+#: src/scim_utility.cpp:769
 msgid "Bengali (India)"
 msgstr "ベンガル語(インド)"
 
-#: ../src/scim_utility.cpp:715
+#: src/scim_utility.cpp:770
 msgid "Tibetan"
 msgstr "チベット語"
 
-#: ../src/scim_utility.cpp:716
+#: src/scim_utility.cpp:771
 msgid "Bosnian"
 msgstr "ボスニア語"
 
-#: ../src/scim_utility.cpp:717
+#: src/scim_utility.cpp:772
 msgid "Catalan"
 msgstr "カタロニア語"
 
-#: ../src/scim_utility.cpp:719
+#: src/scim_utility.cpp:774
 msgid "Welsh"
 msgstr "ウェールズ語"
 
-#: ../src/scim_utility.cpp:722
+#: src/scim_utility.cpp:777
 msgid "Divehi"
 msgstr "ディベヒ語"
 
-#: ../src/scim_utility.cpp:724
+#: src/scim_utility.cpp:779
 msgid "English"
 msgstr "英語"
 
-#: ../src/scim_utility.cpp:725
+#: src/scim_utility.cpp:780
 msgid "English (Australian)"
 msgstr "英語(オーストラリア)"
 
-#: ../src/scim_utility.cpp:726
+#: src/scim_utility.cpp:781
 msgid "English (Canadian)"
 msgstr "英語(カナダ)"
 
-#: ../src/scim_utility.cpp:727
+#: src/scim_utility.cpp:782
 msgid "English (British)"
 msgstr "英語(イギリス)"
 
-#: ../src/scim_utility.cpp:728
+#: src/scim_utility.cpp:783
 msgid "English (Ireland)"
 msgstr "英語(アイルランド)"
 
-#: ../src/scim_utility.cpp:729
+#: src/scim_utility.cpp:784
 msgid "English (American)"
 msgstr "英語(アメリカ)"
 
-#: ../src/scim_utility.cpp:730
+#: src/scim_utility.cpp:785
 msgid "Esperanto"
 msgstr ""
 
-#: ../src/scim_utility.cpp:733
+#: src/scim_utility.cpp:788
 msgid "Spanish (Mexico)"
 msgstr "スペイン語(メキシコ)"
 
-#: ../src/scim_utility.cpp:735
+#: src/scim_utility.cpp:790
 msgid "Basque"
 msgstr "バスク語"
 
-#: ../src/scim_utility.cpp:736
+#: src/scim_utility.cpp:791
 msgid "Persian"
 msgstr "ペルシア語"
 
-#: ../src/scim_utility.cpp:739
+#: src/scim_utility.cpp:794
 msgid "Irish"
 msgstr "アイルランド語"
 
-#: ../src/scim_utility.cpp:740
+#: src/scim_utility.cpp:795
 msgid "Galician"
 msgstr "ガリシア語"
 
-#: ../src/scim_utility.cpp:741
+#: src/scim_utility.cpp:796
 msgid "Gujarati"
 msgstr "グジャラート語"
 
-#: ../src/scim_utility.cpp:742 ../src/scim_utility.cpp:751
+#: src/scim_utility.cpp:797 src/scim_utility.cpp:806
 msgid "Hebrew"
 msgstr "ヘブライ語"
 
-#: ../src/scim_utility.cpp:743
+#: src/scim_utility.cpp:798
 msgid "Hindi"
 msgstr "ヒンディー語"
 
-#: ../src/scim_utility.cpp:746
+#: src/scim_utility.cpp:801
 msgid "Armenian"
 msgstr "アルメニア語"
 
-#: ../src/scim_utility.cpp:747
+#: src/scim_utility.cpp:802
 msgid "Interlingua"
 msgstr "インターリングア"
 
-#: ../src/scim_utility.cpp:748
+#: src/scim_utility.cpp:803
 msgid "Indonesian"
 msgstr "インドネシア語"
 
-#: ../src/scim_utility.cpp:753
+#: src/scim_utility.cpp:808
 msgid "Georgian"
 msgstr "グルジア語"
 
-#: ../src/scim_utility.cpp:754
+#: src/scim_utility.cpp:809
 msgid "Kazakh"
 msgstr "カザフスタン語"
 
-#: ../src/scim_utility.cpp:755
+#: src/scim_utility.cpp:810
 msgid "Cambodian"
 msgstr "クメール語"
 
-#: ../src/scim_utility.cpp:756
+#: src/scim_utility.cpp:811
 msgid "Kannada"
 msgstr "カンナダ語"
 
-#: ../src/scim_utility.cpp:757
+#: src/scim_utility.cpp:812
 msgid "Korean"
 msgstr "ハングル"
 
-#: ../src/scim_utility.cpp:758
+#: src/scim_utility.cpp:813
 msgid "Laothian"
 msgstr "ラオス語"
 
-#: ../src/scim_utility.cpp:760
+#: src/scim_utility.cpp:815
 msgid "Latvian"
 msgstr "ラトヴィア語"
 
-#: ../src/scim_utility.cpp:761
+#: src/scim_utility.cpp:816
 msgid "Macedonian"
 msgstr "マケドニア語"
 
-#: ../src/scim_utility.cpp:762
+#: src/scim_utility.cpp:817
 msgid "Malayalam"
 msgstr "マラヤーラム語"
 
-#: ../src/scim_utility.cpp:763
+#: src/scim_utility.cpp:818
 msgid "Mongolian"
 msgstr "モンゴル語"
 
-#: ../src/scim_utility.cpp:764
+#: src/scim_utility.cpp:819
 msgid "Marathi"
 msgstr "マラーティー語"
 
-#: ../src/scim_utility.cpp:765
+#: src/scim_utility.cpp:820
 msgid "Malay"
 msgstr "マレー語"
 
-#: ../src/scim_utility.cpp:766
+#: src/scim_utility.cpp:821
 msgid "Burmese"
 msgstr "ビルマ語"
 
-#: ../src/scim_utility.cpp:767
+#: src/scim_utility.cpp:822
 msgid "Nepali"
 msgstr "ネパール語"
 
-#: ../src/scim_utility.cpp:769
+#: src/scim_utility.cpp:824
 msgid "Norwegian (nynorsk)"
 msgstr "ノルウェー語(ニューノルスク)"
 
-#: ../src/scim_utility.cpp:770
+#: src/scim_utility.cpp:825
 msgid "Norwegian (bokmal)"
 msgstr "ノルウェー語(ボックモール)"
 
-#: ../src/scim_utility.cpp:771
+#: src/scim_utility.cpp:826
 msgid "Oriya"
 msgstr "オリヤー語"
 
-#: ../src/scim_utility.cpp:772
+#: src/scim_utility.cpp:827
 msgid "Punjabi"
 msgstr "パンジャブ語"
 
-#: ../src/scim_utility.cpp:777
+#: src/scim_utility.cpp:832
 msgid "Romanian"
 msgstr "ルーマニア語"
 
-#: ../src/scim_utility.cpp:779 ../src/scim_utility.cpp:780
+#: src/scim_utility.cpp:834 src/scim_utility.cpp:835
 msgid "Sindhi"
 msgstr ""
 
-#: ../src/scim_utility.cpp:781
+#: src/scim_utility.cpp:836
 msgid "Sinhala"
 msgstr "シンハラ語"
 
-#: ../src/scim_utility.cpp:784
+#: src/scim_utility.cpp:839
 msgid "Albanian"
 msgstr "アルバニア語"
 
-#: ../src/scim_utility.cpp:785 ../src/scim_utility.cpp:786
-#: ../src/scim_utility.cpp:787
+#: src/scim_utility.cpp:840 src/scim_utility.cpp:841 src/scim_utility.cpp:842
 msgid "Serbian"
 msgstr "セルビア語"
 
-#: ../src/scim_utility.cpp:789
+#: src/scim_utility.cpp:844
 msgid "Swedish (Finland)"
 msgstr "スウェーデン語(フィンランド)"
 
-#: ../src/scim_utility.cpp:791
+#: src/scim_utility.cpp:846
 msgid "Tamil"
 msgstr "タミル語"
 
-#: ../src/scim_utility.cpp:792
+#: src/scim_utility.cpp:847
 msgid "Telugu"
 msgstr "テルグ語"
 
-#: ../src/scim_utility.cpp:793
+#: src/scim_utility.cpp:848
 msgid "Thai"
 msgstr "タイ語"
 
-#: ../src/scim_utility.cpp:795
+#: src/scim_utility.cpp:850
 msgid "Uighur"
 msgstr "ウィグル語"
 
-#: ../src/scim_utility.cpp:797
+#: src/scim_utility.cpp:852
 msgid "Urdu"
 msgstr "ウルドゥー語"
 
-#: ../src/scim_utility.cpp:798
+#: src/scim_utility.cpp:853
 msgid "Uzbek"
 msgstr "ウズベク語"
 
-#: ../src/scim_utility.cpp:799
+#: src/scim_utility.cpp:854
 msgid "Vietnamese"
 msgstr "ベトナム語"
 
-#: ../src/scim_utility.cpp:800
+#: src/scim_utility.cpp:855
 msgid "Walloon"
 msgstr "ワロン語"
 
-#: ../src/scim_utility.cpp:801 ../src/scim_utility.cpp:802
+#: src/scim_utility.cpp:856 src/scim_utility.cpp:857
 msgid "Yiddish"
 msgstr "イディッシュ語"
 
-#: ../src/scim_utility.cpp:803
+#: src/scim_utility.cpp:858
 msgid "Chinese"
 msgstr "中国語"
 
-#: ../src/scim_utility.cpp:804 ../src/scim_utility.cpp:806
+#: src/scim_utility.cpp:859 src/scim_utility.cpp:861
 msgid "Chinese (simplified)"
 msgstr "簡体中国語"
 
-#: ../src/scim_utility.cpp:805 ../src/scim_utility.cpp:807
+#: src/scim_utility.cpp:860 src/scim_utility.cpp:862
 msgid "Chinese (traditional)"
 msgstr "繁体中国語"
 
-#: ../src/scim_utility.cpp:889
+#: src/scim_utility.cpp:944
 msgid "Other"
 msgstr "その他"
 
-#: ../tests/scim_test_helper.cpp:49
+#: tests/scim_test_helper.cpp:49
 msgid "Test"
 msgstr ""
 
-#: ../tests/scim_test_helper.cpp:51
+#: tests/scim_test_helper.cpp:51
 msgid "A test helper."
 msgstr ""
 
-#: ../tests/scim_test_imengine.cpp:56
+#: tests/scim_test_imengine.cpp:56
 msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
 msgstr ""
 
-#: ../tests/scim_test_imengine.cpp:102
+#: tests/scim_test_imengine.cpp:102
 msgid "TEST"
 msgstr ""
 
-#: ../tests/scim_test_imengine.cpp:109
+#: tests/scim_test_imengine.cpp:109
 msgid "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
 msgstr ""
 
-#: ../utils/scimkeyselection.cpp:162
+#: utils/gtkutils/scimkeyselection.cpp:153
 msgid "Selected _Keys:"
 msgstr "設定済のキー:"
 
-#: ../utils/scimkeyselection.cpp:207
+#: utils/gtkutils/scimkeyselection.cpp:193
 msgid "Key Code:"
 msgstr "キーコード:"
 
-#: ../utils/scimkeyselection.cpp:229
+#: utils/gtkutils/scimkeyselection.cpp:207
 msgid "..."
 msgstr "..."
 
-#: ../utils/scimkeyselection.cpp:234
+#: utils/gtkutils/scimkeyselection.cpp:212
 msgid "Modifiers:"
 msgstr "モディファイア:"
 
-#: ../utils/scimkeyselection.cpp:251
+#: utils/gtkutils/scimkeyselection.cpp:222
 msgid "_Ctrl"
 msgstr "_Ctrl"
 
-#: ../utils/scimkeyselection.cpp:255
+#: utils/gtkutils/scimkeyselection.cpp:225
 msgid "A_lt"
 msgstr "A_lt"
 
-#: ../utils/scimkeyselection.cpp:259
+#: utils/gtkutils/scimkeyselection.cpp:228
 msgid "_Shift"
 msgstr "_Shift"
 
-#: ../utils/scimkeyselection.cpp:263
+#: utils/gtkutils/scimkeyselection.cpp:231
 msgid "_Release"
 msgstr "リリース(_R)"
 
-#: ../utils/scimkeyselection.cpp:277
+#: utils/gtkutils/scimkeyselection.cpp:239
 msgid "_Meta"
 msgstr "_Meta"
 
-#: ../utils/scimkeyselection.cpp:281
+#: utils/gtkutils/scimkeyselection.cpp:242
 msgid "S_uper"
 msgstr "S_uper"
 
-#: ../utils/scimkeyselection.cpp:285
+#: utils/gtkutils/scimkeyselection.cpp:245
 msgid "_Hyper"
 msgstr "_Hyper"
 
-#: ../utils/scimkeyselection.cpp:290
+#: utils/gtkutils/scimkeyselection.cpp:248
 msgid "Ca_psLock"
 msgstr ""
 
-#: ../utils/scimkeyselection.cpp:361
+#: utils/gtkutils/scimkeyselection.cpp:309
 msgid "Please enter a Key Code first."
 msgstr "キーコードを先に入力して下さい。"
 
-#: ../utils/scimkeyselection.cpp:415
+#: utils/gtkutils/scimkeyselection.cpp:411
+msgid "Grabbing a key."
+msgstr "キー選択"
+
+#: utils/gtkutils/scimkeyselection.cpp:425
 msgid ""
 "Press a key (or a key combination).\n"
 "This dialog will be closed when the key is released."
@@ -1382,107 +1704,121 @@ msgstr ""
 "キー（もしくは複数のキーの組合せ）を押して下さい。\n"
 "キーをリリースするとこのダイアログは閉じます。"
 
-#: ../utils/scimkeyselection.cpp:418
-msgid "Grabbing a key."
-msgstr "キー選択"
-
-#: ../utils/scimkeyselection.cpp:723
+#: utils/gtkutils/scimkeyselection.cpp:742
 msgid "Key Selection"
 msgstr "キー選択"
 
-#: ../utils/scimstringview.c:231
-msgid "Cursor Position"
-msgstr "カーソル位置"
+#~ msgid ""
+#~ "Not all configuration can be reloaded on the fly. Don't forget to restart "
+#~ "SCIM in order to let all of the new configuration take effect."
+#~ msgstr ""
+#~ "すぐに有効にならない設定項目があります。\n"
+#~ "すべての変更を有効にするにはSCIMを再起動して下さい。"
 
-#: ../utils/scimstringview.c:232
-msgid "The current position of the insertion cursor in chars."
-msgstr "現在のカーソル位置"
+#~ msgid "Simplified-Traditional Chinese Conversion"
+#~ msgstr "簡体-繁体中国語相互変換"
 
-#: ../utils/scimstringview.c:241
-msgid "Maximum length"
-msgstr "最大の長さ"
+#~ msgid "SC-TC"
+#~ msgstr "簡体-繁体"
 
-#: ../utils/scimstringview.c:242
-msgid "Maximum number of characters for this string view. Zero if no maximum."
-msgstr "String viewウィジェットの最大表示文字数。無制限の場合は0を指定して下さい。"
+#~ msgid "Simplified-Traditional Chinese conversion"
+#~ msgstr "簡体-繁体中国語相互変換"
 
-#: ../utils/scimstringview.c:251
-msgid "Maximum width"
-msgstr "最大幅"
+#~ msgid "Input window"
+#~ msgstr "入力ウィンドウ"
 
-#: ../utils/scimstringview.c:252
-msgid "Maximum width of this string view."
-msgstr "String viewウィジェットの最大表示幅"
+#~ msgid "E_mbedded lookup table"
+#~ msgstr "候補ウィンドウを埋め込む(_M)"
 
-#: ../utils/scimstringview.c:261
-msgid "Has Frame"
-msgstr "フレーム有りかどうか"
+#~ msgid "_Vertical lookup table"
+#~ msgstr "候補ウィンドウを縦に表示(_V)"
 
-#: ../utils/scimstringview.c:262
-msgid "FALSE removes outside bevel from string view."
-msgstr "FALSEを指定した場合、文字表示ウィジェットの縁取りを描画しません。"
+#~ msgid "Show tra_y icon"
+#~ msgstr "トレーアイコンを表示(_Y)"
 
-#: ../utils/scimstringview.c:269
-msgid "Draw cursor"
-msgstr "カーソルを描画する"
+#~ msgid ""
+#~ "If this option is checked, the lookup table will be embedded into the "
+#~ "input window."
+#~ msgstr ""
+#~ "このオプションを有効にすると候補ウィンドウが\n"
+#~ "入力ウィンドウの中に表示されます。"
 
-#: ../utils/scimstringview.c:270
-msgid "TRUE draw blinking cursor."
-msgstr "TRUEを指定した場合、カーソルを点滅させます。"
+#~ msgid ""
+#~ "If this option is checked, the lookup table will be displayed vertically."
+#~ msgstr ""
+#~ "このオプションを有効にすると候補ウィンドウが\n"
+#~ "縦に表示されます。"
 
-#: ../utils/scimstringview.c:277
-msgid "Auto move cursor"
-msgstr "カーソルの自動移動"
+#~ msgid ""
+#~ "If this option is checked, the tray icon will be showed on the desktop's "
+#~ "taskbar."
+#~ msgstr ""
+#~ "このオプションを有効にするとトレーアイコンが\n"
+#~ "タスクバーに表示されます。"
 
-#: ../utils/scimstringview.c:278
-msgid "TRUE auto move cursor position when mouse clicking."
-msgstr "TRUEを指定した場合、マウスクリックされた位置にカーソルが移動します。"
+#~ msgid "Cursor Position"
+#~ msgstr "カーソル位置"
 
-#: ../utils/scimstringview.c:285
-msgid "Forward button press event"
-msgstr "マウスボタンのイベントを送る"
+#~ msgid "The current position of the insertion cursor in chars."
+#~ msgstr "現在のカーソル位置"
 
-#: ../utils/scimstringview.c:286
-msgid "TRUE forward button press event to user program."
-msgstr "TRUEの場合はマウスボタンのイベントをユーザプログラムに送ります。"
+#~ msgid "Maximum length"
+#~ msgstr "最大の長さ"
 
-#: ../utils/scimstringview.c:293
-msgid "Auto resize the widget to fit the string"
-msgstr "文字列に合わせてウィジェットのサイズを自動調整"
+#~ msgid ""
+#~ "Maximum number of characters for this string view. Zero if no maximum."
+#~ msgstr ""
+#~ "String viewウィジェットの最大表示文字数。無制限の場合は0を指定して下さい。"
 
-#: ../utils/scimstringview.c:294
-msgid "TRUE Auto resize on."
-msgstr "TRUEを指定した、場合はウィジェットサイズを自動的に調整します。"
+#~ msgid "Maximum width"
+#~ msgstr "最大幅"
 
-#: ../utils/scimstringview.c:301
-msgid "Width in chars"
-msgstr "文字の幅"
+#~ msgid "Maximum width of this string view."
+#~ msgstr "String viewウィジェットの最大表示幅"
 
-#: ../utils/scimstringview.c:302
-msgid "Number of characters to leave space for in the string view."
-msgstr "String viewウィジェットに表示する文字数"
+#~ msgid "Has Frame"
+#~ msgstr "フレーム有りかどうか"
 
-#: ../utils/scimstringview.c:311
-msgid "Scroll offset"
-msgstr "スクロールオフセット"
+#~ msgid "FALSE removes outside bevel from string view."
+#~ msgstr "FALSEを指定した場合、文字表示ウィジェットの縁取りを描画しません。"
 
-#: ../utils/scimstringview.c:312
-msgid "Number of pixels of the string view scrolled off the screen to the left"
-msgstr "String viewウィジェットが画面左端に畳み込まれた際の表示ピクセル数"
+#~ msgid "Draw cursor"
+#~ msgstr "カーソルを描画する"
 
-#: ../utils/scimstringview.c:321
-msgid "Text"
-msgstr "テキスト"
+#~ msgid "TRUE draw blinking cursor."
+#~ msgstr "TRUEを指定した場合、カーソルを点滅させます。"
 
-#: ../utils/scimstringview.c:322
-msgid "The contents of the string view"
-msgstr "String viewウィジェットの内容"
+#~ msgid "Auto move cursor"
+#~ msgstr "カーソルの自動移動"
 
-#: ../utils/scimtrayicon.c:108
-msgid "Orientation"
-msgstr "方向"
+#~ msgid "TRUE auto move cursor position when mouse clicking."
+#~ msgstr ""
+#~ "TRUEを指定した場合、マウスクリックされた位置にカーソルが移動します。"
 
-#: ../utils/scimtrayicon.c:109
-msgid "The orientation of the tray."
-msgstr "トレイの方向"
+#~ msgid "Forward button press event"
+#~ msgstr "マウスボタンのイベントを送る"
 
+#~ msgid "TRUE forward button press event to user program."
+#~ msgstr "TRUEの場合はマウスボタンのイベントをユーザプログラムに送ります。"
+
+#~ msgid "Auto resize the widget to fit the string"
+#~ msgstr "文字列に合わせてウィジェットのサイズを自動調整"
+
+#~ msgid "TRUE Auto resize on."
+#~ msgstr "TRUEを指定した、場合はウィジェットサイズを自動的に調整します。"
+
+#~ msgid "Width in chars"
+#~ msgstr "文字の幅"
+
+#~ msgid "Number of characters to leave space for in the string view."
+#~ msgstr "String viewウィジェットに表示する文字数"
+
+#~ msgid "Scroll offset"
+#~ msgstr "スクロールオフセット"
+
+#~ msgid ""
+#~ "Number of pixels of the string view scrolled off the screen to the left"
+#~ msgstr "String viewウィジェットが画面左端に畳み込まれた際の表示ピクセル数"
+
+#~ msgid "The orientation of the tray."
+#~ msgstr "トレイの方向"
