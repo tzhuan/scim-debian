@@ -1,3 +1,19 @@
+scim (1.5.0-1) unstable; urgency=medium
+
+  scim-im-agent and scim-bridge are gone: the GTK IM module, and the new Qt
+  ones in scim-qt5-immodule and scim-qt6-immodule, talk to SCIM directly.
+
+  SCIM now has Wayland and IBus front ends.  On GNOME, add SCIM's engines
+  under Settings -> Keyboard -> Input Sources; see README.GTK.
+
+  The per-user configuration now lives in ~/.config/scim.  An existing
+  ~/.scim keeps being used until ~/.config/scim exists.
+
+  All SCIM engine packages must be upgraded together with scim, since
+  engines built for scim 1.4 are not loaded by 1.5.
+
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Tue, 22 Dec 2026 23:30:00 +0900
+
 scim (1.4.7-2) unstable; urgency=low
 
   Since 1.4.5, upstream has changed the default setting (in /etc/scim/config)

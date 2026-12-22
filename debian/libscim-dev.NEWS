@@ -1,3 +1,14 @@
+scim (1.5.0-1) unstable; urgency=medium
+
+  scim 1.5.0 breaks the libscim ABI.  The library is now libscim-1.0.so.11
+  (package libscim-1.0-11), and $(moduledir) in scim.pc is now
+  /usr/lib/<triplet>/scim-1.0/1.5.0.  Every SCIM module package must be
+  rebuilt against this libscim-dev; modules built for 1.4 are not loaded.
+
+  The headers now require C++17.
+
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Tue, 22 Dec 2026 23:30:00 +0900
+
 scim (1.4.6-1) unstable; urgency=low
 
   Since version 1.4.5, scim has changed the $(moduledir) variable in the

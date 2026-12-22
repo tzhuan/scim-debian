@@ -1,3 +1,37 @@
+scim (1.5.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+    - Wayland and IBus front ends, in-process candidate window, GTK4 panel
+      and setup, hanconv filter replacing sctc.
+    - The GTK IM modules no longer assume X11 (Closes: #1042759).
+    - scim-bridge and its GTK key snooper, which crashed GIMP, are gone
+      (Closes: #674827, #942305).
+    - The panel is GTK 4, so GTK 3 theme engines no longer crash it
+      (Closes: #770884).
+    - The last engine and on/off state go to a separate state file, so
+      exiting no longer rewrites the config file and cannot truncate it
+      (Closes: #896947).
+    - The IM agent and the blocking panel connection behind the reported
+      failures to activate, slowdowns and hangs are gone; please reopen if
+      1.5.0 still shows them (Closes: #873774, #931523, #943372, #1112091).
+  * Rename libscim8v5 to libscim-1.0-11 for the new soname.
+  * Drop scim-im-agent: upstream removed scim-bridge.
+  * Add scim-qt5-immodule and scim-qt6-immodule with native Qt input
+    context plugins (Closes: #851827, #1126163).
+  * Generate the IBus component manifest from the installed engines, and
+    regenerate it with a dpkg trigger.
+  * Keep GTK out of the GTK IM module's dependencies only, so scim still
+    depends on the GTK 4 its panel and setup use.
+  * Drop 01_scim_config.patch: the keys it set are gone upstream.
+  * Use the upstream man pages.
+  * Stop shipping libtool .la files.
+  * Look for components under the multiarch path in the reportbug script
+    (Closes: #1112089).
+  * Update Build-Depends, d/copyright, README.GTK and NEWS.
+  * Acknowledge the NMUs.
+
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Tue, 22 Dec 2026 23:30:00 +0900
+
 scim (1.4.18+git20211204-0.5) unstable; urgency=medium
 
   * Non-maintainer upload

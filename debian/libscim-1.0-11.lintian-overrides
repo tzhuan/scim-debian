@@ -1,0 +1,3 @@
+# Private libraries for scim's own modules: no headers or pkg-config file are
+# installed for them, so there is nothing to link against.
+lacks-unversioned-link-to-shared-library example: usr/lib/*/libscim-candidates* [*]

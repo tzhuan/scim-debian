@@ -14,3 +14,4 @@ intltool-*.in
 ltmain.sh
 missing
 mkinstalldirs
+debian/scim.triggers

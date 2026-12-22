@@ -1,5 +1,4 @@
-usr/lib/*/gtk-*/*/immodules/*.a
-usr/lib/*/gtk-*/*/immodules/*.la
-usr/lib/*/scim-1.0/*/*/*.a
-usr/lib/*/scim-1.0/*/*/*.la
-usr/share/control-center-2.0/capplets/scim-setup.desktop
+# libtool archives: engines link through pkg-config, modules are dlopen-ed
+usr/lib/*/*.la
+# private libraries: no headers or pkg-config file
+usr/lib/*/libscim-candidates*-1.0.so
