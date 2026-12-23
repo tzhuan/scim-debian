@@ -1,4 +1,4 @@
-scim (1.5.0-1) UNRELEASED; urgency=medium
+scim (1.5.1-1) UNRELEASED; urgency=medium
 
   * New upstream release.
     - Wayland and IBus front ends, in-process candidate window, GTK4 panel
@@ -13,7 +13,7 @@ scim (1.5.0-1) UNRELEASED; urgency=medium
       (Closes: #896947).
     - The IM agent and the blocking panel connection behind the reported
       failures to activate, slowdowns and hangs are gone; please reopen if
-      1.5.0 still shows them (Closes: #873774, #931523, #943372, #1112091).
+      1.5.1 still shows them (Closes: #873774, #931523, #943372, #1112091).
   * Rename libscim8v5 to libscim-1.0-11 for the new soname.
   * Drop scim-im-agent: upstream removed scim-bridge.
   * Add scim-qt5-immodule and scim-qt6-immodule with native Qt input
@@ -23,14 +23,17 @@ scim (1.5.0-1) UNRELEASED; urgency=medium
   * Keep GTK out of the GTK IM module's dependencies only, so scim still
     depends on the GTK 4 its panel and setup use.
   * Drop 01_scim_config.patch: the keys it set are gone upstream.
+  * Drop the GCC 15 patch: fixed upstream.
   * Use the upstream man pages.
-  * Stop shipping libtool .la files.
+  * Upstream no longer installs libtool .la files, and installs the
+    candidates libraries privately; ship them in libscim-1.0-11, on which
+    scim and the IM modules now depend with the same version.
   * Look for components under the multiarch path in the reportbug script
     (Closes: #1112089).
   * Update Build-Depends, d/copyright, README.GTK and NEWS.
   * Acknowledge the NMUs.
 
- -- Tz-Huan Huang <tzhuan@gmail.com>  Tue, 22 Dec 2026 23:30:00 +0900
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Thu, 24 Dec 2026 00:18:19 +0900
 
 scim (1.4.18+git20211204-0.5) unstable; urgency=medium
 

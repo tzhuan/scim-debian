@@ -1,4 +1,0 @@
-# libtool archives: engines link through pkg-config, modules are dlopen-ed
-usr/lib/*/*.la
-# private libraries: no headers or pkg-config file
-usr/lib/*/libscim-candidates*-1.0.so

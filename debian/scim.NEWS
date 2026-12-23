@@ -1,4 +1,4 @@
-scim (1.5.0-1) unstable; urgency=medium
+scim (1.5.1-1) unstable; urgency=medium
 
   scim-im-agent and scim-bridge are gone: the GTK IM module, and the new Qt
   ones in scim-qt5-immodule and scim-qt6-immodule, talk to SCIM directly.

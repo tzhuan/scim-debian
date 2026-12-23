@@ -1,4 +1,4 @@
-scim (1.5.0-1) unstable; urgency=medium
+scim (1.5.1-1) unstable; urgency=medium
 
   scim 1.5.0 breaks the libscim ABI.  The library is now libscim-1.0.so.11
   (package libscim-1.0-11), and $(moduledir) in scim.pc is now

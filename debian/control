@@ -40,6 +40,7 @@ Package: scim
 Architecture: any
 Multi-Arch: foreign
 Depends:
+ libscim-1.0-11 (= ${binary:Version}),
  ${shlibs:Depends},
  ${misc:Depends},
 Recommends:
@@ -143,6 +144,7 @@ Architecture: any
 Multi-Arch: same
 Depends:
  scim (= ${binary:Version}),
+ libscim-1.0-11 (= ${binary:Version}),
  ${shlibs:Depends},
  ${misc:Depends},
 Enhances:
@@ -167,6 +169,7 @@ Architecture: any
 Multi-Arch: same
 Depends:
  scim (= ${binary:Version}),
+ libscim-1.0-11 (= ${binary:Version}),
  ${shlibs:Depends},
  ${misc:Depends},
 Enhances:
@@ -184,6 +187,7 @@ Architecture: any
 Multi-Arch: same
 Depends:
  scim (= ${binary:Version}),
+ libscim-1.0-11 (= ${binary:Version}),
  ${shlibs:Depends},
  ${misc:Depends},
 Enhances:

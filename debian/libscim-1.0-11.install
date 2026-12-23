@@ -1,1 +1,3 @@
 usr/lib/*/libscim-*[!ao]
+# private, used by scim's frontends and the IM modules of this source
+usr/lib/*/scim-1.0/libscim-candidates*.so
