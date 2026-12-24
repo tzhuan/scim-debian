@@ -1,0 +1,1842 @@
+# Georgian translation for scim.
+# Copyright (C) 2026 scim's authors.
+# This file is distributed under the same license as the scim package.
+# Ekaterine Papava <papava.e@gtu.ge>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: scim\n"
+"Report-Msgid-Bugs-To: http://sourceforge.net/projects/scim\n"
+"POT-Creation-Date: 2026-12-25 01:16+0900\n"
+"PO-Revision-Date: 2026-03-22 14:05+0100\n"
+"Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
+"Language-Team: Georgian <(nothing)>\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#: data/scim-virtual-keyboard.desktop.in:3 data/scim.desktop.in:3
+#: extras/setup/scim-setup.desktop.in:2
+msgid "SCIM Input Method"
+msgstr "შეყვანის მეთოდი SCIM"
+
+#: data/scim-virtual-keyboard.desktop.in:4 data/scim.desktop.in:4
+#, fuzzy
+#| msgid "SCIM Input Method"
+msgid "Input Method"
+msgstr "შეყვანის მეთოდი SCIM"
+
+#: data/scim-virtual-keyboard.desktop.in:5
+#, fuzzy
+#| msgid "Smart Common Input Method platform "
+msgid "Smart Common Input Method, as the compositor's input method"
+msgstr "ჭვიანი საერთო შეყვანის მეთოდის პლატფორმა "
+
+#: data/scim.desktop.in:5
+#, fuzzy
+#| msgid "Configure the Smart Common Input Method platform"
+msgid "Start the Smart Common Input Method platform"
+msgstr "ჭვიანი საერთო შეყვანის მეთოდის პლატფორმის მორგება"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:471
+#: extras/immodule/qt/scimqtinputcontext.cpp:392
+#: extras/panel/scim_panel_gtk.cpp:2140
+#: modules/FrontEnd/scim_x11_frontend.cpp:2055
+msgid "Smart Common Input Method platform "
+msgstr "ჭვიანი საერთო შეყვანის მეთოდის პლატფორმა "
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:473
+#: extras/immodule/qt/scimqtinputcontext.cpp:394
+#: modules/FrontEnd/scim_x11_frontend.cpp:2057
+msgid ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
+"\n"
+msgstr ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>\n"
+"\n"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:478
+#: extras/immodule/qt/scimqtinputcontext.cpp:399
+#: modules/FrontEnd/scim_x11_frontend.cpp:2061
+msgid ""
+":\n"
+"\n"
+msgstr ""
+":\n"
+"\n"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:481
+#: extras/immodule/gtk/scimgtkimcommon.cpp:484
+#: extras/immodule/qt/scimqtinputcontext.cpp:400
+#: extras/immodule/qt/scimqtinputcontext.cpp:401
+#: modules/FrontEnd/scim_x11_frontend.cpp:2064
+#: modules/FrontEnd/scim_x11_frontend.cpp:2067
+msgid ""
+"\n"
+"\n"
+msgstr ""
+"\n"
+"\n"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:522
+#: extras/immodule/qt/scimqtinputcontext.cpp:435
+#: extras/panel/scim_panel_gtk.cpp:2756 extras/panel/scim_panel_gtk.cpp:3672
+#: modules/FrontEnd/scim_wayland_frontend.cpp:1114
+#: modules/FrontEnd/scim_x11_frontend.cpp:2187 src/scim_imengine.cpp:671
+#: src/scim_panel_agent.cpp:203 src/scim_panel_agent.cpp:204
+#: src/scim_utility.cpp:758
+msgid "English/Keyboard"
+msgstr "ინგლისური/კლავიატურა"
+
+#: extras/immodule/gtk/scimgtkimcommon.cpp:522
+#: extras/immodule/qt/scimqtinputcontext.cpp:437
+#: extras/panel/scim_panel_gtk.cpp:3672
+#: modules/FrontEnd/scim_wayland_frontend.cpp:1116
+#: modules/FrontEnd/scim_x11_frontend.cpp:2187 src/scim_compose_key.cpp:122
+#: src/scim_imengine.cpp:661 src/scim_panel_agent.cpp:203
+#: src/scim_panel_agent.cpp:204
+msgid "En"
+msgstr ""
+
+#: extras/panel/scim_panel_gtk.cpp:1096
+msgid "SCIM Help"
+msgstr "SCIM-ის დახმარება"
+
+#: extras/panel/scim_panel_gtk.cpp:1111
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:242
+#: extras/setup/scim_setup_ui.cpp:456
+#: modules/SetupUI/scim_imengine_setup.cpp:1730
+#: utils/gtkutils/scimkeyselection.cpp:734
+msgid "_OK"
+msgstr "_დიახ"
+
+#: extras/panel/scim_panel_gtk.cpp:1141
+msgid "Stick/unstick the input window and the toolbar."
+msgstr "შეყვანის ფანჯრისა და ხელსაწყოთა პანელის მიწებება/მოხსნა."
+
+#: extras/panel/scim_panel_gtk.cpp:1145
+msgid "Show a brief help about SCIM and the current input method."
+msgstr ""
+"მოკლე დახმარების ჩვენება SCIM-ისა და მიმდინარე შეყვანის მეთოდის შესახებ."
+
+#: extras/panel/scim_panel_gtk.cpp:1149
+msgid "Show command menu."
+msgstr "ბრძანების მენიუს ჩვენება."
+
+#: extras/panel/scim_panel_gtk.cpp:2142
+msgid ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
+msgstr ""
+"\n"
+"(C) 2002-2005 James Su <suzhe@tsinghua.org.cn>"
+
+#: extras/panel/scim_panel_gtk.cpp:2196 extras/panel/scim_panel_gtk.cpp:2816
+msgid "Reload Configuration"
+msgstr "კონფიგურაციის თავიდან ჩატვირთვა"
+
+#: extras/panel/scim_panel_gtk.cpp:2201
+msgid "Stick Windows"
+msgstr "ფანჯრების მიწებება"
+
+#: extras/panel/scim_panel_gtk.cpp:2210
+msgid "Hide Toolbar"
+msgstr "ხელსაწყოთა ზოლის დამალვა"
+
+#: extras/panel/scim_panel_gtk.cpp:2218 extras/panel/scim_panel_gtk.cpp:2822
+msgid "Help ..."
+msgstr "დახმარება ..."
+
+#: extras/panel/scim_panel_gtk.cpp:2224 extras/panel/scim_panel_gtk.cpp:2828
+msgid "Exit"
+msgstr "გასვლა"
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:220
+msgid "SCIM Legacy Setup (GTK3)"
+msgstr ""
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:228
+msgid "No GTK3 legacy setup modules were found."
+msgstr ""
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:240
+#: extras/setup/scim_setup_ui.cpp:446
+msgid "_Apply"
+msgstr ""
+
+#: extras/setup/gtk3/scim_setup_gtk3_host.cpp:241
+#: extras/setup/scim_setup_ui.cpp:453
+#: modules/SetupUI/scim_imengine_setup.cpp:1726
+#: utils/gtkutils/scimkeyselection.cpp:429
+#: utils/gtkutils/scimkeyselection.cpp:729
+msgid "_Cancel"
+msgstr "გაუ_ქმება"
+
+#: extras/setup/scim-setup.desktop.in:3
+msgid "Configure the Smart Common Input Method platform"
+msgstr "ჭვიანი საერთო შეყვანის მეთოდის პლატფორმის მორგება"
+
+#: extras/setup/scim_setup_helper.cpp:50
+msgid "SCIM Setup"
+msgstr "SCIM-ის მორგება"
+
+#: extras/setup/scim_setup_helper.cpp:52
+msgid "Integrated Setup Utility based on GTK Widget library."
+msgstr ""
+"ინტეგრირებული მორგების პროგრამა, რომელიც GTK ვიჯეტის ბიბლიოთეკას იყენებს."
+
+#: extras/setup/scim_setup_ui.cpp:42
+msgid "SCIM"
+msgstr "SCIM"
+
+#: extras/setup/scim_setup_ui.cpp:43
+msgid "FrontEnd"
+msgstr "წინაბოლო"
+
+#: extras/setup/scim_setup_ui.cpp:44
+msgid "IMEngine"
+msgstr "IMEngine"
+
+#: extras/setup/scim_setup_ui.cpp:45
+msgid "Panel"
+msgstr "პანელი"
+
+#: extras/setup/scim_setup_ui.cpp:46
+msgid "Extra"
+msgstr "დამატებით"
+
+#: extras/setup/scim_setup_ui.cpp:261
+msgid "Legacy setup panels (GTK3)"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:263
+msgid ""
+"The following setup modules are built for GTK3 and cannot be shown inside "
+"this GTK4 window. Open them in a separate legacy settings window instead:"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:279
+msgid "_Open legacy settings..."
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:290
+msgid "Legacy"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:292
+msgid "Legacy settings (GTK3)"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:311
+msgid "Unsupported setup panels"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:313
+msgid ""
+"The following setup modules are built for a GUI toolkit that is no longer "
+"supported and cannot be shown. Rebuild them against GTK4 (or GTK3 for the "
+"legacy window) to use their settings:"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:334
+msgid "Unsupported"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:336
+msgid "Unsupported modules"
+msgstr ""
+
+#: extras/setup/scim_setup_ui.cpp:363
+msgid "SCIM Input Method Setup"
+msgstr "შეყვანის მეთოდი SCIM-ის მორგება"
+
+#: extras/setup/scim_setup_ui.cpp:442
+#, fuzzy
+#| msgid "Never"
+msgid "_Revert"
+msgstr "არასდროს"
+
+#: extras/setup/scim_setup_ui.cpp:483
+msgid ""
+" <span size=\"20000\">Smart Common Input Method platform</span> \n"
+"\n"
+"<span size=\"16000\" style=\"italic\">GUI Setup Utility</span>\n"
+"\n"
+"\n"
+"\n"
+"<span size=\"12000\">Copyright 2002-2004, James Su "
+"&lt;suzhe@tsinghua.org.cn&gt;</span>"
+msgstr ""
+" <span size=\"20000\">ჭკვიანი საერთო შეყვანის მეთოდის პლატფორმა</span> \n"
+"\n"
+"<span size=\"16000\" style=\"italic\">გრაფიკული მორგების პროგრამა</span>\n"
+"\n"
+"\n"
+"\n"
+"<span size=\"12000\">Copyright 2002-2004, James Su "
+"&lt;suzhe@tsinghua.org.cn&gt;</span>"
+
+#: extras/setup/scim_setup_ui.cpp:502
+#, c-format
+msgid "<span size=\"x-large\">The Setup for %s modules.</span>"
+msgstr "<span size=\"x-large\">მორგება %s-ის მოდულებისთვის.</span>"
+
+#: extras/setup/scim_setup_ui.cpp:757
+#, fuzzy, c-format
+#| msgid "Failed to launch HelperManager: exiting..."
+msgid "Failed to launch the legacy settings helper: %s"
+msgstr "HelperManager-ის გაშვება ჩავარდა: გასვლა..."
+
+#: extras/setup/scim_setup_ui.cpp:758
+#, fuzzy
+#| msgid "unknown process launch error"
+msgid "unknown error"
+msgstr "უცნობი პროცესის გაშვების შეცდომა"
+
+#: modules/Filter/scim_hanconv_filter.cpp:55
+msgid "Han Script Variant Conversion"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:58
+#, fuzzy
+#| msgid "Convert between Simplified Chinese and Traditional Chinese"
+msgid ""
+"Convert between Simplified Chinese, Traditional Chinese and Japanese "
+"shinjitai"
+msgstr "გადაყვანა გამარტივებული ჩინურიდან და ტრადიციულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:78
+msgid "hanconv"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:80
+msgid "Han script variant conversion"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:96
+msgid "No Conversion"
+msgstr "გადაყვანის გარეშე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:96
+msgid "off"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:98
+msgid "Pass text through unchanged"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:100
+msgid "Simplified to Traditional"
+msgstr "გამარტივებულიდან ტრადიციულზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:100
+msgid "SC→TC"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:102
+msgid "Convert Simplified Chinese to Traditional Chinese"
+msgstr "გადაყვანა გამარტივებულ ჩინურიდან და ტრადიციულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:104
+msgid "Traditional to Simplified"
+msgstr "ტრადიციულიდან გამარტივებულზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:104
+msgid "TC→SC"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:106
+msgid "Convert Traditional Chinese to Simplified Chinese"
+msgstr "გადაყვანა ტრადიციული ჩინურიდან გამარტივებულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:108
+#, fuzzy
+#| msgid "Traditional to Simplified"
+msgid "Traditional to Japanese"
+msgstr "ტრადიციულიდან გამარტივებულზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:108
+msgid "TC→JP"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:110
+#, fuzzy
+#| msgid "Convert Traditional Chinese to Simplified Chinese"
+msgid "Convert Traditional Chinese to Japanese shinjitai"
+msgstr "გადაყვანა ტრადიციული ჩინურიდან გამარტივებულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:112
+#, fuzzy
+#| msgid "Chinese (traditional)"
+msgid "Japanese to Traditional"
+msgstr "ჩინური (ტრადიციული)"
+
+#: modules/Filter/scim_hanconv_filter.cpp:112
+msgid "JP→TC"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:114
+#, fuzzy
+#| msgid "Convert Simplified Chinese to Traditional Chinese"
+msgid "Convert Japanese shinjitai to Traditional Chinese"
+msgstr "გადაყვანა გამარტივებულ ჩინურიდან და ტრადიციულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:116
+#, fuzzy
+#| msgid "Simplified to Traditional"
+msgid "Simplified to Japanese"
+msgstr "გამარტივებულიდან ტრადიციულზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:116
+msgid "SC→JP"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:118
+#, fuzzy
+#| msgid "Convert Simplified Chinese to Traditional Chinese"
+msgid "Convert Simplified Chinese to Japanese shinjitai"
+msgstr "გადაყვანა გამარტივებულ ჩინურიდან და ტრადიციულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:120
+#, fuzzy
+#| msgid "Traditional to Simplified"
+msgid "Japanese to Simplified"
+msgstr "ტრადიციულიდან გამარტივებულზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:120
+msgid "JP→SC"
+msgstr ""
+
+#: modules/Filter/scim_hanconv_filter.cpp:122
+#, fuzzy
+#| msgid "Convert Traditional Chinese to Simplified Chinese"
+msgid "Convert Japanese shinjitai to Simplified Chinese"
+msgstr "გადაყვანა ტრადიციული ჩინურიდან გამარტივებულ ჩინურზე"
+
+#: modules/Filter/scim_hanconv_filter.cpp:410
+msgid "James Su <suzhe@tsinghua.org.cn>"
+msgstr "James Su <suzhe@tsinghua.org.cn>"
+
+#: modules/IMEngine/scim_rawcode_imengine.cpp:111
+msgid "RAW"
+msgstr ""
+
+#: modules/IMEngine/scim_rawcode_imengine.cpp:121
+msgid "RAW CODE"
+msgstr "დაუმუშავებელი კოდი"
+
+#: modules/IMEngine/scim_rawcode_imengine.cpp:128
+msgid "(C) 2002-2006 James Su <suzhe@tsinghua.org.cn>"
+msgstr "(C) 2002-2006 James Su <suzhe@tsinghua.org.cn>"
+
+#: modules/IMEngine/scim_rawcode_imengine.cpp:141
+msgid ""
+"Hot Keys:\n"
+"\n"
+"  Control+u:\n"
+"    switch between Multibyte encoding and Unicode.\n"
+"\n"
+"  Esc:\n"
+"    reset the input method.\n"
+msgstr ""
+"კლავიატურის მალსახმობები:\n"
+"\n"
+"  Control+u:\n"
+"     გადართვა მრავალბაიტიან კოდირებასა და უნიკოდს შორის.\n"
+"\n"
+"  Esc:\n"
+"    შეყვანის მეთოდის ჩამოყრა.\n"
+
+#: modules/IMEngine/scim_rawcode_imengine.cpp:408
+#: modules/IMEngine/scim_rawcode_imengine.cpp:424
+msgid "The status of the current input method. Click to change it."
+msgstr "მიმდინარე შეყვანის მეთოდის სტატუსი. შესაცვლელად დააწკაპუნეთ."
+
+#: modules/IMEngine/scim_rawcode_imengine.cpp:410
+msgid "Unicode"
+msgstr "უნიკოდი"
+
+#: modules/IMEngine/scim_socket_imengine.cpp:414
+#: modules/IMEngine/scim_socket_imengine.cpp:445
+#: modules/IMEngine/scim_socket_imengine.cpp:544
+#: modules/IMEngine/scim_socket_imengine.cpp:574
+#: modules/IMEngine/scim_socket_imengine.cpp:604
+#: src/scim_keyboard_layout_data.h:4591
+msgid "Unknown"
+msgstr "უცნობი"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:99
+msgid "Appearance"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:104
+msgid "How the candidate window drawn at the cursor looks."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:404
+#, fuzzy
+#| msgid "_Font:"
+msgid "Fonts"
+msgstr "_ფონტი:"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:409
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:323
+msgid "_Font:"
+msgstr "_ფონტი:"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:410
+msgid "_Preedit font:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:424
+msgid "Colors"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:430
+msgid "Color _scheme:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:434
+msgid "Follow the desktop"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:434
+msgid "Light"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:434
+msgid "Dark"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:440
+msgid ""
+"Which built-in appearance the colors below fall back to. \"Follow the "
+"desktop\" works in GTK applications, which can report their theme; elsewhere "
+"it means light, so choose Dark explicitly for a dark candidate window."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:451
+msgid "_Background:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:452
+#, fuzzy
+#| msgid "Text"
+msgid "_Text:"
+msgstr "ტექსტი"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:453
+msgid "P_reedit text:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:454
+msgid "_Label:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:455
+#, fuzzy
+#| msgid "Selected _Keys:"
+msgid "Selected bac_kground:"
+msgstr "არჩეული ღილა_კები:"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:456
+#, fuzzy
+#| msgid "Selected _Keys:"
+msgid "Selected te_xt:"
+msgstr "არჩეული ღილა_კები:"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:457
+msgid "B_order:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:482
+msgid "Shape"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:488
+#, fuzzy
+#| msgid "Orientation"
+msgid "_Orientation:"
+msgstr "ორიენტაცია"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:492
+msgid "Default"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:492
+#: modules/SetupUI/scim_candidates_setup.cpp:546
+msgid "Horizontal"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:492
+#: modules/SetupUI/scim_candidates_setup.cpp:546
+msgid "Vertical"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:498
+msgid "Whether the candidates are listed side by side or one per line."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:507
+msgid "Border _width:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:508
+msgid "Corner ra_dius:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:509
+msgid "Pa_dding:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:510
+msgid "S_pacing:"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:539
+msgid "KDE panel (kimpanel)"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:542
+#, fuzzy
+#| msgid "Orientation"
+msgid "Or_ientation:"
+msgstr "ორიენტაცია"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:546
+#, fuzzy
+#| msgid "Panel"
+msgid "Panel's own"
+msgstr "პანელი"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:553
+msgid ""
+"How the candidates are arranged when KDE's panel draws them instead of SCIM. "
+"\"Panel's own\" leaves the choice to the panel, which has a setting of its "
+"own; anything else overrides it. The rest of this page does not apply to the "
+"KDE panel, which draws in its own style."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:579
+msgid "_Reset to defaults"
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:585
+msgid ""
+"Discard every setting on this page, so the candidate window follows the "
+"built-in appearance again -- including any later change to it. Applies when "
+"you press Apply."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:601
+msgid "The font used for the candidate list and the auxiliary text."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:605
+msgid ""
+"The font used for the string being composed.  Leave as \"default\" to use "
+"the font above."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:609
+msgid ""
+"The candidate window's background.  Lower the opacity to see through it; "
+"that needs a compositor on X11."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:614
+#, fuzzy
+#| msgid "The contents of the string view"
+msgid "The color of the string being composed."
+msgstr "სტრიქონის ხედის შემცველობა"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:617
+msgid "The color of the number in front of each candidate."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:621
+msgid ""
+"Thickness of the line around the candidate window.  Zero draws no border."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:625
+msgid ""
+"How far the corners are rounded.  Zero draws a plain rectangle.  Rounded "
+"corners need a compositor on X11."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:630
+msgid "Space between the window's border and its contents."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:634
+msgid "Space between the preedit, the auxiliary text and the candidates."
+msgstr ""
+
+#: modules/SetupUI/scim_candidates_setup.cpp:943
+#, fuzzy
+#| msgid "Select Interface Font"
+msgid "Select Preedit Font"
+msgstr "აირჩიეთ ინტერფეისის ფონტი"
+
+#: modules/SetupUI/scim_candidates_setup.cpp:943
+#, fuzzy
+#| msgid "Select Interface Font"
+msgid "Select Candidate Font"
+msgstr "აირჩიეთ ინტერფეისის ფონტი"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:82
+#: modules/SetupUI/scim_imengine_setup.cpp:90
+msgid "Global Setup"
+msgstr "გლობალური პარამეტრები"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:87
+msgid ""
+"Setup the global options used by All FrontEnd modules, including X11 "
+"FrontEnd, GTK IMModule, QT IMModule etc."
+msgstr ""
+"მოირგეთ გლობალური პარამეტრები, რომლებსაც ყველა წინაბოლოს მოდული, X11 "
+"წინაბოლოს, GTK IMModule, QT IMModule ა.შ. ჩათვლით."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:141
+msgid "_Trigger:"
+msgstr "_ტრიგერი:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:143
+msgid "Select the trigger keys"
+msgstr "ტრიგერის ღილაკების არჩევა"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:145
+msgid ""
+"The key events to turn on/off SCIM input method. Click on the button on the "
+"right to edit it."
+msgstr ""
+"ღილაკის მოვლენები SCIM შეყვანის მეთოდის ჩასართავად/გამოსართავად. დააწკაპუნეთ "
+"ღილაკზე მარჯვნივ მის ჩასასწორებლად."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:158
+msgid "Turn _On:"
+msgstr "_ჩართვა:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:160
+msgid "Select the Turn On keys"
+msgstr "ჩართვის ღილაკების არჩევა"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:162
+msgid ""
+"The key events to turn on SCIM input method. Click on the button on the "
+"right to edit it."
+msgstr ""
+"ღილაკის მოვლენები SCIM შეყვანის მეთოდის ჩასართავად. დააწკაპუნეთ ღილაკზე "
+"მარჯვნივ მის ჩასასწორებლად."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:175
+msgid "Turn O_ff:"
+msgstr "გა_მორთვა:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:177
+msgid "Select the Turn Off keys"
+msgstr "გამორთვის ღილაკების არჩევა"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:179
+msgid ""
+"The key events to turn off SCIM input method. Click on the button on the "
+"right to edit it."
+msgstr ""
+"ღილაკის მოვლენები SCIM შეყვანის მეთოდის გამოსართავად. დააწკაპუნეთ ღილაკზე "
+"მარჯვნივ მის ჩასასწორებლად."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:192
+msgid "_Next input method:"
+msgstr "შემდეგი შეყვა_ნის მეთოდი:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:194
+msgid "Select the next input method keys"
+msgstr "აირჩიეთ შემდეგი შეყვანის მეთოდის ღილაკები"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:196
+msgid ""
+"The key events to switch to the next input method. Click on the button on "
+"the right to edit it."
+msgstr ""
+"ღილაკის მოვლენები შემდეგი შეყვანის მეთოდზე გადასართავად. დააწკაპუნეთ ღილაკზე "
+"მარჯვნივ მის ჩასასწორებლად."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:211
+msgid "_Previous input method:"
+msgstr "_წინა შეყვანის მეთოდი:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:213
+msgid "Select the previous input method keys"
+msgstr "აირჩიეთ წინა შეყვანის მეთოდის ღილაკები"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:215
+msgid ""
+"The key events to switch to the previous input method. Click on the button "
+"on the right to edit it."
+msgstr ""
+"ღილაკის მოვლენები წინა შეყვანის მეთოდზე გადასართავად. დააწკაპუნეთ ღილაკზე "
+"მარჯვნივ მის ჩასასწორებლად."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:229
+msgid "Show input method _menu:"
+msgstr "შეყვანის მეთოდების _მენიუს ჩვენება:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:231
+msgid "Select the show input method menu keys"
+msgstr "აირჩიეთ შეყვანის მეთოდის მენიუს ჩვენების ღილაკები"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:233
+msgid ""
+"The key events to show the input method menu. Click on the button on the "
+"right to edit it."
+msgstr ""
+"ღილაკის მოვლენები შეყვანის მეთოდის მენიუს საჩვენებლად. დააწკაპუნეთ ღილაკზე "
+"მარჯვნივ მის ჩასასწორებლად."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:299
+msgid "Options"
+msgstr "მორგება"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:317
+msgid "_Keyboard Layout:"
+msgstr "_კლავიატურის განლაგება:"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:337
+msgid ""
+"You should choose your currently used keyboard layout here so that input "
+"methods, who care about keyboard layout, could work correctly."
+msgstr ""
+"აქ უნდა აირჩიოთ თქვენი მიმდინარე კლავიატურის განლაგება, რომ შეყვანის "
+"მეთოდებმა, რომლებიც კლავიატურის განლაგებაზე ზრუნავენ, სწორად იმუშაონ."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:341
+msgid "_Embed Preedit String into client window"
+msgstr "ჩასწორებისწინა სტრიქონის ჩაშენ_ება კლიენტის ფანჯარაში"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:345
+msgid ""
+"If this option is checked, the preedit string will be displayed directly in "
+"the client input window, rather than in a independent float window."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ჩასწორებისწინა სტრიქონი პირდაპირ კლიენტის შეყვანის "
+"ფანჯარაში გამოჩნდება დამოუკიდებელი მცურავი ფანჯრის მაგიერ."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:354
+msgid "_Share the same input method among all applications"
+msgstr "იგივე შეყვანის მეთოდი_ს გაზიარება ყველა აპლიკაციასთან"
+
+#: modules/SetupUI/scim_frontend_setup.cpp:358
+msgid ""
+"If this option is checked, then only one input method could be used by all "
+"applications at the same time.Otherwise different input method could be used "
+"by each application."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ყველა აპლიკაციისთვის გამოყენებული იქნება ერთი "
+"შეყვანის მეთოდი. თუ არა, თითოეული აპლიკაციისთვის გამოყენებული იქნება "
+"განსხვავებული შეყვანის მეთოდი."
+
+#: modules/SetupUI/scim_frontend_setup.cpp:366
+#: modules/SetupUI/scim_imengine_setup.cpp:782
+msgid "Hotkeys"
+msgstr "კლავიატურის მალსახმობები"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:95
+msgid ""
+"You can enable/disable input methods and set hotkeys for input methods here."
+msgstr ""
+"აქ შეგიძლიათ გამორთოთ/ჩართოთ შეყვანის მეთოდები და დააყენოთ კლავიატურის "
+"მალსახმობები შეყვანის მეთოდებისთვის."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:490
+msgid "The installed input method services:"
+msgstr "დაყენებული შეყვანის მეთოდის სერვისები:"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:503
+msgid "Edit _Hotkeys"
+msgstr "კლავიატურის მალსა_ხმობების ჩასწორება"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:511
+msgid "Edit Hotkeys associated with the selected input method."
+msgstr ""
+"მონიშნულ შეყვანის მეთოდთან ასოცირებული კლავიატურის მალსახმობების ჩასწორება."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:513
+msgid "Select _Filters"
+msgstr "აირჩიეთ _ფილტრები"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:521
+msgid "Select the Filters which will be attached to this input method."
+msgstr "აირჩიეთ ფილტრები, რომლებიც ამ შეყვანის მეთოდზე იქნება მიმაგრებული."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:537
+msgid "_Expand"
+msgstr "_ჩამოსლა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:545
+msgid "Expand all language categories."
+msgstr "ყველა ენის კატეგორიის გაშლა."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:547
+msgid "_Collapse"
+msgstr "_აკეცვა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:555
+msgid "Collapse all language categories."
+msgstr "ყველა ენის კატეგორიის ჩაკეცვა."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:557
+msgid "E_nable All"
+msgstr "_ყველას ჩართვა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:565
+msgid "Enable all input methods."
+msgstr "ყველა შეყვანის მეთოდის ჩართვა."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:567
+msgid "_Disable All"
+msgstr "ყველას _გამორთვა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:575
+msgid "Disable all input methods."
+msgstr "ყველა შეყვანის მეთოდის გამორთვა."
+
+#: modules/SetupUI/scim_imengine_setup.cpp:776
+#: modules/SetupUI/scim_imengine_setup.cpp:922
+msgid "Name"
+msgstr "სახელი"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:779
+#: modules/SetupUI/scim_imengine_setup.cpp:910
+msgid "Enable"
+msgstr "ჩართვა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:786
+msgid "Filters"
+msgstr "ფილტრები"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:927
+msgid "Languages"
+msgstr "ენები"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:932
+msgid "Description"
+msgstr "აღწერა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:1383
+#, c-format
+msgid "Edit Hotkeys for %s"
+msgstr "კლავიატურის მალსახმობების ჩასწორება %s-ისთვის"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:1650
+#, c-format
+msgid "Select Filters for %s"
+msgstr "აირჩიეთ ფილტრები %s-ისთვის"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:1678
+msgid "Move _Up"
+msgstr "_აწევა"
+
+#: modules/SetupUI/scim_imengine_setup.cpp:1686
+msgid "Move _Down"
+msgstr "_დაწევა"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:94
+msgid "GTK"
+msgstr "GTK"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:99
+#, fuzzy
+#| msgid "A panel daemon based on GTK+-2.x library."
+msgid "A panel daemon based on the GTK library."
+msgstr "პანელის დემონი, რომელიც GTK+-2x ბიბლიოთეკაზეა დაფუძნებული."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:165
+msgid "Always"
+msgstr "ყოველთვის"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:166
+msgid "On demand"
+msgstr "საჭიროებისამებრ"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:167
+msgid "Never"
+msgstr "არასდროს"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:220
+msgid "ToolBar"
+msgstr "ხელსაწყოთა პანელი"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:236
+msgid "_Show:"
+msgstr "ჩ_ვენება:"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:251
+msgid "Auto s_nap"
+msgstr "ავტომი_წებება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:252
+msgid "Show _input method icon"
+msgstr "შეყვან_ის მეთოდის ხატულას ჩვენება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:253
+msgid "Show inp_ut method name"
+msgstr "შეყვანის მეთოდის სახელის ჩვენე_ბა"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:268
+msgid "Hide time_out:"
+msgstr "დამალვის მ_ოლოდინის ვადა:"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:280
+msgid "Show s_tick icon"
+msgstr "მი_წებების ხატულას ჩვენება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:281
+msgid "Show m_enu icon"
+msgstr "მ_ენიუს ხატულას ჩვენება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:282
+msgid "Show _help icon"
+msgstr "და_ხმარების ხატულას ჩვენება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:283
+msgid "Show _property label"
+msgstr "_თვისების ჭდის ჩვენება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:306
+msgid "Misc"
+msgstr "სხვადასხვა"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:317
+msgid "Stick _windows"
+msgstr "ფანჯრების მი_წებება"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:333
+msgid "Panel colors"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:352
+msgid "N_ormal background:"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:353
+msgid "No_rmal text:"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:354
+msgid "Se_lected background:"
+msgstr ""
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:355
+#, fuzzy
+#| msgid "Selected _Keys:"
+msgid "Selec_ted text:"
+msgstr "არჩეული ღილა_კები:"
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:419
+msgid ""
+"If option \"Always\" is selected, the toolbar will always be shown on the "
+"screen. If option \"On demand\" is selected, it will only be shown when SCIM "
+"is activated. If option \"Never\" is selected, it will never be shown."
+msgstr ""
+"თუ არჩეულია ვარიანტი \"ყოველთვის\" ხელსაწყოთა პანელი ყოველთვის გამოჩნდება. "
+"თუ \"საჭიროებისამებრ\", მხოლოდ მაშინ, როცა SCIM გააქტიურდება. თუ არჩეულია "
+"\"არასდროს\", ის არასდროს იქნება ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:426
+msgid ""
+"If this option is checked, the toolbar will be snapped to the screen border."
+msgstr "თუეს პარამეტრი ჩართულია, ხელსაწყოთა პანელი ეკრანის წიბოს მიეწებება."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:432
+msgid ""
+"The toolbar will be hidden out after this timeout is elapsed. This option is "
+"only valid when \"Always show\" is selected. Set to zero to disable this "
+"behavior."
+msgstr ""
+"ხელსაწყოთა პანელი დაიმალება, როცა ეს რაოდენობის დრო გავა. ეს პარამეტრი, "
+"მხოლოდ, მაშინ მუშაობს, როცა არჩეულია \"ყოველთვის ჩვენება\". ამ ქცევის "
+"გამოსართავად დააყენეთ ის ნულზე."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:439
+msgid ""
+"If this option is checked, the input method icon will be showed on the "
+"toolbar."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელზე შეყვანის მეთოდის ხატულა იქნება "
+"ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:443
+msgid ""
+"If this option is checked, the input method name will be showed on the "
+"toolbar."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელზე შეყვანის მეთოდის სახელი იქნება "
+"ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:447
+msgid ""
+"If this option is checked, the stick icon will be showed on the toolbar."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელზე მიწებების ხატულა იქნება "
+"ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:451
+msgid "If this option is checked, the menu icon will be showed on the toolbar."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელზე მენიუს ხატულა იქნება ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:455
+msgid "If this option is checked, the help icon will be showed on the toolbar."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელზე დახმარების ხატულა იქნება "
+"ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:459
+msgid ""
+"If this option is checked, the text label of input method properties will be "
+"showed on the toolbar."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელზე შეყვანის მეთოდის თვისებების "
+"ტექსტური ჭდე იქნება ნაჩვენები."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:463
+msgid ""
+"If this option is checked, the toolbar, input and lookup table windows will "
+"be sticked to its original position."
+msgstr ""
+"თუ ეს პარამეტრი ჩართულია, ხელსაწყოთა პანელი, შეყვანისა და ძებნის ცხრილის "
+"ფანჯრები ორიგინალ მდებარეობაზე დარჩებიან."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:469
+#, fuzzy
+#| msgid "The font setting will be used in the input and lookup table windows."
+msgid "The font used by the panel windows."
+msgstr ""
+"ფონტის პარამეტრი გამოყენებული იქნება შეყვანისა და ძებნის ცხრილის ფანჯრებში."
+
+#: modules/SetupUI/scim_panel_gtk_setup.cpp:801
+msgid "Select Interface Font"
+msgstr "აირჩიეთ ინტერფეისის ფონტი"
+
+#: src/scim_compose_key.cpp:132
+msgid "English/European"
+msgstr "ინგლისური/ევროპული"
+
+#: src/scim_helper_manager.cpp:135
+msgid "Failed to launch HelperManager: exiting..."
+msgstr "HelperManager-ის გაშვება ჩავარდა: გასვლა..."
+
+#: src/scim_helper_manager.cpp:163 src/scim_helper_manager.cpp:187
+#: src/scim_helper_manager.cpp:193 src/scim_helper_manager.cpp:198
+#: src/scim_helper_manager.cpp:203
+msgid "Error launching HelperManager"
+msgstr "HelperManager-ის გაშვების შეცდომა"
+
+#: src/scim_helper_manager.cpp:163 src/scim_helper_manager.cpp:187
+#: src/scim_socket.cpp:474 src/scim_socket.cpp:508
+msgid "failed"
+msgstr "ჩავარდა"
+
+#: src/scim_helper_manager.cpp:193
+msgid "abnormal process termination"
+msgstr "პროცესის არანორმალური შეწყვეტა"
+
+#: src/scim_helper_manager.cpp:199
+msgid "it exited with signal"
+msgstr "გავიდა სიგნალით"
+
+#: src/scim_helper_manager.cpp:203
+msgid "unknown process launch error"
+msgstr "უცნობი პროცესის გაშვების შეცდომა"
+
+#: src/scim_keyboard_layout_data.h:4592
+msgid "English (US)"
+msgstr "ინგლისური (აშშ)"
+
+#: src/scim_keyboard_layout_data.h:4593
+msgid "Belgian"
+msgstr "ბელგიური"
+
+#: src/scim_keyboard_layout_data.h:4594 src/scim_utility.cpp:799
+msgid "Croatian"
+msgstr "ხორვატული"
+
+#: src/scim_keyboard_layout_data.h:4595 src/scim_utility.cpp:773
+msgid "Czech"
+msgstr "ჩეხური"
+
+#: src/scim_keyboard_layout_data.h:4596
+msgid "Czech (qwerty)"
+msgstr "ჩეხური (QWERTY)"
+
+#: src/scim_keyboard_layout_data.h:4597 src/scim_utility.cpp:775
+msgid "Danish"
+msgstr "დანიური"
+
+#: src/scim_keyboard_layout_data.h:4598 src/scim_utility.cpp:823
+msgid "Dutch"
+msgstr "ჰოლანდიური"
+
+#: src/scim_keyboard_layout_data.h:4599
+msgid "Dvorak"
+msgstr "Dvorak"
+
+#: src/scim_keyboard_layout_data.h:4600 src/scim_utility.cpp:789
+msgid "Estonian"
+msgstr "ესტონური"
+
+#: src/scim_keyboard_layout_data.h:4601 src/scim_utility.cpp:792
+msgid "Finnish"
+msgstr "ფინური"
+
+#: src/scim_keyboard_layout_data.h:4602 src/scim_utility.cpp:793
+msgid "French"
+msgstr "ფრანგული"
+
+#: src/scim_keyboard_layout_data.h:4603
+msgid "French (Canadian)"
+msgstr "ფრანგული (კანადური)"
+
+#: src/scim_keyboard_layout_data.h:4604
+msgid "French (Switzerland)"
+msgstr "ფრანგული (შვეიცარია)"
+
+#: src/scim_keyboard_layout_data.h:4605 src/scim_utility.cpp:776
+msgid "German"
+msgstr "გერმანული"
+
+#: src/scim_keyboard_layout_data.h:4606
+msgid "German (with deadkeys)"
+msgstr "გერმანული (მკვდარი ღილაკებით)"
+
+#: src/scim_keyboard_layout_data.h:4607
+msgid "German (Swiss)"
+msgstr "გერმანული (შვეიცარიული)"
+
+#: src/scim_keyboard_layout_data.h:4608 src/scim_utility.cpp:778
+msgid "Greek"
+msgstr "ბერძნული"
+
+#: src/scim_keyboard_layout_data.h:4609 src/scim_utility.cpp:800
+msgid "Hungarian"
+msgstr "უნგრული"
+
+#: src/scim_keyboard_layout_data.h:4610 src/scim_utility.cpp:805
+msgid "Italian"
+msgstr "იტალიური"
+
+#: src/scim_keyboard_layout_data.h:4611 src/scim_utility.cpp:807
+msgid "Japanese"
+msgstr "იაპონური"
+
+#: src/scim_keyboard_layout_data.h:4612
+msgid "Norwegian"
+msgstr "ნორვეგიული"
+
+#: src/scim_keyboard_layout_data.h:4613 src/scim_utility.cpp:828
+msgid "Polish"
+msgstr "პოლონური"
+
+#: src/scim_keyboard_layout_data.h:4614 src/scim_utility.cpp:829
+#: src/scim_utility.cpp:831
+msgid "Portuguese"
+msgstr "პორტუგალიური"
+
+#: src/scim_keyboard_layout_data.h:4615 src/scim_utility.cpp:830
+msgid "Portuguese (Brazil)"
+msgstr "პორტუგალური (ბრაზილია)"
+
+#: src/scim_keyboard_layout_data.h:4616
+msgid "Portuguese (Brazil US accents)"
+msgstr "პორტუგალიური (ბრაზილიური აშშ აქცენტები)"
+
+#: src/scim_keyboard_layout_data.h:4617 src/scim_utility.cpp:833
+msgid "Russian"
+msgstr "რუსული"
+
+#: src/scim_keyboard_layout_data.h:4618 src/scim_utility.cpp:837
+msgid "Slovak"
+msgstr "სლოვაკური"
+
+#: src/scim_keyboard_layout_data.h:4619
+msgid "Slovak (qwerty)"
+msgstr "სლოვაკური (QWERTY)"
+
+#: src/scim_keyboard_layout_data.h:4620 src/scim_utility.cpp:838
+msgid "Slovenian"
+msgstr "სლოვენური"
+
+#: src/scim_keyboard_layout_data.h:4621 src/scim_utility.cpp:786
+#: src/scim_utility.cpp:787
+msgid "Spanish"
+msgstr "ესპანური"
+
+#: src/scim_keyboard_layout_data.h:4622
+msgid "Spanish (CP 850)"
+msgstr "ესპანური (CP 850)"
+
+#: src/scim_keyboard_layout_data.h:4623
+msgid "Spanish (Latin America)"
+msgstr "ესპანური (ლათინური ამერიკა)"
+
+#: src/scim_keyboard_layout_data.h:4624 src/scim_utility.cpp:843
+#: src/scim_utility.cpp:845
+msgid "Swedish"
+msgstr "შვედური"
+
+#: src/scim_keyboard_layout_data.h:4625 src/scim_utility.cpp:849
+msgid "Turkish"
+msgstr "თურქული"
+
+#: src/scim_keyboard_layout_data.h:4626
+msgid "English (UK)"
+msgstr "ინგლისური (დბ)"
+
+#: src/scim_keyboard_layout_data.h:4627 src/scim_utility.cpp:804
+msgid "Icelandic"
+msgstr "ისლანდიური"
+
+#: src/scim_keyboard_layout_data.h:4628 src/scim_utility.cpp:814
+msgid "Lithuanian"
+msgstr "ლიეტუვური"
+
+#: src/scim_keyboard_layout_data.h:4629 src/scim_utility.cpp:851
+msgid "Ukrainian"
+msgstr "უკრაინული"
+
+#: src/scim_socket.cpp:473 src/scim_socket.cpp:481 src/scim_socket.cpp:489
+#: src/scim_socket.cpp:507
+msgid "Creating socket"
+msgstr "სოკეტის შექმნა"
+
+#: src/scim_socket.cpp:474
+msgid "file exists and we were unable to delete it"
+msgstr "ფაილი არსებობს და ვერ წავშალე"
+
+#: src/scim_socket.cpp:474 src/scim_socket.cpp:508
+msgid "syscall"
+msgstr "სისტემური გამოძახება"
+
+#: src/scim_socket.cpp:476 src/scim_socket.cpp:482 src/scim_socket.cpp:490
+msgid "exiting"
+msgstr "გასვლა"
+
+#: src/scim_socket.cpp:482
+msgid "file exists and is not a socket"
+msgstr "ფაილი არსებობს და სოკეტი არაა"
+
+#: src/scim_socket.cpp:490
+msgid "another instance of the server is already listening on this socket"
+msgstr "სერვერის სხვა გაშვებული ასლი უკვე უსმენს ამ სოკეტს"
+
+#: src/scim_socket.cpp:508
+msgid "unable to change the mode of this file"
+msgstr "ამ ფაილის რეჟიმის შეცვლა შეუძლებელია"
+
+#: src/scim_socket.cpp:509
+msgid "continuing"
+msgstr "გაგრძელება"
+
+#: src/scim_socket.cpp:517 src/scim_socket.cpp:533 src/scim_socket.cpp:587
+msgid "Error creating socket"
+msgstr "სოკეტის შექმნის შეცდომა"
+
+#: src/scim_socket.cpp:517 src/scim_socket.cpp:533 src/scim_socket.cpp:587
+msgid "syscall failed"
+msgstr "სისტემური გამოძახება ჩავარდა"
+
+#: src/scim_utility.cpp:759
+msgid "Amharic"
+msgstr "ამჰარული"
+
+#: src/scim_utility.cpp:760
+msgid "Arabic"
+msgstr "არაბული"
+
+#: src/scim_utility.cpp:761
+msgid "Arabic (Egypt)"
+msgstr "არაბული (ეგვიპტე)"
+
+#: src/scim_utility.cpp:762
+msgid "Arabic (Lebanon)"
+msgstr "არაბული (ლებანი)"
+
+#: src/scim_utility.cpp:763
+msgid "Assamese"
+msgstr "ასამური"
+
+#: src/scim_utility.cpp:764
+msgid "Azerbaijani"
+msgstr "აზერბაიჯანული"
+
+#: src/scim_utility.cpp:765
+msgid "Belarusian"
+msgstr "ბელორუსული"
+
+#: src/scim_utility.cpp:766
+msgid "Bulgarian"
+msgstr "ბულგარული"
+
+#: src/scim_utility.cpp:767 src/scim_utility.cpp:768
+msgid "Bengali"
+msgstr "ბენგალური"
+
+#: src/scim_utility.cpp:769
+msgid "Bengali (India)"
+msgstr "ბენგალური (ინდია)"
+
+#: src/scim_utility.cpp:770
+msgid "Tibetan"
+msgstr "ტიბეტური"
+
+#: src/scim_utility.cpp:771
+msgid "Bosnian"
+msgstr "ბოსნიური"
+
+#: src/scim_utility.cpp:772
+msgid "Catalan"
+msgstr "კატალანური"
+
+#: src/scim_utility.cpp:774
+msgid "Welsh"
+msgstr "უელსური"
+
+#: src/scim_utility.cpp:777
+msgid "Divehi"
+msgstr "დივეხი"
+
+#: src/scim_utility.cpp:779
+msgid "English"
+msgstr "ინგლისური"
+
+#: src/scim_utility.cpp:780
+msgid "English (Australian)"
+msgstr "ინგლისური (ავსტრალიური)"
+
+#: src/scim_utility.cpp:781
+msgid "English (Canadian)"
+msgstr "ინგლისური (კანადური)"
+
+#: src/scim_utility.cpp:782
+msgid "English (British)"
+msgstr "ინგლისური (ბრიტანული)"
+
+#: src/scim_utility.cpp:783
+msgid "English (Ireland)"
+msgstr "ინგლისური (ირლანდია)"
+
+#: src/scim_utility.cpp:784
+msgid "English (American)"
+msgstr "ინგლისური (ამერიკული)"
+
+#: src/scim_utility.cpp:785
+msgid "Esperanto"
+msgstr "ესპერანტო"
+
+#: src/scim_utility.cpp:788
+msgid "Spanish (Mexico)"
+msgstr "ესპანური (მექსიკა)"
+
+#: src/scim_utility.cpp:790
+msgid "Basque"
+msgstr "ბასკური"
+
+#: src/scim_utility.cpp:791
+msgid "Persian"
+msgstr "სპარსული"
+
+#: src/scim_utility.cpp:794
+msgid "Irish"
+msgstr "ირლანდიური"
+
+#: src/scim_utility.cpp:795
+msgid "Galician"
+msgstr "გალური"
+
+#: src/scim_utility.cpp:796
+msgid "Gujarati"
+msgstr "გუჯარათული"
+
+#: src/scim_utility.cpp:797 src/scim_utility.cpp:806
+msgid "Hebrew"
+msgstr "ივრითი"
+
+#: src/scim_utility.cpp:798
+msgid "Hindi"
+msgstr "ინდური"
+
+#: src/scim_utility.cpp:801
+msgid "Armenian"
+msgstr "სომხური"
+
+#: src/scim_utility.cpp:802
+msgid "Interlingua"
+msgstr "ინტერლინგვა"
+
+#: src/scim_utility.cpp:803
+msgid "Indonesian"
+msgstr "ინდონეზიური"
+
+#: src/scim_utility.cpp:808
+msgid "Georgian"
+msgstr "ქართული"
+
+#: src/scim_utility.cpp:809
+msgid "Kazakh"
+msgstr "ყაზახური"
+
+#: src/scim_utility.cpp:810
+msgid "Cambodian"
+msgstr "კამბოჯური"
+
+#: src/scim_utility.cpp:811
+msgid "Kannada"
+msgstr "კანნადა"
+
+#: src/scim_utility.cpp:812
+msgid "Korean"
+msgstr "კორეული"
+
+#: src/scim_utility.cpp:813
+msgid "Laothian"
+msgstr "ლაოსური"
+
+#: src/scim_utility.cpp:815
+msgid "Latvian"
+msgstr "ლატვიური"
+
+#: src/scim_utility.cpp:816
+msgid "Macedonian"
+msgstr "მაკედონური"
+
+#: src/scim_utility.cpp:817
+msgid "Malayalam"
+msgstr "მალაიამი"
+
+#: src/scim_utility.cpp:818
+msgid "Mongolian"
+msgstr "მონღოლური"
+
+#: src/scim_utility.cpp:819
+msgid "Marathi"
+msgstr "მარათი"
+
+#: src/scim_utility.cpp:820
+msgid "Malay"
+msgstr "მალაიური"
+
+#: src/scim_utility.cpp:821
+msgid "Burmese"
+msgstr "ბირმული"
+
+#: src/scim_utility.cpp:822
+msgid "Nepali"
+msgstr "ნეპალური"
+
+#: src/scim_utility.cpp:824
+msgid "Norwegian (nynorsk)"
+msgstr "ნორვეგიული (ნიუნორსკი)"
+
+#: src/scim_utility.cpp:825
+msgid "Norwegian (bokmal)"
+msgstr "ნორვეგიული (ბოქმალი)"
+
+#: src/scim_utility.cpp:826
+msgid "Oriya"
+msgstr "ორია"
+
+#: src/scim_utility.cpp:827
+msgid "Punjabi"
+msgstr "პანჯაბი"
+
+#: src/scim_utility.cpp:832
+msgid "Romanian"
+msgstr "რუმინული"
+
+#: src/scim_utility.cpp:834 src/scim_utility.cpp:835
+msgid "Sindhi"
+msgstr "სინდი"
+
+#: src/scim_utility.cpp:836
+msgid "Sinhala"
+msgstr "სინჰალა"
+
+#: src/scim_utility.cpp:839
+msgid "Albanian"
+msgstr "ალბანური"
+
+#: src/scim_utility.cpp:840 src/scim_utility.cpp:841 src/scim_utility.cpp:842
+msgid "Serbian"
+msgstr "სერბული"
+
+#: src/scim_utility.cpp:844
+msgid "Swedish (Finland)"
+msgstr "შვედური (ფინეთი)"
+
+#: src/scim_utility.cpp:846
+msgid "Tamil"
+msgstr "თამილური"
+
+#: src/scim_utility.cpp:847
+msgid "Telugu"
+msgstr "ტელუგური"
+
+#: src/scim_utility.cpp:848
+msgid "Thai"
+msgstr "ტაილანდური"
+
+#: src/scim_utility.cpp:850
+msgid "Uighur"
+msgstr "უიღური"
+
+#: src/scim_utility.cpp:852
+msgid "Urdu"
+msgstr "ურდუ"
+
+#: src/scim_utility.cpp:853
+msgid "Uzbek"
+msgstr "უზბეკური"
+
+#: src/scim_utility.cpp:854
+msgid "Vietnamese"
+msgstr "ვიეტნამური"
+
+#: src/scim_utility.cpp:855
+msgid "Walloon"
+msgstr "ვალონური"
+
+#: src/scim_utility.cpp:856 src/scim_utility.cpp:857
+msgid "Yiddish"
+msgstr "იდიში"
+
+#: src/scim_utility.cpp:858
+msgid "Chinese"
+msgstr "ჩინური"
+
+#: src/scim_utility.cpp:859 src/scim_utility.cpp:861
+msgid "Chinese (simplified)"
+msgstr "ჩინური (გამარტივებული)"
+
+#: src/scim_utility.cpp:860 src/scim_utility.cpp:862
+msgid "Chinese (traditional)"
+msgstr "ჩინური (ტრადიციული)"
+
+#: src/scim_utility.cpp:944
+msgid "Other"
+msgstr "სხვა"
+
+#: tests/scim_test_helper.cpp:49
+msgid "Test"
+msgstr "შემოწმება"
+
+#: tests/scim_test_helper.cpp:51
+msgid "A test helper."
+msgstr "შემოწმების დამხმარე."
+
+#: tests/scim_test_imengine.cpp:56
+msgid "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
+msgstr "zh_CN,zh_TW,zh_HK,zh_SG,ja_JP,ko_KR"
+
+#: tests/scim_test_imengine.cpp:102
+msgid "TEST"
+msgstr "შემოწმება"
+
+#: tests/scim_test_imengine.cpp:109
+msgid "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
+msgstr "(C) 2002-2004 James Su <suzhe@tsinghua.org.cn>"
+
+#: utils/gtkutils/scimkeyselection.cpp:153
+msgid "Selected _Keys:"
+msgstr "არჩეული ღილა_კები:"
+
+#: utils/gtkutils/scimkeyselection.cpp:193
+msgid "Key Code:"
+msgstr "ღილაკის კოდი:"
+
+#: utils/gtkutils/scimkeyselection.cpp:207
+msgid "..."
+msgstr "..."
+
+#: utils/gtkutils/scimkeyselection.cpp:212
+msgid "Modifiers:"
+msgstr "მოდიფიკატორები:"
+
+#: utils/gtkutils/scimkeyselection.cpp:222
+msgid "_Ctrl"
+msgstr "_Ctrl"
+
+#: utils/gtkutils/scimkeyselection.cpp:225
+msgid "A_lt"
+msgstr "A_lt"
+
+#: utils/gtkutils/scimkeyselection.cpp:228
+msgid "_Shift"
+msgstr "_Shift"
+
+#: utils/gtkutils/scimkeyselection.cpp:231
+msgid "_Release"
+msgstr "_გაშვება"
+
+#: utils/gtkutils/scimkeyselection.cpp:239
+msgid "_Meta"
+msgstr "_მეტა"
+
+#: utils/gtkutils/scimkeyselection.cpp:242
+msgid "S_uper"
+msgstr "S_uper"
+
+#: utils/gtkutils/scimkeyselection.cpp:245
+msgid "_Hyper"
+msgstr "_ჰიპერ"
+
+#: utils/gtkutils/scimkeyselection.cpp:248
+msgid "Ca_psLock"
+msgstr "Ca_psLock"
+
+#: utils/gtkutils/scimkeyselection.cpp:309
+msgid "Please enter a Key Code first."
+msgstr "ჯერ შეიყვანეთ ღილაკის კოდი."
+
+#: utils/gtkutils/scimkeyselection.cpp:411
+msgid "Grabbing a key."
+msgstr "ღილაკის ჩაჭერა."
+
+#: utils/gtkutils/scimkeyselection.cpp:425
+msgid ""
+"Press a key (or a key combination).\n"
+"This dialog will be closed when the key is released."
+msgstr ""
+"დააჭირეთ ღილაკს (ან ღილაკების კომბინაციას).\n"
+"ეს დიალოგი დაიხურება, როცა ღილაკს აუშვებთ."
+
+#: utils/gtkutils/scimkeyselection.cpp:742
+msgid "Key Selection"
+msgstr "ღილაკების არჩევანი"
+
+#~ msgid ""
+#~ "Not all configuration can be reloaded on the fly. Don't forget to restart "
+#~ "SCIM in order to let all of the new configuration take effect."
+#~ msgstr ""
+#~ "ყველა კონფიგურაცია ჩართულზევე არ გადაიტვირთება. არ დაგავიწყდეთ, რომ "
+#~ "გადატვირთოთ SCIM, რომ კონფიგურაციის ყველა ცვლილება შევიდეს ძალაში."
+
+#~ msgid "Simplified-Traditional Chinese Conversion"
+#~ msgstr "გამარტივებულიდან ტრადიციულ ჩინურზე გადაყვანა"
+
+#~ msgid "SC-TC"
+#~ msgstr "SC-TC"
+
+#~ msgid "Simplified-Traditional Chinese conversion"
+#~ msgstr "გამარტივებულიდან ტრადიციულ ჩინურზე გადაყვანა"
+
+#~ msgid "SC->TC"
+#~ msgstr "SC->TC"
+
+#~ msgid "TC->SC"
+#~ msgstr "TC->SC"
+
+#~ msgid "Input window"
+#~ msgstr "შეყვანის ფანჯარა"
+
+#~ msgid "E_mbedded lookup table"
+#~ msgstr "ჩაშენებული _ძებნის ცხრილი"
+
+#~ msgid "_Vertical lookup table"
+#~ msgstr "_ვერტიკალური ძებნის ცხრილი"
+
+#~ msgid "Show tra_y icon"
+#~ msgstr "სისტემურ საათთან ხატ_ულას ჩვენება"
+
+#~ msgid ""
+#~ "If this option is checked, the lookup table will be embedded into the "
+#~ "input window."
+#~ msgstr ""
+#~ "თუ ეს პარამეტრი ჩართულია, ძებნის ცხრილი შეყვანის ფანჯარაში იქნება "
+#~ "ჩაშენებული."
+
+#~ msgid ""
+#~ "If this option is checked, the lookup table will be displayed vertically."
+#~ msgstr ""
+#~ "თუ ეს პარამეტრი ჩართულია, ძებნის ცხრილი ვერტიკალურად იქნება ნაჩვენები."
+
+#~ msgid ""
+#~ "If this option is checked, the tray icon will be showed on the desktop's "
+#~ "taskbar."
+#~ msgstr ""
+#~ "თუ ეს პარამეტრი ჩართულია, სამუშაო მაგიდის სისტემურ კუთხეში ნაჩვენები "
+#~ "იქნება ხატულა."
+
+#~ msgid "Cursor Position"
+#~ msgstr "კურსორის პოზიცია"
+
+#~ msgid "The current position of the insertion cursor in chars."
+#~ msgstr "ჩასმის კურსორის მიმდინარე პოზიცია სიმბოლოებში."
+
+#~ msgid "Maximum length"
+#~ msgstr "მაქსიმალური სიგრძე"
+
+#~ msgid ""
+#~ "Maximum number of characters for this string view. Zero if no maximum."
+#~ msgstr ""
+#~ "სტრიქონების მაქსიმალური რაოდენობა ამ სტრიქონის ხედისთვის. 0, თუ მაქსიმუმი "
+#~ "არ არსებობს."
+
+#~ msgid "Maximum width"
+#~ msgstr "მაქსიმალური სიგანე"
+
+#~ msgid "Maximum width of this string view."
+#~ msgstr "ამ სტრიქონის ხედის მაქსიმალური სიგანე."
+
+#~ msgid "Has Frame"
+#~ msgstr "აქვს ჩარჩო"
+
+#~ msgid "FALSE removes outside bevel from string view."
+#~ msgstr "**ცრუ** წაშლის გარე დახრას სტრიქონის ხედიდან."
+
+#~ msgid "Draw cursor"
+#~ msgstr "კურსორის დახატვა"
+
+#~ msgid "TRUE draw blinking cursor."
+#~ msgstr "*ჭეშმარიტი* მოციმციმე კურსორის დახატვა."
+
+#~ msgid "Auto move cursor"
+#~ msgstr "კურსორის ავტომატური გადაადგილება"
+
+#~ msgid "TRUE auto move cursor position when mouse clicking."
+#~ msgstr ""
+#~ "**ჭეშმარიტი** კურსორის მდებარეობის ავტოგადატანა თაგუნათი დაწკაპუნებისას."
+
+#~ msgid "Forward button press event"
+#~ msgstr "წინ წასვლის ღილაკის დაწოლის მოვლენა"
+
+#~ msgid "TRUE forward button press event to user program."
+#~ msgstr ""
+#~ "**ჭეშმარიტი** წინ წასვლის ღილაკის დაჭერის მოვლენის გადაგზავნა "
+#~ "მომხმარებლის პროგრამისთვის."
+
+#~ msgid "Auto resize the widget to fit the string"
+#~ msgstr "ვიჯეტის ზომის ავტომატური შეცვლა სტრიქონის ჩასატევად"
+
+#~ msgid "TRUE Auto resize on."
+#~ msgstr "*ჭეშმარიტი* ავტომატური ზომის სეცვლა ჩართულია."
+
+#~ msgid "Width in chars"
+#~ msgstr "სიგანე სიმბოლოებში"
+
+#~ msgid "Number of characters to leave space for in the string view."
+#~ msgstr "სიმბოლოების რაოდენობა ადგილის დასატოვებლად სტრიქონის ხედში."
+
+#~ msgid "Scroll offset"
+#~ msgstr "ჩოჩიის წანაცვლება"
+
+#~ msgid ""
+#~ "Number of pixels of the string view scrolled off the screen to the left"
+#~ msgstr "სტრიქონის ხედის პიქსელების რაოდენობა მარცხნივ გადახვევისას"
+
+#~ msgid "The orientation of the tray."
+#~ msgstr "ორიენტაცია საათთან."
