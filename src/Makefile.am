@@ -35,6 +35,7 @@ AM_CPPFLAGS	= -I$(top_builddir) \
 
 noinst_HEADERS		= \
 			  scim_private.h \
+			  scim_atomic_file.h \
 			  scim_compose_key_data.h \
 			  scim_keyboard_layout_data.h \
 			  scim_keyevent_data.h \
@@ -158,3 +159,7 @@ scim_helper_manager_SOURCES 	= scim_helper_manager_server.cpp
 scim_helper_manager_LDADD	= libscim@SCIM_EPOCH@.la
 scim_helper_manager_LDFLAGS	= @LTLIBINTL@
 
+
+noarchive_LIBS		= $(lib_LTLIBRARIES)
+noarchive_DIR		= $(libdir)
+include $(top_srcdir)/shared-lib.am

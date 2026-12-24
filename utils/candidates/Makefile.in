@@ -14,6 +14,25 @@
 
 @SET_MAKE@
 
+# Install rules shared by every directory that ships a shared library.
+#
+# Include this after setting noarchive_LIBS (the libraries) and noarchive_DIR
+# (where they are installed), both of which must name an exec directory:
+#
+#   noarchive_LIBS	= $(lib_LTLIBRARIES)
+#   noarchive_DIR	= $(libdir)
+#   include $(top_srcdir)/shared-lib.am
+#
+# Engines and other consumers link these libraries through pkg-config, and
+# SCIM's own modules are linked in-tree, so the libtool archives (.la) would
+# only drag their dependency_libs into every program that does link through
+# libtool. They are dropped after the install, as dlopen-module.am does for
+# modules.
+#
+# The uninstall rule is libtool's and reads the installed .la, so it removes
+# nothing once that file is gone. The files to remove are read from the .la in
+# the build tree instead, so another soname of the same library stays put.
+
 
 VPATH = @srcdir@
 am__is_gnu_make = { \
@@ -136,8 +155,8 @@ am__uninstall_files_from_dir = { \
   || { echo " ( cd '$$dir' && rm -f" $$files ")"; \
        $(am__cd) "$$dir" && echo $$files | $(am__xargs_n) 40 $(am__rm_f); }; \
   }
-am__installdirs = "$(DESTDIR)$(libdir)"
-LTLIBRARIES = $(lib_LTLIBRARIES) $(noinst_LTLIBRARIES)
+am__installdirs = "$(DESTDIR)$(scimlibexecdir)"
+LTLIBRARIES = $(noinst_LTLIBRARIES) $(scimlibexec_LTLIBRARIES)
 libscim_candidates_kimpanel@SCIM_EPOCH@_la_DEPENDENCIES =  \
 	$(top_builddir)/src/libscim@SCIM_EPOCH@.la
 am_libscim_candidates_kimpanel@SCIM_EPOCH@_la_OBJECTS = libscim_candidates_kimpanel@SCIM_EPOCH@_la-scim_kimpanel_agent.lo
@@ -153,7 +172,7 @@ libscim_candidates_kimpanel@SCIM_EPOCH@_la_LINK = $(LIBTOOL) \
 	$(libscim_candidates_kimpanel@SCIM_EPOCH@_la_LDFLAGS) \
 	$(LDFLAGS) -o $@
 @SCIM_BUILD_KIMPANEL_TRUE@am_libscim_candidates_kimpanel@SCIM_EPOCH@_la_rpath =  \
-@SCIM_BUILD_KIMPANEL_TRUE@	-rpath $(libdir)
+@SCIM_BUILD_KIMPANEL_TRUE@	-rpath $(scimlibexecdir)
 @SCIM_BUILD_CANDIDATES_WAYLAND_TRUE@libscim_candidates_wayland_la_DEPENDENCIES = libscim-candidates@SCIM_EPOCH@.la
 am__libscim_candidates_wayland_la_SOURCES_DIST =  \
 	scim_candidates_wayland.cpp
@@ -174,7 +193,7 @@ libscim_candidates_x11@SCIM_EPOCH@_la_LINK = $(LIBTOOL) $(AM_V_lt) \
 	$(libscim_candidates_x11@SCIM_EPOCH@_la_LDFLAGS) $(LDFLAGS) -o \
 	$@
 @SCIM_BUILD_CANDIDATES_TRUE@am_libscim_candidates_x11@SCIM_EPOCH@_la_rpath =  \
-@SCIM_BUILD_CANDIDATES_TRUE@	-rpath $(libdir)
+@SCIM_BUILD_CANDIDATES_TRUE@	-rpath $(scimlibexecdir)
 libscim_candidates@SCIM_EPOCH@_la_DEPENDENCIES =  \
 	$(top_builddir)/src/libscim@SCIM_EPOCH@.la
 am_libscim_candidates@SCIM_EPOCH@_la_OBJECTS = scim_candidates.lo
@@ -185,7 +204,7 @@ libscim_candidates@SCIM_EPOCH@_la_LINK = $(LIBTOOL) $(AM_V_lt) \
 	$(CXXLD) $(AM_CXXFLAGS) $(CXXFLAGS) \
 	$(libscim_candidates@SCIM_EPOCH@_la_LDFLAGS) $(LDFLAGS) -o $@
 @SCIM_BUILD_CANDIDATES_CORE_TRUE@am_libscim_candidates@SCIM_EPOCH@_la_rpath =  \
-@SCIM_BUILD_CANDIDATES_CORE_TRUE@	-rpath $(libdir)
+@SCIM_BUILD_CANDIDATES_CORE_TRUE@	-rpath $(scimlibexecdir)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -255,7 +274,8 @@ am__define_uniq_tagged_files = \
   unique=`for i in $$list; do \
     if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
   done | $(am__uniquify_input)`
-am__DIST_COMMON = $(srcdir)/Makefile.in $(top_srcdir)/depcomp
+am__DIST_COMMON = $(srcdir)/Makefile.in $(top_srcdir)/depcomp \
+	$(top_srcdir)/shared-lib.am
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 ACLOCAL = @ACLOCAL@
 AMTAR = @AMTAR@
@@ -542,19 +562,20 @@ noinst_HEADERS = scim_candidates.h \
 			  scim_candidates_x11.h \
 			  scim_kimpanel_agent.h
 
-lib_LTLIBRARIES = $(CANDIDATES_CORE_LIB) \
+scimlibexecdir = @SCIM_LIBEXECDIR@
+scimlibexec_LTLIBRARIES = $(CANDIDATES_CORE_LIB) \
 			  $(CANDIDATES_X11_LIB) \
 			  $(CANDIDATES_KIMPANEL_LIB)
 
 
-# --- core renderer (installed): surface-agnostic draw/model/theme ---
+# --- core renderer (private): surface-agnostic draw/model/theme ---
 #
 # Drawn into by the backends below, so it is built only when one of them is:
 # on its own it renders to nobody.
 @SCIM_BUILD_CANDIDATES_CORE_TRUE@CANDIDATES_CORE_LIB = libscim-candidates@SCIM_EPOCH@.la
 libscim_candidates@SCIM_EPOCH@_la_SOURCES = scim_candidates.cpp
 libscim_candidates@SCIM_EPOCH@_la_LDFLAGS = \
-			  -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+			  -avoid-version \
 			  -export-dynamic \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@ \
@@ -562,12 +583,12 @@ libscim_candidates@SCIM_EPOCH@_la_LDFLAGS = \
 
 libscim_candidates@SCIM_EPOCH@_la_LIBADD = $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 
-# --- X11 surface backend (installed): core + cairo-xlib + X ---
+# --- X11 surface backend (private): core + cairo-xlib + X ---
 @SCIM_BUILD_CANDIDATES_TRUE@CANDIDATES_X11_LIB = libscim-candidates-x11@SCIM_EPOCH@.la
 libscim_candidates_x11@SCIM_EPOCH@_la_SOURCES = scim_candidates_x11.cpp
 libscim_candidates_x11@SCIM_EPOCH@_la_CPPFLAGS = $(AM_CPPFLAGS) @CAIRO_XLIB_CFLAGS@ @X_CFLAGS@ @XRANDR_CFLAGS@
 libscim_candidates_x11@SCIM_EPOCH@_la_LDFLAGS = \
-			  -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+			  -avoid-version \
 			  -export-dynamic \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@ \
@@ -578,7 +599,7 @@ libscim_candidates_x11@SCIM_EPOCH@_la_LIBADD = \
 			  $(top_builddir)/src/libscim@SCIM_EPOCH@.la
 
 
-# --- kimpanel delegated backend (installed): libdbus only, no surface ---
+# --- kimpanel delegated backend (private): libdbus only, no surface ---
 #
 # Loop-agnostic on purpose: connection_number () plus process_events () suit the
 # frontends' select () loop and a toolkit main loop (g_unix_fd_add,
@@ -587,7 +608,7 @@ libscim_candidates_x11@SCIM_EPOCH@_la_LIBADD = \
 libscim_candidates_kimpanel@SCIM_EPOCH@_la_SOURCES = scim_kimpanel_agent.cpp
 libscim_candidates_kimpanel@SCIM_EPOCH@_la_CPPFLAGS = $(AM_CPPFLAGS) @DBUS_CFLAGS@
 libscim_candidates_kimpanel@SCIM_EPOCH@_la_LDFLAGS = \
-			  -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
+			  -avoid-version \
 			  -export-dynamic \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LTLIBINTL@ \
@@ -609,11 +630,13 @@ libscim_candidates_kimpanel@SCIM_EPOCH@_la_LIBADD = \
 @SCIM_BUILD_CANDIDATES_WAYLAND_TRUE@libscim_candidates_wayland_la_LIBADD = libscim-candidates@SCIM_EPOCH@.la \
 @SCIM_BUILD_CANDIDATES_WAYLAND_TRUE@					 @CAIRO_LIBS@ @WAYLAND_LIBS@
 
+noarchive_LIBS = $(scimlibexec_LTLIBRARIES)
+noarchive_DIR = $(scimlibexecdir)
 all: all-am
 
 .SUFFIXES:
 .SUFFIXES: .cpp .lo .o .obj
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(top_srcdir)/shared-lib.am $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -633,6 +656,7 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 	    echo ' cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@ $(am__maybe_remake_depfiles)'; \
 	    cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@ $(am__maybe_remake_depfiles);; \
 	esac;
+$(top_srcdir)/shared-lib.am $(am__empty):
 
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
@@ -643,42 +667,42 @@ $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(am__aclocal_m4_deps):
 
-install-libLTLIBRARIES: $(lib_LTLIBRARIES)
-	@$(NORMAL_INSTALL)
-	@list='$(lib_LTLIBRARIES)'; test -n "$(libdir)" || list=; \
-	list2=; for p in $$list; do \
-	  if test -f $$p; then \
-	    list2="$$list2 $$p"; \
-	  else :; fi; \
-	done; \
-	test -z "$$list2" || { \
-	  echo " $(MKDIR_P) '$(DESTDIR)$(libdir)'"; \
-	  $(MKDIR_P) "$(DESTDIR)$(libdir)" || exit 1; \
-	  echo " $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=install $(INSTALL) $(INSTALL_STRIP_FLAG) $$list2 '$(DESTDIR)$(libdir)'"; \
-	  $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=install $(INSTALL) $(INSTALL_STRIP_FLAG) $$list2 "$(DESTDIR)$(libdir)"; \
-	}
-
-uninstall-libLTLIBRARIES:
-	@$(NORMAL_UNINSTALL)
-	@list='$(lib_LTLIBRARIES)'; test -n "$(libdir)" || list=; \
-	for p in $$list; do \
-	  $(am__strip_dir) \
-	  echo " $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=uninstall rm -f '$(DESTDIR)$(libdir)/$$f'"; \
-	  $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=uninstall rm -f "$(DESTDIR)$(libdir)/$$f"; \
-	done
-
-clean-libLTLIBRARIES:
-	-$(am__rm_f) $(lib_LTLIBRARIES)
-	@list='$(lib_LTLIBRARIES)'; \
+clean-noinstLTLIBRARIES:
+	-$(am__rm_f) $(noinst_LTLIBRARIES)
+	@list='$(noinst_LTLIBRARIES)'; \
 	locs=`for p in $$list; do echo $$p; done | \
 	      sed 's|^[^/]*$$|.|; s|/[^/]*$$||; s|$$|/so_locations|' | \
 	      sort -u`; \
 	echo rm -f $${locs}; \
 	$(am__rm_f) $${locs}
 
-clean-noinstLTLIBRARIES:
-	-$(am__rm_f) $(noinst_LTLIBRARIES)
-	@list='$(noinst_LTLIBRARIES)'; \
+install-scimlibexecLTLIBRARIES: $(scimlibexec_LTLIBRARIES)
+	@$(NORMAL_INSTALL)
+	@list='$(scimlibexec_LTLIBRARIES)'; test -n "$(scimlibexecdir)" || list=; \
+	list2=; for p in $$list; do \
+	  if test -f $$p; then \
+	    list2="$$list2 $$p"; \
+	  else :; fi; \
+	done; \
+	test -z "$$list2" || { \
+	  echo " $(MKDIR_P) '$(DESTDIR)$(scimlibexecdir)'"; \
+	  $(MKDIR_P) "$(DESTDIR)$(scimlibexecdir)" || exit 1; \
+	  echo " $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=install $(INSTALL) $(INSTALL_STRIP_FLAG) $$list2 '$(DESTDIR)$(scimlibexecdir)'"; \
+	  $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=install $(INSTALL) $(INSTALL_STRIP_FLAG) $$list2 "$(DESTDIR)$(scimlibexecdir)"; \
+	}
+
+uninstall-scimlibexecLTLIBRARIES:
+	@$(NORMAL_UNINSTALL)
+	@list='$(scimlibexec_LTLIBRARIES)'; test -n "$(scimlibexecdir)" || list=; \
+	for p in $$list; do \
+	  $(am__strip_dir) \
+	  echo " $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=uninstall rm -f '$(DESTDIR)$(scimlibexecdir)/$$f'"; \
+	  $(LIBTOOL) $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=uninstall rm -f "$(DESTDIR)$(scimlibexecdir)/$$f"; \
+	done
+
+clean-scimlibexecLTLIBRARIES:
+	-$(am__rm_f) $(scimlibexec_LTLIBRARIES)
+	@list='$(scimlibexec_LTLIBRARIES)'; \
 	locs=`for p in $$list; do echo $$p; done | \
 	      sed 's|^[^/]*$$|.|; s|/[^/]*$$||; s|$$|/so_locations|' | \
 	      sort -u`; \
@@ -853,7 +877,7 @@ check-am: all-am
 check: check-am
 all-am: Makefile $(LTLIBRARIES) $(HEADERS)
 installdirs:
-	for dir in "$(DESTDIR)$(libdir)"; do \
+	for dir in "$(DESTDIR)$(scimlibexecdir)"; do \
 	  test -z "$$dir" || $(MKDIR_P) "$$dir"; \
 	done
 install: install-am
@@ -890,8 +914,8 @@ maintainer-clean-generic:
 	-$(am__rm_f) $(MAINTAINERCLEANFILES)
 clean: clean-am
 
-clean-am: clean-generic clean-libLTLIBRARIES clean-libtool \
-	clean-noinstLTLIBRARIES mostlyclean-am
+clean-am: clean-generic clean-libtool clean-noinstLTLIBRARIES \
+	clean-scimlibexecLTLIBRARIES mostlyclean-am
 
 distclean: distclean-am
 	-rm -f ./$(DEPDIR)/libscim_candidates_kimpanel@SCIM_EPOCH@_la-scim_kimpanel_agent.Plo
@@ -920,8 +944,9 @@ install-dvi: install-dvi-am
 
 install-dvi-am:
 
-install-exec-am: install-libLTLIBRARIES
-
+install-exec-am: install-scimlibexecLTLIBRARIES
+	@$(NORMAL_INSTALL)
+	$(MAKE) $(AM_MAKEFLAGS) install-exec-hook
 install-html: install-html-am
 
 install-html-am:
@@ -963,27 +988,44 @@ ps: ps-am
 
 ps-am:
 
-uninstall-am: uninstall-libLTLIBRARIES
-
-.MAKE: install-am install-strip
+uninstall-am: uninstall-scimlibexecLTLIBRARIES
+	@$(NORMAL_INSTALL)
+	$(MAKE) $(AM_MAKEFLAGS) uninstall-hook
+.MAKE: install-am install-exec-am install-strip uninstall-am
 
 .PHONY: CTAGS GTAGS TAGS all all-am am--depfiles check check-am clean \
-	clean-generic clean-libLTLIBRARIES clean-libtool \
-	clean-noinstLTLIBRARIES cscopelist-am ctags ctags-am distclean \
-	distclean-compile distclean-generic distclean-libtool \
-	distclean-tags distdir dvi dvi-am html html-am info info-am \
-	install install-am install-data install-data-am install-dvi \
-	install-dvi-am install-exec install-exec-am install-html \
-	install-html-am install-info install-info-am \
-	install-libLTLIBRARIES install-man install-pdf install-pdf-am \
-	install-ps install-ps-am install-strip installcheck \
+	clean-generic clean-libtool clean-noinstLTLIBRARIES \
+	clean-scimlibexecLTLIBRARIES cscopelist-am ctags ctags-am \
+	distclean distclean-compile distclean-generic \
+	distclean-libtool distclean-tags distdir dvi dvi-am html \
+	html-am info info-am install install-am install-data \
+	install-data-am install-dvi install-dvi-am install-exec \
+	install-exec-am install-exec-hook install-html install-html-am \
+	install-info install-info-am install-man install-pdf \
+	install-pdf-am install-ps install-ps-am \
+	install-scimlibexecLTLIBRARIES install-strip installcheck \
 	installcheck-am installdirs maintainer-clean \
 	maintainer-clean-generic mostlyclean mostlyclean-compile \
 	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
-	tags tags-am uninstall uninstall-am uninstall-libLTLIBRARIES
+	tags tags-am uninstall uninstall-am uninstall-hook \
+	uninstall-scimlibexecLTLIBRARIES
 
 .PRECIOUS: Makefile
 
+
+install-exec-hook:
+	for la in $(noarchive_LIBS); do \
+	  rm -f "$(DESTDIR)$(noarchive_DIR)/$$la"; \
+	done
+
+uninstall-hook:
+	for la in $(noarchive_LIBS); do \
+	  names=`sed -n "s/^library_names='\(.*\)'$$/\1/p" "$$la" 2>/dev/null`; \
+	  test -n "$$names" || names="$${la%.la}.so"; \
+	  for so in $$names; do \
+	    rm -f "$(DESTDIR)$(noarchive_DIR)/$$so"; \
+	  done; \
+	done
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
