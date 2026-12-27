@@ -30,12 +30,12 @@ AM_CPPFLAGS	= -I$(top_builddir) \
 			  -DSCIM_SYSCONFDIR=\"@SCIM_SYSCONFDIR@\" \
 			  -DSCIM_LIBEXECDIR=\"@SCIM_LIBEXECDIR@\" \
 			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
-			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\" \
-			  $(LTDLINCL)
+			  -DSCIM_MODULE_PATH=\"@SCIM_MODULE_PATH@\"
 
 
 noinst_HEADERS		= \
 			  scim_private.h \
+			  scim_atomic_file.h \
 			  scim_compose_key_data.h \
 			  scim_keyboard_layout_data.h \
 			  scim_keyevent_data.h \
@@ -124,35 +124,34 @@ libscim@SCIM_EPOCH@_la_SOURCES = scim_backend.cpp \
 			  scim_transaction.cpp \
 			  scim_utility.cpp
 
-libscim@SCIM_EPOCH@_la_DEPENDENCIES = $(LTDLDEPS)
-
 libscim@SCIM_EPOCH@_la_LDFLAGS= -version-info $(SCIM_CURRENT):$(SCIM_REVISION):$(SCIM_AGE) \
 			  -export-dynamic \
 			  $(LD_VERSION_SCRIPT_OPTION) \
 			  @LIBTOOL_EXPORT_OPTIONS@ \
 			  @LIBICONV@ \
-			  @LTLIBINTL@ \
-			  $(LIBLTDL)
+			  @LTLIBINTL@
 
 
 bin_PROGRAMS		= scim scim-config-agent
 
 scim_SOURCES	 	= scim.cpp 
+scim_CXXFLAGS		= -pthread
 scim_LDADD		= libscim@SCIM_EPOCH@.la
-scim_LDFLAGS		= @LTLIBINTL@
+scim_LDFLAGS		= @LTLIBINTL@ -pthread
 
 scim_config_agent_SOURCES = scim_config_agent.cpp
 scim_config_agent_LDADD   = libscim@SCIM_EPOCH@.la
 scim_config_agent_LDFLAGS = @LTLIBINTL@
 
 libexecdir		= $(libdir)/scim@SCIM_EPOCH@
+
 libexec_PROGRAMS        = scim-launcher scim-helper-launcher scim-helper-manager
 
-scim_launcher_SOURCES 	= scim_launcher.cpp 
+scim_launcher_SOURCES 	= scim_launcher.cpp
 scim_launcher_LDADD	= libscim@SCIM_EPOCH@.la
 scim_launcher_LDFLAGS	= @LTLIBINTL@
 
-scim_helper_launcher_SOURCES 	= scim_helper_launcher.cpp 
+scim_helper_launcher_SOURCES 	= scim_helper_launcher.cpp
 scim_helper_launcher_LDADD	= libscim@SCIM_EPOCH@.la
 scim_helper_launcher_LDFLAGS	= @LTLIBINTL@
 
@@ -160,3 +159,7 @@ scim_helper_manager_SOURCES 	= scim_helper_manager_server.cpp
 scim_helper_manager_LDADD	= libscim@SCIM_EPOCH@.la
 scim_helper_manager_LDFLAGS	= @LTLIBINTL@
 
+
+noarchive_LIBS		= $(lib_LTLIBRARIES)
+noarchive_DIR		= $(libdir)
+include $(top_srcdir)/shared-lib.am

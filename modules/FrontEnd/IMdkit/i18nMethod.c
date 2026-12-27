@@ -89,7 +89,7 @@ TransportSW _TransR[] =
 #ifdef DNETCONN
     {"decnet",          6, _Xi18nCheckTransAddress},
 #endif
-    {(char *) NULL,     0, (Bool (*) ()) NULL}
+    {(char *) NULL,     0, NULL}
 };
 
 static Bool GetInputStyles (Xi18n i18n_core, XIMStyles **p_style)
@@ -500,10 +500,10 @@ static int SetXi18nSelectionOwner(Xi18n i18n_core)
     Atom realtype;
     int realformat;
     unsigned long bytesafter;
-    long *data=NULL;
+    Atom *data=NULL;
     unsigned long length;
     Atom atom;
-    int i;
+    unsigned long i;
     int found;
     int forse = False;
     char buf[256];
@@ -589,10 +589,11 @@ static int DeleteXi18nAtom(Xi18n i18n_core)
     Atom realtype;
     int realformat;
     unsigned long bytesafter;
-    long *data=NULL;
+    Atom *data=NULL;
     unsigned long length;
     Atom atom;
-    int i, ret;
+    unsigned long i;
+    int ret;
     int found;
     char buf[256];
 
@@ -727,8 +728,8 @@ static void ReturnSelectionNotify (Xi18n i18n_core, XSelectionRequestEvent *ev)
     XFlush (i18n_core->address.dpy);
 }
 
-static Bool WaitXSelectionRequest (Display *dpy,
-                                   Window win,
+static Bool WaitXSelectionRequest (Display */* dpy */,
+                                   Window /* win */,
                                    XEvent *ev,
                                    XPointer client_data)
 {
