@@ -14,16 +14,9 @@ execute_after_dh_auto_clean:
 override_dh_autoreconf:
 	./bootstrap
 
-override_dh_auto_configure:
-	dh_auto_configure -- --disable-qt3-immodule --disable-qt4-immodule
-
 execute_before_dh_auto_build:
 	$(MAKE) docs
 	rm -f docs/html/FreeSans.ttf
-
-execute_after_dh_auto_install:
-	# empty the dependency_libs field in .la files (bug 591628)
-	find debian/tmp/usr/lib/ -name *.la -exec sed -i "/dependency_libs/ s/'.*'/''/" {} \;
 
 override_dh_installdocs:
 	dh_installdocs -X Makefile
@@ -32,9 +25,21 @@ override_dh_install-arch:
 	dh_install
 	sed -i -e 's/@DEB_HOST_MULTIARCH@/$(DEB_HOST_MULTIARCH)/g' debian/scim/etc/X11/xinit/xinput.d/scim-immodule
 
-override_dh_makeshlibs:
-	dh_makeshlibs -p libscim8v5 -V "libscim8v5 (>= 1.4)"
+# Regenerate the IBus manifest whenever an engine module or a table comes or
+# goes.  The module directory depends on the host architecture.
+execute_before_dh_installdeb:
+	printf 'interest-noawait %s\ninterest-noawait %s\n' \
+		/usr/lib/$(DEB_HOST_MULTIARCH)/scim-1.0/1.5.0/IMEngine \
+		/usr/share/scim/tables > debian/scim.triggers
 
+override_dh_makeshlibs:
+	dh_makeshlibs -p libscim-1.0-11 -V "libscim-1.0-11 (>= 1.5.0)"
+
+# The GTK IM modules are loaded by whichever GTK the application uses, so
+# they must not pull in every GTK version.
 override_dh_shlibdeps:
-	dh_shlibdeps -l debian/libscim8v5/usr/lib -L libscim8v5 -- \
+	dh_shlibdeps -N scim-gtk-immodule \
+		-l debian/libscim-1.0-11/usr/lib/$(DEB_HOST_MULTIARCH) -L libscim-1.0-11
+	dh_shlibdeps -p scim-gtk-immodule \
+		-l debian/libscim-1.0-11/usr/lib/$(DEB_HOST_MULTIARCH) -L libscim-1.0-11 -- \
 		-xlibgtk2.0-0t64 -xlibgtk-3-0t64 -xlibgtk-4-1

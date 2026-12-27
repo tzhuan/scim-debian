@@ -28,8 +28,40 @@ ua_inst () {
         /etc/X11/xinit/xinput.d/$2 $3 ;
 }
 
+# Regenerate the IBus component manifest from the installed SCIM engines, so
+# that GNOME lists every engine as an input source.  Falls back to upstream's
+# bootstrap manifest, which offers only the generic SCIM engine.
+ibus_manifest () {
+	component=/usr/share/ibus/component/scim.xml
+	bootstrap=/usr/share/scim/ibus/scim.xml
+	launcher=
+	for l in /usr/lib/*/scim-1.0/scim-launcher; do
+		[ -x "$l" ] && launcher=$l
+	done
+	[ -d /usr/share/ibus/component ] || mkdir -p /usr/share/ibus/component
+	tmp=$(mktemp -d)
+	if [ -n "$launcher" ] &&
+	   env -u DISPLAY -u WAYLAND_DISPLAY HOME="$tmp" XDG_CONFIG_HOME="$tmp" \
+	       XDG_DATA_HOME="$tmp" XDG_STATE_HOME="$tmp" XDG_RUNTIME_DIR="$tmp" \
+	       "$launcher" -c simple -e all -f ibus -- --xml \
+	       > "$component.new" 2>/dev/null &&
+	   grep -q '<component>' "$component.new"; then
+		mv "$component.new" "$component"
+	else
+		rm -f "$component.new"
+		cp "$bootstrap" "$component"
+	fi
+	rm -rf "$tmp"
+}
+
 case "$1" in
+    triggered)
+        ibus_manifest
+    ;;
+
     configure)
+        ibus_manifest
+
         # Set up default
         #ua_inst all_ALL scim  0
         ua_inst ja_JP   scim 0

@@ -14,6 +14,9 @@ echo "\$QT_IM_MODULE=$QT_IM_MODULE" >&3
 
 echo >&3
 
-# contents in /usr/lib/scim-1.0
+# contents in /usr/lib/<triplet>/scim-1.0
 echo "Installed SCIM components:" >&3
-ls -R /usr/lib/scim-1.0 >&3
+for dir in /usr/lib/*/scim-1.0; do
+	[ -d "$dir" ] && ls -R "$dir" >&3
+done
+exit 0
