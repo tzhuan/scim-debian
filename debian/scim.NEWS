@@ -12,7 +12,16 @@ scim (1.5.3-1) unstable; urgency=medium
   All SCIM engine packages must be upgraded together with scim, since
   engines built for scim 1.4 are not loaded by 1.5.
 
- -- Tz-Huan Huang <tzhuan@gmail.com>  Tue, 22 Dec 2026 23:30:00 +0900
+  SCIM's candidate list is now horizontal, upstream's default.  Debian's
+  configuration used to make it vertical; to get that back, choose
+  Vertical under Candidates -> Appearance -> Orientation in scim-setup,
+  or run
+
+    scim-config-agent -s /Candidates/Default/Orientation=vertical --reload
+
+  This does not affect GNOME, where GNOME Shell draws the candidates.
+
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Mon, 28 Dec 2026 01:23:31 +0900
 
 scim (1.4.7-2) unstable; urgency=low
 

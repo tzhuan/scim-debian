@@ -1,0 +1,2 @@
+rm_conffile /etc/X11/xinit/xinput.d/scim 1.5.3-1~
+rm_conffile /etc/X11/xinit/xinput.d/scim-immodule 1.5.3-1~

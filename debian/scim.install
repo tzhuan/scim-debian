@@ -2,8 +2,6 @@ etc/scim/config
 etc/scim/global
 etc/xdg/autostart/scim.desktop
 
-debian/im-switch/scim etc/X11/xinit/xinput.d
-debian/im-switch/scim-immodule etc/X11/xinit/xinput.d
 
 usr/bin/scim
 usr/bin/scim-config-agent

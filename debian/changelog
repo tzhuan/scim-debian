@@ -13,8 +13,10 @@ scim (1.5.3-1) unstable; urgency=medium
       (Closes: #896947).
     - The IM agent and the blocking panel connection behind the reported
       failures to activate, slowdowns and hangs are gone; please reopen if
-      1.5.3 still shows them (Closes: #873774, #931523, #943372, #1112091).
+      1.5.3 still shows them (Closes: #1112091).
   * Rename libscim8v5 to libscim-1.0-11 for the new soname.
+  * Add Breaks on the engine packages built for scim 1.4: scim 1.5 no longer
+    loads them, so they stayed installed but disappeared from scim -l.
   * Drop scim-im-agent: upstream removed scim-bridge.
   * Add scim-qt5-immodule and scim-qt6-immodule with native Qt input
     context plugins (Closes: #851827, #1126163).
@@ -22,7 +24,20 @@ scim (1.5.3-1) unstable; urgency=medium
     regenerate it with a dpkg trigger.
   * Keep GTK out of the GTK IM module's dependencies only, so scim still
     depends on the GTK 4 its panel and setup use.
-  * Drop 01_scim_config.patch: the keys it set are gone upstream.
+  * Drop 01_scim_config.patch, inherited from Fedora 14:
+    - scim 1.4 and 1.5 read only the unsuffixed hotkey keys, so its
+      per-locale hotkeys (Trigger/ja_JP, NextFactory/zh_CN, ...) were never
+      used, and the empty NextFactory, PreviousFactory and ShowFactoryMenu
+      it set disabled engine switching;
+    - adding CapsLock to ValidKeyMask would pass the lock state to engines;
+    - its LookupTableVertical, which made Debian's candidate list vertical,
+      is no longer read by 1.5; the list now follows upstream's horizontal
+      default, and NEWS explains how to switch it back with
+      /Candidates/Default/Orientation;
+    - the per-language default engines only take effect when the named
+      engine is installed together with another engine for the same
+      language; choosing between them is the user's preference, not a
+      packaging default.
   * Drop the GCC 15 patch: fixed upstream.
   * Use the upstream man pages.
   * Upstream no longer installs libtool .la files, and installs the
@@ -30,10 +45,28 @@ scim (1.5.3-1) unstable; urgency=medium
     scim and the IM modules now depend with the same version.
   * Look for components under the multiarch path in the reportbug script
     (Closes: #1112089).
-  * Update Build-Depends, d/copyright, README.GTK and NEWS.
+  * Set the Debian Input Method Team as Maintainer: Rolf Leggewie has
+    retired (Closes: #1136455).
+  * d/copyright: add the missing copyright holders of protocols/*.xml and
+    of the signal/slot code from Inti, list the GPL-2+ Makefile.am files and
+    the autotools files and INSTALL.
+  * Make scim depend on scim-modules-socket: scim runs its engines in a
+    shared daemon over the socket modules by default, and the KDE Plasma
+    input method entry cannot start without them.  Update the package
+    description to match.
+  * Rewrite README.Debian for scim 1.5.
+  * Drop debian/TODO: all its items are done or obsolete.
+  * Drop the im-switch scripts in /etc/X11/xinit/xinput.d: im-switch is no
+    longer in Debian and im-config ships its own SCIM support.  Remove the
+    conffiles and the xinput-* alternatives on upgrade, and recommend only
+    im-config.
+  * Suggest only engines that are in the archive: drop scim-uim, scim-hangul
+    and scim-prime, add scim-unikey; update the package descriptions to
+    match, and drop the outdated IIIMF and static library mentions.
+  * Update Build-Depends, README.GTK and NEWS.
   * Acknowledge the NMUs.
 
- -- Tz-Huan Huang <tzhuan@gmail.com>  Sun, 27 Dec 2026 18:40:44 +0900
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Mon, 28 Dec 2026 21:44:27 +0900
 
 scim (1.4.18+git20211204-0.5) unstable; urgency=medium
 

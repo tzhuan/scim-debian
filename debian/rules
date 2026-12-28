@@ -21,10 +21,6 @@ execute_before_dh_auto_build:
 override_dh_installdocs:
 	dh_installdocs -X Makefile
 
-override_dh_install-arch:
-	dh_install
-	sed -i -e 's/@DEB_HOST_MULTIARCH@/$(DEB_HOST_MULTIARCH)/g' debian/scim/etc/X11/xinit/xinput.d/scim-immodule
-
 # Regenerate the IBus manifest whenever an engine module or a table comes or
 # goes.  The module directory depends on the host architecture.
 execute_before_dh_installdeb:

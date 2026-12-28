@@ -1,6 +1,6 @@
 Source: scim
 Standards-Version: 4.7.3
-Maintainer: Rolf Leggewie <foss@rolf.leggewie.biz>
+Maintainer: Debian Input Method Team <debian-input-method@lists.debian.org>
 Uploaders:
  Tz-Huan Huang <tzhuan@gmail.com>,
  Benda Xu <heroxbd@gentoo.org>,
@@ -41,21 +41,27 @@ Architecture: any
 Multi-Arch: foreign
 Depends:
  libscim-1.0-11 (= ${binary:Version}),
+ scim-modules-socket (= ${binary:Version}),
  ${shlibs:Depends},
  ${misc:Depends},
+Breaks:
+ scim-anthy (<< 1.5.0~),
+ scim-chewing (<= 0.5.1-5.1),
+ scim-m17n (<< 1.0.0~),
+ scim-modules-table (<< 1.0.0~),
+ scim-pinyin (<< 1.0.0~),
+ scim-skk (<< 1.0.0~),
+ scim-thai (<= 0.1.4-5+b4),
+ scim-unikey (<< 1.0.0~),
 Recommends:
  scim-gtk-immodule,
  scim-qt5-immodule,
  scim-qt6-immodule,
- scim-modules-socket,
- im-config | im-switch,
+ im-config,
 Suggests:
- scim-uim,
  scim-pinyin,
- scim-hangul,
  scim-chewing,
  scim-m17n,
- scim-prime,
  scim-anthy,
  scim-skk,
  scim-tables-additional,
@@ -63,6 +69,7 @@ Suggests:
  scim-tables-ko,
  scim-tables-zh,
  scim-thai,
+ scim-unikey,
 Description: smart common input method platform
  Smart Common Input Method (SCIM) is an input method (IM) platform.  Input
  methods are needed to enter complex characters in many non-latin languages.
@@ -87,8 +94,8 @@ Description: smart common input method platform
  .
  SCIM is a well accepted platform and features various input method engines
  for many languages.  In Debian you can find the following separately packaged
- IMs useful: scim-tables-{additional,ja,ko,zh}, scim-pinyin, scim-uim,
- scim-m17n, scim-chewing, scim-anthy, scim-canna, scim-prime, and scim-skk.
+ IMs useful: scim-tables-{additional,ja,ko,zh}, scim-pinyin, scim-chewing,
+ scim-anthy, scim-skk, scim-m17n, scim-thai, and scim-unikey.
  GTK and Qt users would also find packages scim-gtk-immodule,
  scim-qt5-immodule and scim-qt6-immodule useful for IM module support.
  .
@@ -124,18 +131,16 @@ Depends:
 Description: development library for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
- This package provides development libraries on SCIM platform, including the
- header files and static libraries.  The development documentations can be
- found in the scim-dev-doc package.
+ This package provides the files needed to build SCIM IM engines and other
+ modules: the header files, the shared library links and the pkg-config
+ files.  The development documentation can be found in the scim-dev-doc
+ package.
  .
- SCIM can be used as a dynamically loaded library on a single machine, or as a
- server/client model through socket in a network environment.  As a component
- of the system, SCIM can work with existing IM framework such as XIM or IIIMF
- (in progress), as well as using client specific IM interface, such as GTK
- IM module.  SCIM provides an IM application, scim, which use various IM
- engines to provide input methods for many languages, either by native modules
- (such as scim-pinyin and scim-hangul) or interfaces to other IM libraries
- (such as scim-anthy, scim-uim, scim-m17n, and scim-chewing).
+ SCIM works with XIM, the Wayland input-method protocols, IBus, and GTK and
+ Qt IM modules.  Its IM engines provide input methods for many languages,
+ either as native modules (such as scim-pinyin and scim-tables) or as
+ interfaces to other IM libraries (such as scim-anthy, scim-m17n and
+ scim-chewing).
  .
  For more information about SCIM, please see the description of scim package.
 
@@ -211,11 +216,11 @@ Enhances:
 Description: socket modules for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
- This package provides the socket modules for SCIM.  SCIM can use a local or
- inet socket as the front end and connect to the configuration and IM engine
- modules.  Then other computers and/or environments can share these input
- methods by connecting to the socket with socket IM engine module and socket
- configure module.
+ This package provides the socket front end, IM engine and configuration
+ modules for SCIM.  With them a single SCIM daemon loads the IM engines and
+ their data once and serves every application through a local socket; KDE
+ Plasma's input method also runs SCIM this way.  The socket can also be an
+ inet socket, to share input methods with other computers.
  .
  For more information about SCIM, please see the description of scim package.
 
