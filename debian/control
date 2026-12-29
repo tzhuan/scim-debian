@@ -1,5 +1,5 @@
 Source: scim
-Standards-Version: 4.7.3
+Standards-Version: 4.7.4
 Maintainer: Debian Input Method Team <debian-input-method@lists.debian.org>
 Uploaders:
  Tz-Huan Huang <tzhuan@gmail.com>,
@@ -46,12 +46,12 @@ Depends:
  ${misc:Depends},
 Breaks:
  scim-anthy (<< 1.5.0~),
- scim-chewing (<= 0.5.1-5.1),
+ scim-chewing (<< 0.5.1-6~),
  scim-m17n (<< 1.0.0~),
  scim-modules-table (<< 1.0.0~),
  scim-pinyin (<< 1.0.0~),
  scim-skk (<< 1.0.0~),
- scim-thai (<= 0.1.4-5+b4),
+ scim-thai (<< 0.1.4-6~),
  scim-unikey (<< 1.0.0~),
 Recommends:
  scim-gtk-immodule,
@@ -154,12 +154,6 @@ Depends:
  ${misc:Depends},
 Enhances:
  scim,
-Conflicts:
- scim-gtk2-immodule,
-Provides:
- scim-gtk2-immodule,
-Replaces:
- scim-gtk2-immodule,
 Description: GTK input method module, with SCIM as the input backend
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .
@@ -245,7 +239,6 @@ Multi-Arch: foreign
 Section: doc
 Depends:
  ${misc:Depends},
- libjs-jquery,
 Description: development documentation for SCIM platform
  SCIM (Smart Common Input Method) is an input method (IM) platform.
  .

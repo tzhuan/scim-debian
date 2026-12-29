@@ -1,3 +1,30 @@
+scim (1.5.3-2) UNRELEASED; urgency=medium
+
+  * d/copyright:
+    - Add the holders of docs/scim.1, src/scim_atomic_file.h, the
+      po/*.po translations and pkg.m4 in aclocal.m4.
+    - Add the licenses of config.rpath, the gettext po helper files and
+      modules/FrontEnd/IMdkit/Makefile.in.
+    - Record the HPND terms of FrameMgr.* and i18nIMProto.c (not MIT),
+      both notices of Xtrans.h, the Expat-or-GPL-2+ Bootstrap code in
+      ltmain.sh and the public-domain FSF changes to install-sh.
+    - Tell FSFULLR from FSFULLRWD, the variant with a warranty disclaimer
+      used by aclocal.m4 and the Makefile.in files.
+    - Credit Klemens Baum for IMdkit/i18nOffsetCache.c, which has no
+      notice of its own.
+  * Drop the jquery.js link and libjs-jquery from scim-dev-doc: Doxygen
+    no longer uses jQuery.
+  * Add DEP-3 headers to 02_replace_AC_CHECK_FILE.patch.
+  * Drop the obsolete Conflicts/Provides/Replaces on scim-gtk2-immodule,
+    renamed to scim-gtk-immodule in 2012.
+  * Break scim-chewing (<< 0.5.1-6~) and scim-thai (<< 0.1.4-6~), so that
+    binNMUs of the current versions are covered too.
+  * Remove the empty /usr/share/ibus directories that scim.postinst
+    creates when ibus is not installed, on removal.
+  * Bump Standards-Version to 4.7.4, no changes needed.
+
+ -- Tz-Huan Huang <tzhuan@gmail.com>  Tue, 29 Dec 2026 21:47:44 +0900
+
 scim (1.5.3-1) unstable; urgency=medium
 
   * New upstream release.

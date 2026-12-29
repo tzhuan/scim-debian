@@ -26,6 +26,54 @@ Copyright: 2002-2005 James Su <suzhe@tsinghua.org.cn>
            2002 The Inti Development Team
 License: LGPL-2+
 
+Files: src/scim_atomic_file.h
+Copyright: 2026 Tz-Huan Huang <tzhuan@gmail.com>
+License: LGPL-2+
+
+Files: docs/scim.1
+Copyright: 2004 Osamu Aoki <osamu@debian.org>
+           2004, 2006 Ming Hua <minghua@rice.edu>
+License: LGPL-2+
+
+Files: po/*.po
+Copyright: 2004, 2008 Free Software Foundation, Inc.
+           2004 James Su <suzhe@tsinghua.org.cn>
+           2004-2005 Federico Zenith <zenith@chemeng.ntnu.no>
+           2004-2005 Jan Hefti <j.hefti@hamburg.de>
+           2005 Amanpreet Singh Alam <amanpreetalam@yahoo.com>
+           2005 Choe Hwanjin <choe.hwanjin@gmail.com>
+           2005 Damien Menanteau <MengDaming@nerdshack.com>
+           2005 Kitae <bluetux@gmail.com>
+           2005 Klara Cihlarova <koty@seznam.cz>
+           2006 Canonical Ltd, and Rosetta Contributors
+           2006 Timo Jyrinki <timo.jyrinki@iki.fi>
+           2007 Ivan Masár <helix84@centrum.sk>
+           2007-2008 Nguyễn Đình Trung <nguyendinhtrung141@gmail.com>
+           2007-2015 Ronald Stroethoff <stroet43@zonnet.nl>
+           2008 Amitakhya Phukan <aphukan@fedoraproject.org>
+           2008 Angela Garcia <agarcia@redhat.com>
+           2008 Ani Peter <apeter@redhat.com>
+           2008 Ankit Patel <ankit@redhat.com>
+           2008 Chester Cheng <ccheng@redhat.com>
+           2008 David Planella Molas <david.planella@googlemail.com>
+           2008 Eunju Kim <eukim@redhat.com>
+           2008 Francesco Valente <fvalen@redhat.com>
+           2008 Glaucia Cintra <gcintra@redhat.com>
+           2008 I. Felix <ifelix@redhat.com>
+           2008 Jaswinder Singh <jsingh@redhat.com>
+           2008 Joan Duran <jodufi@gmail.com>
+           2008 Kiyoto Hashida <khashida@redhat.com>
+           2008 Krishna Babu K <kkrothap@redhat.com>
+           2008 Rajesh Ranjan <rranjan@redhat.com>
+           2008 Runa Bhattacharjee <runab@fedoraproject.org>
+           2008 Sandeep Shedmake <sandeep.shedmake@gmail.com>
+           2008 Shankar Prasad <svenkate@redhat.com>
+           2008 <ttrinks@redhat.com>
+           2008 Yulia Poyarkova <yulia.poyarkova@redhat.com>
+           2014 AlexL <loginov.alex.valer@gmail.com>
+           2026 Ekaterine Papava <papava.e@gtu.ge>
+License: LGPL-2+
+
 Files: Makefile.am
        data/Makefile.am
        data/icons/Makefile.am
@@ -64,14 +112,32 @@ Files: configure
 Copyright: 1992-2023 Free Software Foundation, Inc.
 License: FSFUL
 
-Files: aclocal.m4 m4/*.m4 Makefile.in */Makefile.in
+Files: m4/*.m4
+Copyright: 1995-2024 Free Software Foundation, Inc.
+License: FSFULLR
+
+Files: Makefile.in */Makefile.in
 Copyright: 1994-2024 Free Software Foundation, Inc.
+License: FSFULLRWD
+
+Files: aclocal.m4
+Copyright: 1994-2024 Free Software Foundation, Inc.
+           2004 Scott James Remnant <scott@netsplit.com>
+           2012-2015 Dan Nicholson <dbn.lists@gmail.com>
+License: FSFULLRWD and GPL-2+ with Autoconf exception
+Comment: The PKG_* macros come from pkg-config's pkg.m4, which is under
+ GPL-2+ with Autoconf exception; the rest is FSFULLRWD.
+
+Files: config.rpath
+Copyright: 1996-2020 Free Software Foundation, Inc.
 License: FSFULLR
 
 Files: ltmain.sh
 Copyright: 1996-2024 Free Software Foundation, Inc.
            2004-2024 Bootstrap Authors
-License: GPL-2+ with Libtool exception
+License: GPL-2+ with Libtool exception and (Expat or GPL-2+)
+Comment: The libtool part is GPL-2+ with Libtool exception; the shell
+ helper functions from the Bootstrap project are under Expat or GPL-2+.
 
 Files: compile depcomp missing ar-lib
 Copyright: 1996-2024 Free Software Foundation, Inc.
@@ -83,7 +149,8 @@ License: GPL-3+ with Autoconf exception
 
 Files: install-sh
 Copyright: 1994 X Consortium
-License: X11
+License: X11 and public-domain
+Comment: "FSF changes to this file are in the public domain."
 
 Files: po/Makefile.in.in
 Copyright: 1995-2000 Ulrich Drepper <drepper@gnu.ai.mit.edu>
@@ -94,6 +161,15 @@ Files: INSTALL
 Copyright: 1994-2024 Free Software Foundation, Inc.
 License: FSFAP
 
+Files: po/remove-potcdate.sin
+Copyright: 2002 Free Software Foundation, Inc.
+License: FSFAP
+
+Files: po/Rules-quot po/insert-header.sin po/quot.sed po/boldquot.sed
+       po/en@quot.header po/en@boldquot.header
+Copyright: 2001-2017 Free Software Foundation, Inc.
+License: FSF-unlimited
+
 Files: modules/FrontEnd/IMdkit/*
 Copyright: 1994,1995 Sun Microsystems, Inc.
            1993,1994 Hewlett-Packard Company.
@@ -102,7 +178,22 @@ License: HPND-sell-variant
 
 Files: modules/FrontEnd/IMdkit/FrameMgr.*
 Copyright: 1993,1994 Digital Equipment Corporation, Maynard, Massachusetts.
-License: MIT
+License: HPND
+ Permission to use, copy, modify, and distribute this software and its
+ documentation for any purpose and without fee is hereby granted,
+ provided that the above copyright notice appear in all copies and that
+ both that copyright notice and this permission notice appear in
+ supporting documentation, and that the names of Digital or MIT not be
+ used in advertising or publicity pertaining to distribution of the
+ software without specific, written prior permission.
+ .
+ DIGITAL DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING
+ ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL
+ DIGITAL BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR
+ ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
+ SOFTWARE.
 
 Files: modules/FrontEnd/IMdkit/XimProto.h
 Copyright: 1992,1993,1994 FUJITSU LIMITED.
@@ -111,7 +202,7 @@ License: HPND-sell-variant
 Files: modules/FrontEnd/IMdkit/Xtrans.h
 Copyright: 1993,1994 X Consortium.
            1993,1994 NCR Corporation - Dayton, Ohio, USA.
-License: NTP~disclaimer or X11
+License: X11 and NTP~disclaimer
 
 License: X11
  Permission is hereby granted, free of charge, to any person obtaining
@@ -161,11 +252,37 @@ Files: modules/FrontEnd/IMdkit/i18nIMProto.c
 Copyright: 1993,1994 Digital Equipment Corporation, Maynard, Massachusetts.
            1993,1994 Hewlett-Packard Company.
            1994,1995 Sun Microsystems, Inc.
-License: MIT
+License: HPND
+ Permission to use, copy, modify, and distribute this software and its
+ documentation for any purpose and without fee is hereby granted,
+ provided that the above copyright notice appear in all copies and that
+ both that copyright notice and this permission notice appear in
+ supporting documentation, and that the names of Digital or MIT not be
+ used in advertising or publicity pertaining to distribution of the
+ software without specific, written prior permission.
+ .
+ DIGITAL AND HEWLETT-PACKARD COMPANY DISCLAIMS ALL WARRANTIES WITH REGARD
+ TO THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+ FITNESS, IN NO EVENT SHALL DIGITAL AND HEWLETT-PACKARD COMPANY BE LIABLE
+ FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER
+ RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF
+ CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Files: modules/FrontEnd/IMdkit/Makefile.am
 Copyright: 2002 James Su
 License: GPL-2+
+
+Files: modules/FrontEnd/IMdkit/i18nOffsetCache.c
+Copyright: 2014 Klemens Baum <klemensbaum@gmail.com>
+License: HPND-sell-variant
+Comment: The file has no notice of its own.  It was contributed to SCIM
+ (commit e28cfa7) together with changes to Xi18n.h, i18nUtil.c and
+ i18nX.c, which are under these terms.
+
+Files: modules/FrontEnd/IMdkit/Makefile.in
+Copyright: 1994-2024 Free Software Foundation, Inc.
+License: FSFULLRWD
 
 Files: debian/*
 Copyright: 2003-2004 Anthony Fok <foka@debian.org>
@@ -255,11 +372,20 @@ License: FSFULLR
  This file is free software; the Free Software Foundation
  gives unlimited permission to copy and/or distribute it,
  with or without modifications, as long as this notice is preserved.
+
+License: FSFULLRWD
+ This file is free software; the Free Software Foundation
+ gives unlimited permission to copy and/or distribute it,
+ with or without modifications, as long as this notice is preserved.
  .
  This program is distributed in the hope that it will be useful,
  but WITHOUT ANY WARRANTY, to the extent permitted by law; without
  even the implied warranty of MERCHANTABILITY or FITNESS FOR A
  PARTICULAR PURPOSE.
+
+License: FSF-unlimited
+ This file is free software; the Free Software Foundation gives
+ unlimited permission to use, copy, distribute, and modify it.
 
 License: FSFAP
  Copying and distribution of this file, with or without modification,
@@ -267,7 +393,7 @@ License: FSFAP
  notice and this notice are preserved.  This file is offered as-is,
  without any warranty.
 
-License: MIT
+License: Expat
  Permission is hereby granted, free of charge, to any person obtaining
  a copy of this software and associated documentation files (the
  "Software"), to deal in the Software without restriction, including
@@ -276,16 +402,19 @@ License: MIT
  permit persons to whom the Software is furnished to do so, subject to
  the following conditions:
  .
- The above copyright notice and this permission notice shall be included
- in all copies or substantial portions of the Software.
+ The above copyright notice and this permission notice shall be
+ included in all copies or substantial portions of the Software.
  .
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
- OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
- MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- IN NO EVENT SHALL THE X CONSORTIUM BE LIABLE FOR ANY CLAIM, DAMAGES OR
- OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
- ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
- OTHER DEALINGS IN THE SOFTWARE.
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: public-domain
+ FSF changes to this file are in the public domain.
 
 License: Wayland-MIT
  Permission is hereby granted, free of charge, to any person obtaining a
